@@ -1,0 +1,391 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ⑦ 计价单位 / 写成字的钱的 dev 族（六语；末尾 4 句反向护栏）。期望按设计落点写（⛔ 永远不印单价）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r3-up-en-01",
+   "lang": "en",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "bowling was £8 a go",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-en-02",
+   "lang": "en",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "snooker 6 quid a game",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-en-03",
+   "lang": "en",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "taxi £1.80 per mile",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-en-04",
+   "lang": "en",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "petrol £1.45 a litre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-en-05",
+   "lang": "en",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "pints at a fiver each",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-en-06",
+   "lang": "en",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "coffee £3.20 * 3",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-07",
+   "lang": "zh",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "汽油每升 8 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-08",
+   "lang": "zh",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "停车每小时 10 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-09",
+   "lang": "zh",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "停车 10 块一小时",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-10",
+   "lang": "zh",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "苹果一斤 8 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-11",
+   "lang": "zh",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "酒店一晚 400",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-12",
+   "lang": "zh",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "打车每公里 3 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-fr-13",
+   "lang": "fr",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "essence 1,89 € le litre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-fr-14",
+   "lang": "fr",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "cours de tennis 25 € la séance",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-de-15",
+   "lang": "de",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "Benzin 1,79 € pro Liter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-de-16",
+   "lang": "de",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "Tennisstunde 30 € pro Stunde",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-es-17",
+   "lang": "es",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "gasolina 1,65 € el litro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-es-18",
+   "lang": "es",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "clase de pádel 12 € la sesión",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-pt-19",
+   "lang": "pt",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "gasolina 1,70 € o litro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-pt-20",
+   "lang": "pt",
+   "kind": "unit-price-r3",
+   "split": "dev",
+   "text": "explicação 20 € por sessão",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）：贴着价钱的计价单位（a go / a game / per mile / a litre / a lesson · 每升 / 每小时 / 一小时 / 一斤 / 一晚 / 每公里 · le litre / la séance · pro Liter / pro Stunde · el litro / la sesión · o litro / por sessão）、写成字的钱 + each、带空格的「* 3」⇒ 问一句（⛔ 永远不印单价）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-21",
+   "lang": "zh",
+   "kind": "unit-price-r3-decoy",
+   "split": "dev",
+   "text": "停车 2 小时 20 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3-decoy"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）反向护栏：数量说在前面、价钱是总价（停车 2 小时 20 块 / 一杯咖啡 30 / £24 for two games）⇒ 照旧记那个总价。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-zh-22",
+   "lang": "zh",
+   "kind": "unit-price-r3-decoy",
+   "split": "dev",
+   "text": "一杯咖啡 30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3-decoy"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）反向护栏：数量说在前面、价钱是总价（停车 2 小时 20 块 / 一杯咖啡 30 / £24 for two games）⇒ 照旧记那个总价。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-en-23",
+   "lang": "en",
+   "kind": "unit-price-r3-decoy",
+   "split": "dev",
+   "text": "bowling £24 for two games",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3-decoy"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）反向护栏：数量说在前面、价钱是总价（停车 2 小时 20 块 / 一杯咖啡 30 / £24 for two games）⇒ 照旧记那个总价。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-up-de-24",
+   "lang": "de",
+   "kind": "unit-price-r3-decoy",
+   "split": "dev",
+   "text": "Tennisplatz für zwei Stunden 24 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24"
+    },
+    "split": "dev",
+    "kind": "unit-price-r3-decoy"
+   },
+   "note": "B097 ⑦ 第三轮审查修补（2026-10-20）反向护栏：数量说在前面、价钱是总价（停车 2 小时 20 块 / 一杯咖啡 30 / £24 for two games）⇒ 照旧记那个总价。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

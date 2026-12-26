@@ -1,0 +1,28 @@
+{
+  "profile": "r9",
+  "production": "090e1adc04534983c8f4a020898e97936c7c1cfe",
+  "production_sha256": {
+    "finance/Services/AssistantLexiconL10n.swift": "52b5e4a154f1c5dae363150cfe02d46397af97bafbe7a3d7b603e553a75fb87f",
+    "finance/Services/AssistantRouter.swift": "70df8b5024fc594909136d64bacf1d97757219238deb853927e07f2c291a310e",
+    "finance/Services/AssistantDeltaSchema.swift": "e612d7041d2022ac1061048a09973814bafec5c76d0b4dbec4c087fefa5dc7e4",
+    "finance/Services/LedgerQuerySchema.swift": "6fd7291aee812a0410ab0f8fbf150ee0f0767f2e670cb38ade248f364424a53b",
+    "finance/Services/LedgerEditSchema.swift": "cce3404ac49609f0e3fc69f297175945cf553980fb4252ebbd217db006cde99d",
+    "finance/Services/LedgerSentenceSchema.swift": "1ed157f0428b0930abc3ee3436eb9e4576d8c55c20a2a1114d600937851deb21",
+    "finance/Services/AssistantThread.swift": "2f48f6b004cbe2f3c597630e8a827c1c646759cad23f8ff521b2d2869aef6ad6",
+    "finance/Services/AmountFieldText.swift": "e2fa5ae07e38cdf92085fe240774aac19bdcb0c2044d4034cd304b8299fc70ee",
+    "finance/Services/MoneyRounding.swift": "0f21850ffcca82591218da4b4dbae4523500f1a1683dde50d4a01f2b0c0a41c3"
+  },
+  "canonical_trace_sha256": "3492ac69db27bed1db7a308a1cb255c4034b91ff501d82da8014830a878c89b3",
+  "canonical_core_without_imports_sha256": "e07e718e28e099513448989e65c50780e148f6e30e56f7081ca82cb9f695432f",
+  "generated_core_sha256": "127b49b32bed4cf58073dbd59738ce61e280cda538f20ab68b5851006dec5f0c",
+  "inverse_qualifier_transform_sha256": "e07e718e28e099513448989e65c50780e148f6e30e56f7081ca82cb9f695432f",
+  "inverse_transform_exact": true,
+  "generated_test_sha256": "4c06defb3b3c7101972f683a41c252f010e0f8437180770a744f43a5d3ff8f80",
+  "generated_file": "financeTests/SimAuditTraceAdapterTests.swift",
+  "core_transform": [
+    "remove file-scope imports (reimport in test header)",
+    "namespace canonical declarations",
+    "add static to file-scope funcs/lets/lastUsage only"
+  ],
+  "changed_production": false
+}

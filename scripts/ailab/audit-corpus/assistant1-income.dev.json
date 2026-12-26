@@ -1,0 +1,465 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：① 收入句形状（六语）",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1-inc-en-02",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "my customer finally paid their bill 380",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-en-03",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "the tenant paid this month's rent 950",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-en-05",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "received £300 from my client for the logo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-en-06",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "£450 in from the client today",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-en-07",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "the client's payment of 220 came in",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-zh-08",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "客户付了上个月的尾款 3000",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-zh-09",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "甲方把设计费结了 4500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-zh-10",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "收到客户 800 定金",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-zh-11",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "客户那边今天打过来 1200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-zh-12",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "租客的房租到了 2600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-fr-14",
+   "lang": "fr",
+   "kind": "income",
+   "split": "dev",
+   "text": "mon client m'a réglé 350 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-fr-16",
+   "lang": "fr",
+   "kind": "income",
+   "split": "dev",
+   "text": "j'ai reçu 200 € de mon client",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-de-18",
+   "lang": "de",
+   "kind": "income",
+   "split": "dev",
+   "text": "mein Kunde hat mir 250 € überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-de-20",
+   "lang": "de",
+   "kind": "income",
+   "split": "dev",
+   "text": "habe 120 € vom Mieter erhalten",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-es-22",
+   "lang": "es",
+   "kind": "income",
+   "split": "dev",
+   "text": "me transfirió el cliente 330 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-es-24",
+   "lang": "es",
+   "kind": "income",
+   "split": "dev",
+   "text": "recibí 150 € de mi cliente",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-pt-26",
+   "lang": "pt",
+   "kind": "income",
+   "split": "dev",
+   "text": "o meu cliente transferiu-me 270 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-pt-28",
+   "lang": "pt",
+   "kind": "income",
+   "split": "dev",
+   "text": "recebi 90 € do inquilino",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ①：付钱的角色是主语、数隔着宾语 / 被动 / 从角色那儿收到 / 角色的款到了 ⇒ 收入拒绝（⛔ 不起支出卡）。"
+  },
+  {
+   "id": "a1-inc-neg-en-01",
+   "lang": "en",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "paid the client 120 for the materials",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "120"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-en-02",
+   "lang": "en",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "took a client to lunch, paid 45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "45"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-en-03",
+   "lang": "en",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "paid the plumber's invoice 180",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "180"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-en-04",
+   "lang": "en",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "the company paid for the hotel and I paid 30 for dinner",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-zh-05",
+   "lang": "zh",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "给客户买了个礼物 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-zh-06",
+   "lang": "zh",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "跟客户吃饭付了 300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-fr-07",
+   "lang": "fr",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "j'ai payé le client 80 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "80"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-de-08",
+   "lang": "de",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "ich habe dem Kunden 60 € überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "60"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-es-09",
+   "lang": "es",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "le pagué al cliente 70 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "70"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  },
+  {
+   "id": "a1-inc-neg-pt-10",
+   "lang": "pt",
+   "kind": "income-neg",
+   "split": "dev",
+   "text": "paguei ao cliente 40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "income-neg"
+   },
+   "note": "B097 ① 反例：角色在宾语位 / 我自己付的 ⇒ 照旧一张支出草稿（⛔ 不许被拒成收入）。"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  widget extension（target `PayLogWidgetExtension`）的隐私清单。
+
+  ⚠️ 与主 App 那份**不是副本**：申报口径是「这个 .appex 二进制里编译进了什么」。
+     widget 的源码集 = `PayLogWidget/` 的 3 个 .swift ＋ pbxproj 的
+     `PBXFileSystemSynchronizedBuildFileExceptionSet CAFE00042EE0000000000004`
+     从 `finance/` 加进来的 12 个 .swift（该例外集共 13 项，另一项是 `Assets.xcassets`）。
+  ⚠️ 本文件同样会被 Xcode plist 编辑器整份重写，且会随 .appex 交付给 Apple。
+     逐项依据在 `scratchpad/launch/G1-privacy-manifest.md`（行号以它的进场基线 `c238c65` 为准）。
+     本文件里的代码出处一律写「文件 + 符号名」，⛔ 不写行号（理由同主 App 那份）。
+  ⭐ 「widget extension 要自带一份」有本机实证：iOS 26.5 模拟器 runtime 里 Apple 自己的
+     `Shortcuts.app` 与它的 `PlugIns/ShortcutsWidgetExtension.appex` 各带一份，
+     后者申报的正是 `1C8F.1`。
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+
+	<!--
+	  ⭐ widget **一次网都不打**：全 App 唯一的 `URLSession` 调用点在
+	  `finance/Services/ExchangeRateService.swift`，而那个文件**不在**本 target 的
+	  源码集里。widget 的汇率数字全部来自主 App 预先写进 App Group 的快照。
+	-->
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+
+	<!--
+	  ⚠️ **防误删的判据**：`PayLogWidget/` 自己那 3 个 .swift 里
+	     `UserDefaults` / `@AppStorage` **一处调用都没有**（grep 只命中注释）—— 这一整块全部来自
+	     从 `finance/` 编译进来的文件。⛔ 别照着「widget 目录里搜不到」就删，那是假阴性。
+	-->
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<!--
+				  同一 App Group（`group.personal.finance`）—— **运行时主路，四条独立**：
+				  ① `MonthSpendWidget.swift` 的 `MonthSpendProvider.getSnapshot(in:completion:)` 与
+				     `getTimeline(in:completion:)` → `finance/Services/WidgetSnapshotStore.swift` 的
+				     `WidgetSnapshotStore.read()`（`UserDefaults(suiteName: appGroupID)`）；
+				  ② `PayLogControlWidget.swift` 的 `PayLogControlWidget.body` 里
+				     `ControlWidgetButton(action: OpenQuickAddIntent())` → `finance/OpenQuickAddIntent.swift`
+				     的 `perform()` → `DraftHandoffRouter.shared.handOffQuickAdd()`（`finance/DraftHandoffRouter.swift`：
+				     `static let shared` → `init(defaults:)` 的默认参数 `UserDefaults(suiteName: WidgetSnapshotStore.appGroupID)`）；
+				  ③④ `MonthSpendWidget.swift` 的 `MonthSpendWidgetView.marksApprox` → `ApproxSymbol.isOn()`、
+				     `MonthSpendWidgetView.barGranularity` → `WidgetBarGranularity.current()`，默认读
+				     `finance/Services/DisplayPreferences.swift` 的 `ApproxSymbol.suite` / `WidgetBarGranularity.suite`。
+				-->
+				<string>1C8F.1</string>
+				<!--
+				  扩展自己那份 `.standard`。⚠️ **如实记：运行时主路不走这一档**
+				  （widget 的语言取快照字段，不读 defaults）。申报它的依据是两条**编译进本
+				  target 且可达**的代码：
+				  ① `?? .standard` 兜底：`finance/DraftHandoffRouter.swift` 的 `init(defaults:)` 默认参数，
+				     以及 `finance/Services/DisplayPreferences.swift` 的 `ApproxSymbol.suite` / `WidgetBarGranularity.suite`
+				     （suite 建不出来时走它，见 `init(defaults:)` 文档注释里「suite 建不出来…才退回 `.standard`」那句）；
+				  ② 同源码集里 `finance/MoneyBlur.swift` 的 `MoneyBlurModifier.isOn`（`@AppStorage`）、
+				     `finance/Services/DisplayPreferences.swift` 的 `RowDensity.current(_:)` / `RowDensity.set(_:_:)` /
+				     `AmountPrivacy.isOn(_:)` / `AmountPrivacy.set(_:_:)`、
+				     `finance/Localization.swift` 的 `AppLanguage.current(_:)` 的 `.standard` 默认参数。
+				  ⛔ 别拿 `MonthSpendWidget.swift` 的 `staleSnapshot()` / `emptySnapshot()` / `moduleSnapshot()`
+				     当依据 —— 那三处 `AppLanguage.current` 在 `// MARK: - 预览` 之后、只被 `#Preview`
+				     调用的取样构造器里，**不是运行时路径**（本轮真栽过这一条）。
+				-->
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

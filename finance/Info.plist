@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.Mingzhou.finance</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>paylog</string>
+			</array>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<!-- 冷启动首屏底色。这一屏由 SpringBoard 在 App 进程起来之前画，不归 SwiftUI 管 ——
+	     宪章⑦的 `.background(DS.Surface.page)` 覆盖不到它。不指定色时系统用默认背景
+	     铺满（2026-08-24 实拍值吻合预测，未证明 token；证据见 scripts/check-launch-background.py），
+	     而 App 每一屏的根底是 DS.Surface.page = #F5F4F1 / #171614 ——
+	     WCAG 算出来是 1.0999:1（浅）/ 1.1613:1（暗）的整屏台阶跳变（算值，非屏测）。
+	     ⛔ 别改回 pbxproj 的 `INFOPLIST_KEY_UILaunchScreen_Generation = YES`：
+	     那条只把 UILaunchScreen 生成成一个空 dict（Xcode 的 CoreBuildSystem.xcspec 原文
+	     "to an empty dictionary"），而且生成的那份会盖掉这里手写的这份。
+	     ⛔ 也别改成 pbxproj 里写 `INFOPLIST_KEY_UILaunchScreen_UIColorName`：
+	     Xcode 27.0 的 SWBCore 里复核有 97 个 INFOPLIST_KEY_*（口径：`strings SWBCore |
+	     grep -c '^INFOPLIST_KEY_'`），没有这一条；UILaunchScreen 家族只有 `_Generation`
+	     与 `UILaunchStoryboardName`，字面串在整个 Xcode.app 下零命中。
+	     LaunchBackground 的两槽与 DS.Surface.page 同源，
+	     由 scripts/check-launch-background.py 逐分量看住。 -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<!-- v7 设计层字体（finance/Resources/Fonts/，OFL）：ST.Font 用 Anton / Space Mono / Noto Sans SC。
+	     小组件进程另有 ST.Font.registerIfNeeded() 兜底注册。 -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>Anton-Regular.ttf</string>
+		<string>SpaceMono-Regular.ttf</string>
+		<string>SpaceMono-Bold.ttf</string>
+		<string>NotoSansSC[wght].ttf</string>
+	</array>
+	<key>STRelayBaseURL</key>
+	<string>$(ST_RELAY_BASE_URL)</string>
+</dict>
+</plist>

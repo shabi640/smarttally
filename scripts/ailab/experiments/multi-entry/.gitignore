@@ -1,0 +1,7 @@
+# swiftc 产物 —— 一条都不该进仓（`run.sh` / `run3.sh` 自己会重编）。
+#
+# ⚠️ round3 起，README 让人**在这个目录里**直接 `./run3.sh`，于是这里会长出 .build3/。
+#    仓库根的 .gitignore 只挡了 `scripts/ailab/.build/`，挡不到这里 —— 补在这一层。
+#    ⛔ 只挡派生产物：语料 / 源码 / results/ 的原始输出全部进仓，那才是这份存档的价值。
+.build/
+.build3/

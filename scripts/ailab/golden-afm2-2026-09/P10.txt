@@ -1,0 +1,103 @@
+# ailab golden · P10 · 有界多轮对话（状态机裁定 + 弃挂起 + 单格窄抽取）
+# recorded         : 2026-09-06
+# macOS            : 26.5.2 (25F84), arm64
+# macOS SDK        : 26.5
+# swift            : Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+# model .default   : available
+# model .tagging   : available
+# respond() smoke  : OK (ok)
+# options          : temperature=0, maximumResponseTokens=160
+# ⚠️ `#` 行不进 diff（环境戳）；其余行逐字节比。重录：scripts/ailab/run.sh --update-golden
+ttl         : 300s
+dismiss/undo: 41/32 条整句短语
+topics      : budget,savingsGoal,monthPeriod,homeCurrency,appLanguage,category,rule,recurring,appLock,module,display,walletReceipt,reviewRemark,review,smartLedgerSetup,conceptCard,import,tallyCounter,export
+  ok slot-budget-zh       t1 fresh                              → slot:budgetSet.budgetAmount
+  ok slot-budget-zh       t2 slotValue(budgetAmount=800)        → card:config:budgetSet
+[PASS] slot-budget-zh       zh  slot     dev
+  ok slot-budget-en       t1 fresh                              → slot:budgetSet.budgetAmount
+  ok slot-budget-en       t2 slotValue(budgetAmount=2000)       → card:config:budgetSet
+[PASS] slot-budget-en       en  slot     dev
+  ok slot-period-zh       t1 fresh                              → slot:monthPeriodSet.monthPeriodDay
+  ok slot-period-zh       t2 slotNarrow(monthPeriodDay)         → card:config:monthPeriodSet
+[PASS] slot-period-zh       zh  slot     dev
+  ok slot-period-en       t1 fresh                              → slot:monthPeriodSet.monthPeriodDay
+  ok slot-period-en       t2 slotValue(monthPeriodDay=5)        → card:config:monthPeriodSet
+[PASS] slot-period-en       en  slot     heldout
+  ok slot-category-zh     t1 fresh                              → slot:categoryCreate.newCategoryName
+  ok slot-category-zh     t2 slotNarrow(newCategoryName)        → card:config:categoryCreate
+[PASS] slot-category-zh     zh  slot     dev
+  ok slot-category-en     t1 fresh                              → slot:categoryCreate.newCategoryName
+  ok slot-category-en     t2 slotNarrow(newCategoryName)        → card:config:categoryCreate
+[PASS] slot-category-en     en  slot     dev
+  ok slot-unread-zh       t1 unresolved(budgetAmount)           → slot:budgetSet.budgetAmount
+  ok slot-unread-zh       t2 slotValue(budgetAmount=1200)       → card:config:budgetSet
+[PASS] slot-unread-zh       zh  slot     dev
+  ok slot-two-numbers-zh  t1 unresolved(budgetAmount)           → slot:budgetSet.budgetAmount
+[PASS] slot-two-numbers-zh  zh  slot     dev
+  ok card-amend-zh        t1 cardValue(budgetSet.budgetAmount=900) → card:config:budgetSet
+  ok card-amend-zh        t2 dismiss                            → none
+[PASS] card-amend-zh        zh  card     dev
+  ok card-amend-en        t1 cardValue(budgetSet.budgetAmount=1500) → card:config:budgetSet
+  ok card-amend-en        t2 dismiss                            → none
+[PASS] card-amend-en        en  card     dev
+  ok card-cancel-zh       t1 dismiss                            → none
+[PASS] card-cancel-zh       zh  card     dev
+  ok card-undo-zh         t1 undo(budgetSet)                    → none
+[PASS] card-undo-zh         zh  card     dev
+  ok card-undo-en         t1 undo(bulkLedgerEdit)               → none
+[PASS] card-undo-en         en  card     heldout
+  ok card-undo-before-apply-zh t1 dismiss                            → none
+[PASS] card-undo-before-apply-zh zh  card     dev
+  ok draft-chain-zh       t1 draftPatch(day=daysAgo:1)          → card:draft
+  ok draft-chain-zh       t2 draftPatch(category=餐饮)            → card:draft
+  ok draft-chain-zh       t3 draftPatch(amount=35)              → card:draft
+[PASS] draft-chain-zh       zh  draft    dev
+  ok draft-chain-en       t1 draftPatch(day=daysAgo:1)          → card:draft
+  ok draft-chain-en       t2 draftPatch(category=Dining)        → card:draft
+[PASS] draft-chain-en       en  draft    dev
+  ok draft-merchant-zh    t1 draftPatch(merchant=<narrow>)      → card:draft
+[PASS] draft-merchant-zh    zh  draft    dev
+  ok draft-merchant-en    t1 draftPatch(merchant=<narrow>)      → card:draft
+[PASS] draft-merchant-en    en  draft    heldout
+  ok draft-kind-zh        t1 draftPatch(kind=topUp)             → card:draft
+[PASS] draft-kind-zh        zh  draft    dev
+  ok drop-topic-zh        t1 fresh                              → card:config:homeCurrencySet
+[PASS] drop-topic-zh        zh  drop     dev
+  ok drop-verb-en         t1 fresh                              → card:opaque
+[PASS] drop-verb-en         en  drop     dev
+  ok drop-newlog-zh       t1 fresh                              → card:draft
+[PASS] drop-newlog-zh       zh  drop     dev
+  ok drop-newlog-en       t1 fresh                              → card:draft
+[PASS] drop-newlog-en       en  drop     heldout
+  ok drop-clear-zh        t1 fresh                              → card:config:budgetClear
+[PASS] drop-clear-zh        zh  drop     heldout
+  ok slot-budget-fr       t1 fresh                              → slot:budgetSet.budgetAmount
+  ok slot-budget-fr       t2 slotValue(budgetAmount=800)        → card:config:budgetSet
+[PASS] slot-budget-fr       fr  slot     dev
+  ok slot-budget-de       t1 fresh                              → slot:budgetSet.budgetAmount
+  ok slot-budget-de       t2 slotValue(budgetAmount=800)        → card:config:budgetSet
+[PASS] slot-budget-de       de  slot     dev
+  ok slot-budget-es       t1 fresh                              → slot:budgetSet.budgetAmount
+  ok slot-budget-es       t2 slotValue(budgetAmount=800)        → card:config:budgetSet
+[PASS] slot-budget-es       es  slot     dev
+  ok slot-budget-pt       t1 fresh                              → slot:budgetSet.budgetAmount
+  ok slot-budget-pt       t2 slotValue(budgetAmount=800)        → card:config:budgetSet
+[PASS] slot-budget-pt       pt  slot     heldout
+-- 汇总 --
+对话级（全句都对）    : 28/28 (100.0%)
+  dev                : 22/22 (100.0%)
+  held-out           : 6/6 (100.0%)
+-- 分语言 --
+  zh  : 15/15 (100.0%)
+  en  : 9/9 (100.0%)
+  fr  : 1/1 (100.0%)
+  de  : 1/1 (100.0%)
+  es  : 1/1 (100.0%)
+  pt  : 1/1 (100.0%)
+句级 多轮裁定（纯代码）: 44/44 (100.0%)
+⭐ 弃挂起后落到新话题  : 15/15 (100.0%)
+单格窄 schema 抽取     : 5/5 (100.0%)
+kind slot    : 12/12 (100.0%)
+kind card    : 6/6 (100.0%)
+kind draft   : 5/5 (100.0%)
+kind drop    : 5/5 (100.0%)

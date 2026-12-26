@@ -1,0 +1,805 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CAFE000D2EE000000000000D /* PayLogWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CAFE00012EE0000000000001 /* PayLogWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		036B21EE2EDF071E00CB88BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 036B21D62EDF071D00CB88BC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 036B21DD2EDF071D00CB88BC;
+			remoteInfo = finance;
+		};
+		036B21F82EDF071E00CB88BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 036B21D62EDF071D00CB88BC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 036B21DD2EDF071D00CB88BC;
+			remoteInfo = finance;
+		};
+		CAFE000E2EE000000000000E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 036B21D62EDF071D00CB88BC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAFE00052EE0000000000005;
+			remoteInfo = PayLogWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CAFE000C2EE000000000000C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CAFE000D2EE000000000000D /* PayLogWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		036B21DE2EDF071D00CB88BC /* smart tally.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "smart tally.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		036B21ED2EDF071E00CB88BC /* financeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = financeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		036B21F72EDF071E00CB88BC /* financeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = financeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAFE00012EE0000000000001 /* PayLogWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PayLogWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		03AB0F3D2EE0F5AB000021B4 /* Exceptions for "finance" folder in "finance" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 036B21DD2EDF071D00CB88BC /* finance */;
+		};
+		CAFE00032EE0000000000003 /* Exceptions for "PayLogWidget" folder in "PayLogWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CAFE00052EE0000000000005 /* PayLogWidgetExtension */;
+		};
+		CAFE00042EE0000000000004 /* Exceptions for "finance" folder in "PayLogWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				Localization.swift,
+				Services/DisplayPreferences.swift,
+				Services/Kept/AmountText.swift,
+				Services/Kept/MoneyFormatter.swift,
+				Services/MoneyRounding.swift,
+				Services/WidgetSnapshotStore.swift,
+				"Resources/Fonts/Anton-Regular.ttf",
+				"Resources/Fonts/SpaceMono-Regular.ttf",
+				"Resources/Fonts/SpaceMono-Bold.ttf",
+				"Resources/Fonts/NotoSansSC[wght].ttf",
+				V7/Design/Tokens.swift,
+				V7/Design/Fonts.swift,
+				V7/Design/Theme.swift,
+				V7/Design/Layout.swift,
+				V7/Design/TextTools.swift,
+				V7/Design/STShopCat.swift,
+				V7/Design/Icons/STIcon.swift,
+				V7/Design/Icons/STIconData.swift,
+				V7/Design/Icons/SVGPathParser.swift,
+				V7/Design/Components/STMarks.swift,
+				V7/Design/Components/STSegments.swift,
+				V7/Design/Components/STTag.swift,
+				V7/Keeper/StreetWidgetSnapshot.swift,
+				V7/Screens/Widgets/Shared/StreetWidgetModel.swift,
+				V7/Screens/Widgets/Shared/StreetWidgetCopy.swift,
+				V7/Screens/Widgets/Shared/StreetWidgetSample.swift,
+				V7/Screens/Widgets/Shared/StreetWidgetParts.swift,
+				V7/Screens/Widgets/Shared/StreetWidgetViews.swift,
+				V7/Screens/Widgets/Shared/CloseTodayIntent.swift,
+			);
+			target = CAFE00052EE0000000000005 /* PayLogWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		036B21E02EDF071D00CB88BC /* finance */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				03AB0F3D2EE0F5AB000021B4 /* Exceptions for "finance" folder in "finance" target */,
+				CAFE00042EE0000000000004 /* Exceptions for "finance" folder in "PayLogWidgetExtension" target */,
+			);
+			path = finance;
+			sourceTree = "<group>";
+		};
+		036B21F02EDF071E00CB88BC /* financeTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = financeTests;
+			sourceTree = "<group>";
+		};
+		036B21FA2EDF071E00CB88BC /* financeUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = financeUITests;
+			sourceTree = "<group>";
+		};
+		CAFE00022EE0000000000002 /* PayLogWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAFE00032EE0000000000003 /* Exceptions for "PayLogWidget" folder in "PayLogWidgetExtension" target */,
+			);
+			path = PayLogWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		036B21DB2EDF071D00CB88BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		036B21EA2EDF071E00CB88BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		036B21F42EDF071E00CB88BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE000A2EE000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		036B21D52EDF071D00CB88BC = {
+			isa = PBXGroup;
+			children = (
+				036B21E02EDF071D00CB88BC /* finance */,
+				036B21F02EDF071E00CB88BC /* financeTests */,
+				036B21FA2EDF071E00CB88BC /* financeUITests */,
+				CAFE00022EE0000000000002 /* PayLogWidget */,
+				036B21DF2EDF071D00CB88BC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		036B21DF2EDF071D00CB88BC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				036B21DE2EDF071D00CB88BC /* smart tally.app */,
+				036B21ED2EDF071E00CB88BC /* financeTests.xctest */,
+				036B21F72EDF071E00CB88BC /* financeUITests.xctest */,
+				CAFE00012EE0000000000001 /* PayLogWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		036B21DD2EDF071D00CB88BC /* finance */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 036B22012EDF071E00CB88BC /* Build configuration list for PBXNativeTarget "finance" */;
+			buildPhases = (
+				036B21DA2EDF071D00CB88BC /* Sources */,
+				036B21DB2EDF071D00CB88BC /* Frameworks */,
+				036B21DC2EDF071D00CB88BC /* Resources */,
+				CAFE000C2EE000000000000C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CAFE000F2EE000000000000F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				036B21E02EDF071D00CB88BC /* finance */,
+			);
+			name = finance;
+			packageProductDependencies = (
+			);
+			productName = finance;
+			productReference = 036B21DE2EDF071D00CB88BC /* smart tally.app */;
+			productType = "com.apple.product-type.application";
+		};
+		036B21EC2EDF071E00CB88BC /* financeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 036B22042EDF071E00CB88BC /* Build configuration list for PBXNativeTarget "financeTests" */;
+			buildPhases = (
+				036B21E92EDF071E00CB88BC /* Sources */,
+				036B21EA2EDF071E00CB88BC /* Frameworks */,
+				036B21EB2EDF071E00CB88BC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				036B21EF2EDF071E00CB88BC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				036B21F02EDF071E00CB88BC /* financeTests */,
+			);
+			name = financeTests;
+			packageProductDependencies = (
+			);
+			productName = financeTests;
+			productReference = 036B21ED2EDF071E00CB88BC /* financeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		036B21F62EDF071E00CB88BC /* financeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 036B22072EDF071E00CB88BC /* Build configuration list for PBXNativeTarget "financeUITests" */;
+			buildPhases = (
+				036B21F32EDF071E00CB88BC /* Sources */,
+				036B21F42EDF071E00CB88BC /* Frameworks */,
+				036B21F52EDF071E00CB88BC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				036B21F92EDF071E00CB88BC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				036B21FA2EDF071E00CB88BC /* financeUITests */,
+			);
+			name = financeUITests;
+			packageProductDependencies = (
+			);
+			productName = financeUITests;
+			productReference = 036B21F72EDF071E00CB88BC /* financeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CAFE00052EE0000000000005 /* PayLogWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFE00062EE0000000000006 /* Build configuration list for PBXNativeTarget "PayLogWidgetExtension" */;
+			buildPhases = (
+				CAFE00092EE0000000000009 /* Sources */,
+				CAFE000A2EE000000000000A /* Frameworks */,
+				CAFE000B2EE000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CAFE00022EE0000000000002 /* PayLogWidget */,
+			);
+			name = PayLogWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = PayLogWidgetExtension;
+			productReference = CAFE00012EE0000000000001 /* PayLogWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		036B21D62EDF071D00CB88BC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1630;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					036B21DD2EDF071D00CB88BC = {
+						CreatedOnToolsVersion = 16.3;
+					};
+					036B21EC2EDF071E00CB88BC = {
+						CreatedOnToolsVersion = 16.3;
+						TestTargetID = 036B21DD2EDF071D00CB88BC;
+					};
+					036B21F62EDF071E00CB88BC = {
+						CreatedOnToolsVersion = 16.3;
+						TestTargetID = 036B21DD2EDF071D00CB88BC;
+					};
+				};
+			};
+			buildConfigurationList = 036B21D92EDF071D00CB88BC /* Build configuration list for PBXProject "finance" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 036B21D52EDF071D00CB88BC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 036B21DF2EDF071D00CB88BC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				036B21DD2EDF071D00CB88BC /* finance */,
+				036B21EC2EDF071E00CB88BC /* financeTests */,
+				036B21F62EDF071E00CB88BC /* financeUITests */,
+				CAFE00052EE0000000000005 /* PayLogWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		036B21DC2EDF071D00CB88BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		036B21EB2EDF071E00CB88BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		036B21F52EDF071E00CB88BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE000B2EE000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		036B21DA2EDF071D00CB88BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		036B21E92EDF071E00CB88BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		036B21F32EDF071E00CB88BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE00092EE0000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		036B21EF2EDF071E00CB88BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 036B21DD2EDF071D00CB88BC /* finance */;
+			targetProxy = 036B21EE2EDF071E00CB88BC /* PBXContainerItemProxy */;
+		};
+		036B21F92EDF071E00CB88BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 036B21DD2EDF071D00CB88BC /* finance */;
+			targetProxy = 036B21F82EDF071E00CB88BC /* PBXContainerItemProxy */;
+		};
+		CAFE000F2EE000000000000F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CAFE00052EE0000000000005 /* PayLogWidgetExtension */;
+			targetProxy = CAFE000E2EE000000000000E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		036B21FF2EDF071E00CB88BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5A53683NH8;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		036B22002EDF071E00CB88BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5A53683NH8;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		036B22022EDF071E00CB88BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = finance/finance.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 26NBW4S2AF;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = finance/Info.plist;
+				ST_RELAY_BASE_URL = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Tally";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the receipt to keep in Warranties.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to dictate what you tell the Keeper.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick a receipt photo to keep in Warranties.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Turns what you say into text, processed only on this phone.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance;
+				PRODUCT_MODULE_NAME = finance;
+				PRODUCT_NAME = "smart tally";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		036B22032EDF071E00CB88BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = finance/finance.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 26NBW4S2AF;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = finance/Info.plist;
+				ST_RELAY_BASE_URL = "https://api.smarttally.bid";
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Tally";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the receipt to keep in Warranties.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to dictate what you tell the Keeper.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick a receipt photo to keep in Warranties.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Turns what you say into text, processed only on this phone.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance;
+				PRODUCT_MODULE_NAME = finance;
+				PRODUCT_NAME = "smart tally";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		036B22052EDF071E00CB88BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 5A53683NH8;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					Evaluations,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.personal.financeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/smart tally.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/smart tally";
+			};
+			name = Debug;
+		};
+		036B22062EDF071E00CB88BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 5A53683NH8;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					Evaluations,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.personal.financeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/smart tally.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/smart tally";
+			};
+			name = Release;
+		};
+		036B22082EDF071E00CB88BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 5A53683NH8;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.personal.financeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = finance;
+			};
+			name = Debug;
+		};
+		036B22092EDF071E00CB88BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 5A53683NH8;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.personal.financeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = finance;
+			};
+			name = Release;
+		};
+		CAFE00072EE0000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PayLogWidget/PayLogWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 26NBW4S2AF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PayLogWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Tally";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "PAYLOG_WIDGET_EXT $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CAFE00082EE0000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PayLogWidget/PayLogWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = 26NBW4S2AF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PayLogWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Tally";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "PAYLOG_WIDGET_EXT $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		036B21D92EDF071D00CB88BC /* Build configuration list for PBXProject "finance" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				036B21FF2EDF071E00CB88BC /* Debug */,
+				036B22002EDF071E00CB88BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		036B22012EDF071E00CB88BC /* Build configuration list for PBXNativeTarget "finance" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				036B22022EDF071E00CB88BC /* Debug */,
+				036B22032EDF071E00CB88BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		036B22042EDF071E00CB88BC /* Build configuration list for PBXNativeTarget "financeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				036B22052EDF071E00CB88BC /* Debug */,
+				036B22062EDF071E00CB88BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		036B22072EDF071E00CB88BC /* Build configuration list for PBXNativeTarget "financeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				036B22082EDF071E00CB88BC /* Debug */,
+				036B22092EDF071E00CB88BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFE00062EE0000000000006 /* Build configuration list for PBXNativeTarget "PayLogWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE00072EE0000000000007 /* Debug */,
+				CAFE00082EE0000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 036B21D62EDF071D00CB88BC /* Project object */;
+}

@@ -1,0 +1,327 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：⑥ 拉丁字母店名（六语）",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1-lm-zh-01",
+   "lang": "zh",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "昨天在 Zara 买了件外套 59",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Zara"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-zh-02",
+   "lang": "zh",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "在Uniqlo买了两件T恤 30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Uniqlo"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-zh-03",
+   "lang": "zh",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "去 Wagamama 吃了碗面 14",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Wagamama"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-zh-04",
+   "lang": "zh",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "在 Marks & Spencer 买了 12 镑的东西",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Marks & Spencer"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-en-05",
+   "lang": "en",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "spent 18 at Wetherspoons",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Wetherspoons"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-en-06",
+   "lang": "en",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "grabbed a sandwich at Greggs 3.80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Greggs"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-en-07",
+   "lang": "en",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "4.20 at Caffè Nero",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Caffè Nero"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-fr-08",
+   "lang": "fr",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "j'ai dépensé 17 € chez Cultura",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Cultura"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-fr-09",
+   "lang": "fr",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "courses chez Carrefour 61 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Carrefour"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-de-10",
+   "lang": "de",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "35 € bei Rossmann ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Rossmann"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-de-11",
+   "lang": "de",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "beim Dm 12 € ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Dm"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-pt-12",
+   "lang": "pt",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "gastei 15 € no Pingo Doce",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Pingo Doce"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-pt-13",
+   "lang": "pt",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "almocei na Padaria Portuguesa 9 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Padaria Portuguesa"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-es-14",
+   "lang": "es",
+   "kind": "latin-merchant",
+   "split": "dev",
+   "text": "gasté 20 € en Zara",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Zara"
+    },
+    "split": "dev",
+    "kind": "latin-merchant"
+   },
+   "note": "B097 ⑥：设计落点 = 那家店（模型那一格读出来最好；模型整格留空时，地点介词 + 大写名字的兜底先验补上 —— 西语 en 例外，只靠模型）。"
+  },
+  {
+   "id": "a1-lm-neg-en-01",
+   "lang": "en",
+   "kind": "latin-merchant-neg",
+   "split": "dev",
+   "text": "lunch with Tom 12",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "latin-merchant-neg"
+   },
+   "note": "B097 ⑥ 反例（证据不明就不填）：伴侣不是店。"
+  },
+  {
+   "id": "a1-lm-neg-en-02",
+   "lang": "en",
+   "kind": "latin-merchant-neg",
+   "split": "dev",
+   "text": "dinner for Sam 30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "latin-merchant-neg"
+   },
+   "note": "B097 ⑥ 反例（证据不明就不填）：受益人不是店。"
+  },
+  {
+   "id": "a1-lm-neg-en-03",
+   "lang": "en",
+   "kind": "latin-merchant-neg",
+   "split": "dev",
+   "text": "spent 40 in London",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "latin-merchant-neg"
+   },
+   "note": "B097 ⑥ 反例（证据不明就不填）：地名（⛔ in 不收）。"
+  },
+  {
+   "id": "a1-lm-neg-zh-04",
+   "lang": "zh",
+   "kind": "latin-merchant-neg",
+   "split": "dev",
+   "text": "在 Apple Pay 上付了 30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "latin-merchant-neg"
+   },
+   "note": "B097 ⑥ 反例（证据不明就不填）：付款方式。"
+  },
+  {
+   "id": "a1-lm-neg-en-05",
+   "lang": "en",
+   "kind": "latin-merchant-neg",
+   "split": "dev",
+   "text": "spent 50 at Christmas on presents",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "latin-merchant-neg"
+   },
+   "note": "B097 ⑥ 反例（证据不明就不填）：节日。"
+  },
+  {
+   "id": "a1-lm-neg-fr-08",
+   "lang": "fr",
+   "kind": "latin-merchant-neg",
+   "split": "dev",
+   "text": "j'ai dépensé 30 € à Paris",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "latin-merchant-neg"
+   },
+   "note": "B097 ⑥ 反例（证据不明就不填）：城市（⛔ à 不收）。"
+  }
+ ]
+}

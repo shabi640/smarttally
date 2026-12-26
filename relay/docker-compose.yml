@@ -1,0 +1,102 @@
+# 默认接法（Cloudflare 隧道，家里不开任何入站端口）：cp .env.example .env → 填好（含 TUNNEL_TOKEN）→ docker compose up -d
+#   只起 relay + cloudflared：cloudflared 从里往外连 Cloudflare，把公开主机名的请求转给 relay；relay 只在内部网络上监听 8080。
+# 备用接法（直接面对公网：Caddy + Let's Encrypt，要开 80 / 443 端口）：caddy 服务带 profiles: ["direct"]，默认不起；具体命令见 README。
+
+services:
+  relay:
+    build: .
+    image: smart-tally-relay:1
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      # 这几项在容器里固定，别在 .env 里改
+      HOST: 0.0.0.0
+      PORT: "8080"
+      DATABASE_PATH: /data/relay.sqlite
+    volumes:
+      - relay-data:/data
+      # App Store Server API 的私钥（.p8）：放在服务器的 relay/secrets/ 下，只读挂进容器；
+      # .env 里写 APPSTORE_PRIVATE_KEY_PATH=/run/secrets/appstore/<文件名>。容器里的进程是 node 用户（uid 1000），文件要让它读得到。
+      - ./secrets:/run/secrets/appstore:ro
+      # 想用自己手里的那份苹果根证书、又不想重建镜像：取消下一行注释，并在 .env 里设
+      # APP_ATTEST_ROOT_CA_PATH=/run/certs/Apple_App_Attestation_Root_CA.pem
+      # - ./certs/Apple_App_Attestation_Root_CA.pem:/run/certs/Apple_App_Attestation_Root_CA.pem:ro
+    expose:
+      - "8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  cloudflared:
+    # Cloudflare 隧道（默认接法）：从里往外连 Cloudflare，没有入站端口，所以这个服务没有端口映射，也不用 healthcheck（镜像里没有 shell / curl）。
+    # 镜像名与启动命令（tunnel --no-autoupdate run）是 Cloudflare 文档的写法；开发机没有 Docker，没拉过、没起过。
+    # 想钉版本：把 latest 换成 Docker Hub 上 cloudflare/cloudflared 列出的某个日期号。
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      # cloudflared 从 TUNNEL_TOKEN 这个环境变量读隧道令牌：Cloudflare 的 run 参数页 token 一项写 "Syntax: cloudflared tunnel run --token <TUNNEL_TOKEN>"、
+      # "Environment variable: TUNNEL_TOKEN"、"For remotely-managed tunnels only"
+      # （https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/ ，页上日期 Apr 17, 2026）；
+      # Docker 的那一行原文是 `docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token <TUNNEL_TOKEN>`。
+      # 令牌是密钥：只填在这台电脑的 .env 里，这里只写插值，不写任何令牌值。
+      # ⛔ 不要给这个服务加 env_file: .env —— 那样 Anthropic key、SESSION_SECRET 都会进这个第三方镜像的进程。
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    # Cloudflare 后台加路由：这条隧道的 Routes › Add route › Published application，Hostname 填子域名再选域名，Service URL 填 http://relay:8080
+    # （类型和地址合成一格，带 http://；同一个 compose 网络里按服务名连）。
+    # 令牌为空时 cloudflared 起不来、会一直重启；原因看 docker compose logs cloudflared。
+    depends_on:
+      relay:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    # 备用接法（开 80 / 443 端口，自己申请证书）：默认不起。要用时显式 --profile direct 并点名服务，命令见 README。
+    profiles: ["direct"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:?请在 .env 里设置 RELAY_DOMAIN（例如 relay.example.com）}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      relay:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  relay-data:
+  caddy-data:
+  caddy-config:

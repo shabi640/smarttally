@@ -1,0 +1,2300 @@
+{
+ "items": [
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "en",
+   "q": "Split £100 three ways, I paid",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "en",
+   "q": "I changed the dinner total, do the IOUs update?",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "zh",
+   "q": "AA 小结在哪",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "en",
+   "q": "Can I split with 60 people?",
+   "top": "money.rounding"
+  },
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "en",
+   "q": "How do I split a bill?",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "en",
+   "q": "Does the AA sticker split the bill?",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "keeper.unavailable"
+   ],
+   "lang": "zh",
+   "q": "没有 Apple Intelligence 还能记账吗？",
+   "top": "keeper.unavailable"
+  },
+  {
+   "expected": [
+    "trend.twelve_months"
+   ],
+   "lang": "zh",
+   "q": "去掉房租以后各类占比是多少？",
+   "top": "trend.twelve_months"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "zh",
+   "q": "旧版本的自动备份文件还在吗？",
+   "top": "export.legacy_files"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "en",
+   "q": "Will updating to the new version wipe my entries?",
+   "top": "export.legacy_files"
+  },
+  {
+   "expected": [
+    "keeper.cloud_consent",
+    "keeper.what_i_can_do"
+   ],
+   "lang": "en",
+   "q": "Can the assistant change my budget?",
+   "top": "power.set"
+  },
+  {
+   "expected": [
+    "keeper.cloud_consent",
+    "keeper.what_i_can_do"
+   ],
+   "lang": "zh",
+   "q": "能让掌柜帮我改结账日吗？",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "removed.app_lock"
+   ],
+   "lang": "zh",
+   "q": "能给 Smart Tally 加个 Face ID 锁吗？",
+   "top": "removed.app_lock"
+  },
+  {
+   "expected": [
+    "export.backup"
+   ],
+   "lang": "zh",
+   "q": "JSON 备份和 CSV 有什么区别？",
+   "top": "export.backup"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "en",
+   "q": "Does the app back up to iCloud?",
+   "top": "na.sync_bank"
+  },
+  {
+   "expected": [
+    "export.backup"
+   ],
+   "lang": "zh",
+   "q": "为什么说这不是 Smart Tally 的备份？",
+   "top": "na.sync_bank"
+  },
+  {
+   "expected": [
+    "export.backup"
+   ],
+   "lang": "en",
+   "q": "How do I back up everything?",
+   "top": "iou.settle"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "zh",
+   "q": "文件 App 里那个 SmartTally-LatestBackup.json 是什么？",
+   "top": "export.legacy_files"
+  },
+  {
+   "expected": [
+    "export.backup"
+   ],
+   "lang": "en",
+   "q": "How do I restore my backup on a new iPhone?",
+   "top": "export.backup"
+  },
+  {
+   "expected": [
+    "bills.stop_resume_delete"
+   ],
+   "lang": "zh",
+   "q": "Netflix 我退订了，先停掉",
+   "top": "bills.stop_resume_delete"
+  },
+  {
+   "expected": [
+    "bills.counts_in_power",
+    "num.fixed_bills_in_totals"
+   ],
+   "lang": "zh",
+   "q": "固定账单算不算在电力里",
+   "top": "bills.counts_in_power"
+  },
+  {
+   "expected": [
+    "bills.auto_or_ask"
+   ],
+   "lang": "zh",
+   "q": "自动扣的账单是什么时候记的",
+   "top": "bills.auto_or_ask"
+  },
+  {
+   "expected": [
+    "bills.auto_or_ask"
+   ],
+   "lang": "zh",
+   "q": "这个月没有电费账单，跳过",
+   "top": "bills.auto_or_ask"
+  },
+  {
+   "expected": [
+    "bills.add"
+   ],
+   "lang": "zh",
+   "q": "我的固定支出一年多少钱",
+   "top": "bills.add"
+  },
+  {
+   "expected": [
+    "bills.counts_in_power",
+    "num.fixed_bills_in_totals"
+   ],
+   "lang": "zh",
+   "q": "为什么房租不扣电力",
+   "top": "bills.counts_in_power"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "en",
+   "q": "Why did the Keeper ask me to add places?",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "zh",
+   "q": "这个任务我不想做，能删掉吗？",
+   "top": "rewards.board"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "en",
+   "q": "How far am I on this week's tasks?",
+   "top": "rewards.board"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "zh",
+   "q": "七天都收摊完成有什么奖励？",
+   "top": "rewards.board"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "zh",
+   "q": "周日补收的那天算哪一周？",
+   "top": "dates.format"
+  },
+  {
+   "expected": [
+    "power.set"
+   ],
+   "lang": "en",
+   "q": "Set my monthly budget to 1200",
+   "top": "power.set"
+  },
+  {
+   "expected": [
+    "day_close.late",
+    "ledger.overview"
+   ],
+   "lang": "en",
+   "q": "Show me the calendar view",
+   "top": "ledger.overview"
+  },
+  {
+   "expected": [
+    "shops.merge"
+   ],
+   "lang": "zh",
+   "q": "怎么把两个分类合并？",
+   "top": "shops.merge"
+  },
+  {
+   "expected": [
+    "shops.manage"
+   ],
+   "lang": "zh",
+   "q": "怎么管理分类？",
+   "top": "shops.manage"
+  },
+  {
+   "expected": [
+    "claims.paid",
+    "stickers.claim"
+   ],
+   "lang": "zh",
+   "q": "不报了怎么办？",
+   "top": "claims.paid"
+  },
+  {
+   "expected": [
+    "claims.paid",
+    "stickers.claim"
+   ],
+   "lang": "zh",
+   "q": "为什么电力多了",
+   "top": "power.set"
+  },
+  {
+   "expected": [
+    "stickers.claim"
+   ],
+   "lang": "en",
+   "q": "How do I mark a claim?",
+   "top": "stickers.claim"
+  },
+  {
+   "expected": [
+    "claims.paid"
+   ],
+   "lang": "en",
+   "q": "Can I get reimbursed more than I paid?",
+   "top": "iou.settle"
+  },
+  {
+   "expected": [
+    "claims.paid"
+   ],
+   "lang": "en",
+   "q": "Work only paid back 30 of the 38",
+   "top": "stickers.claim"
+  },
+  {
+   "expected": [
+    "claims.paid"
+   ],
+   "lang": "zh",
+   "q": "报销少给了差额怎么记",
+   "top": "claims.paid"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "en",
+   "q": "Does the app use AI to read currency symbols?",
+   "top": "shortcuts.scan"
+  },
+  {
+   "expected": [
+    "entry.foreign_currency",
+    "shortcuts.scan"
+   ],
+   "lang": "en",
+   "q": "Will 'C$12' be read as Canadian dollars?",
+   "top": "entry.foreign_currency"
+  },
+  {
+   "expected": [
+    "currency.rates"
+   ],
+   "lang": "zh",
+   "q": "为什么某个币种没有折算？",
+   "top": "currency.never_summed"
+  },
+  {
+   "expected": [
+    "entry.foreign_currency"
+   ],
+   "lang": "zh",
+   "q": "说「100 块」会记成主币种吗？",
+   "top": "entry.foreign_currency"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "zh",
+   "q": "符号模型加载失败会怎样？",
+   "top": "shortcuts.errors"
+  },
+  {
+   "expected": [
+    "street.multi_currency"
+   ],
+   "lang": "zh",
+   "q": "能把所有币种加起来看总共花了多少吗？",
+   "top": "currency.never_summed"
+  },
+  {
+   "expected": [
+    "num.spend_basis"
+   ],
+   "lang": "en",
+   "q": "Why isn't my AA dinner fully counted?",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "num.spend_basis"
+   ],
+   "lang": "zh",
+   "q": "存进金库的钱算花掉吗",
+   "top": "num.spend_basis"
+  },
+  {
+   "expected": [
+    "entry.late_entry"
+   ],
+   "lang": "zh",
+   "q": "为什么这张小票显示补记？",
+   "top": "receipt.detail"
+  },
+  {
+   "expected": [
+    "entry.late_entry"
+   ],
+   "lang": "en",
+   "q": "What counts as a late entry?",
+   "top": "num.business_day_key"
+  },
+  {
+   "expected": [
+    "entry.late_entry"
+   ],
+   "lang": "en",
+   "q": "Can I remove the late mark?",
+   "top": "entry.late_entry"
+  },
+  {
+   "expected": [
+    "num.spend_basis"
+   ],
+   "lang": "zh",
+   "q": "报销的钱算进电力吗",
+   "top": "stickers.claim"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "day_close.late",
+    "num.business_day_key"
+   ],
+   "lang": "zh",
+   "q": "收摊后还能记账吗？",
+   "top": "day_close.undo"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "ledger.overview"
+   ],
+   "lang": "zh",
+   "q": "没登记的日子有惩罚吗？",
+   "top": "warranty.add"
+  },
+  {
+   "expected": [
+    "day_close.late",
+    "street.paper_notes"
+   ],
+   "lang": "zh",
+   "q": "昨天忘了收摊怎么办？",
+   "top": "day_close.late"
+  },
+  {
+   "expected": [
+    "day_close.undo"
+   ],
+   "lang": "zh",
+   "q": "收完摊又想加一笔账，要先重开吗？",
+   "top": "receipt.edit_note"
+  },
+  {
+   "expected": [
+    "day_close.undo"
+   ],
+   "lang": "zh",
+   "q": "能把昨天的收摊重新打开吗？",
+   "top": "day_close.late"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "ledger.overview"
+   ],
+   "lang": "en",
+   "q": "Which days did I miss?",
+   "top": "day_close.streak"
+  },
+  {
+   "expected": [
+    "deeplinks.paylog"
+   ],
+   "lang": "en",
+   "q": "Does tapping close on the widget really close the day?",
+   "top": "widgets.street"
+  },
+  {
+   "expected": [
+    "deeplinks.paylog",
+    "nav.channels"
+   ],
+   "lang": "zh",
+   "q": "paylog://add 还能用吗？",
+   "top": "deeplinks.paylog"
+  },
+  {
+   "expected": [
+    "deeplinks.paylog"
+   ],
+   "lang": "zh",
+   "q": "用链接收摊会响打印声吗？",
+   "top": "deeplinks.paylog"
+  },
+  {
+   "expected": [
+    "deeplinks.paylog",
+    "nav.channels"
+   ],
+   "lang": "en",
+   "q": "How do I deep link to the power settings?",
+   "top": "deeplinks.paylog"
+  },
+  {
+   "expected": [
+    "deeplinks.paylog",
+    "shortcuts.records"
+   ],
+   "lang": "zh",
+   "q": "快捷指令交过来的草稿过多久就没了？",
+   "top": "shortcuts.manual_wallet"
+  },
+  {
+   "expected": [
+    "deeplinks.paylog"
+   ],
+   "lang": "zh",
+   "q": "小组件上的收摊按钮白天能点吗？",
+   "top": "widgets.log_bank"
+  },
+  {
+   "expected": [
+    "error.paper_jam",
+    "keeper.confirm"
+   ],
+   "lang": "zh",
+   "q": "它说「那一笔已经不在账本里了」是什么意思？",
+   "top": "ledger.overview"
+  },
+  {
+   "expected": [
+    "error.paper_jam",
+    "keeper.confirm"
+   ],
+   "lang": "en",
+   "q": "Why does the Keeper keep telling me to use digits?",
+   "top": "money.format"
+  },
+  {
+   "expected": [
+    "removed.diagnostics_clear",
+    "shortcuts.errors"
+   ],
+   "lang": "en",
+   "q": "Clear the diagnostics log",
+   "top": "removed.diagnostics_clear"
+  },
+  {
+   "expected": [
+    "about.page",
+    "storage.where"
+   ],
+   "lang": "en",
+   "q": "Does the diagnostics include my spending?",
+   "top": "removed.diagnostics_clear"
+  },
+  {
+   "expected": [
+    "entry.late_entry"
+   ],
+   "lang": "en",
+   "q": "What does LATE mean?",
+   "top": "entry.late_entry"
+  },
+  {
+   "expected": [
+    "receipt.edit_note"
+   ],
+   "lang": "zh",
+   "q": "删掉备注会扣章吗？",
+   "top": "receipt.edit_note"
+  },
+  {
+   "expected": [
+    "export.csv"
+   ],
+   "lang": "zh",
+   "q": "导出的 CSV 里有哪些列？",
+   "top": "export.csv"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "en",
+   "q": "Is import idempotent?",
+   "top": "na.sync_bank"
+  },
+  {
+   "expected": [
+    "export.csv",
+    "keeper.points_elsewhere"
+   ],
+   "lang": "zh",
+   "q": "掌柜能帮我恢复备份吗？",
+   "top": "export.backup"
+  },
+  {
+   "expected": [
+    "export.csv",
+    "keeper.points_elsewhere"
+   ],
+   "lang": "en",
+   "q": "Export my tax receipts for me",
+   "top": "tax.export"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "zh",
+   "q": "导入会不会产生重复的账？",
+   "top": "export.backup"
+  },
+  {
+   "expected": [
+    "na.sync_bank"
+   ],
+   "lang": "zh",
+   "q": "有 iCloud 同步吗？",
+   "top": "na.sync_bank"
+  },
+  {
+   "expected": [
+    "settings.sound_haptics"
+   ],
+   "lang": "zh",
+   "q": "收摊时手机震两下是什么意思？",
+   "top": "settings.sound_haptics"
+  },
+  {
+   "expected": [
+    "settings.sound_haptics"
+   ],
+   "lang": "zh",
+   "q": "记账时那个打印机声音怎么关？",
+   "top": "settings.sound_haptics"
+  },
+  {
+   "expected": [
+    "keeper.voice"
+   ],
+   "lang": "en",
+   "q": "How long does it wait before it stops listening?",
+   "top": "street.paper_notes"
+  },
+  {
+   "expected": [
+    "settings.sound_haptics"
+   ],
+   "lang": "zh",
+   "q": "后台收摊为什么没有声音？",
+   "top": "settings.sound_haptics"
+  },
+  {
+   "expected": [
+    "settings.sound_haptics"
+   ],
+   "lang": "en",
+   "q": "Can I turn off vibrations in Smart Tally?",
+   "top": "day_close.reminder"
+  },
+  {
+   "expected": [
+    "history.list"
+   ],
+   "lang": "en",
+   "q": "Why did my oldest history items disappear?",
+   "top": "warranty.cabinet"
+  },
+  {
+   "expected": [
+    "day_close.undo",
+    "history.undo",
+    "receipt.printed_undo"
+   ],
+   "lang": "zh",
+   "q": "撤销两次会怎样？",
+   "top": "shortcuts.manual_wallet"
+  },
+  {
+   "expected": [
+    "history.list"
+   ],
+   "lang": "zh",
+   "q": "很久以前的改动还能撤销吗？",
+   "top": "history.list"
+  },
+  {
+   "expected": [
+    "history.list"
+   ],
+   "lang": "en",
+   "q": "How do I see only automatic changes?",
+   "top": "history.list"
+  },
+  {
+   "expected": [
+    "history.undo"
+   ],
+   "lang": "zh",
+   "q": "撤销改备注会收回那个章吗？",
+   "top": "history.undo"
+  },
+  {
+   "expected": [
+    "history.list"
+   ],
+   "lang": "zh",
+   "q": "回执超过 200 条会怎样？",
+   "top": "history.list"
+  },
+  {
+   "expected": [
+    "export.csv"
+   ],
+   "lang": "en",
+   "q": "How do I back up my data?",
+   "top": "export.legacy_files"
+  },
+  {
+   "expected": [
+    "tax.export"
+   ],
+   "lang": "en",
+   "q": "Export my tax receipts as PDF",
+   "top": "tax.export"
+  },
+  {
+   "expected": [
+    "export.backup"
+   ],
+   "lang": "zh",
+   "q": "为什么导入失败？",
+   "top": "export.backup"
+  },
+  {
+   "expected": [
+    "export.backup"
+   ],
+   "lang": "zh",
+   "q": "能导入 CSV 吗？",
+   "top": "na.sync_bank"
+  },
+  {
+   "expected": [
+    "export.csv"
+   ],
+   "lang": "zh",
+   "q": "导出的 CSV 里有哪些列？",
+   "top": "export.csv"
+  },
+  {
+   "expected": [
+    "income.add"
+   ],
+   "lang": "zh",
+   "q": "工资到账 3200",
+   "top": "bills.auto_or_ask"
+  },
+  {
+   "expected": [
+    "vault.auto_save",
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "发工资后为什么金库多了 £300",
+   "top": "vault.auto_save"
+  },
+  {
+   "expected": [
+    "income.add"
+   ],
+   "lang": "en",
+   "q": "I sold my bike for 120",
+   "top": "income.add"
+  },
+  {
+   "expected": [
+    "vault.auto_save",
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "工资到了掌柜会提醒存钱吗",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "income.add"
+   ],
+   "lang": "zh",
+   "q": "金库下次自动存是什么时候",
+   "top": "vault.auto_save"
+  },
+  {
+   "expected": [
+    "income.add"
+   ],
+   "lang": "en",
+   "q": "How much income did I get last month?",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "removed.control_center",
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "Why doesn't 'Hey Siri, 记一笔' work?",
+   "top": "shortcuts.overview"
+  },
+  {
+   "expected": [
+    "shortcuts.overview",
+    "shortcuts.records"
+   ],
+   "lang": "en",
+   "q": "Why don't I see an insight line every time?",
+   "top": "shortcuts.records"
+  },
+  {
+   "expected": [
+    "keeper.what_i_can_do",
+    "shortcuts.sentence"
+   ],
+   "lang": "en",
+   "q": "Why did Siri tell me to open the assistant in the app?",
+   "top": "app.when_you_open"
+  },
+  {
+   "expected": [
+    "shortcuts.overview",
+    "shortcuts.records"
+   ],
+   "lang": "zh",
+   "q": "回执里的'本周 £24（上周 £20）'是怎么比的？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "keeper.what_i_can_do",
+    "shortcuts.sentence"
+   ],
+   "lang": "en",
+   "q": "Can I say two purchases in one sentence?",
+   "top": "shortcuts.sentence"
+  },
+  {
+   "expected": [
+    "removed.control_center",
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "Siri 里怎么用中文说让它记账？",
+   "top": "shortcuts.overview"
+  },
+  {
+   "expected": [
+    "iou.settle"
+   ],
+   "lang": "zh",
+   "q": "改的金额比已还的少可以吗",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "iou.add",
+    "num.iou_two_methods"
+   ],
+   "lang": "zh",
+   "q": "这个月收回了多少",
+   "top": "iou.add"
+  },
+  {
+   "expected": [
+    "iou.add",
+    "num.iou_two_methods"
+   ],
+   "lang": "en",
+   "q": "How much do I owe people?",
+   "top": "num.iou_two_methods"
+  },
+  {
+   "expected": [
+    "iou.settle"
+   ],
+   "lang": "zh",
+   "q": "把我和小王的账一次结清",
+   "top": "iou.settle"
+  },
+  {
+   "expected": [
+    "iou.settle"
+   ],
+   "lang": "zh",
+   "q": "删欠条会把还款也删掉吗",
+   "top": "iou.settle"
+  },
+  {
+   "expected": [
+    "iou.settle"
+   ],
+   "lang": "en",
+   "q": "Sam paid me back half",
+   "top": "iou.settle"
+  },
+  {
+   "expected": [
+    "entry.pay_in_shop",
+    "street.shop_tiles"
+   ],
+   "lang": "zh",
+   "q": "店面上「剩 £46」是什么？",
+   "top": "street.shop_tiles"
+  },
+  {
+   "expected": [
+    "entry.pay_in_shop",
+    "street.shop_tiles"
+   ],
+   "lang": "en",
+   "q": "How do I add an expense to Food directly?",
+   "top": "entry.pay_in_shop"
+  },
+  {
+   "expected": [
+    "street.today_block"
+   ],
+   "lang": "en",
+   "q": "Show me today's receipts",
+   "top": "street.today_block"
+  },
+  {
+   "expected": [
+    "language.follows_system",
+    "street.multi_currency"
+   ],
+   "lang": "en",
+   "q": "Why is the yen street called '1 yen street'?",
+   "top": "street.multi_currency"
+  },
+  {
+   "expected": [
+    "keeper.points_elsewhere",
+    "language.follows_system"
+   ],
+   "lang": "zh",
+   "q": "我用繁体问「上個月花了多少」能听懂吗？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "money.format"
+   ],
+   "lang": "en",
+   "q": "Why does my French phone show £49.50 on screen but 49,50 £ in exports?",
+   "top": "money.format"
+  },
+  {
+   "expected": [
+    "language.follows_system",
+    "removed.legacy_budget_and_wallet"
+   ],
+   "lang": "en",
+   "q": "Is there a French version?",
+   "top": "language.follows_system"
+  },
+  {
+   "expected": [
+    "dates.format"
+   ],
+   "lang": "zh",
+   "q": "跨时区旅行时「今天」按哪里算？",
+   "top": "search.how"
+  },
+  {
+   "expected": [
+    "dates.format"
+   ],
+   "lang": "zh",
+   "q": "一年的第一周怎么算？",
+   "top": "removed.weekly_review"
+  },
+  {
+   "expected": [
+    "location.where",
+    "stickers.online"
+   ],
+   "lang": "zh",
+   "q": "为什么有的小票有地图有的没有？",
+   "top": "location.where"
+  },
+  {
+   "expected": [
+    "location.where"
+   ],
+   "lang": "zh",
+   "q": "地图缓存能清掉吗？",
+   "top": "location.where"
+  },
+  {
+   "expected": [
+    "location.where"
+   ],
+   "lang": "zh",
+   "q": "为什么线上买的不在地图上？",
+   "top": "location.where"
+  },
+  {
+   "expected": [
+    "app.when_you_open"
+   ],
+   "lang": "en",
+   "q": "Does the app update while closed?",
+   "top": "widgets.refresh"
+  },
+  {
+   "expected": [
+    "app.when_you_open"
+   ],
+   "lang": "zh",
+   "q": "为什么新的一期电力没续上？",
+   "top": "power.remove"
+  },
+  {
+   "expected": [
+    "app.when_you_open"
+   ],
+   "lang": "en",
+   "q": "When does the app print my statement?",
+   "top": "app.when_you_open"
+  },
+  {
+   "expected": [
+    "money.format"
+   ],
+   "lang": "en",
+   "q": "Why is a refund shown with a plus sign?",
+   "top": "money.format"
+  },
+  {
+   "expected": [
+    "money.format"
+   ],
+   "lang": "en",
+   "q": "Why can't I save 1,234.50?",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "removed.display_switches"
+   ],
+   "lang": "zh",
+   "q": "v7 里还能开金额模糊吗？",
+   "top": "removed.display_switches"
+  },
+  {
+   "expected": [
+    "money.rounding"
+   ],
+   "lang": "zh",
+   "q": "三笔 €2.45 折算后加起来为什么和总数一样？",
+   "top": "currency.never_summed"
+  },
+  {
+   "expected": [
+    "money.format"
+   ],
+   "lang": "zh",
+   "q": "Apple Pay 记 KWD 会不会放大一千倍？",
+   "top": "shortcuts.manual_wallet"
+  },
+  {
+   "expected": [
+    "money.rounding"
+   ],
+   "lang": "zh",
+   "q": "为什么合计和我自己加起来差一分？",
+   "top": "money.rounding"
+  },
+  {
+   "expected": [
+    "notifications.how"
+   ],
+   "lang": "zh",
+   "q": "电费到日子会提醒我吗？",
+   "top": "street.paper_notes"
+  },
+  {
+   "expected": [
+    "bills.reminder",
+    "notifications.how"
+   ],
+   "lang": "zh",
+   "q": "电费账单到期了会通知我吗？",
+   "top": "bills.reminder"
+  },
+  {
+   "expected": [
+    "notifications.how"
+   ],
+   "lang": "zh",
+   "q": "周期账到期还会提醒我吗？",
+   "top": "notifications.how"
+  },
+  {
+   "expected": [
+    "day_close.reminder"
+   ],
+   "lang": "zh",
+   "q": "通知里点「收摊」会发生什么？",
+   "top": "notifications.how"
+  },
+  {
+   "expected": [
+    "notifications.how"
+   ],
+   "lang": "en",
+   "q": "Why did my subscription renewal reminders stop after the update?",
+   "top": "settings.subscription"
+  },
+  {
+   "expected": [
+    "notifications.how"
+   ],
+   "lang": "zh",
+   "q": "怎么关掉某件东西的保修提醒？",
+   "top": "warranty.reminder"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "zh",
+   "q": "为什么这次没学规则？",
+   "top": "rules.learn"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "zh",
+   "q": "识别要联网吗？",
+   "top": "shortcuts.scan"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "zh",
+   "q": "照片会被保存吗？",
+   "top": "shortcuts.scan"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "zh",
+   "q": "截图记账怎么用？",
+   "top": "shortcuts.scan"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "en",
+   "q": "Can I pick a different merchant name from the receipt?",
+   "top": "bills.add"
+  },
+  {
+   "expected": [
+    "shortcuts.scan"
+   ],
+   "lang": "en",
+   "q": "Is my receipt sent to a server?",
+   "top": "keeper.cloud_consent"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "zh",
+   "q": "为什么我挂不上霓虹牌？",
+   "top": "rewards.items"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "en",
+   "q": "How do I get rid of a task I don't want?",
+   "top": "shops.manage"
+  },
+  {
+   "expected": [
+    "bank.overview"
+   ],
+   "lang": "zh",
+   "q": "工资记在哪？",
+   "top": "income.add"
+  },
+  {
+   "expected": [
+    "rewards.board"
+   ],
+   "lang": "zh",
+   "q": "告示上的任务怎么完成？",
+   "top": "rewards.board"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "zh",
+   "q": "天上那串灯怎么点亮？",
+   "top": "rewards.items"
+  },
+  {
+   "expected": [
+    "bank.overview"
+   ],
+   "lang": "zh",
+   "q": "进账会算进预算吗？",
+   "top": "bills.add"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "zh",
+   "q": "结账日改错了能撤销吗？",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "en",
+   "q": "Undo the billing day change",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "zh",
+   "q": "刚才改的结账日能改回去吗？",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "zh",
+   "q": "天上的装饰会跟着结账日变吗？",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "zh",
+   "q": "改了结账日之前的月结单会变吗？",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "en",
+   "q": "What does 'calendar month' vs 'from day 20' mean?",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "receipt.photo_none"
+   ],
+   "lang": "zh",
+   "q": "删了保修照片还在吗？",
+   "top": "receipt.photo_none"
+  },
+  {
+   "expected": [
+    "num.power_basis"
+   ],
+   "lang": "zh",
+   "q": "这个月预算还剩多少？",
+   "top": "power.set"
+  },
+  {
+   "expected": [
+    "power.set"
+   ],
+   "lang": "zh",
+   "q": "掌柜能帮我设电力吗？",
+   "top": "power.set"
+  },
+  {
+   "expected": [
+    "power.remove"
+   ],
+   "lang": "en",
+   "q": "Will removing power delete my records?",
+   "top": "receipt.delete"
+  },
+  {
+   "expected": [
+    "power.set"
+   ],
+   "lang": "en",
+   "q": "How did the Keeper come up with £1,622?",
+   "top": "currency.rates"
+  },
+  {
+   "expected": [
+    "removed.tip_jar",
+    "settings.subscription"
+   ],
+   "lang": "en",
+   "q": "Is there a premium version with more features?",
+   "top": "settings.subscription"
+  },
+  {
+   "expected": [
+    "about.page"
+   ],
+   "lang": "en",
+   "q": "How do I send feedback?",
+   "top": "about.page"
+  },
+  {
+   "expected": [
+    "iou.add",
+    "keeper.questions"
+   ],
+   "lang": "zh",
+   "q": "还有多少报销没回来？",
+   "top": "stickers.claim"
+  },
+  {
+   "expected": [
+    "keeper.questions"
+   ],
+   "lang": "zh",
+   "q": "分类合计里退款多的店会显示负数吗？",
+   "top": "money.format"
+  },
+  {
+   "expected": [
+    "keeper.questions"
+   ],
+   "lang": "en",
+   "q": "Which merchant refunded me the most?",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "keeper.questions"
+   ],
+   "lang": "zh",
+   "q": "这些消费里哪些能抵税？",
+   "top": "search.how"
+  },
+  {
+   "expected": [
+    "keeper.questions"
+   ],
+   "lang": "en",
+   "q": "When did I last pay rent?",
+   "top": "bills.add"
+  },
+  {
+   "expected": [
+    "keeper.questions",
+    "num.spend_basis"
+   ],
+   "lang": "zh",
+   "q": "掌柜答案的金额为什么有时带小数有时没有？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "entry.pay_in_shop"
+   ],
+   "lang": "en",
+   "q": "Why does the amount box stop accepting digits after 9?",
+   "top": "money.format"
+  },
+  {
+   "expected": [
+    "receipt.delete"
+   ],
+   "lang": "zh",
+   "q": "删掉会收回几个章？",
+   "top": "receipt.delete"
+  },
+  {
+   "expected": [
+    "entry.pay_in_shop"
+   ],
+   "lang": "en",
+   "q": "Can I log a receipt without typing the merchant name?",
+   "top": "entry.pay_in_shop"
+  },
+  {
+   "expected": [
+    "aa.split"
+   ],
+   "lang": "zh",
+   "q": "AA 的零头算谁的？",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "entry.keeper_led"
+   ],
+   "lang": "zh",
+   "q": "掌柜记的账会马上存吗还是要我确认？",
+   "top": "rules.set"
+  },
+  {
+   "expected": [
+    "receipt.detail"
+   ],
+   "lang": "en",
+   "q": "Can I change the merchant name of a receipt?",
+   "top": "rules.set"
+  },
+  {
+   "expected": [
+    "bills.auto_or_ask"
+   ],
+   "lang": "zh",
+   "q": "「先问我」和「自动」有什么区别？",
+   "top": "bills.auto_or_ask"
+  },
+  {
+   "expected": [
+    "bills.add"
+   ],
+   "lang": "zh",
+   "q": "Netflix 每月几号扣？",
+   "top": "bills.add"
+  },
+  {
+   "expected": [
+    "bills.auto_or_ask"
+   ],
+   "lang": "zh",
+   "q": "电费到了，这个月是 68.40",
+   "top": "bills.auto_or_ask"
+  },
+  {
+   "expected": [
+    "removed.weekly_review"
+   ],
+   "lang": "zh",
+   "q": "这个月钱主要花在哪个分类？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "day_close.late"
+   ],
+   "lang": "zh",
+   "q": "怎么收摊？",
+   "top": "day_close.close"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "day_close.late"
+   ],
+   "lang": "zh",
+   "q": "日结单上的 No.D-0088 是什么？",
+   "top": "day_close.close"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "day_close.late"
+   ],
+   "lang": "zh",
+   "q": "连续收摊天数怎么算？",
+   "top": "day_close.streak"
+  },
+  {
+   "expected": [
+    "removed.weekly_review"
+   ],
+   "lang": "zh",
+   "q": "上个月前三的店是哪些？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "day_close.close",
+    "day_close.late"
+   ],
+   "lang": "zh",
+   "q": "收摊点错了能撤销吗？",
+   "top": "day_close.undo"
+  },
+  {
+   "expected": [
+    "rules.what"
+   ],
+   "lang": "zh",
+   "q": "没有规则的商家掌柜怎么猜？",
+   "top": "rules.what"
+  },
+  {
+   "expected": [
+    "rules.set"
+   ],
+   "lang": "en",
+   "q": "Delete all rules for the Coffee shop",
+   "top": "rules.set"
+  },
+  {
+   "expected": [
+    "rules.set"
+   ],
+   "lang": "en",
+   "q": "How many old receipts will move?",
+   "top": "rules.set"
+  },
+  {
+   "expected": [
+    "rules.learn"
+   ],
+   "lang": "zh",
+   "q": "截图记账会自动生成规则吗？",
+   "top": "shortcuts.scan"
+  },
+  {
+   "expected": [
+    "receipt.edit_shop"
+   ],
+   "lang": "zh",
+   "q": "记住以后，旧的 Uber 小票会改吗？",
+   "top": "rules.set"
+  },
+  {
+   "expected": [
+    "rules.set"
+   ],
+   "lang": "zh",
+   "q": "同一个商家能有两条规则吗？",
+   "top": "rules.set"
+  },
+  {
+   "expected": [
+    "bank.overview",
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "金库里的钱算支出吗？",
+   "top": "bank.overview"
+  },
+  {
+   "expected": [
+    "bank.overview",
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "我存了多少钱？",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "search.filters"
+   ],
+   "lang": "zh",
+   "q": "搜索能只看日元的小票吗？",
+   "top": "search.filters"
+  },
+  {
+   "expected": [
+    "search.how"
+   ],
+   "lang": "zh",
+   "q": "输 12.5 和 12.50 结果一样吗？",
+   "top": "money.format"
+  },
+  {
+   "expected": [
+    "history.list"
+   ],
+   "lang": "zh",
+   "q": "掌柜改的东西在哪里能看到？",
+   "top": "keeper.confirm"
+  },
+  {
+   "expected": [
+    "search.filters"
+   ],
+   "lang": "zh",
+   "q": "「> £20」包含正好 20 镑的吗？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "history.list"
+   ],
+   "lang": "en",
+   "q": "Where can I see what changed yesterday?",
+   "top": "history.list"
+  },
+  {
+   "expected": [
+    "search.results"
+   ],
+   "lang": "zh",
+   "q": "同一天的两张小票谁排前面？",
+   "top": "receipt.edit_time"
+  },
+  {
+   "expected": [
+    "currency.home_currency"
+   ],
+   "lang": "zh",
+   "q": "怎么把主币种改成欧元？",
+   "top": "currency.home_currency"
+  },
+  {
+   "expected": [
+    "period.set_billing_day"
+   ],
+   "lang": "zh",
+   "q": "结账日改了电力怎么算",
+   "top": "period.set_billing_day"
+  },
+  {
+   "expected": [
+    "keeper.points_elsewhere",
+    "removed.concept_cards",
+    "removed.display_switches",
+    "removed.legacy_budget_and_wallet",
+    "removed.modules_tutorial",
+    "removed.shortcut_link_reset",
+    "removed.tally",
+    "removed.wallet_receipt_switch",
+    "settings.overview",
+    "shortcuts.errors"
+   ],
+   "lang": "en",
+   "q": "Can I blur amounts?",
+   "top": "removed.display_switches"
+  },
+  {
+   "expected": [
+    "day_close.reminder"
+   ],
+   "lang": "en",
+   "q": "Turn off the 10pm reminder",
+   "top": "day_close.reminder"
+  },
+  {
+   "expected": [
+    "entry.late_entry",
+    "rewards.stamps"
+   ],
+   "lang": "en",
+   "q": "Do late entries get stamps?",
+   "top": "settings.late_stamps"
+  },
+  {
+   "expected": [
+    "rewards.board",
+    "settings.late_stamps"
+   ],
+   "lang": "zh",
+   "q": "告示为什么每周一都变",
+   "top": "settings.late_stamps"
+  },
+  {
+   "expected": [
+    "shop_limit.set"
+   ],
+   "lang": "zh",
+   "q": "给咖啡店设个每月120的额度",
+   "top": "shop_limit.set"
+  },
+  {
+   "expected": [
+    "shops.manage"
+   ],
+   "lang": "zh",
+   "q": "默认有哪些店？",
+   "top": "shops.manage"
+  },
+  {
+   "expected": [
+    "shops.manage"
+   ],
+   "lang": "en",
+   "q": "Can I reorder the street?",
+   "top": "shops.manage"
+  },
+  {
+   "expected": [
+    "shops.manage"
+   ],
+   "lang": "zh",
+   "q": "为什么钱庄不算一家店？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "shops.create"
+   ],
+   "lang": "zh",
+   "q": "开一家健身铺，额度每月 40",
+   "top": "shops.manage"
+  },
+  {
+   "expected": [
+    "shops.close"
+   ],
+   "lang": "zh",
+   "q": "关掉的店在哪里找？",
+   "top": "shops.manage"
+  },
+  {
+   "expected": [
+    "shop_limit.set"
+   ],
+   "lang": "zh",
+   "q": "额度是按哪个币种？",
+   "top": "shop_limit.set"
+  },
+  {
+   "expected": [
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "有没有快速打开记账页面的快捷方式？",
+   "top": "shortcuts.manual_wallet"
+  },
+  {
+   "expected": [
+    "shortcuts.manual_wallet",
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "刷外币卡会记成什么币种？",
+   "top": "entry.foreign_currency"
+  },
+  {
+   "expected": [
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "截图记账需要联网吗？",
+   "top": "shortcuts.scan"
+  },
+  {
+   "expected": [
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "「在 App 里改」之后去哪了？",
+   "top": "shortcuts.manual_wallet"
+  },
+  {
+   "expected": [
+    "shortcuts.overview",
+    "shortcuts.sentence"
+   ],
+   "lang": "zh",
+   "q": "能用 Siri 记账吗？",
+   "top": "shortcuts.overview"
+  },
+  {
+   "expected": [
+    "shortcuts.overview"
+   ],
+   "lang": "zh",
+   "q": "为什么卡片上不能直接输入？",
+   "top": "entry.keeper_led"
+  },
+  {
+   "expected": [
+    "receipt.edit_note",
+    "rewards.stamps"
+   ],
+   "lang": "zh",
+   "q": "写备注有章吗？",
+   "top": "receipt.edit_note"
+  },
+  {
+   "expected": [
+    "rewards.stamps"
+   ],
+   "lang": "en",
+   "q": "Do income entries earn stamps?",
+   "top": "rewards.stamps"
+  },
+  {
+   "expected": [
+    "rewards.stamps"
+   ],
+   "lang": "zh",
+   "q": "Apple Pay快捷指令记的账什么时候给章？",
+   "top": "shortcuts.manual_wallet"
+  },
+  {
+   "expected": [
+    "rewards.stamps"
+   ],
+   "lang": "en",
+   "q": "Will imported history earn stamps?",
+   "top": "export.backup"
+  },
+  {
+   "expected": [
+    "rewards.stamps"
+   ],
+   "lang": "en",
+   "q": "My shortcut entries didn't get stamps",
+   "top": "rewards.stamps"
+  },
+  {
+   "expected": [
+    "receipt.edit_note",
+    "rewards.stamps"
+   ],
+   "lang": "zh",
+   "q": "删掉备注会扣章吗？",
+   "top": "receipt.edit_note"
+  },
+  {
+   "expected": [
+    "statement.view"
+   ],
+   "lang": "en",
+   "q": "Is the live statement the final number?",
+   "top": "statement.view"
+  },
+  {
+   "expected": [
+    "statement.view"
+   ],
+   "lang": "zh",
+   "q": "这个月到目前为止的月结单",
+   "top": "statement.view"
+  },
+  {
+   "expected": [
+    "statement.view"
+   ],
+   "lang": "en",
+   "q": "Show my last statement",
+   "top": "statement.view"
+  },
+  {
+   "expected": [
+    "statement.view"
+   ],
+   "lang": "zh",
+   "q": "月结单能删吗？",
+   "top": "statement.view"
+  },
+  {
+   "expected": [
+    "statement.view"
+   ],
+   "lang": "zh",
+   "q": "上个月守住电力了吗？",
+   "top": "rewards.board"
+  },
+  {
+   "expected": [
+    "statement.view"
+   ],
+   "lang": "zh",
+   "q": "这期还没结束，月结单上的'满'为什么没亮？",
+   "top": "rewards.seals"
+  },
+  {
+   "expected": [
+    "stickers.refund"
+   ],
+   "lang": "zh",
+   "q": "退款贴纸会多给我一个章吗？",
+   "top": "stickers.refund"
+  },
+  {
+   "expected": [
+    "stickers.overview"
+   ],
+   "lang": "en",
+   "q": "Remove the online tag — will my location come back?",
+   "top": "stickers.online"
+  },
+  {
+   "expected": [
+    "stickers.overview"
+   ],
+   "lang": "en",
+   "q": "Tag this dinner as split",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "stickers.tax"
+   ],
+   "lang": "en",
+   "q": "Add a tax note 'client lunch'",
+   "top": "stickers.tax"
+  },
+  {
+   "expected": [
+    "stickers.online"
+   ],
+   "lang": "en",
+   "q": "Why did the location disappear?",
+   "top": "location.where"
+  },
+  {
+   "expected": [
+    "stickers.overview"
+   ],
+   "lang": "en",
+   "q": "Add tax and warranty stickers at once",
+   "top": "stickers.overview"
+  },
+  {
+   "expected": [
+    "app.when_you_open"
+   ],
+   "lang": "en",
+   "q": "Why did my reminders stop after a week of not opening the app?",
+   "top": "app.when_you_open"
+  },
+  {
+   "expected": [
+    "shops.manage"
+   ],
+   "lang": "zh",
+   "q": "我关掉的默认店还会自己回来吗",
+   "top": "shops.close"
+  },
+  {
+   "expected": [
+    "export.legacy_files"
+   ],
+   "lang": "en",
+   "q": "Can I import SmartTally-LatestBackup.json into the new version?",
+   "top": "export.legacy_files"
+  },
+  {
+   "expected": [
+    "storage.where"
+   ],
+   "lang": "en",
+   "q": "Why does the widget show old numbers after a Shortcut?",
+   "top": "widgets.refresh"
+  },
+  {
+   "expected": [
+    "storage.where"
+   ],
+   "lang": "zh",
+   "q": "App 打不开数据库怎么办？",
+   "top": "storage.where"
+  },
+  {
+   "expected": [
+    "shops.manage"
+   ],
+   "lang": "zh",
+   "q": "如果我把其他店合并掉了会怎样",
+   "top": "shops.merge"
+  },
+  {
+   "expected": [
+    "removed.stored_value"
+   ],
+   "lang": "zh",
+   "q": "交通卡充值怎么记",
+   "top": "removed.stored_value"
+  },
+  {
+   "expected": [
+    "removed.stored_value"
+   ],
+   "lang": "zh",
+   "q": "储值卡功能还有吗",
+   "top": "removed.stored_value"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "en",
+   "q": "Take down the bench",
+   "top": "rewards.stamps"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "en",
+   "q": "How many full months for the brass plaque?",
+   "top": "rewards.items"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "zh",
+   "q": "掌柜说'邮筒到了'我没点挂，之后去哪挂？",
+   "top": "street.paper_notes"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "en",
+   "q": "Why can't I remove the sky decoration completely?",
+   "top": "rewards.items"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "zh",
+   "q": "删账以后章少了东西会收回吗？",
+   "top": "receipt.delete"
+  },
+  {
+   "expected": [
+    "rewards.items"
+   ],
+   "lang": "en",
+   "q": "I reached 500 stamps, where's my postbox?",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "entry.pay_in_shop",
+    "street.shop_tiles"
+   ],
+   "lang": "zh",
+   "q": "店铺金额包括退款吗？",
+   "top": "widgets.month_lock"
+  },
+  {
+   "expected": [
+    "street.month_total"
+   ],
+   "lang": "en",
+   "q": "How much have I spent this month compared to last month?",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "bank.overview",
+    "num.iou_two_methods",
+    "street.bank_sign"
+   ],
+   "lang": "zh",
+   "q": "别人一共欠我多少钱？",
+   "top": "keeper.questions"
+  },
+  {
+   "expected": [
+    "bank.overview",
+    "num.iou_two_methods",
+    "street.bank_sign"
+   ],
+   "lang": "en",
+   "q": "How many IOUs are open?",
+   "top": "num.iou_two_methods"
+  },
+  {
+   "expected": [
+    "street.since_plaque"
+   ],
+   "lang": "zh",
+   "q": "东西11/32是什么意思？",
+   "top": "rewards.items"
+  },
+  {
+   "expected": [
+    "street.since_plaque"
+   ],
+   "lang": "zh",
+   "q": "牌子上的1318张包括工资吗？",
+   "top": "street.since_plaque"
+  },
+  {
+   "expected": [
+    "tax.export"
+   ],
+   "lang": "en",
+   "q": "How do I attach receipt photos to the tax export?",
+   "top": "tax.export"
+  },
+  {
+   "expected": [
+    "tax.shoebox"
+   ],
+   "lang": "en",
+   "q": "How much have I put in the shoebox this tax year?",
+   "top": "tax.shoebox"
+  },
+  {
+   "expected": [
+    "tax.shoebox"
+   ],
+   "lang": "zh",
+   "q": "为什么鞋盒合计比我算的少？（有退款）",
+   "top": "tax.shoebox"
+  },
+  {
+   "expected": [
+    "tax.export"
+   ],
+   "lang": "zh",
+   "q": "能只导出 6 月到 11 月的报税小票吗？",
+   "top": "tax.export"
+  },
+  {
+   "expected": [
+    "tax.shoebox"
+   ],
+   "lang": "en",
+   "q": "Show me last tax year's shoebox",
+   "top": "tax.shoebox"
+  },
+  {
+   "expected": [
+    "stickers.tax"
+   ],
+   "lang": "en",
+   "q": "Where does the tax note show up?",
+   "top": "stickers.tax"
+  },
+  {
+   "expected": [
+    "vault.goals"
+   ],
+   "lang": "en",
+   "q": "Can a goal be in euros?",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "存钱算花销吗",
+   "top": "bank.overview"
+  },
+  {
+   "expected": [
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "往旅行基金存 200",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "removed.legacy_budget_and_wallet"
+   ],
+   "lang": "zh",
+   "q": "小组件显示的存钱进度是哪个",
+   "top": "widgets.street"
+  },
+  {
+   "expected": [
+    "vault.goals"
+   ],
+   "lang": "zh",
+   "q": "这个月存了多少取了多少",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "vault.goals"
+   ],
+   "lang": "en",
+   "q": "Why can't I withdraw more?",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "warranty.add"
+   ],
+   "lang": "zh",
+   "q": "怎么登记以前买的电器？",
+   "top": "warranty.add"
+  },
+  {
+   "expected": [
+    "warranty.cabinet"
+   ],
+   "lang": "zh",
+   "q": "改了到期日小票上的会跟着变吗？",
+   "top": "aa.split"
+  },
+  {
+   "expected": [
+    "warranty.cabinet"
+   ],
+   "lang": "zh",
+   "q": "保修期内修东西花的钱怎么记？",
+   "top": "warranty.add"
+  },
+  {
+   "expected": [
+    "warranty.add"
+   ],
+   "lang": "zh",
+   "q": "撕掉保贴纸保修柜里那件会不会没了？",
+   "top": "stickers.overview"
+  },
+  {
+   "expected": [
+    "warranty.cabinet"
+   ],
+   "lang": "en",
+   "q": "Does the repair entry get the item's name in the note?",
+   "top": "warranty.cabinet"
+  },
+  {
+   "expected": [
+    "warranty.cabinet"
+   ],
+   "lang": "zh",
+   "q": "我把小票删了，保修柜里为什么还有？",
+   "top": "warranty.cabinet"
+  },
+  {
+   "expected": [
+    "keeper.voice",
+    "widgets.log_bank"
+   ],
+   "lang": "en",
+   "q": "Which two shops appear on the Log widget?",
+   "top": "widgets.log_bank"
+  },
+  {
+   "expected": [
+    "widgets.log_bank"
+   ],
+   "lang": "zh",
+   "q": "金库小组件显示的是哪个存钱目标？",
+   "top": "vault.goals"
+  },
+  {
+   "expected": [
+    "widgets.month_lock"
+   ],
+   "lang": "en",
+   "q": "What counts as a stamp on the lock screen widget?",
+   "top": "widgets.month_lock"
+  },
+  {
+   "expected": [
+    "widgets.how"
+   ],
+   "lang": "zh",
+   "q": "有哪些小组件可以用？",
+   "top": "widgets.how"
+  },
+  {
+   "expected": [
+    "widgets.month_lock"
+   ],
+   "lang": "zh",
+   "q": "点锁屏的章会打开哪里？",
+   "top": "widgets.month_lock"
+  },
+  {
+   "expected": [
+    "widgets.how"
+   ],
+   "lang": "en",
+   "q": "Show me what the widgets look like",
+   "top": "widgets.month_lock"
+  }
+ ],
+ "seed": 20261111
+}

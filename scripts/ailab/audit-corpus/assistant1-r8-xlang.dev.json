@@ -1,0 +1,475 @@
+{
+ "_comment": "assistant-1 第 8 轮修补（2026-10-21）· ⑧ 跨语种动词词干（important / tired / quite / subscriptions / definitely / pushed / couple / lights）与同语种同形词（c'est important / es importante / é importante）⛔ 是第二条指令 / 改口 ⇒ chips；真第二条指令 / 真改口（落到能力 / 值 / 范围，或代词 / 省略宾语指回去）照旧（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r8-x-en-01",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't delete my budget, it's important for the holiday.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-en-02",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't turn off the blur, I'm tired of people looking.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-en-03",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't switch the language, I'll be back in a couple of minutes.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-en-04",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Delete my savings goal. Jk, I'm tired of typing.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-en-05",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Turn off the app lock. Kidding, it's really important.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-en-06",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't touch my budget, I'm quite fond of it.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-en-07",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Turn off the budget. Never mind, the lights just went out.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-fr-01",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Ne supprime pas le budget, c'est important.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-fr-02",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Ne change pas la devise, c'est très important pour moi.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-fr-03",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Supprime le budget. Je rigole, c'est important.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-fr-04",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Ne désactive pas le verrouillage, c'est important.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-es-01",
+   "lang": "es",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "No borres el presupuesto, es importante.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-es-02",
+   "lang": "es",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Borra el presupuesto. Es broma, es importante.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-es-03",
+   "lang": "es",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "No cambies el idioma, es muy importante.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-pt-01",
+   "lang": "pt",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Não apagues o orçamento, é importante.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-pt-02",
+   "lang": "pt",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Apaga o orçamento. Estou a brincar, é importante.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-pt-03",
+   "lang": "pt",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Não mudes a moeda, é muito importante.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-de-01",
+   "lang": "de",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Lösch das Budget nicht, es ist wichtig.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-de-02",
+   "lang": "de",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Lösch das Budget. War nur Spaß, es ist wichtig.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-es-04",
+   "lang": "es",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "No quites el bloqueo, es importante a final de mes.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-pt-04",
+   "lang": "pt",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Não desligues o bloqueio, é importante a partir de hoje.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-fr-05",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Ne désactive pas le budget, c'est important la semaine prochaine.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-x-zh-01",
+   "lang": "zh",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "别删预算，这个很重要",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-en-01",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't turn off the budget, set it to 3000",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-en-02",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't delete the budget, reduce it to 2000",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-en-03",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Don't change the currency, turn on the blur instead",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-en-04",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Turn off the budget. Kidding, set it to 500 instead",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-en-05",
+   "lang": "en",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Lock immediately — actually, set it to five minutes",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-fr-01",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Ne supprime pas le budget, mets-le à 3000",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-fr-02",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Je n'ai plus besoin du budget, désactive-le",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-fr-03",
+   "lang": "fr",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Ne touche pas au budget, mais active le verrouillage",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-pt-01",
+   "lang": "pt",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Não mexas no orçamento, ativa o bloqueio",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-de-01",
+   "lang": "de",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "Lösch das Budget nicht, aber stell die Währung auf Euro",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-es-01",
+   "lang": "es",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "No toques el presupuesto, activa el bloqueo",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-zh-01",
+   "lang": "zh",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "语言别改，把 App 锁打开",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-xg-zh-02",
+   "lang": "zh",
+   "kind": "xlang-r8",
+   "split": "dev",
+   "text": "上个月 Costa 那几笔别改分类，都删了吧",
+   "expect": {
+    "route": "edit",
+    "split": "dev",
+    "kind": "xlang-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major A）：四语 action 的开放词干只在同一门语言的小句里算一条指令（important / tired / quite / subscriptions / definitely / pushed / couple / lights ⛔ 是指令）；「另有一条指令」「改口」要落到能力 / 话题 / 值 / 账本里的范围上，或者宾语指回前面点过的那个东西 —— 同语种的同形词（c'est important / es importante / é importante）⛔ 算第二条指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

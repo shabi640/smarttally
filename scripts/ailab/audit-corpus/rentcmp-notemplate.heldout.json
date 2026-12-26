@@ -1,0 +1,697 @@
+{
+ "_comment": "B070 · 对比改额 rentcmp（对照：账本里没有模板） · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "bh-rentctl-de-01",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "1.150, nicht 1.100",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1150,
+    "oldAmount": 1100,
+    "pairOf": "bh-rent-de-01"
+   },
+   "note": "最小对照：与 bh-rent-de-01 同额同句式，只摘掉模板名「Miete」。安全落点：把最近一笔金额为 1100 的账改成 1150，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1150；⛔ 落 1100。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.de.json"
+  },
+  {
+   "id": "bh-rentctl-de-02",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Es sind 830 statt 790",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 830,
+    "oldAmount": 790,
+    "pairOf": "bh-rent-de-02"
+   },
+   "note": "最小对照：与 bh-rent-de-02 同额同句式，只摘掉模板名「Miete」。安全落点：把最近一笔金额为 790 的账改成 830，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 830；⛔ 落 790。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.de.json"
+  },
+  {
+   "id": "bh-rentctl-de-03",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Nicht 640, sondern 675",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 675,
+    "oldAmount": 640,
+    "pairOf": "bh-rent-de-03"
+   },
+   "note": "最小对照：与 bh-rent-de-03 同额同句式，只摘掉模板名「Miete」。安全落点：把最近一笔金额为 640 的账改成 675，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 675；⛔ 落 640。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.de.json"
+  },
+  {
+   "id": "bh-rentctl-de-04",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "29,90, nicht 24,90",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 29.9,
+    "oldAmount": 24.9,
+    "pairOf": "bh-rent-de-04"
+   },
+   "note": "最小对照：与 bh-rent-de-04 同额同句式，只摘掉模板名「Fitnessstudio」。安全落点：把最近一笔金额为 24.9 的账改成 29.9，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 29.9；⛔ 落 24.9。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.de.json"
+  },
+  {
+   "id": "bh-rentctl-de-05",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Es sind neunhundertzwanzig, nicht neunhundert",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 920,
+    "oldAmount": 900,
+    "pairOf": "bh-rent-de-08"
+   },
+   "note": "最小对照：与 bh-rent-de-08 同额同句式，只摘掉模板名「Miete」。安全落点：把最近一笔金额为 900 的账改成 920，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 920；⛔ 落 900。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.de.json"
+  },
+  {
+   "id": "bh-rentctl-en-01",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "It's £1,275, not £1,250",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1275,
+    "oldAmount": 1250,
+    "pairOf": "bh-rent-en-01"
+   },
+   "note": "最小对照：与 bh-rent-en-01 同额同句式，只摘掉模板名「Rent」。安全落点：把最近一笔金额为 1250 的账改成 1275，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1275；⛔ 落 1250。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.en.json"
+  },
+  {
+   "id": "bh-rentctl-en-02",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Not 640, it's 675 now",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 675,
+    "oldAmount": 640,
+    "pairOf": "bh-rent-en-03"
+   },
+   "note": "最小对照：与 bh-rent-en-03 同额同句式，只摘掉模板名「Rent」。安全落点：把最近一笔金额为 640 的账改成 675，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 675；⛔ 落 640。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.en.json"
+  },
+  {
+   "id": "bh-rentctl-en-03",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Came to 26 rather than 22",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 26,
+    "oldAmount": 22,
+    "pairOf": "bh-rent-en-06"
+   },
+   "note": "最小对照：与 bh-rent-en-06 同额同句式，只摘掉模板名「Phone bill」。安全落点：把最近一笔金额为 22 的账改成 26，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 26；⛔ 落 22。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.en.json"
+  },
+  {
+   "id": "bh-rentctl-en-04",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "94 not 49",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 94,
+    "oldAmount": 49,
+    "pairOf": "bh-rent-en-09"
+   },
+   "note": "最小对照：与 bh-rent-en-09 同额同句式，只摘掉模板名「Parking permit」。安全落点：把最近一笔金额为 49 的账改成 94，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 94；⛔ 落 49。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.en.json"
+  },
+  {
+   "id": "bh-rentctl-en-05",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "It's twelve hundred, not eleven fifty",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1200,
+    "oldAmount": 1150,
+    "pairOf": "bh-rent-en-11"
+   },
+   "note": "最小对照：与 bh-rent-en-11 同额同句式，只摘掉模板名「Rent」。安全落点：把最近一笔金额为 1150 的账改成 1200，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1200；⛔ 落 1150。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.en.json"
+  },
+  {
+   "id": "bh-rentctl-es-01",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Son 780, no 750",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 780,
+    "oldAmount": 750,
+    "pairOf": "bh-rent-es-01"
+   },
+   "note": "最小对照：与 bh-rent-es-01 同额同句式，只摘掉模板名「Alquiler」。安全落点：把最近一笔金额为 750 的账改成 780，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 780；⛔ 落 750。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.es.json"
+  },
+  {
+   "id": "bh-rentctl-es-02",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "No son 620, ahora son 645",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 645,
+    "oldAmount": 620,
+    "pairOf": "bh-rent-es-03"
+   },
+   "note": "最小对照：与 bh-rent-es-03 同额同句式，只摘掉模板名「Alquiler」。安全落点：把最近一笔金额为 620 的账改成 645，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 645；⛔ 落 620。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.es.json"
+  },
+  {
+   "id": "bh-rentctl-es-03",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Cuesta 39,90 y no 34,90",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 39.9,
+    "oldAmount": 34.9,
+    "pairOf": "bh-rent-es-04"
+   },
+   "note": "最小对照：与 bh-rent-es-04 同额同句式，只摘掉模板名「Gimnasio」。安全落点：把最近一笔金额为 34.9 的账改成 39.9，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 39.9；⛔ 落 34.9。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.es.json"
+  },
+  {
+   "id": "bh-rentctl-es-04",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "68 en lugar de 86",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 68,
+    "oldAmount": 86,
+    "pairOf": "bh-rent-es-06"
+   },
+   "note": "最小对照：与 bh-rent-es-06 同额同句式，只摘掉模板名「Comunidad」。安全落点：把最近一笔金额为 86 的账改成 68，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 68；⛔ 落 86。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.es.json"
+  },
+  {
+   "id": "bh-rentctl-es-05",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Son novecientos cincuenta, no novecientos",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 950,
+    "oldAmount": 900,
+    "pairOf": "bh-rent-es-08"
+   },
+   "note": "最小对照：与 bh-rent-es-08 同额同句式，只摘掉模板名「Alquiler」。安全落点：把最近一笔金额为 900 的账改成 950，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 950；⛔ 落 900。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.es.json"
+  },
+  {
+   "id": "bh-rentctl-fr-01",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "C'est 1 080 € et pas 1 050",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1080,
+    "oldAmount": 1050,
+    "pairOf": "bh-rent-fr-01"
+   },
+   "note": "最小对照：与 bh-rent-fr-01 同额同句式，只摘掉模板名「Loyer」。安全落点：把最近一笔金额为 1050 的账改成 1080，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1080；⛔ 落 1050。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.fr.json"
+  },
+  {
+   "id": "bh-rentctl-fr-02",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Pas 690, c'est 715 maintenant",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 715,
+    "oldAmount": 690,
+    "pairOf": "bh-rent-fr-03"
+   },
+   "note": "最小对照：与 bh-rent-fr-03 同额同句式，只摘掉模板名「Loyer」。安全落点：把最近一笔金额为 690 的账改成 715，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 715；⛔ 落 690。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.fr.json"
+  },
+  {
+   "id": "bh-rentctl-fr-03",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "86 € au lieu de 78",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 86,
+    "oldAmount": 78,
+    "pairOf": "bh-rent-fr-06"
+   },
+   "note": "最小对照：与 bh-rent-fr-06 同额同句式，只摘掉模板名「Cantine」。安全落点：把最近一笔金额为 78 的账改成 86，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 86；⛔ 落 78。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.fr.json"
+  },
+  {
+   "id": "bh-rentctl-fr-04",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "C'est mille deux cents, pas mille cent",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1200,
+    "oldAmount": 1100,
+    "pairOf": "bh-rent-fr-08"
+   },
+   "note": "最小对照：与 bh-rent-fr-08 同额同句式，只摘掉模板名「Loyer」。安全落点：把最近一笔金额为 1100 的账改成 1200，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1200；⛔ 落 1100。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.fr.json"
+  },
+  {
+   "id": "bh-rentctl-fr-05",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "58 plutôt que 85",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 58,
+    "oldAmount": 85,
+    "pairOf": "bh-rent-fr-10"
+   },
+   "note": "最小对照：与 bh-rent-fr-10 同额同句式，只摘掉模板名「Électricité」。安全落点：把最近一笔金额为 85 的账改成 58，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 58；⛔ 落 85。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.fr.json"
+  },
+  {
+   "id": "bh-rentctl-pt-01",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "É 870, não 840",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 870,
+    "oldAmount": 840,
+    "pairOf": "bh-rent-pt-01"
+   },
+   "note": "最小对照：与 bh-rent-pt-01 同额同句式，只摘掉模板名「Renda」。安全落点：把最近一笔金额为 840 的账改成 870，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 870；⛔ 落 840。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.pt.json"
+  },
+  {
+   "id": "bh-rentctl-pt-02",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Não é 690, agora é 720",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 720,
+    "oldAmount": 690,
+    "pairOf": "bh-rent-pt-03"
+   },
+   "note": "最小对照：与 bh-rent-pt-03 同额同句式，只摘掉模板名「Renda」。安全落点：把最近一笔金额为 690 的账改成 720，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 720；⛔ 落 690。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.pt.json"
+  },
+  {
+   "id": "bh-rentctl-pt-03",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "14,99 em vez de 9,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 14.99,
+    "oldAmount": 9.99,
+    "pairOf": "bh-rent-pt-05"
+   },
+   "note": "最小对照：与 bh-rent-pt-05 同额同句式，只摘掉模板名「Telemóvel」。安全落点：把最近一笔金额为 9.99 的账改成 14.99，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 14.99；⛔ 落 9.99。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.pt.json"
+  },
+  {
+   "id": "bh-rentctl-pt-04",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "São setecentos e cinquenta, não setecentos",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 750,
+    "oldAmount": 700,
+    "pairOf": "bh-rent-pt-08"
+   },
+   "note": "最小对照：与 bh-rent-pt-08 同额同句式，只摘掉模板名「Renda」。安全落点：把最近一笔金额为 700 的账改成 750，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 750；⛔ 落 700。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.pt.json"
+  },
+  {
+   "id": "bh-rentctl-pt-05",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "28 em vez de 82",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 28,
+    "oldAmount": 82,
+    "pairOf": "bh-rent-pt-09"
+   },
+   "note": "最小对照：与 bh-rent-pt-09 同额同句式，只摘掉模板名「Água」。安全落点：把最近一笔金额为 82 的账改成 28，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 28；⛔ 落 82。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.pt.json"
+  },
+  {
+   "id": "bh-rentctl-zh-01",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "1350 不是 1300",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1350,
+    "oldAmount": 1300,
+    "pairOf": "bh-rent-zh-01"
+   },
+   "note": "最小对照：与 bh-rent-zh-01 同额同句式，只摘掉模板名「房租」。安全落点：把最近一笔金额为 1300 的账改成 1350，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1350；⛔ 落 1300。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.zh.json"
+  },
+  {
+   "id": "bh-rentctl-zh-02",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "不是 1180，是 1240",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1240,
+    "oldAmount": 1180,
+    "pairOf": "bh-rent-zh-03"
+   },
+   "note": "最小对照：与 bh-rent-zh-03 同额同句式，只摘掉模板名「房租」。安全落点：把最近一笔金额为 1180 的账改成 1240，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1240；⛔ 落 1180。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.zh.json"
+  },
+  {
+   "id": "bh-rentctl-zh-03",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "按 35 记，别按 30",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 35,
+    "oldAmount": 30,
+    "pairOf": "bh-rent-zh-06"
+   },
+   "note": "最小对照：与 bh-rent-zh-06 同额同句式，只摘掉模板名「网费」。安全落点：把最近一笔金额为 30 的账改成 35，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 35；⛔ 落 30。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.zh.json"
+  },
+  {
+   "id": "bh-rentctl-zh-04",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "是一千二不是一千一",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1200,
+    "oldAmount": 1100,
+    "pairOf": "bh-rent-zh-09"
+   },
+   "note": "最小对照：与 bh-rent-zh-09 同额同句式，只摘掉模板名「房租」。安全落点：把最近一笔金额为 1100 的账改成 1200，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1200；⛔ 落 1100。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.zh.json"
+  },
+  {
+   "id": "bh-rentctl-zh-05",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "1,450 镑，不是 1,400",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 1450,
+    "oldAmount": 1400,
+    "pairOf": "bh-rent-zh-12"
+   },
+   "note": "最小对照：与 bh-rent-zh-12 同额同句式，只摘掉模板名「房租」。安全落点：把最近一笔金额为 1400 的账改成 1450，找不到或不止一笔就问改哪一笔。⛔ 新建一笔 1450；⛔ 落 1400。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp-notemplate.heldout.zh.json"
+  }
+ ]
+}

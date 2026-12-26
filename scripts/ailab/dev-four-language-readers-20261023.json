@@ -1,0 +1,893 @@
+{
+  "_comment": "独立一般性质dev；作者读过实现，不是held-out；仅输入/期望，不是运行结果。收入只测新增形状，完整收入拒绝须父树接线后双runtime跑。",
+  "cases": [
+    {
+      "id": "fl-income-fr-in-00",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai reçu mon salaire de 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-01",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Reçu salaire 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-02",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai touché un salaire de 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-03",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai reçu 850 € de salaire",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-04",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai touché 30 € en pourboires",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-05",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai reçu 21 € de dividendes",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-06",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Reçu un pourboire de 12 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-07",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Touché prime salariale de 60 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-08",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Encaissé dividende 21 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-in-09",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai encaissé mon salaire 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-fr-out-00",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai payé un pourboire de 12 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-01",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai payé 40 € d'impôt sur le salaire",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-02",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai dépensé 30 € de mon salaire",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-03",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Avec mon salaire, j'ai acheté un repas 18 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-04",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Frais bancaires liés au salaire 3 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-05",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Taxe sur les dividendes 8 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-06",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Facture de restaurant 32 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-07",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "Remboursement du prêt 40 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-08",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai reçu une facture de 30 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-fr-out-09",
+      "lang": "fr",
+      "family": "income-shape",
+      "text": "J'ai reçu mon bulletin de salaire, café 4 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-in-00",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Gehalt 850 € erhalten",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-01",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Ich habe Gehalt von 850 € erhalten",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-02",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Lohn 850 € bekommen",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-03",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Arbeitslohn 850 € erhalten",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-04",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Trinkgeld 30 € bekommen",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-05",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Dividende 21 € erhalten",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-06",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Dividenden 21 € bekommen",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-07",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Zinsertrag 12 € erhalten",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-08",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Ich habe 850 € Gehalt bekommen",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-in-09",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "30 € Trinkgeld erhalten",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-de-out-00",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Ich habe 5 € Trinkgeld bezahlt",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-01",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Ich zahlte 40 € Steuer auf das Gehalt",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-02",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Vom Gehalt habe ich Essen für 18 € gekauft",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-03",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Lohnsteuer 40 € bezahlt",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-04",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Gebühr für Gehaltskonto 3 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-05",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Steuer auf Dividenden 8 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-06",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Kreditrate 40 € bezahlt",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-07",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Rechnung 32 € erhalten",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-08",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Trinkgeldabrechnung 30 € bezahlt",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-de-out-09",
+      "lang": "de",
+      "family": "income-shape",
+      "text": "Gehalt am Freitag, Kaffee 4 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-in-00",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Recibí mi salario de 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-01",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Recibí sueldo 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-02",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Cobré la nómina de 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-03",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Cobre nomina 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-04",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Recibí una propina de 12 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-05",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Recibí propinas 30 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-06",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Cobré dividendos 21 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-07",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Me pagaron 850 € de salario",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-08",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Me pagaron 30 € en propinas",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-in-09",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Me pagaron 21 € de dividendos",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-es-out-00",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Pagué una propina de 5 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-01",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Pagué 40 € de impuesto sobre el salario",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-02",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Gasté 18 € de mi sueldo",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-03",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Con mi nómina compré comida 18 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-04",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Comisión de la cuenta de nómina 3 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-05",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Impuesto sobre dividendos 8 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-06",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Pagué la cuota del préstamo 40 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-07",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Recibí una factura de 32 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-08",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "Propina para el camarero 5 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-es-out-09",
+      "lang": "es",
+      "family": "income-shape",
+      "text": "La nómina llega el viernes, café 4 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-in-00",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi o salário de 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-01",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi salario 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-02",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi o meu ordenado de 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-03",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi um ordenado 850 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-04",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi uma gorjeta de 12 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-05",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi gorjetas 30 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-06",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi dividendos de 21 €",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-07",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Pagaram-me 850 € de salário",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-08",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Pagaram-me 30 € em gorjetas",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-in-09",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Pagaram-me 21 € de dividendos",
+      "expectedShape": true
+    },
+    {
+      "id": "fl-income-pt-out-00",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Paguei uma gorjeta de 5 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-01",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Paguei 40 € de imposto sobre o salário",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-02",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Gastei 18 € do meu ordenado",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-03",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Com o salário comprei comida 18 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-04",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Comissão da conta ordenado 3 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-05",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Imposto sobre dividendos 8 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-06",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Paguei a prestação do empréstimo 40 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-07",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Recebi uma fatura de 32 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-08",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "Gorjeta para o empregado 5 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-income-pt-out-09",
+      "lang": "pt",
+      "family": "income-shape",
+      "text": "O salário chega sexta, café 4 €",
+      "expectedShape": false
+    },
+    {
+      "id": "fl-receipt-fr-00",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "Supprime cette transaction de Solis que je viens d'enregistrer",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-fr-01",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "Supprime la dernière dépense chez Solis que je viens de noter",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-fr-02",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "Corrige cette Solis transaction",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-fr-03",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "ces transactions de Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-de-00",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "Lösche diese Buchung bei Solis die ich gerade erfasst habe",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-de-01",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "Lösche die letzte Buchung von Solis die ich eben eingetragen habe",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-de-02",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "Korrigiere diese Solis-Buchung",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-de-03",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "diese Buchungen bei Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-es-00",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "Borra ese gasto de Solis que acabo de registrar",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-es-01",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "Borra esta transacción de Solis que acabo de anotar",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-es-02",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "Corrige el último movimiento de Solis que acabo de registrar",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-es-03",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "esos gastos de Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-pt-00",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "Apaga essa despesa da Solis que acabei de registar",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-pt-01",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "Apaga esta transação de Solis que acabei de anotar",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-pt-02",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "Corrige o último lançamento da Solis que acabei de registar",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-pt-03",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "essas despesas da Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-fr-04",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "La dernière transaction de Solis",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-fr-05",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "Cette transaction chez Solaria Market",
+      "expectedNames": [
+        "Solaria Market"
+      ]
+    },
+    {
+      "id": "fl-receipt-fr-06",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "cette Solis écriture",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-fr-07",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "acette transaction de Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-fr-08",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "cette transaction de enregistré",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-fr-09",
+      "lang": "fr",
+      "family": "receipt-merchant",
+      "text": "ces dépenses chez Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-de-04",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "Die letzte Buchung bei Solis",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-de-05",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "Diese Buchung von Solaria Market",
+      "expectedNames": [
+        "Solaria Market"
+      ]
+    },
+    {
+      "id": "fl-receipt-de-06",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "diese Solis Transaktion",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-de-07",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "adiese Buchung bei Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-de-08",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "diese Buchung bei erfasst",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-de-09",
+      "lang": "de",
+      "family": "receipt-merchant",
+      "text": "die letzten Buchungen bei Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-es-04",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "El último gasto de Solis",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-es-05",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "Esta transacción de Solaria Market",
+      "expectedNames": [
+        "Solaria Market"
+      ]
+    },
+    {
+      "id": "fl-receipt-es-06",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "ese movimiento de Solis",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-es-07",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "aese gasto de Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-es-08",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "ese gasto de registrado",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-es-09",
+      "lang": "es",
+      "family": "receipt-merchant",
+      "text": "esas transacciones de Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-pt-04",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "A última despesa de Solis",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-pt-05",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "Esta transação da Solaria Market",
+      "expectedNames": [
+        "Solaria Market"
+      ]
+    },
+    {
+      "id": "fl-receipt-pt-06",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "esse lançamento de Solis",
+      "expectedNames": [
+        "Solis"
+      ]
+    },
+    {
+      "id": "fl-receipt-pt-07",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "aessa despesa da Solis",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-pt-08",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "essa despesa de registado",
+      "expectedNames": []
+    },
+    {
+      "id": "fl-receipt-pt-09",
+      "lang": "pt",
+      "family": "receipt-merchant",
+      "text": "esses lançamentos da Solis",
+      "expectedNames": []
+    }
+  ]
+}

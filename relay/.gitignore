@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.sqlite
+*.sqlite-*
+coverage/
+certs/*.pem
+certs/*.cer
+secrets/
+*.p8

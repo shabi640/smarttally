@@ -1,0 +1,47 @@
+@ power.set | budget | power | sheet_power
+refs: power.set, monthly-power, power.suggestion, num.power_suggestion, num.payday_power_suggestion
+related: power.remove, num.power_basis
+t: 设本月电力（月预算） || Setting this month's power (monthly budget)
+kz: 设电力; 怎么设预算; 电力是什么; 本月电力; 设置月预算; 通电; 电力设成 1200; 总额度; 怎么设每月额度; 月预算在哪; 电力多少合适; 不设电力可以吗; 必须设电力吗; 没有建议; 没有掌柜算的
+ke: set power; how to set a budget; what is power; monthly power; set monthly budget; power on; set power to 1200; total limit; where is monthly budget; how much power; do I have to set power; why is there no suggestion; is the suggestion based on salary
+p: short
+z: 电力就是你给自己定的本月总额度，不含房租和订阅这类固定账单。设置里点「本月电力（总额度）」输个数，按「就 £… · 通电」；也可以跟掌柜说「这个月电力 1200」，掌柜摆出确认小票，你点「好」才设。
+e: Power is the total amount you set aside for the month, leaving out fixed bills such as rent and subscriptions. In Settings tap Monthly power (total), enter an amount and press the confirm button to power on; you can also tell the Keeper "power 1200 this month", and it only sets it when you tap OK on the confirmation slip.
+p: why
+z: 设了电力，街上就通电：多一条电力条，招牌上写还剩多少。不设也完全可以，就只看花了多少，记账、收摊、章和封两边一模一样；电力用完，街只是暗一下，章不扣。
+e: Once power is set the street is powered: there's a power bar and the signs show what's left. You don't have to set it; without it you just watch what you spend, and logging, closing up, stamps and seals work exactly the same. When power runs out the street only goes dark and no stamp is taken away.
+p: follows
+z: 一期只有一条电力，金额按主币种，要大于 0；改数就是改这一条。弹层里有三个现成的选项：现在的数、「掌柜算的」、「不要电力」。掌柜算的 = 上一期的工资（没有工资行就用全部进账）减去在跑的固定账单和金库的自动存，再留 5% 余地，向下取整到 10。
+e: A period has one power amount, in your main currency and above zero, and changing it edits that one. The sheet offers ready-made choices: the current amount, the Keeper's figure, or no power. The Keeper's figure is last period's salary (or all income if there's no salary row) minus running fixed bills and the vault's automatic saving, with 5% left as headroom, rounded down to a multiple of 10.
+p: change
+z: 设置里的电力行改完能在回执里撤销，改结账日也会把现有电力带到新的一期。
+e: Changing power in Settings can be undone from History, and changing your month start carries the current power over to the new period.
+
+@ power.remove | budget | power | sheet_power
+refs: power.remove, power.auto_renew
+related: power.set
+t: 撤掉电力、下个月会不会自动续 || Turning power off, and whether it renews itself
+kz: 撤掉电力; 不要电力; 取消预算; 电力会自动续吗; 下个月电力还在吗; 新的一期电力; 关掉电力; 电力续期
+ke: remove power; no power; cancel budget; does power renew; will power carry over; new period power; turn off power; renew power
+p: short
+z: 在电力弹层选「不要电力」再按「撤掉电力」，街上就回到只看花了多少。撤掉后下一期也不会自动续，要重新设。
+e: In the power sheet choose "no power" and then press Remove power, and the street goes back to just watching what you spend. After removing it, the next period won't renew it either, so you'd set it again.
+p: follows
+z: 没撤的话，每个新的一期开始后，打开 App 时会照最近一条电力的金额自动续满；那一期你已经设过或已经撤过就不续。撤电力同样能在回执里撤销。
+e: If you haven't removed it, power is renewed automatically with the latest amount when you open the app after a new period starts; it isn't renewed if you've already set or removed it for that period. Removing power can also be undone from History.
+
+@ shop_limit.set | budget | power | sheet_limit
+refs: shop_limit.set, shop-limit, shops.set_limit, shop_limit.status, num.shop_limit_spent_left, num.keeper_shop_limit_left
+related: power.set, shops.manage, num.fixed_bills_in_totals
+t: 给一家店定月额度 || Setting a monthly limit for a shop
+kz: 店额度; 按店定额度; 咖啡额度; 给一家店设预算; 分类预算; 咖啡额度改成 150; 取消额度; 额度见底; 额度剩多少; 单店预算; 额度用完了会怎样; 额度见底; 招牌变橙是额度
+ke: shop limit; limit by shop; coffee limit; budget for one shop; category budget; set coffee limit to 150; remove limit; limit runs out; limit left; what happens when the limit runs out; sign orange limit nearly gone
+p: short
+z: 在设置里点「按店定额度」，或打开一家店的店页，给这家店定一个每月额度；也可以跟掌柜说「咖啡额度改成 150」，确认后生效。额度按主币种，要大于 0，取消额度就是不要。
+e: Tap Limits by shop in Settings, or open a shop's page, to give that shop a monthly limit; you can also tell the Keeper "set the coffee limit to 150" and confirm. A limit is in your main currency, above zero, and removing it means no limit.
+p: follows
+z: 额度的算法和电力一样：本期该店的小票，退款抵回，不含固定账单打出的小票。快见底时招牌变橙，用完时这家店的招牌熄灭；没定额度的店照常记。店页会写剩多少。
+e: A limit is worked out like power: that shop's receipts for the period, refunds taken off, without receipts printed by fixed bills. When it's nearly gone the sign turns orange, and when it runs out the shop's sign goes dark; shops without a limit are logged as usual. The shop page shows what's left.
+p: change
+z: 改额度、取消额度都在回执里能撤销。关店或合并后那家店的额度作废。
+e: Changing or removing a limit can be undone from History. A limit is dropped when its shop is closed or merged.

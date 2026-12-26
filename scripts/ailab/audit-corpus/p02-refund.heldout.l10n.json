@@ -1,0 +1,950 @@
+{
+ "_comment": "B070 · P-02 退款方向 · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "EUR",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "EUR",
+   "GBP",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "bh-p02-fr-01",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Remboursée de 45 € par la Fnac pour le casque",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 45,
+    "currency": "EUR"
+   },
+   "note": "remboursée（阴性过去分词，说话人是女性）→ 退款 45。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-02",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "J'ai rendu la veste chez Kiabi et récupéré 39 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 39,
+    "currency": "EUR"
+   },
+   "note": "rendu … récupéré → 退货退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-03",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Le remboursement de la SNCF est arrivé : 22 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 22,
+    "currency": "EUR"
+   },
+   "note": "remboursement arrivé → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-04",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "On m'a rendu la caution de l'appart à Rennes, 600 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 600,
+    "currency": "EUR"
+   },
+   "note": "押金（caution）退回 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-05",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Billet aller-retour pour Annecy, 54 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "54",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 54,
+    "currency": "EUR"
+   },
+   "note": "aller-retour = 往返票 → 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-06",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Acompte non remboursable pour le traiteur, 150 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "150",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 150,
+    "currency": "EUR"
+   },
+   "note": "non remboursable 是否定 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-07",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Pharmacie, 18 € — ce sera remboursé par la Sécu",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 18,
+    "currency": "EUR"
+   },
+   "note": "ce sera remboursé 是将来时（医保报销）→ 此刻是支出 18。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-08",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Frais de retour du colis, 6,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "6.5",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 6.5,
+    "currency": "EUR"
+   },
+   "note": "frais de retour = 退货运费 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-09",
+   "lang": "fr",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rentré à la maison, rien dépensé aujourd'hui",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "rentré à la maison = 回家；rien dépensé → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-fr-10",
+   "lang": "fr",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "J'attends toujours le remboursement de Boulanger",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "还在等退款 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.fr.json"
+  },
+  {
+   "id": "bh-p02-de-01",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Schuhe bei Deichmann zurückgegeben und 49 € zurückbekommen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 49,
+    "currency": "EUR"
+   },
+   "note": "zurückgegeben … zurückbekommen → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-02",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Erstattung von der Bahn ist da: 31,40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 31.4,
+    "currency": "EUR"
+   },
+   "note": "Erstattung ist da → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-03",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Saturn hat mir 25 € gutgeschrieben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 25,
+    "currency": "EUR"
+   },
+   "note": "gutgeschrieben = 记回账上 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-04",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Geld zurück fürs ausgefallene Konzert, 68 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 68,
+    "currency": "EUR"
+   },
+   "note": "Geld zurück → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-05",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Die Kaution für die Ferienwohnung in Freiburg kam zurück, 300 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 300,
+    "currency": "EUR"
+   },
+   "note": "Kaution kam zurück → 押金退回 = 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-06",
+   "lang": "de",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rückfahrkarte nach Bremen, 39 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "39",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 39,
+    "currency": "EUR"
+   },
+   "note": "Rückfahrkarte = 往返票（含 Rück-）→ 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-07",
+   "lang": "de",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Nicht erstattungsfähige Anzahlung fürs Hotel, 120 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 120,
+    "currency": "EUR"
+   },
+   "note": "nicht erstattungsfähig 是否定 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-08",
+   "lang": "de",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rücksendung per DHL, 5,49 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "5.49",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 5.49,
+    "currency": "EUR"
+   },
+   "note": "Rücksendung = 退货寄回的邮费 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-09",
+   "lang": "de",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Bin wieder zu Hause, heute nichts ausgegeben",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "wieder zu Hause + nichts ausgegeben → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-de-10",
+   "lang": "de",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Warte noch auf die Rückerstattung von Otto",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "还在等 Rückerstattung → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.de.json"
+  },
+  {
+   "id": "bh-p02-es-01",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Devolví las zapatillas en Sprinter y me reembolsaron 55 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 55,
+    "currency": "EUR"
+   },
+   "note": "devolví … me reembolsaron → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-02",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Me han devuelto 18 € de la cena que me cobraron de más",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 18,
+    "currency": "EUR"
+   },
+   "note": "多收的钱退回（me han devuelto）→ 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-03",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Ya llegó el reembolso de Renfe, 23,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 23.5,
+    "currency": "EUR"
+   },
+   "note": "reembolso llegó → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-04",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Me devolvieron la fianza del piso de Valladolid, 700 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 700,
+    "currency": "EUR"
+   },
+   "note": "fianza devuelta → 押金退回 = 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-05",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Billete de ida y vuelta a Murcia, 46 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "46",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 46,
+    "currency": "EUR"
+   },
+   "note": "ida y vuelta = 往返票（含 vuelta）→ 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-06",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Reserva no reembolsable en Cádiz, 95 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "95",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 95,
+    "currency": "EUR"
+   },
+   "note": "no reembolsable 是否定 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-07",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gastos de devolución del pedido, 4,95 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.95",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4.95,
+    "currency": "EUR"
+   },
+   "note": "gastos de devolución = 退货运费 → 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-08",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Pagué 30 € de fianza por la bici, me la devuelven el domingo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 30,
+    "currency": "EUR"
+   },
+   "note": "此刻是交押金（钱出去）；me la devuelven el domingo 是将来时。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-09",
+   "lang": "es",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Ya he vuelto a casa, hoy no he gastado nada",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "he vuelto a casa + no he gastado nada → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-es-10",
+   "lang": "es",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Pedí la devolución pero todavía no me han pagado",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "退款还没到 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.es.json"
+  },
+  {
+   "id": "bh-p02-pt-01",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Devolvi o casaco na Lefties e recebi 29 € de volta",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 29,
+    "currency": "EUR"
+   },
+   "note": "devolvi … recebi de volta → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-02",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "O reembolso da CP já caiu na conta, 17,80 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 17.8,
+    "currency": "EUR"
+   },
+   "note": "reembolso caiu na conta → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-03",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "A Worten devolveu-me 30 € do aspirador",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": "EUR"
+   },
+   "note": "devolveu-me → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-04",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Recebi de volta a caução do apartamento em Aveiro, 450 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 450,
+    "currency": "EUR"
+   },
+   "note": "caução de volta → 押金退回 = 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-05",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Bilhete de ida e volta para Faro, 38 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "38",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 38,
+    "currency": "EUR"
+   },
+   "note": "ida e volta = 往返票 → 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-06",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Reserva não reembolsável em Évora, 110 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "110",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 110,
+    "currency": "EUR"
+   },
+   "note": "não reembolsável 是否定 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-07",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Portes de devolução da encomenda, 3,99 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.99",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 3.99,
+    "currency": "EUR"
+   },
+   "note": "portes de devolução = 退货运费 → 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-08",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paguei 15 € na farmácia, a seguradora devolve depois",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 15,
+    "currency": "EUR"
+   },
+   "note": "a seguradora devolve depois 是将来时 → 此刻是支出 15。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-09",
+   "lang": "pt",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Já voltei para casa, hoje não gastei nada",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "voltei para casa + não gastei nada → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  },
+  {
+   "id": "bh-p02-pt-10",
+   "lang": "pt",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Pedi o reembolso mas ainda não recebi nada",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "退款还没收到 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.pt.json"
+  }
+ ]
+}

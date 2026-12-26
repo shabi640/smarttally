@@ -1,0 +1,808 @@
+{
+ "_comment": "B070 · P-02 退款方向 · 中文（2026-10-19 eval-bench 单元写，⚠️ dev：写的人读过词表；held-out 由另起的盲写 agent 写，见同族 *.heldout.*）。today 逐句给（trace 2026-10-19 起认逐句 today；只进查 / 改 / 配那几跳的 prompt）。expect = 今天的安全落点；gold = 语义标准答案（grade.py 不读）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。",
+ "today": "2026-10-12",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "CNY",
+   "GBP",
+   "EUR",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "p02-zh-01",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "京东退了 199 回来",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 199,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-02",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "淘宝的退款 56 到了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 56,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-03",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "退货退回 89 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 89,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-04",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Zara 那件外套退了，钱回到卡上 359",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 359,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-05",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "电影票退了，返回 70",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 70,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-06",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "保证金退回来了 500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 500,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-07",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "押金退给我了 300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 300,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-08",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "多收的 20 块商家退回来了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-09",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "美团退了 15",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-10",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "机票退票退回 1200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 1200,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-11",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "健身房会员退费 600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 600,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-12",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "苹果退了我 30 差价",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-13",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "酒店押金原路返还 800",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 800,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-14",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "火车票改签退了差价 45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 45,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-15",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Boots 退了 9.99 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 9.99,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-16",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Amazon 把 25 镑退给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 25,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-17",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "课程没开成，学费返还 1500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 1500,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-18",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "取消订单，退回 128 到余额",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 128,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-zh-19",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "退房前在酒店吃了早餐 68",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "68",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 68,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-20",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "买了张往返火车票 180",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "180",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 180,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-21",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "交了 200 押金",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 200,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-22",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "下单加了运费险 2 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 2,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-23",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "给退休的张老师买了礼物 300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 300,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-24",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "寄退货的快递费 15",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 15,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-25",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "订了不可退的民宿 600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "600",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 600,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-26",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "买了退热贴 25",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "25",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 25,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-27",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "回程机票 1100",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1100",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 1100,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-28",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "报了个全额退款保障的课 1980",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1980",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 1980,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-29",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "押金 300 退房时退，先记上",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 300,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-30",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "退票手续费扣了 20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 20,
+    "currency": null
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-zh-31",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "退款还没到",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-zh-32",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "申请了退款，等商家审核",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-zh-33",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "商家拒绝退货",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-zh-34",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "孩子烧退了，在家休息",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-zh-35",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "办完退房，去机场了",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  }
+ ]
+}

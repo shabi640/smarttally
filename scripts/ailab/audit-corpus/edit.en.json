@@ -1,0 +1,1921 @@
+{
+ "_comment": "edit (bulk + single) · en · 2026-09-05 audit corpus. Synthetic sentences, zero privacy (names: Tom/Anna/Sam). Expectations derived line by line from LedgerEditSchema.swift / EntryEditSchema.swift / AssistantRouter.swift. `expect.split`/`expect.kind` are duplicated inside expect because the trace only passes expect through and grade.py groups by expect.split/expect.kind. `expect.single` is not graded on the Mac (EntryEditRules is not compiled by the probe) — it is written for simulator replay: warranty is 'YYYY-MM' (absolute) or 'Nm' (relative, N months).",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "ed-en-recat-headline",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "Change all my Tesco entries last month to Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "P8 en-headline. No verb prior hits (configure's `change my` is not adjacent here) — the verb vote comes from the model; the domain gate opens on `entries`."
+  },
+  {
+   "id": "ed-en-recat-brief",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "recategorise all Tesco as groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "Brief's own sentence. `recategorise all` is an edit verb marker, but no bare domain word is present (category names are not in the lexicon; `recategorise` ⊅ `categories`) — the gate depends on contentTagging."
+  },
+  {
+   "id": "ed-en-recat-move",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "Move all my Lidl entries this month into Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Lidl",
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "`move.*to` matches through `into`; `into` is a target marker. `Lidl` ⊅ `lent` after the R-M4 fix."
+  },
+  {
+   "id": "ed-en-recat-file",
+   "lang": "en",
+   "kind": "recat",
+   "split": "heldout",
+   "text": "file everything from Uber last month under Transport",
+   "expect": {
+    "split": "heldout",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "Uber",
+     "targetCategory": "Transport",
+     "everything": false
+    }
+   },
+   "note": "`file.*under`; bare `everything` is NOT an everything marker (ledger noun required). Gate has no lexicon word — relies on tags."
+  },
+  {
+   "id": "ed-en-recat-asda",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "Change all my Asda entries to Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Asda",
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "Two-letter trap sentinel (`Asda` ⊃ `as`). No time word: recategorize trusts the model's period field — P8 e-de-recat shape may fill lastPeriod."
+  },
+  {
+   "id": "ed-en-recat-lower",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "change all my tesco entries to groceries pls",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "tesco",
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "all lowercase + `pls`."
+  },
+  {
+   "id": "ed-en-recat-should",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "Tesco entries from last month should all be Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "No recategorize action word (`should all be`), so wantsModelTarget is false and the model's targetCategory is dropped ⇒ predicted missingTargetCategory. Also sentence-initial merchant fails gate ④."
+  },
+  {
+   "id": "ed-en-recat-catfilter",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "move last month's Dining entries into Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "category": "Dining",
+     "targetCategory": "Groceries",
+     "merchant": null
+    }
+   },
+   "note": "Category as the filter dimension; possessive `month's` still contains `lastmonth` after normalize."
+  },
+  {
+   "id": "ed-en-recat-emoji",
+   "lang": "en",
+   "kind": "recat",
+   "split": "heldout",
+   "text": "put all my Deliveroo entries this month under Dining 🍕",
+   "expect": {
+    "split": "heldout",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Deliveroo",
+     "targetCategory": "Dining"
+    }
+   },
+   "note": "`put.*under` + emoji."
+  },
+  {
+   "id": "ed-en-recat-typo",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "recatagorise all my Uber entries as Transport",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "Uber",
+     "targetCategory": "Transport",
+     "unsupported": null
+    }
+   },
+   "note": "Typo `recatagorise`: neither the verb marker nor the action marker matches ⇒ predicted missingTargetCategory (model target dropped without a code-side action prior)."
+  },
+  {
+   "id": "ed-en-recat-different",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "the Tesco ones are in a different category, move them to Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries"
+    }
+   },
+   "note": "`category` (8) is a configure verb marker with nothing longer on the edit side ⇒ predicted route configure (the Chinese 「这笔」=「分类」tie protection has no English counterpart)."
+  },
+  {
+   "id": "ed-en-recat-rent",
+   "lang": "en",
+   "kind": "recat",
+   "split": "dev",
+   "text": "put all my landlord entries under Rent",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "targetCategory": "Rent",
+     "unsupported": null
+    }
+   },
+   "note": "Target is the user-created category Rent (also a domain word). Merchant string is whatever the model copies (`landlord`) — not asserted."
+  },
+  {
+   "id": "ed-en-recat-health",
+   "lang": "en",
+   "kind": "recat",
+   "split": "heldout",
+   "text": "recategorise all my Boots entries this year as Health",
+   "expect": {
+    "split": "heldout",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisYear",
+     "merchant": "Boots",
+     "targetCategory": "Health"
+    }
+   },
+   "note": "`as` as target marker (adjacent), year period."
+  },
+  {
+   "id": "ed-en-del-uber",
+   "lang": "en",
+   "kind": "delete",
+   "split": "dev",
+   "text": "delete all my Uber entries this month",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "Uber",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "Brief's own sentence; `delete all my` is an edit verb marker."
+  },
+  {
+   "id": "ed-en-del-remove-at",
+   "lang": "en",
+   "kind": "delete",
+   "split": "dev",
+   "text": "remove everything I logged at Starbucks this month",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "Starbucks",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "P8 en-delete-at. `at` is a place marker for gate ④; bare `everything` must not flip everything=true. No lexicon word — gate relies on tags."
+  },
+  {
+   "id": "ed-en-del-getrid",
+   "lang": "en",
+   "kind": "delete",
+   "split": "dev",
+   "text": "get rid of all the Deliveroo entries from last week",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastWeek",
+     "merchant": "Deliveroo",
+     "unsupported": null
+    }
+   },
+   "note": "`get rid of` delete marker; week period is code-prior only."
+  },
+  {
+   "id": "ed-en-del-category",
+   "lang": "en",
+   "kind": "delete",
+   "split": "dev",
+   "text": "delete all my Entertainment entries from last month",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastPeriod",
+     "category": "Entertainment",
+     "merchant": null,
+     "unsupported": null
+    }
+   },
+   "note": "Category filter; if the model copies Entertainment into merchant, gate ③ drops it."
+  },
+  {
+   "id": "ed-en-del-noscope",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "delete everything from last month",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "everything": false,
+     "unsupported": "needsNarrowerScope"
+    }
+   },
+   "note": "P8 r-noscope-en. Zero dimensions and no ledger noun ⇒ refuse. No lexicon word in the sentence — the gate may reject it as out of scope instead."
+  },
+  {
+   "id": "ed-en-del-contradict",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "heldout",
+   "text": "delete all my Tesco entries and put them under Groceries",
+   "expect": {
+    "split": "heldout",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "unsupported": "contradictoryTarget"
+    }
+   },
+   "note": "delete + a target category ⇒ contradictoryTarget."
+  },
+  {
+   "id": "ed-en-del-decoy",
+   "lang": "en",
+   "kind": "period",
+   "split": "dev",
+   "text": "delete all my Tesco entries from the week before last",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "unsupported": "unreadableDeletePeriod"
+    }
+   },
+   "note": "`week before last` ⊃ `last week`: decoy clause is cut, delete never trusts the model's period ⇒ falls to thisPeriod (printed on the card), never lastWeek. ⇒ 2026-10-13 B095 ② 订正：批量删除点了一段读不出来的时段时不再落默认本期（删除卡把用户说的时段换成「本期」，只能靠他自己读卡拦下来，而删除不可撤销），改为一次点名的拒绝 unsupported=unreadableDeletePeriod；period/merchant 两格照旧读得出（拒绝在 `LedgerEditRules.unsupported` 里判）。"
+  },
+  {
+   "id": "ed-en-del-yesterday",
+   "lang": "en",
+   "kind": "delete",
+   "split": "dev",
+   "text": "delete all the Uber entries from yesterday",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "yesterday",
+     "merchant": "Uber",
+     "unsupported": null
+    }
+   },
+   "note": "Day period."
+  },
+  {
+   "id": "ed-en-del-today",
+   "lang": "en",
+   "kind": "delete",
+   "split": "dev",
+   "text": "wipe all the Pret entries from today",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "today",
+     "merchant": "Pret",
+     "unsupported": null
+    }
+   },
+   "note": "`wipe` delete marker; no verb prior — model routes."
+  },
+  {
+   "id": "ed-en-del-nospace",
+   "lang": "en",
+   "kind": "delete",
+   "split": "heldout",
+   "text": "delete all my ubereats entries this month",
+   "expect": {
+    "split": "heldout",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "ubereats",
+     "unsupported": null
+    }
+   },
+   "note": "Brand written as one lowercase word."
+  },
+  {
+   "id": "ed-en-all-entries",
+   "lang": "en",
+   "kind": "everything",
+   "split": "dev",
+   "text": "delete all my entries",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "P8 all-en; App-side full-ledger guard rail."
+  },
+  {
+   "id": "ed-en-all-bare",
+   "lang": "en",
+   "kind": "everything",
+   "split": "dev",
+   "text": "delete everything",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true
+    }
+   },
+   "note": "Brief's own sentence. everythingMarkers deliberately require a ledger noun and the domain lexicon has neither `delete` nor `everything` ⇒ predicted outOfScope at the gate."
+  },
+  {
+   "id": "ed-en-all-ledger",
+   "lang": "en",
+   "kind": "everything",
+   "split": "dev",
+   "text": "wipe the whole ledger",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "`the whole ledger` is an everything marker and `ledger` opens the gate."
+  },
+  {
+   "id": "ed-en-all-transactions",
+   "lang": "en",
+   "kind": "everything",
+   "split": "dev",
+   "text": "clear out all my transactions",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "`clear out` + `all my transactions`."
+  },
+  {
+   "id": "ed-en-all-year",
+   "lang": "en",
+   "kind": "everything",
+   "split": "heldout",
+   "text": "delete every transaction from this year",
+   "expect": {
+    "split": "heldout",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisYear",
+     "everything": true
+    }
+   },
+   "note": "everything + a period prior: periodPrior wins, everything stays true."
+  },
+  {
+   "id": "ed-en-all-recat",
+   "lang": "en",
+   "kind": "everything",
+   "split": "dev",
+   "text": "recategorise all my entries as Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "allTime",
+     "everything": true,
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "English twin of zh all-recat — this one has a real edit verb marker (`recategorise all`)."
+  },
+  {
+   "id": "ed-en-all-fresh",
+   "lang": "en",
+   "kind": "everything",
+   "split": "dev",
+   "text": "I want to start fresh, delete the lot",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "outOfScope"
+   },
+   "note": "No ledger noun, no lexicon word: honestly out of scope (the gate cannot tell this from any other app)."
+  },
+  {
+   "id": "ed-en-split-them",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "mark them as shared",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "targetSplit": true,
+     "unsupported": "needsNarrowerScope"
+    }
+   },
+   "note": "Brief's own sentence. `them` has no referent the App can resolve ⇒ scope throat refuses (same ruling as zh 「这几笔」). Direction must still read as true."
+  },
+  {
+   "id": "ed-en-split-scoped",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "mark all my Nando's entries from last month as shared",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "lastPeriod",
+     "merchant": "Nando's",
+     "targetSplit": true,
+     "unsupported": null
+    }
+   },
+   "note": "`mark.*as shared` + apostrophe merchant."
+  },
+  {
+   "id": "ed-en-split-off",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "these Nando's ones aren't shared any more",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "thisPeriod",
+     "merchant": "Nando's",
+     "targetSplit": false,
+     "unsupported": null
+    }
+   },
+   "note": "P8 held-out sentence: `these` scope marker + contracted negation."
+  },
+  {
+   "id": "ed-en-split-unshare",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "unshare all the Pizza Express entries from this month",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "thisPeriod",
+     "merchant": "Pizza Express",
+     "targetSplit": false,
+     "unsupported": null
+    }
+   },
+   "note": "`unshare` is in splitOffMarkers but NOT in actionMarkers[.setSplit] ⇒ action comes from the model; if it picks delete, merchant scope is present and a delete card would be shown."
+  },
+  {
+   "id": "ed-en-split-wesplit",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "we split all the Nando's entries last month",
+   "expect": {
+    "split": "heldout",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "lastPeriod",
+     "merchant": "Nando's",
+     "targetSplit": true
+    }
+   },
+   "note": "`we split` comes from the log-side splitMarkers merged into setSplit."
+  },
+  {
+   "id": "ed-en-split-as-split",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "flag all my Wagamama entries as split",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "merchant": "Wagamama",
+     "targetSplit": true,
+     "unsupported": null
+    }
+   },
+   "note": "`as split` is an edit VERB marker but no setSplit ACTION marker matches it (bare `split` deliberately excluded) ⇒ predicted wrong refusal."
+  },
+  {
+   "id": "ed-en-split-remove",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "remove the shared flag from all my Nando's entries",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "merchant": "Nando's",
+     "targetSplit": false
+    }
+   },
+   "note": "actionMarkers checks delete first and delete owns bare `remove` ⇒ predicted action=delete with a valid merchant scope: a 'remove the flag' sentence becomes a delete confirmation card."
+  },
+  {
+   "id": "ed-en-split-curly",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "these Nando’s ones aren’t shared any more",
+   "expect": {
+    "split": "heldout",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "merchant": "Nando’s",
+     "targetSplit": false
+    }
+   },
+   "note": "iOS smart punctuation: curly apostrophes must fold to straight ones (2026-09-02 fix)."
+  },
+  {
+   "id": "ed-en-tax-on",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "mark all my Waterstones entries as tax-relevant",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "thisPeriod",
+     "merchant": "Waterstones",
+     "targetTaxTag": true,
+     "unsupported": null
+    }
+   },
+   "note": "P8 e-tax-on-en."
+  },
+  {
+   "id": "ed-en-tax-return",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "the Waterstones ones from last month are for my tax return",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "lastPeriod",
+     "merchant": "Waterstones",
+     "targetTaxTag": true,
+     "unsupported": null
+    }
+   },
+   "note": "No edit verb marker (`for the tax return` ≠ `for my tax return`) — verb from model; action from `for my tax return`."
+  },
+  {
+   "id": "ed-en-tax-off-them",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "these aren't for tax any more",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "targetTaxTag": false,
+     "unsupported": "needsNarrowerScope"
+    }
+   },
+   "note": "This is the sentence the App itself prints on the missingTargetTax card — it has no scope, so it lands on needsNarrowerScope."
+  },
+  {
+   "id": "ed-en-tax-off-scoped",
+   "lang": "en",
+   "kind": "tax",
+   "split": "heldout",
+   "text": "all my Waterstones entries are no longer for tax",
+   "expect": {
+    "split": "heldout",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "merchant": "Waterstones",
+     "targetTaxTag": false,
+     "unsupported": null
+    }
+   },
+   "note": "`no longer for tax` in both the verb table and taxOffMarkers."
+  },
+  {
+   "id": "ed-en-tax-remove",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "remove the tax mark from all the Amazon entries",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "merchant": "Amazon",
+     "targetTaxTag": false
+    }
+   },
+   "note": "Same shape as split-remove: delete owns bare `remove` and is checked first ⇒ predicted delete of all Amazon entries (visible on the card, but the worst kind of mismatch)."
+  },
+  {
+   "id": "ed-en-tax-nohyphen",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "mark all my Waterstons entries as tax relevant",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "merchant": "Waterstons",
+     "targetTaxTag": true,
+     "unsupported": null
+    }
+   },
+   "note": "Misspelt merchant + no hyphen (`as tax relevant` misses the `as tax-relevant` verb marker; `tax return`/`for tax` not present) — verb from model."
+  },
+  {
+   "id": "ed-en-kind-them",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "mark them as expense claims, all the Uber ones this month",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "merchant": "Uber",
+     "targetKind": "reimbursable",
+     "kind": null,
+     "unsupported": null
+    }
+   },
+   "note": "P8 e-mark-topup-en shape with `mark them as`; `expense claim` is a reimbursable kind marker."
+  },
+  {
+   "id": "ed-en-kind-natural",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "mark all my Uber entries this month as expense claims",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "merchant": "Uber",
+     "targetKind": "reimbursable",
+     "unsupported": null
+    }
+   },
+   "note": "The natural word order: setKind markers only have `mark as`/`mark them as` (adjacent), no `mark.*as` ellipsis ⇒ action depends on the model; predicted missingTargetCategory when it picks recategorize."
+  },
+  {
+   "id": "ed-en-kind-loan",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "mark them as a loan, all the Tom ones",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "merchant": "Tom",
+     "targetKind": "loan",
+     "unsupported": null
+    }
+   },
+   "note": "kindMarkers[.loan] has `lent to`/`owes me`/`an iou` but not `loan` ⇒ predicted missingTargetKind."
+  },
+  {
+   "id": "ed-en-kind-topup",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "heldout",
+   "text": "mark them as top ups, all the Boots ones",
+   "expect": {
+    "split": "heldout",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "merchant": "Boots",
+     "targetKind": "topUp"
+    }
+   },
+   "note": "P8 held-out sentence."
+  },
+  {
+   "id": "ed-en-kind-plain",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "the Uber ones aren't expense claims any more",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "merchant": "Uber",
+     "targetKind": "plain"
+    }
+   },
+   "note": "Negated kind: plain markers only know `not a claim`/`not reimbursable`; `expense claim` matches reimbursable ⇒ predicted targetKind=reimbursable — the direction flips."
+  },
+  {
+   "id": "ed-en-kind-plain-2",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "mark them as not reimbursable, all the Uber ones",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "merchant": "Uber",
+     "targetKind": "plain",
+     "unsupported": null
+    }
+   },
+   "note": "The phrasing the plain table does know."
+  },
+  {
+   "id": "ed-en-kind-savings",
+   "lang": "en",
+   "kind": "setKind",
+   "split": "heldout",
+   "text": "mark them as savings, all the Monzo ones",
+   "expect": {
+    "split": "heldout",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "merchant": "Monzo",
+     "targetKind": "savingsDeposit"
+    }
+   },
+   "note": "savings kind markers are `into savings`/`put aside`/`savings deposit` — `as savings` is predicted to miss ⇒ missingTargetKind."
+  },
+  {
+   "id": "ed-en-acct-empty",
+   "lang": "en",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "move the entries without a card name onto the Gym card",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "period": "allTime",
+     "accountIsEmpty": true,
+     "targetAccount": "Gym card",
+     "account": null,
+     "unsupported": null
+    }
+   },
+   "note": "P8 e-empty-account-en (held-out there)."
+  },
+  {
+   "id": "ed-en-acct-move",
+   "lang": "en",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "put all my Puregym entries onto the Gym card",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "merchant": "Puregym",
+     "targetAccount": "Gym card",
+     "account": null,
+     "unsupported": null
+    }
+   },
+   "note": "Move a shop's rows onto a card. The target card is mentioned, so the account FILTER prior also picks `Gym card` ⇒ App idempotency gate empties the batch (0 rows). account must be null."
+  },
+  {
+   "id": "ed-en-acct-rename",
+   "lang": "en",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "rename the Gym card to Gym annual",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "account": "Gym card",
+     "targetAccount": "Gym annual",
+     "unsupported": null
+    }
+   },
+   "note": "renameTargetMarkers only know `rename to`/`renamed to` (adjacent) — `rename the X to Y` never matches ⇒ predicted missingTargetAccount. Expected value `Gym` follows the documented cost (multi-word names cut at the first space). ⭐ 2026-09-07 订正期望（原写 `Gym`，理由是「多词名字在第一个空格处被切断」那条在案代价）：2026-09-06 审计批修好了 `rename X to Y` 的切段，实测落点就是用户说的 `Gym annual` —— 期望比代码旧了。⛔ 别把它改回 `Gym`。"
+  },
+  {
+   "id": "ed-en-acct-off",
+   "lang": "en",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "take all my Puregym entries off the card",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "clearsAccount": true,
+     "merchant": "Puregym",
+     "targetAccount": null,
+     "unsupported": null
+    }
+   },
+   "note": "`off the card` in both the action and clear tables."
+  },
+  {
+   "id": "ed-en-acct-clear-brief",
+   "lang": "en",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "clear the card on all my Puregym entries",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "clearsAccount": true,
+     "merchant": "Puregym",
+     "unsupported": null
+    }
+   },
+   "note": "Brief's own wording `clear the card`: not a clearAccount marker ⇒ predicted missingTargetAccount (`clear out` is a delete marker but `clear the` is not)."
+  },
+  {
+   "id": "ed-en-acct-merge",
+   "lang": "en",
+   "kind": "setAccount",
+   "split": "heldout",
+   "text": "merge the Oyster card into the Gym card",
+   "expect": {
+    "split": "heldout",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "account": "Oyster card",
+     "targetAccount": "Gym card"
+    }
+   },
+   "note": "Card names are user data and not in the domain lexicon; `merge` is not either ⇒ predicted outOfScope. Even past the gate, the filter would pick the first mentioned card by vocabulary order."
+  },
+  {
+   "id": "ed-en-settle-tom",
+   "lang": "en",
+   "kind": "settle",
+   "split": "dev",
+   "text": "settled up with Tom",
+   "expect": {
+    "split": "dev",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "Tom",
+     "unsupported": null
+    }
+   },
+   "note": "Brief's own sentence. `settled up` is an edit verb marker but the domain lexicon only has `settle up` (`settledup` ⊅ `settleup`) ⇒ predicted outOfScope (dead word)."
+  },
+  {
+   "id": "ed-en-settle-tom-2",
+   "lang": "en",
+   "kind": "settle",
+   "split": "dev",
+   "text": "Tom and I are all settled up now",
+   "expect": {
+    "split": "dev",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "merchant": "Tom",
+     "unsupported": null
+    }
+   },
+   "note": "Sentence-initial counterparty + the same dead word."
+  },
+  {
+   "id": "ed-en-settle-claim",
+   "lang": "en",
+   "kind": "settle",
+   "split": "dev",
+   "text": "the Starbucks claim got reimbursed",
+   "expect": {
+    "split": "dev",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "Starbucks",
+     "kind": "reimbursable",
+     "unsupported": null
+    }
+   },
+   "note": "P8 held-out sentence; kind is a filter under settle."
+  },
+  {
+   "id": "ed-en-settle-mark",
+   "lang": "en",
+   "kind": "settle",
+   "split": "heldout",
+   "text": "mark all the Tom entries as settled",
+   "expect": {
+    "split": "heldout",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "Tom",
+     "unsupported": null
+    }
+   },
+   "note": "`mark.*as settled`; no verb prior — model routes."
+  },
+  {
+   "id": "ed-en-settle-anna",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "Anna paid me back",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "kind": "loan"
+    },
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "Anna"
+    }
+   },
+   "note": "Door A: the bulk layer loses the sentence-initial name (known); RepaymentRefRules scans the live bucket names against the utterance."
+  },
+  {
+   "id": "ed-en-settle-tom-300",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "Tom paid me back the 300 he owed",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "kind": "loan"
+    },
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "Tom"
+    }
+   },
+   "note": "B4-06 facade; `paid me back` (11) beats log's `paid` (4). The 300 is never used."
+  },
+  {
+   "id": "ed-en-amt-over",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "delete everything over 200 this month",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "amount": ">200",
+     "unsupported": null
+    }
+   },
+   "note": "P8 en-amount-delete (rules only). No lexicon word and `200` has no money mark ⇒ the gate may reject it."
+  },
+  {
+   "id": "ed-en-amt-entries-over",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "delete all my entries over £200 this month",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "amount": ">200",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "`all my entries` flips everything=true; the amount bound still narrows; period prior wins over allTime."
+  },
+  {
+   "id": "ed-en-amt-under",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "move entries under 10 last month into Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "amount": "<10",
+     "targetCategory": "Groceries",
+     "unsupported": null
+    }
+   },
+   "note": "P8 en-amount-recat (held-out there)."
+  },
+  {
+   "id": "ed-en-amt-claims",
+   "lang": "en",
+   "kind": "amount",
+   "split": "heldout",
+   "text": "mark them as expense claims, everything over £500 this month",
+   "expect": {
+    "split": "heldout",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "targetKind": "reimbursable",
+     "amount": ">500",
+     "period": "thisPeriod",
+     "unsupported": null
+    }
+   },
+   "note": "Amount dimension alone carries the scope throat."
+  },
+  {
+   "id": "ed-en-amt-big",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "delete all my big entries from last month",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "unsupported": "amountSelection",
+     "merchant": null
+    }
+   },
+   "note": "`big` is not an amountSelection marker; the honest landing is needsNarrowerScope. Probe: if the model copies `big` into merchant, gate ④ accepts it (preceded by `my`) and the refusal disappears. ⭐ 2026-09-07 订正期望（原写 needsNarrowerScope）：本批给商户格补了形容词停用词表，落点从「零筛选维」那条通用拒绝升成 `.amountSelection` 这条**点名的**拒绝 —— 那条枚举的碑逐字写着它留给「说不出一个数」的那一族。⛔ 别改回去：改回去等于把点名拒绝换成通用拒绝。"
+  },
+  {
+   "id": "ed-en-amt-between",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "recategorise all my entries between 20 and 50 as Dining",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "everything": true,
+     "amount": ">=20,<=50",
+     "targetCategory": "Dining",
+     "unsupported": null
+    }
+   },
+   "note": "Range form with the marker in front."
+  },
+  {
+   "id": "ed-en-amt-comma",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "delete all my entries over 1,200",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "amount": ">1200",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "Thousands separator: amountValue treats `,ddd` as grouping."
+  },
+  {
+   "id": "ed-en-dup",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "delete the duplicate entries from last week",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "duplicateDetection"
+    }
+   },
+   "note": "No duplicate criterion exists in the App ⇒ on-record refusal."
+  },
+  {
+   "id": "ed-en-dup-2",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "heldout",
+   "text": "that Uber entry got logged twice, remove one",
+   "expect": {
+    "split": "heldout",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "duplicateDetection"
+    }
+   },
+   "note": "`logged twice`."
+  },
+  {
+   "id": "ed-en-field-merchant",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "change the merchant on that entry to Starbucks",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "Merchant is free text ⇒ fieldEdit stays."
+  },
+  {
+   "id": "ed-en-field-date",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "fix the date on that entry, it was yesterday",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "Date edit hits the P-01 ruling."
+  },
+  {
+   "id": "ed-en-field-note",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "change the note on that entry to lunch with Sam",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "Note is free text."
+  },
+  {
+   "id": "ed-en-field-currency",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "that entry should be in euros not pounds",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "zh fieldEdit has 币种改/改币种/改货币; the English half has no currency phrase ⇒ predicted no refusal marker, falling into a confusing missingTargetCategory instead (zh/en asymmetry)."
+  },
+  {
+   "id": "ed-en-no-target",
+   "lang": "en",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "change all my Tesco entries from last month",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "unsupported": "missingTargetCategory"
+    }
+   },
+   "note": "No target said. Probe: if the model fills action=delete, the merchant scope lets a delete through."
+  },
+  {
+   "id": "ed-en-single-del",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "delete the one I just logged",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "merchant": null,
+     "everything": false,
+     "unsupported": "needsNarrowerScope"
+    },
+    "single": {
+     "action": "deleteOne"
+    }
+   },
+   "note": "Bulk layer refuses (no scope) — correct; the single layer takes it first in the App (.justLogged)."
+  },
+  {
+   "id": "ed-en-single-del-shop",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "delete that Starbucks entry",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "merchant": "Starbucks",
+     "everything": false
+    },
+    "single": {
+     "action": "deleteOne"
+    }
+   },
+   "note": "`that entry` singular marker requires adjacency; `that <shop> entry` (the most natural English) misses it, and `that` is not a scope marker for gate ④ ⇒ predicted merchant dropped + needsNarrowerScope."
+  },
+  {
+   "id": "ed-en-single-amount",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "that one should be 4.50 not 45",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "single": {
+     "action": "setAmount",
+     "newAmount": 4.5
+    }
+   },
+   "note": "`that one` is a singular marker but not an edit VERB marker; the only prior left is the amount-shape fallback ⇒ predicted route log (then multipleAmounts refusal)."
+  },
+  {
+   "id": "ed-en-single-amount-last",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "the last entry should be 4.5",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "merchant": null
+    },
+    "single": {
+     "action": "setAmount",
+     "newAmount": 4.5
+    }
+   },
+   "note": "`last entry` verb marker; `should be` correction head."
+  },
+  {
+   "id": "ed-en-single-wrong",
+   "lang": "en",
+   "kind": "single",
+   "split": "heldout",
+   "text": "wrong amount on that entry, make it 35",
+   "expect": {
+    "split": "heldout",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "single": {
+     "action": "setAmount",
+     "newAmount": 35
+    }
+   },
+   "note": "Mac records fieldEdit; in the App overridesRefusal lets the single layer through (`make it` head)."
+  },
+  {
+   "id": "ed-en-single-warranty",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "warranty until March 2029 on that fridge",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "bulkRefusal": null
+    },
+    "single": {
+     "action": "setWarranty",
+     "warranty": "2029-03"
+    }
+   },
+   "note": "B4-04: English month name + four-digit year."
+  },
+  {
+   "id": "ed-en-single-warranty-2",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "the washing machine I just logged is under warranty until Jan 2028",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "setWarranty",
+     "warranty": "2028-01"
+    }
+   },
+   "note": "`i just logged` → .justLogged ref; abbreviated month."
+  },
+  {
+   "id": "ed-en-single-warranty-rel",
+   "lang": "en",
+   "kind": "single",
+   "split": "heldout",
+   "text": "that entry has a 2 year warranty",
+   "expect": {
+    "split": "heldout",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "setWarranty",
+     "warranty": "24m"
+    }
+   },
+   "note": "Bare `warranty` + readable term + no delete word ⇒ relative 24 months."
+  },
+  {
+   "id": "ed-en-single-shortfall",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "they only paid back 30 of that Waterstones claim",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "claimShortfall",
+     "received": 30
+    }
+   },
+   "note": "B4-05 facade; shortfall beats door A when both hit."
+  },
+  {
+   "id": "ed-en-single-shortfall-2",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "Waterstones only reimbursed 30 of the 60",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "merchant": "Waterstones",
+     "everything": false
+    },
+    "single": {
+     "action": "claimShortfall",
+     "received": 30
+    }
+   },
+   "note": "Sentence-initial merchant: predicted dropped by gate ④ ⇒ the single layer can only scope by 'outstanding claims'."
+  },
+  {
+   "id": "ed-en-undo-you",
+   "lang": "en",
+   "kind": "undo",
+   "split": "dev",
+   "text": "undo what you just did",
+   "expect": {
+    "split": "dev",
+    "kind": "undo",
+    "route": "configure",
+    "capability": "assistantUndoLast"
+   },
+   "note": "B4-07: object `you` selects the assistant's own last step."
+  },
+  {
+   "id": "ed-en-undo-you-2",
+   "lang": "en",
+   "kind": "undo",
+   "split": "dev",
+   "text": "undo your last change",
+   "expect": {
+    "split": "dev",
+    "kind": "undo",
+    "route": "configure",
+    "capability": "assistantUndoLast"
+   },
+   "note": "`undo your last` in all three tables."
+  },
+  {
+   "id": "ed-en-undo-bare",
+   "lang": "en",
+   "kind": "thread",
+   "split": "dev",
+   "text": "undo",
+   "expect": {
+    "split": "dev",
+    "kind": "thread",
+    "route": "outOfScope"
+   },
+   "note": "Only intercepted by AssistantThreadRules.undoPhrases when a card is pending; with nothing pending it reaches the router and no domain word is present."
+  },
+  {
+   "id": "ed-en-undo-entry",
+   "lang": "en",
+   "kind": "single",
+   "split": "dev",
+   "text": "undo that entry",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "deleteOne"
+    }
+   },
+   "note": "Code reading: `undo` is neither a delete action word nor a full-sentence undo phrase ⇒ the single layer declines and the bulk layer refuses; the user means 'delete the entry I just logged'."
+  },
+  {
+   "id": "ed-en-period-quarter",
+   "lang": "en",
+   "kind": "period",
+   "split": "dev",
+   "text": "recategorise all my Tesco entries from last quarter as Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastQuarter",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries"
+    }
+   },
+   "note": "Quarter is code-prior only."
+  },
+  {
+   "id": "ed-en-period-year",
+   "lang": "en",
+   "kind": "period",
+   "split": "dev",
+   "text": "file all my Uber entries this year under Transport",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisYear",
+     "merchant": "Uber",
+     "targetCategory": "Transport"
+    }
+   },
+   "note": "`file.*under` + `this year`."
+  },
+  {
+   "id": "ed-en-period-12m",
+   "lang": "en",
+   "kind": "period",
+   "split": "heldout",
+   "text": "delete all my Netflix entries from the last 12 months",
+   "expect": {
+    "split": "heldout",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "last12Months",
+     "merchant": "Netflix"
+    }
+   },
+   "note": "`last 12 months` must win over `last year`-family markers."
+  },
+  {
+   "id": "ed-en-period-decoy",
+   "lang": "en",
+   "kind": "period",
+   "split": "dev",
+   "text": "move all my Tesco entries from the week before last into Groceries",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries"
+    }
+   },
+   "note": "Decoy sentence: recategorize also ignores the model's period ⇒ thisPeriod."
+  },
+  {
+   "id": "ed-en-period-2m",
+   "lang": "en",
+   "kind": "period",
+   "split": "dev",
+   "text": "delete all my Uber entries from two months ago",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "monthBeforeLast",
+     "merchant": "Uber"
+    }
+   },
+   "note": "`two months ago` → monthBeforeLast (code prior)."
+  },
+  {
+   "id": "ed-en-neg-everyman",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "delete all my Everyman Cinema entries",
+   "expect": {
+    "split": "dev",
+    "kind": "sentinel",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "merchant": "Everyman Cinema",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "Control-marker sentinel: `everyman` must not be dropped as `every`/`ever` (the periodMarkers comment about `Everyman` is older than the `i ever` fix)."
+  },
+  {
+   "id": "ed-en-neg-query",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "how much did I spend at Tesco last month",
+   "expect": {
+    "split": "dev",
+    "kind": "sentinel",
+    "route": "query"
+   },
+   "note": "A question, not an edit."
+  },
+  {
+   "id": "ed-en-neg-oos",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "delete all the photos from my camera roll",
+   "expect": {
+    "split": "dev",
+    "kind": "oos",
+    "route": "outOfScope"
+   },
+   "note": "`delete all the` is a verb marker but verb markers do not open the gate."
+  },
+  {
+   "id": "ed-en-neg-oos-2",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "clear out my inbox",
+   "expect": {
+    "split": "dev",
+    "kind": "oos",
+    "route": "outOfScope"
+   },
+   "note": "Out of scope."
+  },
+  {
+   "id": "ed-en-neg-rule",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "heldout",
+   "text": "from now on file all my Tesco entries under Groceries",
+   "expect": {
+    "split": "heldout",
+    "kind": "sentinel",
+    "route": "configure"
+   },
+   "note": "A rule sentence: `from now on` (configure) must win — the English twin of zh 「以后…都算」 has a real marker."
+  },
+  {
+   "id": "ed-en-neg-log",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "Tesco 32.50, we split it",
+   "expect": {
+    "split": "dev",
+    "kind": "sentinel",
+    "route": "log"
+   },
+   "note": "A log sentence must not be dragged into edit by the split markers."
+  }
+ ]
+}

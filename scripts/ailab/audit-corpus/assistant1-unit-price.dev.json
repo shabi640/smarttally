@@ -1,0 +1,738 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：⑦ 单价写法（六语）",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1-up-en-01",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "dinner for 4 £12/head",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-02",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "hotel £80/night for 3",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-03",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "6 beers @ £4.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-04",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "4 pints at £5.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-05",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "coffee £3.20 ea",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-06",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "hotel £95 a night",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-07",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "3 cups of coffee £3.20 each",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-08",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "pizzas for 3 people £12 each",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-09",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "beers with 2 mates at 4.50 a pop",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-10",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "3 burgers £9.90pp",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-zh-11",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "住了 3 晚 80/晚",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-zh-12",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "3 杯咖啡 15元/杯",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-zh-13",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "买了 3 个，单价 15",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-fr-14",
+   "lang": "fr",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "3 croissants à 1,20 € la pièce",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-fr-15",
+   "lang": "fr",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "hôtel 90 € la nuit",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-fr-16",
+   "lang": "fr",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "dîner pour 4, 25 €/pers.",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-de-17",
+   "lang": "de",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "4 Cocktails 7,50 € pro Stück",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-de-18",
+   "lang": "de",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "Hotel 3 Nächte, 80 € pro Nacht",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-de-19",
+   "lang": "de",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "4 Bier à 3,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-es-20",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "4 cervezas a 3,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-es-21",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "hotel 3 noches a 80 € la noche",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-es-22",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "4 cervezas 3,50 € la unidad",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-pt-23",
+   "lang": "pt",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "3 pastéis a 1,20 € cada",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-pt-24",
+   "lang": "pt",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "hotel 3 noites a 80 € por noite",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-pt-25",
+   "lang": "pt",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "4 imperiais 2,50 € a unidade",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-26",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "dinner £12pp",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-27",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "shirt at £30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-28",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "tickets £15 each",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-29",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "pints at £6",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-en-30",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "coffees @ £3",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-fr-31",
+   "lang": "fr",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "dîner 25 € par personne",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-de-32",
+   "lang": "de",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "Bier zu je 3,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-es-33",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "una cerveza a 3,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-es-34",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "25 € por persona",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-pt-35",
+   "lang": "pt",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "20 € por pessoa",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦：一个数被说成「每 X 多少」⇒ 问一句（multipleAmounts，金额空）—— ⛔ 永远不印单价、⛔ 不把件数 / 人数当金额。"
+  },
+  {
+   "id": "a1-up-neg-en-02",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "coffee at 3pm 4.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.5",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-en-03",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "lunch at 12:30 for 8.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "8.5",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-zh-04",
+   "lang": "zh",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "人均 50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "50",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-en-05",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "3/5 lunch 12",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-en-06",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "7-Eleven 4.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.5",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-en-07",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "celebrated with a £30 dinner",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-en-08",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "Wagamama £36, we each paid half",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "36",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  },
+  {
+   "id": "a1-up-neg-en-09",
+   "lang": "en",
+   "kind": "unit-price-neg",
+   "split": "dev",
+   "text": "we each paid £20 for the cinema",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "unit-price-neg"
+   },
+   "note": "B097 ⑦ 反例：at + 店名 / 钟点、英文冠词 a + 价钱、不贴着价钱的 each（分摊说法）、日期斜杠、店名连字符、中文 cc-09 每人 ⇒ 照旧记那个数。"
+  }
+ ]
+}

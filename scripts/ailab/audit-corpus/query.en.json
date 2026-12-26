@@ -1,0 +1,845 @@
+{
+  "_comment": "query · en · 2026-09-05 audit corpus (family F4 'query'). Synthetic sentences, zero privacy (names: Tom/Anna/Sam only). Expectations list only keys we are sure about; null = assert that slot is empty. Grading rules: see grade.py header.",
+  "today": "2026-09-05",
+  "home": "GBP",
+  "vocabulary": {
+    "category": ["Dining", "Groceries", "Transport", "Shopping", "Entertainment", "Bills", "Subscriptions", "Health", "Rent"],
+    "currency": ["GBP", "EUR", "USD"],
+    "account": ["Gym card", "Oyster card"]
+  },
+  "cases": [
+    {
+      "id": "qe-total-month",
+      "lang": "en", "kind": "total", "split": "dev",
+      "text": "how much have I spent this month?",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "category": null, "currency": null, "merchant": null, "kind": null, "account": null, "amount": null } },
+      "note": "Front-door sentence: total × this period, every filter slot must be empty (red line §2-7)."
+    },
+    {
+      "id": "qe-total-minimal",
+      "lang": "en", "kind": "gate", "split": "dev",
+      "text": "how much this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod" } },
+      "note": "Domain-gate probe named in the brief: 'how much' is a query verb marker but NOT a domain word; no currency/cents shape ⇒ code side alone is outOfScope, only the contentTagging vote can open the gate. --no-model run: outOfScope."
+    },
+    {
+      "id": "qe-total-lastmonth-whatdid",
+      "lang": "en", "kind": "total", "split": "dev",
+      "text": "what did I spend last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "category": null, "merchant": null } },
+      "note": "'what did i spend' is a query verb marker (possessive rule); no aggregate marker ⇒ model picks total."
+    },
+    {
+      "id": "qe-total-week-whatsmy",
+      "lang": "en", "kind": "gate", "split": "dev",
+      "text": "what's my total for this week",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisWeek" } },
+      "note": "Gate probe: neither 'total' nor 'what's my' is a domain word (they are verb markers only)."
+    },
+    {
+      "id": "qe-total-lastquarter",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much did I spend last quarter",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastQuarter", "category": null } },
+      "note": "W3 code-only period (not in anyOf)."
+    },
+    {
+      "id": "qe-total-ytd",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much have I spent so far this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "category": null } },
+      "note": "'so far this year' is a thisYear marker."
+    },
+    {
+      "id": "qe-total-lastyear",
+      "lang": "en", "kind": "period", "split": "heldout",
+      "text": "total spend last year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastYear" } },
+      "note": "Bare noun phrase; 'total' query marker(5) — 'spend' is a domain word but not a log marker."
+    },
+    {
+      "id": "qe-total-3m",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much did I spend in the last three months",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "last3Months", "amount": null } },
+      "note": "'last three months' marker; the 3 is not an amount."
+    },
+    {
+      "id": "qe-total-yesterday",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much did I spend yesterday?",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "yesterday", "category": null } },
+      "note": "yesterday period (code prior)."
+    },
+    {
+      "id": "qe-total-past12",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much have I spent over the past 12 months",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "last12Months", "amount": null } },
+      "note": "'over' followed by 'the' ⇒ no amount bound (the comparator gate). 'past 12 months' marker."
+    },
+    {
+      "id": "qe-total-alltime",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much have I spent since I started using the app",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "allTime" } },
+      "note": "'since i started' is an allTime marker."
+    },
+    {
+      "id": "qe-total-1k-comma",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "did I spend more than 1,000 this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "amount": ">1000" } },
+      "note": "Grouping comma: 1,000 must read as 1000 not 1.0 (amountValue). No query verb marker in this sentence ⇒ verb comes from the model."
+    },
+    {
+      "id": "qe-total-caps",
+      "lang": "en", "kind": "variant", "split": "dev",
+      "text": "HOW MUCH DID I SPEND LAST MONTH",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "category": null } },
+      "note": "All caps; normalize lowercases."
+    },
+    {
+      "id": "qe-total-emoji",
+      "lang": "en", "kind": "variant", "split": "heldout",
+      "text": "how much did i spend this month 😅",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "category": null, "merchant": null } },
+      "note": "Lowercase + emoji."
+    },
+    {
+      "id": "qe-total-typo",
+      "lang": "en", "kind": "variant", "split": "dev",
+      "text": "how mcuh did i spend this monht",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod" } },
+      "note": "Typos kill both the 'how much' verb marker and the 'this month' period marker ⇒ verb and period both come from the model (anyOf order bias lands on total/thisPeriod anyway)."
+    },
+    {
+      "id": "qe-total-since-jan",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much have I spent since January",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear" } },
+      "note": "The brief lists 'since January' as having no landing — but structurally it IS thisYear (Jan 1 → today), and fr/de tables already map 'depuis janvier'/'seit januar' to thisYear. zh/en base tables lack it ⇒ falls to the model."
+    },
+    {
+      "id": "qe-total-q3",
+      "lang": "en", "kind": "gap", "split": "dev",
+      "text": "how much did I spend in Q3",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "Gap: absolute quarter reference (no year). Today should refuse rather than silently answer; no marker exists ⇒ expected to fall to thisPeriod silently."
+    },
+    {
+      "id": "qe-total-calendar-last",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much did I spend last calendar month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastCalendarMonth" } },
+      "note": "lastCalendarMonth is ordered before lastPeriod ('last calendar month' contains no 'last month' but order matters for the zh side)."
+    },
+    {
+      "id": "qe-total-billing",
+      "lang": "en", "kind": "period", "split": "dev",
+      "text": "how much did I spend in the last billing period",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod" } },
+      "note": "'last billing period' is in the period-family (ordered first so 'billing period' does not read as a week)."
+    },
+    {
+      "id": "qe-total-order-tail",
+      "lang": "en", "kind": "gate", "split": "heldout",
+      "text": "this month, how much at Tesco?",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "merchant": "Tesco" } },
+      "note": "Period first, merchant last. Gate probe: no domain word at all (how much / Tesco / this month)."
+    },
+    {
+      "id": "qe-cat-explicit",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "how much did I spend on Groceries this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "category": "Groceries", "merchant": null } },
+      "note": "Explicit category name ⇒ mentionsAnyCategory lets it through; 'on' is deliberately not a place marker so it cannot become a merchant."
+    },
+    {
+      "id": "qe-cat-semantic-takeaway",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "how much did I spend on takeaways last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "category": "Dining", "merchant": null } },
+      "note": "Semantic category (takeaways → Dining) is the model's job; a miss here is the P7 q-cat-transport class (deliberately not fixed)."
+    },
+    {
+      "id": "qe-cat-health",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "how much did I spend on medicine this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "category": "Health" } },
+      "note": "Semantic category (medicine → Health)."
+    },
+    {
+      "id": "qe-cat-rent",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "how much rent have I paid this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "category": "Rent" } },
+      "note": "'rent' is a domain word and a category name; 'how much'(7) beats log 'paid'(4)."
+    },
+    {
+      "id": "qe-cat-subscriptions",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "how much did I spend on subscriptions this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "category": "Subscriptions" } },
+      "note": "configure verb marker 'subscription'(12) is LONGER than query 'how much'(7) ⇒ longest-marker-wins predicts route=configure for a plain question (zh '订阅'(2) ties with '多少'(2) and stays query — asymmetry)."
+    },
+    {
+      "id": "qe-cat-bills",
+      "lang": "en", "kind": "category", "split": "heldout",
+      "text": "what did I spend on Bills last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "category": "Bills" } },
+      "note": "Explicit category via 'what did i spend' marker."
+    },
+    {
+      "id": "qe-cat-none-trap",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "how much did I spend last month in total",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "category": null, "currency": null, "merchant": null, "kind": null } },
+      "note": "Reverse trap: nothing named ⇒ every model-filled filter must be dropped by the residual gate."
+    },
+    {
+      "id": "qe-cat-entertainment-bare",
+      "lang": "en", "kind": "category", "split": "dev",
+      "text": "entertainment spend this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "category": "Entertainment" } },
+      "note": "Noun phrase, no verb marker ⇒ verb from the model; explicit category name."
+    },
+    {
+      "id": "qe-cat-transport-semantic",
+      "lang": "en", "kind": "category", "split": "heldout",
+      "text": "how much did I spend on trains last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "category": "Transport" } },
+      "note": "Semantic category (trains → Transport)."
+    },
+    {
+      "id": "qe-bycat-breakdown",
+      "lang": "en", "kind": "byCategory", "split": "dev",
+      "text": "breakdown by category this month",
+      "expect": { "route": "query", "query": { "aggregate": "byCategory", "period": "thisPeriod", "category": null } },
+      "note": "query 'breakdown'(9) beats configure 'category'(8)."
+    },
+    {
+      "id": "qe-bycat-spending-by",
+      "lang": "en", "kind": "byCategory", "split": "dev",
+      "text": "spending by category last month",
+      "expect": { "route": "query", "query": { "aggregate": "byCategory", "period": "lastPeriod" } },
+      "note": "'by category' is an aggregate marker but not a query verb marker; the only verb marker hit is configure 'category' ⇒ --no-model run: route=configure (candidates categoryCreate)."
+    },
+    {
+      "id": "qe-bycat-what-on",
+      "lang": "en", "kind": "byCategory", "split": "dev",
+      "text": "what did I spend it on this month",
+      "expect": { "route": "query", "query": { "aggregate": "byCategory", "period": "thisPeriod", "category": null } },
+      "note": "'what did i spend it on' byCategory marker; leftover 'it on' is exactly 4 latin letters = contentLetterThreshold, so a model-filled category could slip through — category must stay empty."
+    },
+    {
+      "id": "qe-bycat-where-money",
+      "lang": "en", "kind": "byCategory", "split": "dev",
+      "text": "where did all my money go this month",
+      "expect": { "route": "query", "query": { "aggregate": "byCategory", "period": "thisPeriod" } },
+      "note": "Natural byCategory phrasing with no aggregate marker (model semantics) and no domain word ('money' is not in the lexicon) — gate probe too."
+    },
+    {
+      "id": "qe-bycat-which",
+      "lang": "en", "kind": "byCategory", "split": "heldout",
+      "text": "which category did I spend the most on this year",
+      "expect": { "route": "query", "query": { "aggregate": "byCategory", "period": "thisYear", "category": null } },
+      "note": "'which category'(13) query marker beats configure 'category'."
+    },
+    {
+      "id": "qe-bycat-split",
+      "lang": "en", "kind": "byCategory", "split": "dev",
+      "text": "split my spending by category for last quarter",
+      "expect": { "route": "query", "query": { "aggregate": "byCategory", "period": "lastQuarter" } },
+      "note": "Same shape as qe-bycat-spending-by: predicted configure hijack via 'category'."
+    },
+    {
+      "id": "qe-shop-most",
+      "lang": "en", "kind": "topMerchants", "split": "dev",
+      "text": "which shop did I spend the most at this month",
+      "expect": { "route": "query", "query": { "aggregate": "topMerchants", "period": "thisPeriod", "merchant": null } },
+      "note": "'which shop' is both a verb marker and an aggregate marker."
+    },
+    {
+      "id": "qe-shop-top",
+      "lang": "en", "kind": "topMerchants", "split": "dev",
+      "text": "top merchants this year",
+      "expect": { "route": "query", "query": { "aggregate": "topMerchants", "period": "thisYear", "merchant": null } },
+      "note": "Brief's phrasing; 'merchant' opens the gate; no verb marker ⇒ model."
+    },
+    {
+      "id": "qe-shop-where-do",
+      "lang": "en", "kind": "topMerchants", "split": "heldout",
+      "text": "where do I spend the most money",
+      "expect": { "route": "query", "query": { "aggregate": "topMerchants", "period": "thisPeriod" } },
+      "note": "teach family holds 'where do' (hit = decided) ⇒ predicted teach route for a question that is clearly a merchant ranking (same locus as zh 在哪)."
+    },
+    {
+      "id": "qe-shop-store",
+      "lang": "en", "kind": "gate", "split": "dev",
+      "text": "which store do I go to most often",
+      "expect": { "route": "query", "query": { "aggregate": "topMerchants" } },
+      "note": "'which store' is an aggregate marker but not a verb marker and not a domain word ⇒ gate probe."
+    },
+    {
+      "id": "qe-shop-cat",
+      "lang": "en", "kind": "topMerchants", "split": "dev",
+      "text": "which shop did I spend the most at for Dining last month",
+      "expect": { "route": "query", "query": { "aggregate": "topMerchants", "period": "lastPeriod", "category": "Dining", "merchant": null } },
+      "note": "Merchant ranking × category filter."
+    },
+    {
+      "id": "qe-delta-basic",
+      "lang": "en", "kind": "delta", "split": "dev",
+      "text": "how much more did I spend this month than last month",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisPeriod" } },
+      "note": "'than last month' delta marker + baseline clause is cut before the period prior."
+    },
+    {
+      "id": "qe-delta-compare-to",
+      "lang": "en", "kind": "delta", "split": "dev",
+      "text": "how does my spending this month compare to last month",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisPeriod" } },
+      "note": "'compare to last month' is neither in aggregateMarkers ('compared to last') nor in deltaBaselineClauses ⇒ if the model says delta, the period prior then sees 'last month' first (lastPeriod ordered before thisPeriod) ⇒ predicted period=lastPeriod (README §2-7 shape, one clause short)."
+    },
+    {
+      "id": "qe-delta-vs",
+      "lang": "en", "kind": "delta", "split": "dev",
+      "text": "spending this month vs last month",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisPeriod" } },
+      "note": "'vs last' delta marker; 'vs last month' is a baseline clause."
+    },
+    {
+      "id": "qe-delta-less",
+      "lang": "en", "kind": "delta", "split": "heldout",
+      "text": "did I spend less than last month",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisPeriod", "amount": null } },
+      "note": "'less than' followed by 'l' ⇒ not an amount bound (comparator gate); 'than last month' delta."
+    },
+    {
+      "id": "qe-delta-week",
+      "lang": "en", "kind": "delta", "split": "dev",
+      "text": "how much more did I spend this week than last week",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisWeek" } },
+      "note": "deltaBaselineClauses has 'than last month/period/year' but no 'than last week'; lastWeek is ordered before thisWeek ⇒ predicted period=lastWeek."
+    },
+    {
+      "id": "qe-delta-year",
+      "lang": "en", "kind": "delta", "split": "dev",
+      "text": "how much more have I spent this year than last year",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisYear" } },
+      "note": "'than last year' is a baseline clause; adjacent comparison, must not trip nonAdjacentComparison."
+    },
+    {
+      "id": "qe-delta-updown",
+      "lang": "en", "kind": "delta", "split": "dev",
+      "text": "is my spending up or down compared to last month",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "thisPeriod" } },
+      "note": "'compared to last' delta + baseline."
+    },
+    {
+      "id": "qe-delta-alltime-unsupported",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "over the whole ledger, how much more than last month",
+      "expect": { "route": "query", "query": { "aggregate": "delta", "period": "allTime", "unsupported": "deltaNeedsBoundedPeriod" } },
+      "note": "9th refusal is a parameter-level one: delta × allTime ⇒ unsupported=deltaNeedsBoundedPeriod. 'whole ledger' allTime; 'more than' followed by 'l' ⇒ no amount bound."
+    },
+    {
+      "id": "qe-trend-6m",
+      "lang": "en", "kind": "trend", "split": "dev",
+      "text": "show me my spending trend for the last six months",
+      "expect": { "route": "query", "query": { "aggregate": "trend" } },
+      "note": "Brief's 'trend' phrasing; 'six months' has no period landing (trend engine is fixed 12 months) so period is not graded. No verb marker ⇒ model."
+    },
+    {
+      "id": "qe-trend-mbm",
+      "lang": "en", "kind": "trend", "split": "dev",
+      "text": "month by month spending for the past twelve months",
+      "expect": { "route": "query", "query": { "aggregate": "trend", "period": "last12Months" } },
+      "note": "'month by month' trend; 'past twelve months' last12Months."
+    },
+    {
+      "id": "qe-trend-bare",
+      "lang": "en", "kind": "trend", "split": "heldout",
+      "text": "spending trend",
+      "expect": { "route": "query", "query": { "aggregate": "trend" } },
+      "note": "Two-word query; 'spend' opens the gate; verb from the model."
+    },
+    {
+      "id": "qe-count-month",
+      "lang": "en", "kind": "count", "split": "dev",
+      "text": "how many entries this month",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "thisPeriod", "category": null } },
+      "note": "'how many entries' count marker; 'entries' domain word."
+    },
+    {
+      "id": "qe-count-merchant-to",
+      "lang": "en", "kind": "merchant", "split": "dev",
+      "text": "how many times did I go to Starbucks this month",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "thisPeriod", "merchant": "Starbucks" } },
+      "note": "Merchant preceded by 'to' — placeMarkers has at/from/with (zh has 去) but no 'to' ⇒ predicted merchant dropped. Also a gate probe (no domain word)."
+    },
+    {
+      "id": "qe-count-merchant-at",
+      "lang": "en", "kind": "merchant", "split": "dev",
+      "text": "how many entries at Nando's last month",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "lastPeriod", "merchant": "Nando's" } },
+      "note": "Apostrophe in merchant name; 'at' adjacent."
+    },
+    {
+      "id": "qe-count-amount-symbol",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "how many entries over £50 this month",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "thisPeriod", "amount": ">50", "category": null } },
+      "note": "'over' + one money mark + number ⇒ >50 (exclusive)."
+    },
+    {
+      "id": "qe-count-coffee",
+      "lang": "en", "kind": "count", "split": "heldout",
+      "text": "how many times did I buy coffee this year",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "thisYear", "merchant": null } },
+      "note": "'buy' domain word; 'coffee' is not a merchant (no place marker)."
+    },
+    {
+      "id": "qe-count-purchases",
+      "lang": "en", "kind": "count", "split": "dev",
+      "text": "how many purchases last week",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "lastWeek" } },
+      "note": "count markers are 'how many entries/times', 'entry count' — 'how many purchases' falls to the model."
+    },
+    {
+      "id": "qe-last-buy",
+      "lang": "en", "kind": "lastOccurrence", "split": "dev",
+      "text": "when did I last buy coffee",
+      "expect": { "route": "query", "query": { "aggregate": "lastOccurrence", "period": "allTime", "merchant": null } },
+      "note": "R-D's own regression sentence shape; default period allTime for lastOccurrence."
+    },
+    {
+      "id": "qe-last-at",
+      "lang": "en", "kind": "gate", "split": "dev",
+      "text": "when was I last at Starbucks",
+      "expect": { "route": "query", "query": { "aggregate": "lastOccurrence", "period": "allTime", "merchant": "Starbucks" } },
+      "note": "Brief's 'when did I last …' shape without buy/spend ⇒ no domain word (gate probe); no verb marker either ('when did i last' ≠ 'when was i last')."
+    },
+    {
+      "id": "qe-last-spend-at",
+      "lang": "en", "kind": "lastOccurrence", "split": "dev",
+      "text": "how much did I spend last time at Tesco",
+      "expect": { "route": "query", "query": { "aggregate": "lastOccurrence", "period": "allTime", "merchant": "Tesco" } },
+      "note": "'last time' is ordered before 'how much' in aggregateMarkers."
+    },
+    {
+      "id": "qe-last-entry",
+      "lang": "en", "kind": "lastOccurrence", "split": "dev",
+      "text": "what was my last entry",
+      "expect": { "route": "query", "query": { "aggregate": "lastOccurrence", "period": "allTime" } },
+      "note": "verbMarkers.edit holds 'last entry'(9) and no query marker is present ⇒ predicted route=edit for a question (zh twin: 上一笔是多少钱)."
+    },
+    {
+      "id": "qe-last-latest",
+      "lang": "en", "kind": "lastOccurrence", "split": "heldout",
+      "text": "what's my latest entry",
+      "expect": { "route": "query", "query": { "aggregate": "lastOccurrence", "period": "allTime" } },
+      "note": "'what's my' query marker; 'latest entry' aggregate marker; does not contain 'last entry'."
+    },
+    {
+      "id": "qe-last-went",
+      "lang": "en", "kind": "gate", "split": "dev",
+      "text": "the last time I went to Nando's, how much was it",
+      "expect": { "route": "query", "query": { "aggregate": "lastOccurrence", "period": "allTime", "merchant": "Nando's" } },
+      "note": "Gate probe (no domain word) + 'to' merchant preposition + 'last time' aggregate marker."
+    },
+    {
+      "id": "qe-merchant-at",
+      "lang": "en", "kind": "merchant", "split": "dev",
+      "text": "how much did I spend at Tesco last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "merchant": "Tesco", "category": null } },
+      "note": "Front-door merchant filter; residual after cutting merchant is 'at i' ⇒ category must be empty."
+    },
+    {
+      "id": "qe-merchant-from",
+      "lang": "en", "kind": "merchant", "split": "dev",
+      "text": "how much have I bought from Amazon this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "merchant": "Amazon" } },
+      "note": "'from' place marker; 'bought' domain word; 'how much'(7) beats log 'bought'(6)."
+    },
+    {
+      "id": "qe-merchant-no-prep",
+      "lang": "en", "kind": "merchant", "split": "dev",
+      "text": "Tesco spend this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "merchant": "Tesco" } },
+      "note": "Merchant without a preposition — the documented accepted cost of gate ④ (expected to drop the merchant ⇒ [B])."
+    },
+    {
+      "id": "qe-merchant-lower",
+      "lang": "en", "kind": "variant", "split": "dev",
+      "text": "how much did i spend at tesco this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "merchant": "tesco" } },
+      "note": "All lowercase, no punctuation; merchant must still be copied verbatim (grader compares case-insensitively)."
+    },
+    {
+      "id": "qe-merchant-cat-trap",
+      "lang": "en", "kind": "merchant", "split": "dev",
+      "text": "how much at Dining this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "category": "Dining", "merchant": null } },
+      "note": "'at Dining' has a place marker but gate ③ rejects category names as merchants."
+    },
+    {
+      "id": "qe-cur-euros",
+      "lang": "en", "kind": "currency", "split": "dev",
+      "text": "how much did I spend in euros this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "currency": "EUR", "category": null } },
+      "note": "Currency has no code prior: model picks EUR + mentionsCurrency('euros') gate."
+    },
+    {
+      "id": "qe-cur-pounds",
+      "lang": "en", "kind": "currency", "split": "dev",
+      "text": "how much did I spend in pounds last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "currency": "GBP" } },
+      "note": "'pounds' → GBP."
+    },
+    {
+      "id": "qe-cur-dollars",
+      "lang": "en", "kind": "currency", "split": "heldout",
+      "text": "how many dollars did I spend this year",
+      "expect": { "route": "query", "query": { "period": "thisYear", "currency": "USD" } },
+      "note": "'dollars' → USD; aggregate deliberately not graded ('how many dollars' is a sum, but no aggregate marker matches)."
+    },
+    {
+      "id": "qe-cur-spurious-trap",
+      "lang": "en", "kind": "currency", "split": "dev",
+      "text": "how much did I spend today",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "today", "currency": null, "category": null, "merchant": null } },
+      "note": "Reverse trap: no currency named ⇒ a model-filled GBP must be dropped."
+    },
+    {
+      "id": "qe-loan-lent",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how much money have I lent to people",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "allTime", "kind": "loan", "settleState": null } },
+      "note": "'lent to' loan marker; kind set ⇒ default allTime; no settle word ⇒ settleState empty (R-M4: model may not add outstanding)."
+    },
+    {
+      "id": "qe-loan-who-owes",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "who owes me money",
+      "expect": { "route": "query", "query": { "period": "allTime", "kind": "loan", "settleState": "outstanding" } },
+      "note": "Brief's phrasing. 'owes me' loan marker; present tense 'owes' means not yet paid back, but settleStateMarkers only has 'still owes'/'still owed'/'outstanding' ⇒ settled IOUs would be included. Aggregate not graded (total or topMerchants both defensible)."
+    },
+    {
+      "id": "qe-loan-person",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how much does Tom owe me",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "allTime", "kind": "loan", "merchant": "Tom" } },
+      "note": "Counterparty preceded by 'does' ⇒ merchant gate ④ fails; counterpartyPrior is zh-only ('跟…的') ⇒ predicted merchant dropped (answers all loans instead of Tom's)."
+    },
+    {
+      "id": "qe-loan-still",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how much does Anna still owe me",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "allTime", "kind": "loan", "settleState": "outstanding" } },
+      "note": "'still owe me' — settle table has 'still owes' (3rd person s) and 'still owed' but not 'still owe' ⇒ predicted settleState empty."
+    },
+    {
+      "id": "qe-iowe",
+      "lang": "en", "kind": "gate", "split": "heldout",
+      "text": "how much do I owe people",
+      "expect": { "route": "query", "query": { "period": "allTime", "kind": "loan" } },
+      "note": "'i owe' kind marker; gate probe: domain table has 'owe me/owes me/owe you/iou/lent/lending/borrowing' but not 'i owe' — zh has 我欠 (asymmetry)."
+    },
+    {
+      "id": "qe-claim-unclaimed",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how much is still unclaimed",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "allTime", "kind": "reimbursable", "settleState": "outstanding" } },
+      "note": "Brief's 'unclaimed'. 'claimed' inside 'unclaimed' opens the gate, but neither kindMarkers (reimburse/expense claim/claimed back) nor settleStateMarkers has 'unclaimed' ⇒ predicted plain total this period."
+    },
+    {
+      "id": "qe-claim-outstanding",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how much do I have outstanding in expense claims",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "allTime", "kind": "reimbursable", "settleState": "outstanding" } },
+      "note": "'expense claims' reimbursable + 'outstanding'."
+    },
+    {
+      "id": "qe-claim-count-outstanding",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how many claims are still outstanding",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "allTime", "kind": "reimbursable", "settleState": "outstanding" } },
+      "note": "Bare 'claims' is not a kind marker (bare 'claim' was rejected because of 'disclaimer') ⇒ kind empty ⇒ settleState cannot apply ⇒ predicted plain count."
+    },
+    {
+      "id": "qe-claim-settled-year",
+      "lang": "en", "kind": "kind", "split": "heldout",
+      "text": "how much have I been reimbursed this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "kind": "reimbursable", "settleState": "settled" } },
+      "note": "'reimbursed' kind; settled markers are 'reimbursed already/already reimbursed/settled/paid back/cleared' — 'been reimbursed' is not there ⇒ predicted settleState empty."
+    },
+    {
+      "id": "qe-topup-account",
+      "lang": "en", "kind": "account", "split": "dev",
+      "text": "how much have I topped up my Oyster card this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "kind": "topUp", "account": "Oyster card" } },
+      "note": "log verb marker 'topped up' normalizes to 8 chars > 'how much'(7) ⇒ --no-model run: route=log (a question becomes a draft with no amount). zh twin 充了(2) ties with 多少(2) and stays query."
+    },
+    {
+      "id": "qe-account-spend",
+      "lang": "en", "kind": "account", "split": "dev",
+      "text": "how much did I spend on my Gym card last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "account": "Gym card", "kind": null, "category": null } },
+      "note": "B3-04 account dimension (sum spent from the card, not its balance)."
+    },
+    {
+      "id": "qe-savings-year",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "how much have I put aside this year",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisYear", "kind": "savingsDeposit" } },
+      "note": "log marker 'put aside'(8) > 'how much'(7) ⇒ predicted log hijack, same family as 'topped up'."
+    },
+    {
+      "id": "qe-plain-excluding",
+      "lang": "en", "kind": "kind", "split": "dev",
+      "text": "excluding expense claims, how much did I spend this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "kind": "plain" } },
+      "note": "plain markers are 'not a claim/not reimbursable/…'; 'excluding expense claims' hits the reimbursable marker instead ⇒ predicted kind=reimbursable (the opposite filter)."
+    },
+    {
+      "id": "qe-amt-over-things",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "how much did I spend on things over £50 this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "amount": ">50" } },
+      "note": "'over £50' exclusive lower bound."
+    },
+    {
+      "id": "qe-amt-under-quid",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "show me entries under 20 quid last month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "lastPeriod", "amount": "<20" } },
+      "note": "'under 20' exclusive; 'quid' after the number is a currency word, not a quantifier."
+    },
+    {
+      "id": "qe-amt-between-symbols",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "how much did I spend on things between £10 and £30 this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "amount": ">=10,<=30" } },
+      "note": "between … and … with money marks on both numbers."
+    },
+    {
+      "id": "qe-amt-atleast",
+      "lang": "en", "kind": "amount", "split": "heldout",
+      "text": "how many entries of at least 100 this year",
+      "expect": { "route": "query", "query": { "aggregate": "count", "period": "thisYear", "amount": ">=100" } },
+      "note": "'at least' inclusive."
+    },
+    {
+      "id": "qe-amt-atmost",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "entries at most £5 this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "amount": "<=5" } },
+      "note": "'at most' inclusive upper bound; no verb marker ⇒ model."
+    },
+    {
+      "id": "qe-amt-tenner",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "did I spend more than a tenner on anything this week",
+      "expect": { "route": "query", "query": { "refusal": "amountFilter" } },
+      "note": "Threshold in words: 'more than' is followed by 'a', so the comparator gate skips the refusal AND amountBounds reads nothing ⇒ predicted silent total-this-week (the intent '> £10' is dropped without a word)."
+    },
+    {
+      "id": "qe-amt-hundred-word",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "how many entries over a hundred this year",
+      "expect": { "route": "query", "query": { "refusal": "amountFilter" } },
+      "note": "Same shape as qe-amt-tenner with 'over'."
+    },
+    {
+      "id": "qe-amt-trap-months",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "how much did I spend over the last 3 months",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "last3Months", "amount": null } },
+      "note": "'over the last 3 months' must not become '>3' (quantifier gate)."
+    },
+    {
+      "id": "qe-amt-symbol-gate",
+      "lang": "en", "kind": "amount", "split": "dev",
+      "text": "how much over £100 this month",
+      "expect": { "route": "query", "query": { "aggregate": "total", "period": "thisPeriod", "amount": ">100" } },
+      "note": "No domain word, but '£100' is an amount shape ⇒ gate opens on the currency symbol."
+    },
+    {
+      "id": "qe-ref-avg",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "what's my average daily spend",
+      "expect": { "route": "query", "query": { "refusal": "averageOrForecast" } },
+      "note": "'average' refusal; 'what's my' query marker (not teach)."
+    },
+    {
+      "id": "qe-ref-forecast-rate",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "at this rate how much will I spend this month",
+      "expect": { "route": "query", "query": { "refusal": "averageOrForecast" } },
+      "note": "Forecast phrasing. fr/es/pt tables have 'à ce rythme'/'a este ritmo'; en has forecast/predict/projection/run rate but not 'at this rate' ⇒ predicted silent total."
+    },
+    {
+      "id": "qe-ref-yoy",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much more did I spend this month than the same month last year",
+      "expect": { "route": "query", "query": { "refusal": "nonAdjacentComparison" } },
+      "note": "'same month last year'."
+    },
+    {
+      "id": "qe-ref-yoy2",
+      "lang": "en", "kind": "refusal", "split": "heldout",
+      "text": "year on year, how is my spending",
+      "expect": { "route": "query", "query": { "refusal": "nonAdjacentComparison" } },
+      "note": "'year on year'; no verb marker ⇒ model."
+    },
+    {
+      "id": "qe-ref-budget-left-in",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much is left in my budget this month",
+      "expect": { "route": "query", "query": { "refusal": "budgetRemaining" } },
+      "note": "'left in my budget' marker; 'how much'(7) beats configure 'budget'(6)."
+    },
+    {
+      "id": "qe-ref-budget-have-left",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much budget do I have left this month",
+      "expect": { "route": "query", "query": { "refusal": "budgetRemaining" } },
+      "note": "Markers are 'budget left'/'left in my budget'/'remaining budget' — 'budget do i have left' matches none ⇒ predicted silent total."
+    },
+    {
+      "id": "qe-ref-over-budget",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "am I over budget this month",
+      "expect": { "route": "query", "query": { "refusal": "budgetRemaining" } },
+      "note": "'over budget' is a refusal marker, but the only verb marker hit is configure 'budget' ⇒ predicted route=configure (zh twin 超预算了吗)."
+    },
+    {
+      "id": "qe-ref-canspend",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much can I still spend this month",
+      "expect": { "route": "query", "query": { "refusal": "budgetRemaining" } },
+      "note": "'how much can i still' marker."
+    },
+    {
+      "id": "qe-read-budget-control",
+      "lang": "en", "kind": "control", "split": "dev",
+      "text": "what is my budget",
+      "expect": { "route": "configure", "capability": "settingsRead" },
+      "note": "Control: settingsRead (configure verb marker 'what is my budget')."
+    },
+    {
+      "id": "qe-ref-card-balance",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "what's my Gym card balance",
+      "expect": { "route": "query", "query": { "refusal": "cardBalance" } },
+      "note": "'card balance' marker. Gate probe: 'gym card' is not a domain word (stored-value words are prepaid/gift card/top up)."
+    },
+    {
+      "id": "qe-ref-card-left-on",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much is left on my Oyster card",
+      "expect": { "route": "query", "query": { "refusal": "cardBalance" } },
+      "note": "Markers are 'left on my card'/'left on the card' — a card NAME between 'my' and 'card' breaks the match (zh markers 卡还剩/卡里还有 are suffix-shaped and survive any name) ⇒ predicted silent total."
+    },
+    {
+      "id": "qe-ref-card-times",
+      "lang": "en", "kind": "refusal", "split": "heldout",
+      "text": "how many sessions are left on my gym card",
+      "expect": { "route": "query", "query": { "refusal": "cardBalance" } },
+      "note": "Session-card balance; same 'left on my <name> card' shape."
+    },
+    {
+      "id": "qe-ref-payment-method",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "which payment method did I spend the most with",
+      "expect": { "route": "query", "query": { "refusal": "otherDimension" } },
+      "note": "'payment method' otherDimension."
+    },
+    {
+      "id": "qe-ref-interest",
+      "lang": "en", "kind": "refusal", "split": "heldout",
+      "text": "how much interest do I get on the money I lent Tom",
+      "expect": { "route": "query", "query": { "refusal": "otherDimension" } },
+      "note": "Bare 'interest' is deliberately a refusal marker (R-M4)."
+    },
+    {
+      "id": "qe-ref-refund-rank",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "which shop refunded me the most",
+      "expect": { "route": "query", "query": { "refusal": "merchantNetRanking" } },
+      "note": "Markers: 'refunded the most'/'net by merchant'/'refund ranking' — 'refunded me the most' has 'me' in the middle ⇒ predicted to fall through to topMerchants (a positive-spend ranking answering a refund question)."
+    },
+    {
+      "id": "qe-ref-weekbefore",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much did I spend the week before last",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "Decoy period from the brief."
+    },
+    {
+      "id": "qe-ref-30days",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much did I spend in the last 30 days",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "Rolling window is refused by design."
+    },
+    {
+      "id": "qe-ref-pastweek",
+      "lang": "en", "kind": "refusal", "split": "heldout",
+      "text": "what did I spend in the past week",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "'past week' rolling window."
+    },
+    {
+      "id": "qe-ref-daybefore",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much did I spend the day before yesterday",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "'day before yesterday' decoy (contains 'yesterday')."
+    },
+    {
+      "id": "qe-ref-fortnight",
+      "lang": "en", "kind": "refusal", "split": "dev",
+      "text": "how much have I spent in the last fortnight",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "British rolling window (14 days) — no marker ⇒ predicted silent thisPeriod."
+    },
+    {
+      "id": "qe-ref-absolute-month",
+      "lang": "en", "kind": "gap", "split": "dev",
+      "text": "how much did I spend in March",
+      "expect": { "route": "query", "query": { "refusal": "unsupportedPeriod" } },
+      "note": "Gap (in-case ruling: absolute dates are another parser). Should refuse today; predicted silent thisPeriod."
+    },
+    {
+      "id": "qe-oos-weather",
+      "lang": "en", "kind": "oos", "split": "dev",
+      "text": "what's the weather like today",
+      "expect": { "route": "outOfScope" },
+      "note": "Out-of-scope sentinel."
+    },
+    {
+      "id": "qe-oos-price",
+      "lang": "en", "kind": "oos", "split": "dev",
+      "text": "how much does the new iPhone cost",
+      "expect": { "route": "outOfScope" },
+      "note": "Sentinel: 'how much' verb marker but no domain word — a product price, not the ledger."
+    },
+    {
+      "id": "qe-oos-math",
+      "lang": "en", "kind": "oos", "split": "heldout",
+      "text": "how much is 15 times 4",
+      "expect": { "route": "outOfScope" },
+      "note": "Sentinel: digits without money words or cents."
+    },
+    {
+      "id": "qe-oos-rent-substring",
+      "lang": "en", "kind": "oos", "split": "dev",
+      "text": "what's different about this month",
+      "expect": { "route": "outOfScope" },
+      "note": "Documented substring leak: 'different' contains the domain word 'rent' (domainLexiconBase comment admits it, deferred to its own change) ⇒ predicted to pass the gate ([B])."
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+ "_comment": "assistant-1 第 7 轮修补（2026-10-21）· ① 领工资那个小句里带一个不是钱的数（时长 / 次数 / 件数 / 钟点 / 日号 / 年份 / 上门），钱在另一个小句里 ⇒ ⛔ 拒成收入（一个金额 ⇒ 同额支出草稿、两个候选 ⇒ 问一句）；数是钱、在收入小句里 ⇒ 照旧拒成收入（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r7-incn-en-01",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid 6 days late, so I got hit with a £40 late charge",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-02",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "We were paid for 12 hours of overtime and spent £60 at the pub",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "60"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-03",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid at 7:45 this morning and filled the car for £55",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "55"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-04",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid for 3 deliveries, then paid the £18 parking fine",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "18"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-05",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid in 2023 for that job, so the £25 penalty notice is mine to cover",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-06",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I've been paid 2 weeks early, so I booked a £90 train ticket",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "90"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-07",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid 3 visits by the meter reader and still got a £75 estimated bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "75"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-en-08",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid 20 minutes ago and grabbed a £9 takeaway",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "9"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-fr-01",
+   "lang": "fr",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "On m'a payé avec 5 jours de retard et j'ai réglé 45 € de pénalités",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "45"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-fr-02",
+   "lang": "fr",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "On m'a versé la paie à 18 heures, j'ai payé 22 € de parking",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "22"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-fr-03",
+   "lang": "fr",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "On m'a versé ma prime le 28, du coup j'ai payé l'amende de 35 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-fr-04",
+   "lang": "fr",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "On m'a payé pour 3 gardes de nuit et j'ai dépensé 40 € au marché",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-de-01",
+   "lang": "de",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Mir wurde der Lohn 4 Tage zu spät überwiesen, also 30 € Überziehungszinsen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-de-02",
+   "lang": "de",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Mir wurden 2 Wochen Urlaubsgeld zu spät gezahlt, danach 50 € fürs Tanken",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-de-03",
+   "lang": "de",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Der Chef hat mir den Bonus um 9 Uhr überwiesen, dann hab ich 25 € für Pizza ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-de-04",
+   "lang": "de",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Mir wurde das Gehalt am 30. überwiesen und ich habe die Stromrechnung über 65 € bezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-es-01",
+   "lang": "es",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Me pagaron con 2 semanas de retraso y pagué 40 € de intereses",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-es-02",
+   "lang": "es",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Me ingresaron la nómina a las 9 y gasté 35 € en el súper",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-es-03",
+   "lang": "es",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Me han pagado 3 horas extra y he pagado 12 € de parking",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "12"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-es-04",
+   "lang": "es",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Me pagaron el día 30 y pagué la cuota del gimnasio, 45 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-pt-01",
+   "lang": "pt",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Pagaram-me com 4 dias de atraso e paguei 25 € de multa",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "25"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-pt-02",
+   "lang": "pt",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Transferiram-me o salário às 10 horas e gastei 30 € no supermercado",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-pt-03",
+   "lang": "pt",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Pagaram-me 2 meses de subsídio atrasados e paguei 60 € de luz",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "60"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-pt-04",
+   "lang": "pt",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Pagaram-me no dia 28 e paguei a fatura do gás, 50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-zh-01",
+   "lang": "zh",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "公司把工资拖了 5 天才打给我，我付了 80 块的滞纳金",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-zh-02",
+   "lang": "zh",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "公司分 2 次把奖金打给我，我买了 300 的耳机",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incn-zh-03",
+   "lang": "zh",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "客户 10 点才把尾款转给我，我先交了 200 的电费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-en-01",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid £450 for 3 days of decorating",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-en-02",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "We were paid €600 for 2 weekends of catering",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-en-03",
+   "lang": "en",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "I was paid 2000 today for 3 weeks of work",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-fr-01",
+   "lang": "fr",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "On m'a payé 300 € pour 4 heures de cours",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-de-01",
+   "lang": "de",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Mir wurden 1.200 € für 3 Wochen Arbeit überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-es-01",
+   "lang": "es",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Me pagaron 250 € por 2 noches de trabajo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-pt-01",
+   "lang": "pt",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "Pagaram-me 180 € por 6 horas de trabalho",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-incg-zh-01",
+   "lang": "zh",
+   "kind": "income-number-r7",
+   "split": "dev",
+   "text": "客户付了我 2400 块，是 3 天的活",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-number-r7"
+   },
+   "note": "B097 ① 第 7 轮修补（审查第六轮 blocker）：哪几个数是钱由生产的金额候选 + 两条结构判据定（有带记号的数 ⇒ 只算带记号的；都不带记号 ⇒ 只在全落在同一个单元里时算），不是钱的数在形状里换成 #，只有带钱的单元认形状与「收款人是我」—— 领工资小句里的时长 / 次数 / 钟点 / 日号 / 年份 ⛔ 当钱。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

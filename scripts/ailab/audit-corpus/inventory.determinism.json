@@ -1,0 +1,24 @@
+{
+  "_comment": "inventory(F0) · 用户原话那一族的确定性复测：同一句跑三趟，看 contentTagging 那一票稳不稳。合成人名，零隐私。",
+  "today": "2026-09-05",
+  "home": "CNY",
+  "vocabulary": {
+    "category": ["餐饮", "日用", "交通", "购物", "娱乐", "账单", "订阅", "咖啡", "奶茶", "人情"],
+    "currency": ["CNY", "GBP", "EUR", "USD", "THB", "JPY"],
+    "account": ["健身卡", "星巴克卡"]
+  },
+  "cases": [
+    {"id": "det-01", "lang": "zh", "kind": "determinism", "split": "dev", "text": "我和小李在帝豪饭店吃了100，aa",
+     "expect": {"route": "log", "draft": {"merchant": "帝豪饭店", "amount": "100", "shared": true}}, "note": "用户原话合成版 A"},
+    {"id": "det-02", "lang": "zh", "kind": "determinism", "split": "dev", "text": "我和小王在帝豪饭店吃了100，aa",
+     "expect": {"route": "log", "draft": {"merchant": "帝豪饭店", "amount": "100", "shared": true}}, "note": "同句换一个人名"},
+    {"id": "det-03", "lang": "zh", "kind": "determinism", "split": "dev", "text": "我和小张在帝豪饭店吃了100，aa",
+     "expect": {"route": "log", "draft": {"merchant": "帝豪饭店", "amount": "100", "shared": true}}, "note": "同句再换一个人名"},
+    {"id": "det-04", "lang": "zh", "kind": "determinism", "split": "dev", "text": "我和小李在帝豪饭店吃了100块，aa",
+     "expect": {"route": "log", "draft": {"merchant": "帝豪饭店", "amount": "100", "shared": true}}, "note": "多一个「块」= 代码闸自己开（不靠标签）"},
+    {"id": "det-05", "lang": "zh", "kind": "determinism", "split": "dev", "text": "和小李在帝豪饭店吃饭花了100，aa",
+     "expect": {"route": "log", "draft": {"merchant": "帝豪饭店", "amount": "100", "shared": true}}, "note": "多一个「花了」= 域内词自己开闸"},
+    {"id": "det-06", "lang": "en", "kind": "determinism", "split": "dev", "text": "Had dinner with Tom at Dishoom, 100, aa",
+     "expect": {"route": "log", "draft": {"amount": "100", "shared": true}}, "note": "英文半边同形：无钱单位、裸 aa"}
+  ]
+}

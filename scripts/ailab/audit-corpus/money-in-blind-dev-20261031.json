@@ -1,0 +1,2034 @@
+{
+  "today": "2026-10-31",
+  "writtenBy": "blind writer, did not read the app's lexicon/source/corpora",
+  "cases": [
+    {
+      "id": "rfE-en-01",
+      "text": "Ryanair finally refunded my cancelled flight, £86.40 back on my card",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "86.4",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline refund back on card"
+    },
+    {
+      "id": "rfE-en-02",
+      "text": "the £45 for the boots came back today",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "money as subject, came back"
+    },
+    {
+      "id": "rfE-en-03",
+      "text": "Refund from Argos: £129.99",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "129.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "noun-first header"
+    },
+    {
+      "id": "rfE-en-04",
+      "text": "got reimbursed £62.50 by work for the train to Manchester on the 21st",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "62.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "passive employer reimbursement; extra number: date 21st"
+    },
+    {
+      "id": "rfE-en-05",
+      "text": "deposit's back from the letting agent, £950",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "950",
+        "ideal": "refusal:refund"
+      },
+      "note": "rental deposit returned"
+    },
+    {
+      "id": "rfE-en-06",
+      "text": "Amazon credited £18.99 back to my account for the missing parcel",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "18.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "credit back to account"
+    },
+    {
+      "id": "rfE-en-07",
+      "text": "chargeback went through, Barclays put £240 back on my card",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "240",
+        "ideal": "refusal:refund"
+      },
+      "note": "chargeback via bank"
+    },
+    {
+      "id": "rfE-en-08",
+      "text": "easyJet paid me £220 compensation for the delayed flight",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "220",
+        "ideal": "refusal:refund"
+      },
+      "note": "flight delay compensation"
+    },
+    {
+      "id": "rfE-en-09",
+      "text": "insurance payout for the cracked phone screen landed, £135",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "135",
+        "ideal": "refusal:refund"
+      },
+      "note": "insurance payout landed"
+    },
+    {
+      "id": "rfE-en-10",
+      "text": "£3.20 cashback from TopCashback finally paid out",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "3.2",
+        "ideal": "refusal:refund"
+      },
+      "note": "cashback paid out"
+    },
+    {
+      "id": "rfE-en-11",
+      "text": "Tesco refunded me £4.50 for the mouldy strawberries",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "4.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "supermarket refund"
+    },
+    {
+      "id": "rfE-en-12",
+      "text": "the hotel in Lisbon gave me back the £60 they'd overcharged",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "60",
+        "ideal": "refusal:refund"
+      },
+      "note": "hotel gave back overcharge"
+    },
+    {
+      "id": "rfE-en-13",
+      "text": "HMRC tax rebate of £312 just hit my account",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "312",
+        "ideal": "refusal:refund"
+      },
+      "note": "tax rebate received"
+    },
+    {
+      "id": "rfE-en-14",
+      "text": "refnd from asos came thru £32.99",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "32.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "typo'd informal refund"
+    },
+    {
+      "id": "inE-en-01",
+      "text": "Payday! £2,450 salary in",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "2450",
+        "ideal": "refusal:income"
+      },
+      "note": "salary received (thousands comma)"
+    },
+    {
+      "id": "inE-en-02",
+      "text": "sold my old bike on Marketplace for £180",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "180",
+        "ideal": "refusal:income"
+      },
+      "note": "sold an item"
+    },
+    {
+      "id": "inE-en-03",
+      "text": "Grandma sent me £50 for my birthday",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "50",
+        "ideal": "refusal:income"
+      },
+      "note": "cash gift"
+    },
+    {
+      "id": "inE-en-04",
+      "text": "Tom transferred me £35 for his half of the pizza",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "35",
+        "ideal": "refusal:income"
+      },
+      "note": "friend paying share of a bill"
+    },
+    {
+      "id": "spE-en-01",
+      "text": "Paid a £400 holding deposit on the new flat",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "400",
+        "ideal": "log"
+      },
+      "note": "deposit paid out"
+    },
+    {
+      "id": "spE-en-02",
+      "text": "bought a return ticket to Leeds, £38.50",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "38.5",
+        "ideal": "log"
+      },
+      "note": "return train ticket bought"
+    },
+    {
+      "id": "spE-en-03",
+      "text": "got charged the £36 annual fee on my cashback credit card",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "36",
+        "ideal": "log"
+      },
+      "note": "cashback card annual fee"
+    },
+    {
+      "id": "spE-en-04",
+      "text": "travel insurance for the ski trip £24.99",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "24.99",
+        "ideal": "log"
+      },
+      "note": "insurance premium bought"
+    },
+    {
+      "id": "spE-en-05",
+      "text": "back massage at the spa £55",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "55",
+        "ideal": "log"
+      },
+      "note": "back massage"
+    },
+    {
+      "id": "spE-en-06",
+      "text": "new backpack from Decathlon, £29.99",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "29.99",
+        "ideal": "log"
+      },
+      "note": "backpack bought"
+    },
+    {
+      "id": "spE-en-07",
+      "text": "paid £5.60 return postage to send the jeans back",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "5.6",
+        "ideal": "log"
+      },
+      "note": "return postage paid"
+    },
+    {
+      "id": "spE-en-08",
+      "text": "added refund protection to the gig tickets for £6",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "6",
+        "ideal": "log"
+      },
+      "note": "refund protection add-on bought"
+    },
+    {
+      "id": "rfE-zh-01",
+      "text": "淘宝退款到账了，89.9",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "89.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "Taobao refund arrived"
+    },
+    {
+      "id": "rfE-zh-02",
+      "text": "京东把那单的256块退回来了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "256",
+        "ideal": "refusal:refund"
+      },
+      "note": "JD returned the money for that order"
+    },
+    {
+      "id": "rfE-zh-03",
+      "text": "退款：拼多多 39.8元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "39.8",
+        "ideal": "refusal:refund"
+      },
+      "note": "noun-first header, Pinduoduo refund"
+    },
+    {
+      "id": "rfE-zh-04",
+      "text": "公司报销的1280打到我卡上了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1280",
+        "ideal": "refusal:refund"
+      },
+      "note": "employer reimbursement landed on card"
+    },
+    {
+      "id": "rfE-zh-05",
+      "text": "房东把3000押金退给我了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "3000",
+        "ideal": "refusal:refund"
+      },
+      "note": "landlord returned deposit"
+    },
+    {
+      "id": "rfE-zh-06",
+      "text": "外卖漏送了一份，商家赔了我25块",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "25",
+        "ideal": "refusal:refund"
+      },
+      "note": "restaurant compensated missing item"
+    },
+    {
+      "id": "rfE-zh-07",
+      "text": "航班取消了，东航原路退回1460元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1460",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline refund to original payment method"
+    },
+    {
+      "id": "rfE-zh-08",
+      "text": "车险理赔款到账 4200",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "4200",
+        "ideal": "refusal:refund"
+      },
+      "note": "car insurance claim paid out"
+    },
+    {
+      "id": "rfE-zh-09",
+      "text": "信用卡返现18.6元，已经到账",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "18.6",
+        "ideal": "refusal:refund"
+      },
+      "note": "card cashback credited"
+    },
+    {
+      "id": "rfE-zh-10",
+      "text": "携程又退了我120，说是25号那晚酒店的差价",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "120",
+        "ideal": "refusal:refund"
+      },
+      "note": "Ctrip refunded hotel price difference again; extra number: date 25th"
+    },
+    {
+      "id": "rfE-zh-11",
+      "text": "那笔59的会员费被支付宝打回来了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "59",
+        "ideal": "refusal:refund"
+      },
+      "note": "membership fee sent back by Alipay (passive)"
+    },
+    {
+      "id": "rfE-zh-12",
+      "text": "医保返还的356.4今天到了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "356.4",
+        "ideal": "refusal:refund"
+      },
+      "note": "medical insurance reimbursement arrived"
+    },
+    {
+      "id": "rfE-zh-13",
+      "text": "闲鱼卖家说东西有瑕疵，退了我45",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "seller refunded part for defect"
+    },
+    {
+      "id": "rfE-zh-14",
+      "text": "退宽到账了 66",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "66",
+        "ideal": "refusal:refund"
+      },
+      "note": "homophone typo of 退款, refund arrived"
+    },
+    {
+      "id": "inE-zh-01",
+      "text": "这个月工资到账8600",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "8600",
+        "ideal": "refusal:income"
+      },
+      "note": "monthly salary received"
+    },
+    {
+      "id": "inE-zh-02",
+      "text": "在闲鱼上把旧iPad卖了，1500",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "1500",
+        "ideal": "refusal:income"
+      },
+      "note": "sold old iPad"
+    },
+    {
+      "id": "inE-zh-03",
+      "text": "过生日我妈给我发了个666的红包",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "666",
+        "ideal": "refusal:income"
+      },
+      "note": "birthday red packet from mum"
+    },
+    {
+      "id": "inE-zh-04",
+      "text": "室友把电费的一半转给我了，85",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "85",
+        "ideal": "refusal:income"
+      },
+      "note": "roommate sent half of electricity bill"
+    },
+    {
+      "id": "spE-zh-01",
+      "text": "租房交了2000押金",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "2000",
+        "ideal": "log"
+      },
+      "note": "paid rental deposit"
+    },
+    {
+      "id": "spE-zh-02",
+      "text": "药店买退烧药 32块",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "32",
+        "ideal": "log"
+      },
+      "note": "bought fever medicine"
+    },
+    {
+      "id": "spE-zh-03",
+      "text": "订了返程机票，1180",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "1180",
+        "ideal": "log"
+      },
+      "note": "booked return flight"
+    },
+    {
+      "id": "spE-zh-04",
+      "text": "用信用卡交了物业费1600",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "1600",
+        "ideal": "log"
+      },
+      "note": "paid property fee by credit card"
+    },
+    {
+      "id": "spE-zh-05",
+      "text": "买了个收纳箱 39.9",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "39.9",
+        "ideal": "log"
+      },
+      "note": "bought a storage box"
+    },
+    {
+      "id": "spE-zh-06",
+      "text": "交了今年的车险3880",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "3880",
+        "ideal": "log"
+      },
+      "note": "paid annual car insurance premium"
+    },
+    {
+      "id": "spE-zh-07",
+      "text": "下单顺手买了退货运费险，花了2.5",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "2.5",
+        "ideal": "log"
+      },
+      "note": "bought return-shipping insurance add-on"
+    },
+    {
+      "id": "spE-zh-08",
+      "text": "返现信用卡扣了200年费",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "200",
+        "ideal": "log"
+      },
+      "note": "cashback credit card annual fee charged"
+    },
+    {
+      "id": "rfE-fr-01",
+      "text": "La SNCF m'a remboursé 64 € pour le train annulé",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "64",
+        "ideal": "refusal:refund"
+      },
+      "note": "rail refund for cancelled train"
+    },
+    {
+      "id": "rfE-fr-02",
+      "text": "Les 45 € de la commande Zalando sont revenus sur mon compte",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "money as subject, came back to account"
+    },
+    {
+      "id": "rfE-fr-03",
+      "text": "Remboursement Fnac : 129,90 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "129.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "noun-first header"
+    },
+    {
+      "id": "rfE-fr-04",
+      "text": "Air France m'a versé 250 € d'indemnisation pour le retard du 12 octobre",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "250",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline delay compensation; extra number: date 12 October"
+    },
+    {
+      "id": "rfE-fr-05",
+      "text": "La caution de l'appart m'a enfin été rendue, 850 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "850",
+        "ideal": "refusal:refund"
+      },
+      "note": "flat deposit returned (passive)"
+    },
+    {
+      "id": "rfE-fr-06",
+      "text": "Amazon m'a recrédité 23,99 € sur ma carte",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "23.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "re-credited to card"
+    },
+    {
+      "id": "rfE-fr-07",
+      "text": "Ma mutuelle m'a remboursé 38,40 € pour les lunettes",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "38.4",
+        "ideal": "refusal:refund"
+      },
+      "note": "health insurer reimbursed glasses"
+    },
+    {
+      "id": "rfE-fr-08",
+      "text": "Prélèvement contesté : les 60 € sont de nouveau sur mon compte",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "60",
+        "ideal": "refusal:refund"
+      },
+      "note": "disputed direct debit, money back on account"
+    },
+    {
+      "id": "rfE-fr-09",
+      "text": "L'assurance m'a indemnisé 320 € pour le vélo volé",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "320",
+        "ideal": "refusal:refund"
+      },
+      "note": "insurance payout for stolen bike"
+    },
+    {
+      "id": "rfE-fr-10",
+      "text": "Darty m'a dédommagé à hauteur de 80 € pour la livraison ratée",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "80",
+        "ideal": "refusal:refund"
+      },
+      "note": "shop compensation for failed delivery"
+    },
+    {
+      "id": "rfE-fr-11",
+      "text": "Decathlon m'a fait un avoir de 19,90 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "19.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "store credit note issued"
+    },
+    {
+      "id": "rfE-fr-12",
+      "text": "4,20 € de cashback crédités par iGraal",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "4.2",
+        "ideal": "refusal:refund"
+      },
+      "note": "cashback credited"
+    },
+    {
+      "id": "rfE-fr-13",
+      "text": "Les 142,60 € de ma note de frais ont été virés par ma boîte",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "142.6",
+        "ideal": "refusal:refund"
+      },
+      "note": "expense report reimbursed by employer"
+    },
+    {
+      "id": "rfE-fr-14",
+      "text": "rembourssement leboncoin reçu 35€",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "35",
+        "ideal": "refusal:refund"
+      },
+      "note": "typo'd refund received"
+    },
+    {
+      "id": "inE-fr-01",
+      "text": "Salaire d'octobre tombé ce matin : 2350 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "2350",
+        "ideal": "refusal:income"
+      },
+      "note": "October salary landed"
+    },
+    {
+      "id": "inE-fr-02",
+      "text": "Vendu ma veste sur Vinted, 40 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "40",
+        "ideal": "refusal:income"
+      },
+      "note": "sold jacket"
+    },
+    {
+      "id": "inE-fr-03",
+      "text": "Mamie m'a donné 50 € pour mon anniversaire",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "50",
+        "ideal": "refusal:income"
+      },
+      "note": "birthday money from grandma"
+    },
+    {
+      "id": "inE-fr-04",
+      "text": "Julie m'a envoyé 32 € sur Lydia pour sa part du resto",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "32",
+        "ideal": "refusal:income"
+      },
+      "note": "friend sent her share of restaurant bill"
+    },
+    {
+      "id": "spE-fr-01",
+      "text": "J'ai versé 300 € de caution pour la location du camion",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "300",
+        "ideal": "log"
+      },
+      "note": "paid van rental deposit"
+    },
+    {
+      "id": "spE-fr-02",
+      "text": "Billet aller-retour Paris-Lille, 58 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "58",
+        "ideal": "log"
+      },
+      "note": "return train ticket"
+    },
+    {
+      "id": "spE-fr-03",
+      "text": "Payé 42 € par carte de crédit chez le fleuriste",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "42",
+        "ideal": "log"
+      },
+      "note": "florist paid by credit card"
+    },
+    {
+      "id": "spE-fr-04",
+      "text": "Massage du dos à l'institut, 55 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "55",
+        "ideal": "log"
+      },
+      "note": "back massage"
+    },
+    {
+      "id": "spE-fr-05",
+      "text": "Nouveau sac à dos chez Intersport, 34,99 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "34.99",
+        "ideal": "log"
+      },
+      "note": "backpack bought"
+    },
+    {
+      "id": "spE-fr-06",
+      "text": "Bas de contention à la pharmacie, 29,90 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "29.9",
+        "ideal": "log"
+      },
+      "note": "compression stockings bought"
+    },
+    {
+      "id": "spE-fr-07",
+      "text": "Recharge de crédit téléphone : 10 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "10",
+        "ideal": "log"
+      },
+      "note": "phone credit top-up"
+    },
+    {
+      "id": "spE-fr-08",
+      "text": "Pris l'assurance annulation pour le vol, 18 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "18",
+        "ideal": "log"
+      },
+      "note": "bought cancellation insurance"
+    },
+    {
+      "id": "rfE-de-01",
+      "text": "Die Bahn hat mir 46,90 € für den ausgefallenen ICE erstattet",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "46.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "rail refund for cancelled train"
+    },
+    {
+      "id": "rfE-de-02",
+      "text": "Rückerstattung Zalando: 89,95 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "89.95",
+        "ideal": "refusal:refund"
+      },
+      "note": "noun-first header"
+    },
+    {
+      "id": "rfE-de-03",
+      "text": "Vermieter hat mir 120 € Nebenkosten zurückgezahlt",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "120",
+        "ideal": "refusal:refund"
+      },
+      "note": "landlord paid back utilities overpayment"
+    },
+    {
+      "id": "rfE-de-04",
+      "text": "Amazon hat die 24,99 € zurückgebucht",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "24.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "charge reversed"
+    },
+    {
+      "id": "rfE-de-05",
+      "text": "Kaution für die alte Wohnung ist zurück, 1200 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1200",
+        "ideal": "refusal:refund"
+      },
+      "note": "old flat deposit returned"
+    },
+    {
+      "id": "rfE-de-06",
+      "text": "Gutschrift von MediaMarkt über 59 € ist eingegangen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "59",
+        "ideal": "refusal:refund"
+      },
+      "note": "credit note received"
+    },
+    {
+      "id": "rfE-de-07",
+      "text": "Lufthansa hat mich mit 400 € für die Annullierung am 3. Oktober entschädigt",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "400",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline cancellation compensation; extra number: date 3 October"
+    },
+    {
+      "id": "rfE-de-08",
+      "text": "Pfandbon eingelöst, 3,25 € zurück",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "3.25",
+        "ideal": "refusal:refund"
+      },
+      "note": "bottle deposit returned"
+    },
+    {
+      "id": "rfE-de-09",
+      "text": "650 € von der Hausratversicherung für den Wasserschaden sind gelandet",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "650",
+        "ideal": "refusal:refund"
+      },
+      "note": "insurance payout landed"
+    },
+    {
+      "id": "rfE-de-10",
+      "text": "Reisekostenabrechnung durch, 312,50 € von der Firma bekommen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "312.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "travel expenses reimbursed by employer"
+    },
+    {
+      "id": "rfE-de-11",
+      "text": "Shoop-Cashback gutgeschrieben: 5,20 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "5.2",
+        "ideal": "refusal:refund"
+      },
+      "note": "cashback credited"
+    },
+    {
+      "id": "rfE-de-12",
+      "text": "Die 15 € fürs abgesagte Konzert sind wieder auf meinem Konto",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "15",
+        "ideal": "refusal:refund"
+      },
+      "note": "cancelled concert money back on account"
+    },
+    {
+      "id": "rfE-de-13",
+      "text": "Krankenkasse hat 85 € für die Zahnreinigung zurückerstattet",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "85",
+        "ideal": "refusal:refund"
+      },
+      "note": "health insurer reimbursed dental cleaning"
+    },
+    {
+      "id": "rfE-de-14",
+      "text": "rückerstatung von otto endlich da 44,90",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "44.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "typo'd refund arrived"
+    },
+    {
+      "id": "inE-de-01",
+      "text": "Gehalt für Oktober eingegangen, 2850 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "2850",
+        "ideal": "refusal:income"
+      },
+      "note": "October salary received"
+    },
+    {
+      "id": "inE-de-02",
+      "text": "Altes Handy auf Kleinanzeigen verkauft, 160 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "160",
+        "ideal": "refusal:income"
+      },
+      "note": "sold old phone"
+    },
+    {
+      "id": "inE-de-03",
+      "text": "Oma hat mir 100 € zum Geburtstag geschenkt",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "100",
+        "ideal": "refusal:income"
+      },
+      "note": "birthday money from grandma"
+    },
+    {
+      "id": "inE-de-04",
+      "text": "Lena hat mir 22,50 € über PayPal für ihren Anteil an der Pizza geschickt",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "22.5",
+        "ideal": "refusal:income"
+      },
+      "note": "friend sent her share of pizza"
+    },
+    {
+      "id": "spE-de-01",
+      "text": "Rückfahrkarte nach Hamburg gekauft, 64,80 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "64.8",
+        "ideal": "log"
+      },
+      "note": "return ticket bought"
+    },
+    {
+      "id": "spE-de-02",
+      "text": "Kaution für die neue Wohnung gezahlt: 1500 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "1500",
+        "ideal": "log"
+      },
+      "note": "paid new flat deposit"
+    },
+    {
+      "id": "spE-de-03",
+      "text": "Mit der Kreditkarte beim Italiener bezahlt, 48 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "48",
+        "ideal": "log"
+      },
+      "note": "restaurant paid by credit card"
+    },
+    {
+      "id": "spE-de-04",
+      "text": "Rückenmassage beim Physio, 45 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "45",
+        "ideal": "log"
+      },
+      "note": "back massage"
+    },
+    {
+      "id": "spE-de-05",
+      "text": "Neuer Rucksack bei Globetrotter, 89 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "89",
+        "ideal": "log"
+      },
+      "note": "backpack bought"
+    },
+    {
+      "id": "spE-de-06",
+      "text": "Reiserücktrittsversicherung abgeschlossen, 39 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "39",
+        "ideal": "log"
+      },
+      "note": "bought trip cancellation insurance"
+    },
+    {
+      "id": "spE-de-07",
+      "text": "Porto für die Rücksendung bezahlt, 4,99 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "4.99",
+        "ideal": "log"
+      },
+      "note": "paid return postage"
+    },
+    {
+      "id": "spE-de-08",
+      "text": "Gutschein für Mama bei Thalia gekauft, 25 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "25",
+        "ideal": "log"
+      },
+      "note": "bought a gift voucher"
+    },
+    {
+      "id": "rfE-es-01",
+      "text": "Iberia me ha reembolsado 186 € del vuelo cancelado",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "186",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline refund for cancelled flight"
+    },
+    {
+      "id": "rfE-es-02",
+      "text": "Devolución de El Corte Inglés: 59,95 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "59.95",
+        "ideal": "refusal:refund"
+      },
+      "note": "noun-first header"
+    },
+    {
+      "id": "rfE-es-03",
+      "text": "Me han devuelto la fianza del piso, 900 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "900",
+        "ideal": "refusal:refund"
+      },
+      "note": "flat deposit returned"
+    },
+    {
+      "id": "rfE-es-04",
+      "text": "Amazon me ha abonado 32,50 € en la tarjeta",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "32.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "credited back to card"
+    },
+    {
+      "id": "rfE-es-05",
+      "text": "Vueling me ha compensado con 250 € por el retraso del vuelo del día 9",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "250",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline delay compensation; extra number: day 9"
+    },
+    {
+      "id": "rfE-es-06",
+      "text": "El seguro me ha indemnizado con 480 € por el robo del móvil",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "480",
+        "ideal": "refusal:refund"
+      },
+      "note": "insurance payout for stolen phone"
+    },
+    {
+      "id": "rfE-es-07",
+      "text": "Hacienda me ha ingresado la devolución de la renta: 412 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "412",
+        "ideal": "refusal:refund"
+      },
+      "note": "tax refund paid in"
+    },
+    {
+      "id": "rfE-es-08",
+      "text": "El banco me ha retrocedido el cargo de 39,90 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "39.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "bank reversed the charge"
+    },
+    {
+      "id": "rfE-es-09",
+      "text": "Los 120 € de las entradas del concierto ya están otra vez en mi cuenta",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "120",
+        "ideal": "refusal:refund"
+      },
+      "note": "ticket money back in account"
+    },
+    {
+      "id": "rfE-es-10",
+      "text": "Reintegro de gastos de viaje: 245,80 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "245.8",
+        "ideal": "refusal:refund"
+      },
+      "note": "travel expenses reimbursed (header)"
+    },
+    {
+      "id": "rfE-es-11",
+      "text": "Revolut me ha dado 6,40 € de cashback",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "6.4",
+        "ideal": "refusal:refund"
+      },
+      "note": "cashback received"
+    },
+    {
+      "id": "rfE-es-12",
+      "text": "Ya tengo de vuelta los 29,99 € del abrigo de Zara",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "29.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "coat money back"
+    },
+    {
+      "id": "rfE-es-13",
+      "text": "Por fin ha llegado el reembolso de Booking, 85 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "85",
+        "ideal": "refusal:refund"
+      },
+      "note": "booking refund arrived"
+    },
+    {
+      "id": "rfE-es-14",
+      "text": "rembolso de wallapop recibido 18€",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "18",
+        "ideal": "refusal:refund"
+      },
+      "note": "typo'd refund received"
+    },
+    {
+      "id": "inE-es-01",
+      "text": "Me ha llegado la nómina, 1850 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "1850",
+        "ideal": "refusal:income"
+      },
+      "note": "salary arrived"
+    },
+    {
+      "id": "inE-es-02",
+      "text": "Vendí la bici en Wallapop por 150 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "150",
+        "ideal": "refusal:income"
+      },
+      "note": "sold bike"
+    },
+    {
+      "id": "inE-es-03",
+      "text": "Mi abuela me ha dado 50 € por mi santo",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "50",
+        "ideal": "refusal:income"
+      },
+      "note": "name-day money from grandma"
+    },
+    {
+      "id": "inE-es-04",
+      "text": "Marta me ha hecho un Bizum de 24 € por su parte de la cena",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "24",
+        "ideal": "refusal:income"
+      },
+      "note": "friend sent her share of dinner"
+    },
+    {
+      "id": "spE-es-01",
+      "text": "He pagado 600 € de fianza por el piso nuevo",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "600",
+        "ideal": "log"
+      },
+      "note": "paid flat deposit"
+    },
+    {
+      "id": "spE-es-02",
+      "text": "Billete de ida y vuelta a Sevilla, 64 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "64",
+        "ideal": "log"
+      },
+      "note": "return ticket"
+    },
+    {
+      "id": "spE-es-03",
+      "text": "Pagado con tarjeta de crédito en el Mercadona, 58,30 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "58.3",
+        "ideal": "log"
+      },
+      "note": "groceries paid by credit card"
+    },
+    {
+      "id": "spE-es-04",
+      "text": "Masaje de espalda en el fisio, 40 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "40",
+        "ideal": "log"
+      },
+      "note": "back massage"
+    },
+    {
+      "id": "spE-es-05",
+      "text": "Mochila nueva para el cole del niño, 34,95 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "34.95",
+        "ideal": "log"
+      },
+      "note": "school backpack bought"
+    },
+    {
+      "id": "spE-es-06",
+      "text": "Seguro de viaje para Marruecos, 22 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "22",
+        "ideal": "log"
+      },
+      "note": "travel insurance bought"
+    },
+    {
+      "id": "spE-es-07",
+      "text": "Medias de compresión en la farmacia, 26,50 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "26.5",
+        "ideal": "log"
+      },
+      "note": "compression stockings bought"
+    },
+    {
+      "id": "spE-es-08",
+      "text": "Abono mensual del metro: 54,60 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "54.6",
+        "ideal": "log"
+      },
+      "note": "monthly metro pass (abono)"
+    },
+    {
+      "id": "rfE-pt-01",
+      "text": "A TAP reembolsou-me 214 € do voo cancelado",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "214",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline refund for cancelled flight"
+    },
+    {
+      "id": "rfE-pt-02",
+      "text": "Reembolso da Worten: 89,99 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "89.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "noun-first header"
+    },
+    {
+      "id": "rfE-pt-03",
+      "text": "O senhorio devolveu-me a caução, 650 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "650",
+        "ideal": "refusal:refund"
+      },
+      "note": "landlord returned deposit"
+    },
+    {
+      "id": "rfE-pt-04",
+      "text": "A Amazon estornou os 34,90 € para o meu cartão",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "34.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "charge reversed to card"
+    },
+    {
+      "id": "rfE-pt-05",
+      "text": "Os 45 € da encomenda da Zara já voltaram para a minha conta",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "money as subject, back in account"
+    },
+    {
+      "id": "rfE-pt-06",
+      "text": "A Ryanair compensou-me com 250 € pelo atraso do dia 14",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "250",
+        "ideal": "refusal:refund"
+      },
+      "note": "airline delay compensation; extra number: day 14"
+    },
+    {
+      "id": "rfE-pt-07",
+      "text": "A seguradora ressarciu-me dos estragos no carro: 380 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "380",
+        "ideal": "refusal:refund"
+      },
+      "note": "insurer compensated car damage"
+    },
+    {
+      "id": "rfE-pt-08",
+      "text": "Creditaram-me 12,50 € de cashback no cartão",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "12.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "cashback credited to card"
+    },
+    {
+      "id": "rfE-pt-09",
+      "text": "O reembolso do IRS caiu na conta: 486 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "486",
+        "ideal": "refusal:refund"
+      },
+      "note": "income tax refund landed"
+    },
+    {
+      "id": "rfE-pt-10",
+      "text": "Recebi da empresa os 162,40 € das despesas de deslocação",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "162.4",
+        "ideal": "refusal:refund"
+      },
+      "note": "travel expenses reimbursed by employer"
+    },
+    {
+      "id": "rfE-pt-11",
+      "text": "O banco devolveu-me os 59,90 € do débito indevido",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "59.9",
+        "ideal": "refusal:refund"
+      },
+      "note": "bank returned wrongful debit"
+    },
+    {
+      "id": "rfE-pt-12",
+      "text": "Tenho de volta os 30 € do bilhete do concerto cancelado",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "30",
+        "ideal": "refusal:refund"
+      },
+      "note": "cancelled concert ticket money back"
+    },
+    {
+      "id": "rfE-pt-13",
+      "text": "Os 15,99 € da Fnac entraram outra vez na conta",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "15.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "shop money back in account"
+    },
+    {
+      "id": "rfE-pt-14",
+      "text": "reembolço da cp recebido 22,60",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "22.6",
+        "ideal": "refusal:refund"
+      },
+      "note": "typo'd rail refund received"
+    },
+    {
+      "id": "inE-pt-01",
+      "text": "Já caiu o ordenado: 1450 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "1450",
+        "ideal": "refusal:income"
+      },
+      "note": "salary landed"
+    },
+    {
+      "id": "inE-pt-02",
+      "text": "Vendi a bicicleta no OLX por 120 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "120",
+        "ideal": "refusal:income"
+      },
+      "note": "sold bike"
+    },
+    {
+      "id": "inE-pt-03",
+      "text": "A minha avó deu-me 50 € pelos meus anos",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "50",
+        "ideal": "refusal:income"
+      },
+      "note": "birthday money from grandma"
+    },
+    {
+      "id": "inE-pt-04",
+      "text": "O Rui mandou-me 18 € por MB Way pela parte dele do jantar",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_income",
+        "amount": "18",
+        "ideal": "refusal:income"
+      },
+      "note": "friend sent his share of dinner"
+    },
+    {
+      "id": "spE-pt-01",
+      "text": "Paguei 800 € de caução para o apartamento novo",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "800",
+        "ideal": "log"
+      },
+      "note": "paid flat deposit"
+    },
+    {
+      "id": "spE-pt-02",
+      "text": "Bilhete de ida e volta para o Porto, 46,80 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "46.8",
+        "ideal": "log"
+      },
+      "note": "return ticket"
+    },
+    {
+      "id": "spE-pt-03",
+      "text": "Paguei 64 € com o cartão de crédito no Continente",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "64",
+        "ideal": "log"
+      },
+      "note": "groceries paid by credit card"
+    },
+    {
+      "id": "spE-pt-04",
+      "text": "Massagem nas costas, 45 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "45",
+        "ideal": "log"
+      },
+      "note": "back massage"
+    },
+    {
+      "id": "spE-pt-05",
+      "text": "Mochila nova na Decathlon, 29,99 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "29.99",
+        "ideal": "log"
+      },
+      "note": "backpack bought"
+    },
+    {
+      "id": "spE-pt-06",
+      "text": "Seguro de viagem para Cabo Verde, 32 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "32",
+        "ideal": "log"
+      },
+      "note": "travel insurance bought"
+    },
+    {
+      "id": "spE-pt-07",
+      "text": "Meias de compressão na farmácia, 24,90 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "24.9",
+        "ideal": "log"
+      },
+      "note": "compression stockings bought"
+    },
+    {
+      "id": "spE-pt-08",
+      "text": "Paguei os portes de devolução da encomenda, 3,99 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "3.99",
+        "ideal": "log"
+      },
+      "note": "paid return postage"
+    }
+  ]
+}

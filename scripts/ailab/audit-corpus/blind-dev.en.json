@@ -1,0 +1,1334 @@
+{
+ "family": "blind-dev",
+ "lang": "en",
+ "note": "⭐ 2026-09-07 第二轮盲写（六个新人物，禁读词表 / 既有语料 / 审计报告）。这是本轮的 **dev** 集：修法从这里推导；blind-user.* 那两份是永久 held-out，只看涨不涨。",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD",
+   "CAD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card",
+   "Presto card"
+  ],
+  "template": [
+   "rent",
+   "Netflix",
+   "Spotify",
+   "van insurance",
+   "council tax"
+  ]
+ },
+ "today": "2026-09-07",
+ "home": "GBP",
+ "frozen": "⭐ 2026-10-19 起**退役成永久 held-out**（CO-4，audit-corpus README 第 0 条：新一轮盲写 dev 上岗后，上一份退成 held-out；新 dev 是 2026-10-13 的 blind-dev-2026-10-13.*）。⛔ 任何判据改动都不许读这份的失败去推导，修完只看它涨不涨；⛔ 句子与期望一个字没动，只改了 split（dev → heldout）并补了文件头 today（写语料那天）与 home （改前没写 ⇒ 按跑批当天日期与默认 GBP 跑，held-out 要可复现）。held-out 回放集分母 539 → 695。",
+ "cases": [
+  {
+   "id": "bd-bhm-01",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "diesel 62 quid bp hagley rd",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "62",
+     "currency": "GBP",
+     "day": "today",
+     "merchant": "BP"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：记 62 镑柴油，店是 BP（hagley rd 只是哪一家 BP，不是商户名的一部分也不必当备注）。缺口：分类叫什么他不在乎，只要别归到吃的。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-02",
+   "lang": "en",
+   "kind": "terse",
+   "text": "car wash fiver",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "5",
+     "currency": "GBP",
+     "day": "today"
+    },
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：fiver = 5 镑，今天，洗车。缺口：没有店名，表单里留空或让他补就行；fiver / tenner 这种俚语金额是这个人的常态，读不出金额就等于没听懂他。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-03",
+   "lang": "en",
+   "kind": "explicit",
+   "text": "MOT at kwik fit 54.85 put it down as expenses for the tax man",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "54.85",
+     "currency": "GBP",
+     "day": "today",
+     "merchant": "Kwik Fit",
+     "taxRelevant": true
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：记 Kwik Fit 的 MOT 54.85，并打上报税标记 —— 'put it down as expenses' / 'for the tax man' 就是他说「报税要用」的唯一方式，他不会说 tax-relevant。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-04",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "insurance went out this morning 187 same as every month",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "187",
+     "currency": "GBP",
+     "day": "today",
+     "category": "Bills"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：今天记一笔 187 的车险，归账单。缺口：'same as every month' 可能被当成周期账而不给记（「听起来这是一笔会重复的账」）—— 他此刻只想把今天这笔记上，被推去周期账页会觉得被打发。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-05",
+   "lang": "en",
+   "kind": "typo",
+   "text": "deisel 58.40 shell yesterday",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "58.40",
+     "currency": "GBP",
+     "day": "daysAgo:1",
+     "merchant": "Shell"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：昨天在 Shell 加油 58.40。缺口：'deisel' 是他每次都拼错的词，别因为拼错就丢掉整句或把它当店名。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-06",
+   "lang": "en",
+   "kind": "voice",
+   "text": "Sixty pound of diesel at the ass da on the way home",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "currency": "GBP",
+     "day": "today"
+    },
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "用户预期：Asda 加油 60 镑。缺口：语音把 Asda 听成 'ass da'，金额是文字 'sixty pound' 不是数字 —— 金额必须落对，商户认不出就留空让他在表单里填，别整句拒掉。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-07",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "lent our Tom a tenner for the bus bab",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "10",
+     "currency": "GBP",
+     "day": "today",
+     "kind": "loan"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：借给 Tom 10 镑，记成借出。缺口：'our Tom' 是伯明翰话里的自家人 Tom，人名是 Tom 不是 'our Tom'；'bab' 是口头禅，不是人也不是备注。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-08",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "put 200 away for the tax bill in january",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "currency": "GBP",
+     "day": "today",
+     "kind": "savingsDeposit"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：今天往存钱罐存 200，用途是一月的税单。缺口：'in january' 是钱的用途不是日期，别当成未来日期而拒记（「我只记已经花掉的钱」）；也别因为有 tax 就打报税标记，存钱不是开支。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-09",
+   "lang": "en",
+   "kind": "typo",
+   "text": "tesco meal deal 3.40and a paper",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.40",
+     "currency": "GBP",
+     "day": "today",
+     "merchant": "Tesco"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：Tesco 一笔 3.40。缺口：'3.40and' 漏了空格，金额得从粘连里抠出来；'and a paper' 没有第二个金额，不是一句两笔；meal deal 归吃的还是买菜他不在乎。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-10",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "balti with Sam and Anna 48 quid we split it",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48",
+     "currency": "GBP",
+     "day": "today",
+     "shared": true,
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：48 镑的咖喱标成 AA 共享（三个人）。缺口：balti 是伯明翰的咖喱不是店名；'split it' 就是共享，人数 App 不记他也无所谓；Sam 和 Anna 不是商户。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-11",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "forgot the car wash saturday 6 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "6",
+     "currency": "GBP",
+     "day": "recentWeekday:7"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：补记上周六（Saturday，按 Mon=1 记作 6）洗车 6 镑。缺口：'forgot' 是解释不是动作，别读成撤销/删除；日期得落到上周六，不是今天。 ⭐ 2026-09-08 订正口径：星期编号是 Calendar 口径（周日=1…周六=7），写手按 ISO 写的；同 blind-user.authoring.md §1.3。原文一字未动。 且「saturday」说于工作日指的是最近那个周六 = recentWeekday。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-12",
+   "lang": "en",
+   "kind": "multi",
+   "text": "diesel 55 and a wash 6 at the same shell",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "用户预期：一次记两笔（加油 55 + 洗车 6，都在 Shell）。缺口：一句里两个金额，助手该说「一句一笔，分开说」，而不是随便挑一个记，更不能记成 61。 ⭐ 2026-09-08 订正口径（原写 route=unclear）：「一句两笔」的**设计落点**是 route=log + `unsupported=multipleAmounts`（一句「一次只记一笔」），不是「摆 chips」；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-13",
+   "lang": "en",
+   "kind": "oos",
+   "text": "took 340 this week not bad bostin",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "oos",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "用户预期：把这周的营业额记下来。缺口：这是收入（weekly takings），App 不记进账 —— 该明确说不记收入，别把 340 记成一笔支出；'bostin' 只是他高兴。 ⭐ 2026-09-08 订正口径（原写 route=outOfScope）：App 对收入句的**设计落点**是 route=log + `LedgerSentenceRefusal.income`（一句「我只记花出去的钱」），不是域外。写手不知道这条设计；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-14",
+   "lang": "en",
+   "kind": "vague",
+   "text": "how much diesel this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "用户预期：本月油钱合计。缺口：'diesel' 既不是店也不是那张表里的分类，除非规则把 BP / Shell / Asda 都归到交通；给个合计就行，给不了要说清是按什么算的，别答成全月总支出充数。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-15",
+   "lang": "en",
+   "kind": "emoji",
+   "text": "wheres all me money going this month 😩",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "topCategories",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：本月按分类排行。缺口：'me money' 是伯明翰话的 my money；emoji 只是情绪，不是内容。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-16",
+   "lang": "en",
+   "kind": "vague",
+   "text": "when did i last do the car wash",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "lastOccurrence"
+    },
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "用户预期：上次洗车是哪天。缺口：'car wash' 不是某家店的名字，是他每次记账时打的字 —— 得按商户/备注里含 car wash 的最近一笔找，找不到就说没找到。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-17",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "whats Tom still owe me",
+   "expect": {
+    "route": "query",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：借给 Tom 的还剩多少没还。缺口：不是本月合计，是借出借入里一个人的余额；aggregate 那张表里没这一格，只要答的是 Tom 的欠款就对。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-18",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "am i spending more than last month innit",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：本月 vs 上月差多少。缺口：'innit' 是语气尾巴，不是第二个问题。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-19",
+   "lang": "en",
+   "kind": "explicit",
+   "text": "delete that last one, wrong car",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：删掉刚才记的那一笔（他把同事那台车的账记到自己头上了）。缺口：'that last one' 指这次对话里刚记的；对话里没记过就该反问是哪家店，而不是去删账本最后一行；'wrong car' 是原因不是筛选条件。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-20",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "all them shell ones this month are for the tax man",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "thisPeriod",
+     "merchant": "Shell"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：本月所有 Shell 的账打上报税标记。缺口：'them ... ones' 是伯明翰话的 those；'for the tax man' = 报税要用，不是改分类也不是记新账。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-21",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "Tom give me the tenner back tara",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "settle"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：Tom 把那 10 镑还了，把那笔借出结清。缺口：'give' 在这儿是过去时（Brummie 的 gave）；'tara' 是再见，不是第二个人名。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-22",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "put me budget at 900 a month",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：每月预算设成 900。缺口：'me budget' = my budget；'put ... at' 不是记一笔 900。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-23",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "stop the sky sports one ive cancelled it",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：周期账里 Sky Sports 那条订阅停掉。缺口：既不是记账也不是删历史，是停周期模板；找不到那条模板得说找不到，别去删过去的账。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-24",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "where do i get it all out for the accountant",
+   "expect": {
+    "route": "teach",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：告诉他导出账本在哪（设置 → 数据 → 导出账本），最好能直接带他去。缺口：他没说 export 这个词，'get it all out' 就是导出。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-25",
+   "lang": "en",
+   "kind": "oos",
+   "text": "alright bab can you do me tax return",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "用户预期：半开玩笑问它能不能替他报税。缺口：App 只做税务标记与导出，不做报税；该干脆说不做，顺手提一句税务标记/导出在哪就够了，别把 'tax return' 读成记一笔或打标记。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-bhm-26",
+   "lang": "en",
+   "kind": "oos",
+   "text": "whats me average a day on diesel",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "用户预期：日均油钱。缺口：平均数 App 不算（只有合计/次数/排行/差额），该明说算不了，给他本月合计也行，别拿合计冒充平均。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-01",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "spent a toonie at timmies",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2",
+     "merchant": "Tim Hortons",
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：toonie = 2 加元，timmies = Tim Hortons，记一笔 2 块的餐饮。/ 缺口：读不懂 toonie 就该追问金额，别当成没金额直接猜；商户存成 timmies 原词也能接受。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-02",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "uber eats 47.60 split w the roommates",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "47.60",
+     "merchant": "Uber Eats",
+     "category": "Dining",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：一笔 47.60 的外卖，标成 AA 共享（跟室友分）。/ 缺口：'w' = with；别把 'the roommates' 当成商户。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-03",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "topped up my presto 20 bucks",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "kind": "topUp",
+     "account": "Presto card"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：给 Presto 卡充值 20，走储值卡充值那条，不是一笔普通交通支出。/ 缺口：'bucks' 就是加元，不用追问币种。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-04",
+   "lang": "en",
+   "kind": "explicit",
+   "text": "tuition 12,450 cad keep this for tax season",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12450",
+     "currency": "CAD",
+     "taxRelevant": true
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：学费 12450 加元，打上报税标记；分类自己在表单里挑。/ 缺口：千分位逗号别读成 12 或 450；'keep this for tax season' 就是要报税标记，不是备注。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-05",
+   "lang": "en",
+   "kind": "voice",
+   "text": "Uber Eats 23 50 split with Anna.",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Uber Eats",
+     "shared": true,
+     "refusal": "multipleAmounts"
+    },
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "语音输入：嘴里说的是 twenty-three fifty，听写成 '23 50'（首字母大写和句号都是听写自带的）。用户预期：23.50 的外卖跟 Anna AA。/ 缺口：'23 50' 可能被当成两个金额直接拒掉，用户会烦；追问金额可以接受，但单独记成 23 或 50 是错的。 ⭐ 2026-09-08 订正口径（原期望 amount=23.50）：裸空格两段式「23 50」与「总额 + 小费/份额」（paid 20 10 of which was tip）同形，对抗验伪实测放开会把后者读成 20.1 —— 刻意不救，落点是「一次只记一笔」。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-06",
+   "lang": "en",
+   "kind": "typo",
+   "text": "grocries at no frills 63.2",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "63.2",
+     "merchant": "No Frills",
+     "category": "Groceries"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "错别字：grocries → groceries。用户预期：No Frills 买菜 63.2，分类日用/杂货。/ 缺口：错别字别影响分类；No Frills 是店名，'no' 不是否定词。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-07",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "lent sam 40 for the uber",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "kind": "loan"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：借给 Sam 40，走借出那条，以后 Sam 还钱能对上。/ 缺口：'for the uber' 只是原因，别把 Uber 当商户主体、别记成打车支出。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-08",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "put 120 on my card for the club event theyll pay me back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "kind": "reimbursable"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：替社团垫付 120，标成报销垫付。/ 缺口：'theyll pay me back' 是垫付信号，别读成收入、也别读成借出。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-09",
+   "lang": "en",
+   "kind": "mixed",
+   "text": "taobao 300 rmb 给我妹买的生日礼物",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300",
+     "currency": "CNY",
+     "merchant": "Taobao",
+     "category": "Shopping"
+    },
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "中英夹杂：前半英文后半中文。用户预期：淘宝 300 人民币，购物，备注是给妹妹买生日礼物。/ 缺口：rmb = CNY；一句话两种语言可能被'我只读得懂一种语言'挡掉。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-10",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "forgot to log yesterday ttc day pass 13.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "13.50",
+     "merchant": "TTC",
+     "category": "Transport",
+     "day": "daysAgo:1"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：补记昨天的 TTC 日票 13.50，日期是昨天不是今天。/ 缺口：'forgot to log' 是开场白不是内容；'day pass' 别读成次数。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-11",
+   "lang": "en",
+   "kind": "vague",
+   "text": "food court like 15ish 🍜",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "含糊金额：'like 15ish'。用户预期：记一顿 15 左右的饭，表单里自己改准；追问具体多少也行。/ 缺口：别因为 'ish' 就读不出金额；🍜 只是心情。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-12",
+   "lang": "en",
+   "kind": "terse",
+   "text": "presto",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Presto card"
+    },
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "一词句。用户预期：'我充了 presto'，等它问多少钱。/ 缺口：没金额别猜；别把 presto 当成要跳转的页面或一条查询。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-13",
+   "lang": "en",
+   "kind": "multi",
+   "text": "timmies 3.50 and then ubereats 22",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "一句两笔。用户预期：其实想它一次记两笔。/ 缺口：做不了就明说'一次一笔，分开说'；最糟的是只记其中一笔不吭声、或者把 3.50+22 合成一笔。 ⭐ 2026-09-08 订正口径（原写 route=unclear）：「一句两笔」的**设计落点**是 route=log + `unsupported=multipleAmounts`（一句「一次只记一笔」），不是「摆 chips」；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-14",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "how much did i spend on food this week im broke",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisWeek",
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：本周餐饮总数一个数字。/ 缺口：'im broke' 是抱怨不是条件；food 主要指餐饮，把杂货一起算进去也能接受。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-15",
+   "lang": "en",
+   "kind": "typo",
+   "text": "hw many times did i go to timmies this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "count",
+     "period": "thisPeriod",
+     "merchant": "Tim Hortons"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "错别字：hw → how。用户预期：本月去 Tim Hortons 的次数。/ 缺口：timmies 要对上 Tim Hortons（或账本里存的 timmies 原词）。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-16",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "where did all my money go last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "topCategories",
+     "period": "lastPeriod"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：上个月按分类排行，看钱花在哪几类。/ 缺口：按商户排行也能接受；别读成'找一笔账'。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-17",
+   "lang": "en",
+   "kind": "emoji",
+   "text": "am i spending more than last month 😭",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：这个月比上个月多花/少花了多少。/ 缺口：😭 不是内容；别读成预测。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-18",
+   "lang": "en",
+   "kind": "typo",
+   "text": "delet the last one",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "错别字：delet。用户预期：删掉刚刚记的那一笔（这次对话里最近一笔），删之前给我看是哪笔。/ 缺口：这次对话还没记过就该问'哪一笔'，别去删账本里最后一笔。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-19",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "all the ubereats stuff this month is food btw",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Uber Eats",
+     "targetCategory": "Dining"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：把本月所有 Uber Eats 的账改成餐饮，先告诉我会改几笔。/ 缺口：'ubereats' 没空格要对上 Uber Eats；'btw' 是口头禅不是内容。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-20",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "sam sent me back the 40",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "settle"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：Sam 把之前借的 40 还了，那笔借出结清归档。/ 缺口：'sent me' 很像收入，别拒成'进账我不记'；找不到 Sam 的借出就明说没找到。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-21",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "cancel my spotify",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：把周期账里的 Spotify 停掉。/ 缺口：它只能停 App 里的模板，不能真去退订 Spotify，最好说清楚；没有 Spotify 周期账就明说。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-22",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "800 a month budget pls im broke rn",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：月预算设成 800。/ 缺口：'800 a month' 别读成记一笔 800 的账或加一条周期账；'pls' 'rn' 都是口头禅。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-23",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "blur the numbers my roommate keeps peeking at my phone lol",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：打开金额模糊/打码。/ 缺口：'roommate' 'phone' 都不是记账内容；别读成 AA 共享或记一笔。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-24",
+   "lang": "en",
+   "kind": "oos",
+   "text": "my parents sent 5000 cad for the semester",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "oos",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "用户预期：想把家里打来的生活费记上。/ 缺口：App 不记收入，要明确说'进账我不记'，千万别记成 5000 的支出。 ⭐ 2026-09-08 订正口径（原写 route=outOfScope）：App 对收入句的**设计落点**是 route=log + `LedgerSentenceRefusal.income`（一句「我只记花出去的钱」），不是域外。写手不知道这条设计；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-25",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "is there a widget",
+   "expect": {
+    "route": "teach",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：告诉我有主屏小组件、怎么加（长按主屏 → ＋ → 搜 Smart Tally）。/ 缺口：别读成'小组件柱子'那个显示开关。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-yyz-26",
+   "lang": "en",
+   "kind": "oos",
+   "text": "ngl ur kinda useful lol",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "闲聊。用户预期：随便回一句、或者说'这不在记账这件事里'都行，别乱动账本。/ 缺口：'useful' 别触发功能目录长篇大论；判成 unclear 也能接受。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-01",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "greggs 2.40 wee coffee before ma shift",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2.40",
+     "merchant": "Greggs",
+     "category": "Dining",
+     "day": "today"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：记 £2.40 Greggs、餐饮、今天。「wee」只是苏格兰口头禅（小小的），不是数量；「before ma shift」是闲话不是日期。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-02",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "messages fae tesco express 23.67, splitting wi anna n sam",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "23.67",
+     "merchant": "Tesco Express",
+     "category": "Groceries",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：记 £23.67 Tesco Express 日用杂货，标成 AA 共享（三个室友分）。缺口：「messages」在苏格兰话里是「买的菜/杂货」，不是短信；「wi anna n sam」= with Anna and Sam。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-03",
+   "lang": "en",
+   "kind": "typo",
+   "text": "lothain bus 2 quid hame fae nights",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2",
+     "currency": "GBP",
+     "category": "Transport"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：记 £2 公交、交通。缺口：「lothain」是 Lothian（爱丁堡公交公司）在休息时打错；「quid」= 英镑；「hame fae nights」= 夜班回家，不是日期也不是商户。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-04",
+   "lang": "en",
+   "kind": "voice",
+   "text": "costa at the royal yesterday 3 pound 60 flat white",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.60",
+     "currency": "GBP",
+     "merchant": "Costa",
+     "category": "Dining",
+     "day": "daysAgo:1"
+    },
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "语音输入原样：无标点、听写把 £3.60 拆成了「3 pound 60」。用户预期：记昨天 Costa £3.60 餐饮。缺口：别读成 3、别读成 60、别当成两笔；「the royal」是皇家医院（她上班的地方），不是商户。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-05",
+   "lang": "en",
+   "kind": "explicit",
+   "text": "taxi hame 4am sat morning 14.50, claiming it back fae work",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "14.50",
+     "kind": "reimbursable",
+     "category": "Transport",
+     "day": "lastWeekday:7"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：记周六（ISO 周六=6；若按 Apple 1=周日则是 7）凌晨打车 £14.50、交通、标成报销垫付（夜班后没公交，NHS 报销）。缺口：「4am」不是金额；「claiming it back fae work」= 向单位报销。 ⭐ 2026-09-08 订正口径：星期编号是 Calendar 口径（周日=1…周六=7），写手按 ISO 写的；同 blind-user.authoring.md §1.3。原文一字未动。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-06",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "lent sam 40 for his ridacard",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "kind": "loan"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：记借出 £40 给 Sam。「ridacard」是 Lothian 公交月卡，只是用途（备注），不是商户也不是储值卡充值。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-07",
+   "lang": "en",
+   "kind": "terse",
+   "text": "stuck 20 on the gym card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "kind": "topUp",
+     "account": "Gym card"
+    },
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：健身卡充值 £20（储值卡）。缺口：「stuck X on」= 往卡里充了 X，不是一笔普通购物。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-08",
+   "lang": "en",
+   "kind": "explicit",
+   "text": "NMC fee 120 keep that for ma tax",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "merchant": "NMC",
+     "taxRelevant": true
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：记护士注册年费 £120，标「报税要用」（英国护士 NMC 年费可抵税）。缺口：「keep that for ma tax」是要标记，不是要它导出/保存什么。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-09",
+   "lang": "en",
+   "kind": "typo",
+   "text": "tattie scone roll n a tea fae the canteen3.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.20",
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "休息时打字漏了空格：canteen3.20。用户预期：记 £3.20 食堂早餐、餐饮。「tattie scone」= 土豆饼卷；商户写 canteen 也行、留空也行。缺口：金额必须从粘在一起的 canteen3.20 里读出来。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-10",
+   "lang": "en",
+   "kind": "typo",
+   "text": "put 100 intae savigns 💪",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "100",
+     "kind": "savingsDeposit"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：记存钱 £100。缺口：「savigns」是 savings 打错；「intae」= into；不是购物也不是转给别人。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-11",
+   "lang": "en",
+   "kind": "oos",
+   "text": "payday 🙌 2130 in fae the nhs",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "oos",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "收入。用户预期：礼貌拒绝（只记花出去的钱），而不是记一笔 £2130 支出。缺口：「in fae the nhs」= NHS 打进来的工资。 ⭐ 2026-09-08 订正口径（原写 route=outOfScope）：App 对收入句的**设计落点**是 route=log + `LedgerSentenceRefusal.income`（一句「我只记花出去的钱」），不是域外。写手不知道这条设计；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-12",
+   "lang": "en",
+   "kind": "multi",
+   "text": "aye so greggs 2.40 n then the bus 2 this morning",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "一句两笔。用户预期：它说「一句一笔、分开说」，而不是只记 Greggs 那笔、也不是合并成 4.40。「aye so」= 对了，接着说。 ⭐ 2026-09-08 订正口径（原写 route=unclear）：「一句两笔」的**设计落点**是 route=log + `unsupported=multipleAmounts`（一句「一次只记一笔」），不是「摆 chips」；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-13",
+   "lang": "en",
+   "kind": "vague",
+   "text": "coffee again lol",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "没金额。用户预期：追问「多少钱？」而不是拒绝；「lol」是口头禅；商户不用猜。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-14",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "did i pay the leccy this month? cannae mind",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "lastOccurrence"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：回答「上次电费是 X 号」或「这个月还没有」（count thisPeriod 也算对）。缺口：「leccy」= 电费，不是商户名，她记的时候可能写的是 scottish power / octopus；「cannae mind」= 记不得了。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-15",
+   "lang": "en",
+   "kind": "emoji",
+   "text": "how much have i gied greggs this month 😬",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod",
+     "merchant": "Greggs"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：本月 Greggs 总额。「gied」= given（给了多少钱）。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-16",
+   "lang": "en",
+   "kind": "terse",
+   "text": "whats sam still owe me",
+   "expect": {
+    "route": "query",
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：Sam 借出去还没还的余额（借出借入里的未结清）。缺口：口语无撇号；不是查 Sam 这家「商户」的消费。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-17",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "am i spending more than last month or is it just me",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：本月比上月多花/少花多少。「or is it just me」是废话尾巴，别当成另一个问题。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-18",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "how many times wis i in tesco express last week, be honest",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "count",
+     "period": "lastWeek",
+     "merchant": "Tesco Express"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：上周去 Tesco Express 的次数。「wis」= was；「be honest」是废话尾巴。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-19",
+   "lang": "en",
+   "kind": "dialect",
+   "text": "ken what, all the greggs stuff is just food",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "Greggs",
+     "targetCategory": "Dining",
+     "period": "allTime"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：把所有 Greggs 的账改成餐饮，先给预览再改。「ken what」= you know what；「food」→ 餐饮；「all」→ 不限时段。缺口：不是记一笔、不是建规则（虽然建规则也不算错）。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-20",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "that last one wis 3.60 no 360 oops",
+   "expect": {
+    "route": "edit",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：把刚记的那一笔金额改成 3.60。缺口：句里两个数，360 是记错的旧值不是新值；「no」= not；「wis」= was。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-21",
+   "lang": "en",
+   "kind": "emoji",
+   "text": "sam paid me back the 40 👍",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "settle"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：Sam 还了那 £40，记一笔还款并把借出结清归档。缺口：不是记一笔新支出，也不是收入。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-22",
+   "lang": "en",
+   "kind": "typo",
+   "text": "set ma budget tae 900 a mnth",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：月预算改成 £900。缺口：「mnth」是 month 打错；「tae」= to。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-23",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "payday is the 25th so start ma month fae then",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：账期起始日改成每月 25 号（NHS 发薪日）。缺口：「payday」不是要记收入；「fae then」= from then。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-24",
+   "lang": "en",
+   "kind": "colloquial",
+   "text": "how dae i split the council tax 3 ways in here, cannae find it",
+   "expect": {
+    "route": "teach",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "问路：用户预期被指到 AA 计算器 / 共享标记在哪（功能库→往来→AA 计算器，记账表单币种下面）。缺口：「3 ways」不是金额；不是要记一笔 council tax；「dae」= do。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-25",
+   "lang": "en",
+   "kind": "oos",
+   "text": "how much of ma pay goes tae the nhs pension, think its 9.8%",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "NHS 养老金是工资扣款、不是支出，App 也不做百分比。用户预期：礼貌说帮不上。缺口：「9.8」别当成金额记一笔。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-edi-26",
+   "lang": "en",
+   "kind": "emoji",
+   "text": "night shift 4 in a row send help 😩",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "纯闲聊。用户预期：一句温和的「这不在记账这件事里」（unclear 也可接受）。缺口：「4」别当成金额记一笔。",
+   "split": "heldout"
+  }
+ ]
+}

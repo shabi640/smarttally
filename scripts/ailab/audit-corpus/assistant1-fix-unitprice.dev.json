@@ -1,0 +1,391 @@
+{
+ "_comment": "assistant-1 审查修补第二遍（2026-10-19）· ⑦ 单价写法残留的 dev 族（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1f-up-zh-01",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "咖啡 4.2 镑 x3",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-zh-02",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "奶茶 18 元 x2",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-zh-03",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "啤酒每瓶 3 欧，喝了好几瓶",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-zh-04",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "苹果每斤 8 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-zh-05",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "电费每度 0.6 元",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-zh-06",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "8 块一斤的苹果买了两斤",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-zh-07",
+   "lang": "zh",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "奶茶 15 一杯",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-en-08",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "flat white £3.40 x2",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-en-09",
+   "lang": "en",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "pint £5.50 x4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-fr-10",
+   "lang": "fr",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "café 2,50 € ×2",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-fr-11",
+   "lang": "fr",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "croissant 1,10 € x6",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-de-12",
+   "lang": "de",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "Cappuccino 3,20 € x4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-de-13",
+   "lang": "de",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "Brezel 0,90 € x5",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-es-14",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "Café con leche 1,40 € x5",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-es-15",
+   "lang": "es",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "caña 2,20 € x3",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-pt-16",
+   "lang": "pt",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "Bica 0,90 € x4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-pt-17",
+   "lang": "pt",
+   "kind": "unit-price",
+   "split": "dev",
+   "text": "imperial 1,50 € x4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-zh-18",
+   "lang": "zh",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "瑜伽课 ×2 300 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-zh-20",
+   "lang": "zh",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "星巴克 32 一杯拿铁",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "32"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-zh-21",
+   "lang": "zh",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "买了一斤苹果 8 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "8"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-fr-22",
+   "lang": "fr",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "cours de yoga ×2 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-de-23",
+   "lang": "de",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "Yogakurs ×2 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-es-24",
+   "lang": "es",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "clase de spinning ×3 24 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-up-x-pt-25",
+   "lang": "pt",
+   "kind": "unit-price-decoy",
+   "split": "dev",
+   "text": "aula de pilates ×2 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "unit-price-decoy"
+   },
+   "note": "B097 ⑦ 审查修补第二遍（2026-10-19 自查；审查独立反例面 unit-price 族修补后仍起支出卡的那几句同族）：价钱后面贴着乘号件数（4.2 镑 x3 / 3,20 € x4）、中文「每 + 东西的量词 + 钱」/「钱 + 一 + 东西的量词」没说几件 ⇒ 问一句（⛔ 永远不印单价）；乘号在价钱前面（几节课一共多少，W1-B）、量词后面紧跟名词、人 / 位 / 个（cc-09 每人那一份，NF-7 等用户一句话）⇒ 照旧记。⚠️ dev：写的人读过词表。"
+  }
+ ]
+}

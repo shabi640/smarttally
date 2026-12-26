@@ -1,0 +1,343 @@
+{
+ "_comment": "assistant-1 第 5 轮修补（2026-10-20）· ① 与格「付给我」+ 账单名词 ⇒ 收入；寄来的账单 ⇒ 支出（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r5-dat-en-01",
+   "lang": "en",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "My flatmate transferred me £27 for her share of the gas bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-en-02",
+   "lang": "en",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Dad wired me £300 to cover the council tax bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-en-03",
+   "lang": "en",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "I was paid £180 for the March invoice",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-fr-04",
+   "lang": "fr",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Mon colocataire m'a réglé sa part de la facture d'eau, 19 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-fr-05",
+   "lang": "fr",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Le client m'a versé 1100 € pour la facture numéro 12",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-de-06",
+   "lang": "de",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Mein Bruder hat mir die Hälfte der Handyrechnung überwiesen, 22 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-de-07",
+   "lang": "de",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Die Firma hat mir die Rechnung über 640 € bezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-es-08",
+   "lang": "es",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Mi compi me ha pagado su parte de la factura del internet, 15 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-es-09",
+   "lang": "es",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "La empresa me transfirió 900 € por la factura de octubre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-pt-10",
+   "lang": "pt",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "A minha colega pagou-me a parte dela da fatura do gás, 21 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-pt-11",
+   "lang": "pt",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "A empresa transferiu-me 750 € da fatura de setembro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-zh-12",
+   "lang": "zh",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "老板把差旅发票的 1200 转给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-zh-13",
+   "lang": "zh",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "我妈把水电费账单的 300 打给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-fr-01",
+   "lang": "fr",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Le syndic m'a envoyé l'avis d'échéance, 230 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-de-02",
+   "lang": "de",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "Die Stadtwerke haben mir die Rechnung geschickt, 96 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-es-03",
+   "lang": "es",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "El banco me envió el recibo de la tarjeta, 45 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-pt-04",
+   "lang": "pt",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "A operadora enviou-me a fatura do telemóvel, 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-zh-05",
+   "lang": "zh",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "房东把这个月的账单 2600 发给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-en-06",
+   "lang": "en",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "The council sent me the parking fine, £70",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-en-07",
+   "lang": "en",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "My landlord forwarded me the repair invoice, £140",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-dat-guard-en-08",
+   "lang": "en",
+   "kind": "dative-r5",
+   "split": "dev",
+   "text": "My brother sent me his half of the electricity bill to pay, £45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "dative-r5"
+   },
+   "note": "B097 ① 第 5 轮修补（审查 major ① 再审）：账单词闸只管「没点名收款人是我」的形状 —— 与格 / 给我 + 付钱 / 转账动词（付给我 / me pagó / hat mir … überwiesen / m'a viré / pagou-me / 打给我）的收入句带一个账单名词，照旧拒成收入；寄来的账单（sent me / m'a envoyé / hat mir … geschickt / me mandó / mandou-me / 发给我）与没点名收款人的照旧一笔支出。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

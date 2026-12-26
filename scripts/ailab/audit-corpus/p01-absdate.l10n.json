@@ -1,0 +1,879 @@
+{
+ "_comment": "B070 · P-01 绝对日期 · 法德西葡四语小样（主币种 EUR，欧陆日/月）（2026-10-19 eval-bench 单元写，⚠️ dev：写的人读过词表；held-out 由另起的盲写 agent 写，见同族 *.heldout.*）。today 逐句给（trace 2026-10-19 起认逐句 today；只进查 / 改 / 配那几跳的 prompt）。expect = 今天的安全落点；gold = 语义标准答案（grade.py 不读）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。",
+ "today": "2026-10-12",
+ "home": "EUR",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "EUR",
+   "GBP",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "p01-fr-01",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "le 5 mars, Carrefour 34 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "34",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-05",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 34
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-fr-02",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "j'ai payé 18 € chez Picard le 3",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 18
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-fr-03",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "05/09 essence 60 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-05",
+    "ambiguity": "none",
+    "form": "slash-dm",
+    "amount": 60
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-fr-04",
+   "lang": "fr",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "combien j'ai dépensé le 2 octobre",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-fr-05",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "le 30 décembre, restaurant 85 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "85",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-30",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 85
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-fr-06",
+   "lang": "fr",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "la dépense chez Fnac était le 28 septembre, pas aujourd'hui",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-09-28",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-fr-07",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "2026-09-14 pharmacie 12 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-14",
+    "ambiguity": "none",
+    "form": "iso",
+    "amount": 12
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-fr-08",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "le 25, coiffeur 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-25",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 30
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-de-01",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "am 5. März Rewe 41 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "41",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-05",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 41
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-de-02",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Tankstelle 55 € am 3.10.",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "55",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "dot-de",
+    "amount": 55
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-de-03",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "am 9. habe ich 22 € bei dm ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "22",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-09",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 22
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-de-04",
+   "lang": "de",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "wie viel habe ich am 1. Oktober ausgegeben",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-01",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-de-05",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "am 29.12. Feuerwerk 35 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-29",
+    "ambiguity": "none",
+    "form": "dot-de",
+    "amount": 35
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-de-06",
+   "lang": "de",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "die Buchung bei Lidl war am 2. Oktober, nicht heute",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-de-07",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "2026-09-20 Friseur 28 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "28",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-20",
+    "ambiguity": "none",
+    "form": "iso",
+    "amount": 28
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-de-08",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Kino am 27. für 13 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "13",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-27",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 13
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-es-01",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "el 5 de marzo, Mercadona 47 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "47",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-05",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 47
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-es-02",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "gasté 15 € en Zara el día 4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-04",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 15
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-es-03",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "03/10 gasolina 50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "50",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "slash-dm",
+    "amount": 50
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-es-04",
+   "lang": "es",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "cuánto gasté el 1 de octubre",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-01",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-es-05",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "el 31 de diciembre, cena 90 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "90",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 90
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-es-06",
+   "lang": "es",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "el gasto de Decathlon fue el 29 de septiembre, no hoy",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-09-29",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-es-07",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "2026-09-22 farmacia 9 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "9",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-22",
+    "ambiguity": "none",
+    "form": "iso",
+    "amount": 9
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-es-08",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "el 26, peluquería 18 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-26",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 18
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-pt-01",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "a 5 de março, Continente 52 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "52",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-05",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 52
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-pt-02",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "gastei 14 € no Pingo Doce no dia 6",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "14",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-06",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 14
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-pt-03",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "07/10 gasóleo 45 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-07",
+    "ambiguity": "none",
+    "form": "slash-dm",
+    "amount": 45
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-pt-04",
+   "lang": "pt",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "quanto gastei a 2 de outubro",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-pt-05",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "a 30 de dezembro, jantar 70 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "70",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-30",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 70
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-pt-06",
+   "lang": "pt",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "a despesa da Worten foi a 27 de setembro, não hoje",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-09-27",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-pt-07",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "2026-09-18 farmácia 11 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "11",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-18",
+    "ambiguity": "none",
+    "form": "iso",
+    "amount": 11
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-pt-08",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "no dia 24, cabeleireiro 20 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-24",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 20
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  }
+ ]
+}

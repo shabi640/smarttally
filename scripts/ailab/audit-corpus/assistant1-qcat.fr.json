@@ -1,0 +1,80 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：③ 查询口语类目（fr 账本，播种名 = 该语言那七个）",
+ "today": "2026-10-19",
+ "home": "EUR",
+ "vocabulary": {
+  "category": [
+   "Restaurants",
+   "Courses",
+   "Transports",
+   "Achats",
+   "Loisirs",
+   "Factures",
+   "Abonnements"
+  ],
+  "merchant": [
+   "Uber",
+   "滴滴",
+   "Tesco"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1-qc-fr-01",
+   "lang": "fr",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "combien j'ai dépensé en taxis le mois dernier",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Transports"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-fr-02",
+   "lang": "fr",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "combien pour manger dehors ce mois-ci",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Restaurants"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-neg-fr-01",
+   "lang": "fr",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "combien j'ai dépensé ce mois-ci sauf les taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：排除说法"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+@ entry.pay_in_shop | receipts | logging | street
+refs: receipts.add_manual_spend, entry-pay-in-shop, receipts.amount_keypad, receipts.frequent_notes, street-shopfronts, street.shop_tiles
+related: entry.keeper_led, receipt.printed_undo, entry.foreign_currency, entry.late_entry
+t: 怎么记一笔（进店付款） || How to log a receipt (pay in a shop)
+kz: 怎么记账; 怎么记一笔; 手动记账; 进店付款; 点招牌; 记一笔支出; 在哪里记账; 怎么添加一笔; 新增一笔; 记账入口; 金额键盘; 最多几位数; 商家留空; 日期能选未来吗
+ke: how to log; how do i add a receipt; log an expense; add a transaction; pay in shop; enter a shop; where to add; manual entry; keypad; future date
+p: short
+z: 在街区点一块店招进店，用下面的键盘填金额，按底部的大钮付款，就打出一张小票。商家、时间、备注都可以不填。
+e: On the Street, tap a shop sign to go in, key in the amount, and press the big button at the bottom to pay; that prints a receipt. Merchant, time and note are all optional.
+p: follows
+z: 一定要有店，金额要大于 0。商家留空就用店名；时间默认是现在，可以往前改，不能选未来。金额的整数部分最多 9 位，小数位数按币种来，日元没有小数。写了备注会多得一个章。
+e: A shop is required and the amount must be above zero. If you leave the merchant empty the shop's name is used; the time defaults to now and can be moved back but never into the future. The whole-number part can have up to 9 digits and decimals follow the currency (yen has none). Adding a note earns one extra stamp.
+p: why
+z: 店招上点的店，就是这张小票以后归的店。店招最上方可以再点一下换一家店。
+e: The shop you went into is where the receipt will live. Tap the shop sign at the top of the page to switch to another shop.
+p: change
+z: 填错了：打出小票后马上点「撤销」，或在小票页改金额、时间、备注、换店。
+e: Made a mistake? Tap Undo on the printed receipt straight away, or change the amount, time, note or shop on the receipt page.
+
+@ entry.keeper_led | keeper | logging | keeper
+refs: receipts.add_from_keeper_draft, entry-keeper-led, keeper-bar, receipts.entry_reference, app_lifecycle.draft_handoff_reports
+related: entry.pay_in_shop, keeper.what_i_can_do, rules.learn
+t: 跟掌柜说一句来记账 || Logging by telling the Keeper
+kz: 跟掌柜说一句记账; 掌柜记账; 一句话记账; 语音记账; 星巴克 32; 说一句; 掌柜条; 用说的记账; 掌柜能记账吗; 说话记账
+ke: tell the keeper; log with a sentence; keeper log; voice entry; starbucks 32; keeper bar; say it to log
+p: short
+z: 在底部的掌柜条里说一句，比如「楼下面馆 32」，掌柜会把店、金额和时间填好，带你到付款页；你看一眼，点付款才真正记下来。
+e: Type or say a line in the Keeper bar at the bottom, such as "Noodle bar 32". The Keeper fills in the shop, amount and time and takes you to the pay page; nothing is recorded until you press pay.
+p: why
+z: 任何写入都要你按「付款」「好」之类的按钮才落库，掌柜只能填好给你看，不能自己记。
+e: Anything written to your ledger needs a button press from you, such as Pay or OK. The Keeper can only fill things in for you to review; it never records on its own.
+p: follows
+z: 掌柜选店的顺序是：你点名的店、句子里提到的店、你定过的规则、它对商家分类的判断、上次用的店。付款页里有一个「以后『楼下面馆』都记到吃饭」的开关，默认开，付款后掌柜就学会了这家。
+e: The Keeper picks a shop in this order: one you named, one mentioned in the sentence, your rules, its own guess from the merchant, then the shop you used last. The pay page has a switch, "always log Noodle bar to Food", on by default; after you pay, the Keeper has learned it.
+p: change
+z: 填错了就在付款页直接改，或点付款页右上的 × 不记。掌柜听不懂时，用店招手动记也一样。
+e: If something is off, edit it on the pay page, or tap the × at the top right to drop it. When the Keeper doesn't understand, logging by shop sign works the same.
+
+@ entry.foreign_currency | currency | currency | street
+refs: street.multi_currency_streets, street-other-currency, currency.bare_yen_dollar, currency.symbol_detection, currency.home_currency, app_lifecycle.manual_currency_memory
+related: currency.never_summed, currency.home_currency
+t: 怎么记外币的账 || How to log a receipt in another currency
+kz: 外币怎么记; 记欧元; 记美元; 出国怎么记账; 换币种; 手动记账选币种; 日元街; 另一种货币; 记账用别的币种; 币种选择; 在大阪吃饭 ¥3000 怎么记; 日元怎么记; 出国记账
+ke: log a foreign currency; record euros; record dollars; travel spending; choose currency when logging; yen street; another currency; Japanese receipt came out as CNY; log yen; log spending abroad
+p: short
+z: 手动进店付款的币种固定是主币种，页面上没有选币种的地方。外币的账请跟掌柜说一句并带上币种或符号（比如「午饭 €12」；「C$」算加元，「CHF」算瑞郎），或者用快捷指令记账。
+e: Paying in a shop always uses your main currency; there is nowhere on that page to pick another one. To log a foreign-currency receipt, tell the Keeper and include the currency or its sign (for example "lunch €12"; C$ counts as Canadian dollars and CHF as Swiss francs), or use a Shortcut.
+p: follows
+z: 本期有了第二种币种的小票，街区顶上会出现币种的胶囊，点它进另一条街；不同币种各算各的，永远不相加。光写 ¥ 时，主币种是人民币或日元就按主币种；不然看句子里的地名，判断不了就问你。光写 $ 记美元。跟掌柜说的金额后面是「元」、没说币种的，按人民币记（主币种本身就是元的，按主币种）；是「块」「块钱」的，按主币种记。
+e: Once this period has receipts in a second currency, a currency pill shows at the top of the Street, and tapping it opens that currency's own street; currencies are never added together. A bare ¥ follows your main currency when that is yuan or yen; otherwise the Keeper goes by any place named in the sentence and asks you if it can't tell. A bare $ is taken as US dollars. An amount you tell the Keeper that ends in yuan (元) with no currency named is logged in Chinese yuan (or your main currency if that is a yuan); one ending in kuai (块) is logged in your main currency.
+p: change
+z: 小票记下以后不能改币种；记错了币种就删掉重记。还在草稿卡上时，点「算了」，再说一遍带上币种的话（「火锅 200 英镑」）。
+e: A receipt's currency can't be changed once it's logged; if it's wrong, delete it and log it again. While it's still a draft, tap Cancel and say it with the currency named ("hotpot 200 pounds").
+
+@ entry.late_entry | receipts | logging | street
+refs: late-entry, data.derived_late_entry, num.is_late_entry, settings.late_entry_stamps, setting-late-stamps, stamps.late_entry_setting
+related: receipt.edit_time, rewards.stamps, num.business_day_key
+t: 补记：记以前的账 || Late entries: logging something from earlier
+kz: 补记; 补记是什么; 记昨天的账; 补记的账; 补记也盖章; 以前的账怎么记; 忘了记账; 补一笔; 记早些天的账; 补记标记
+ke: late entry; log an old receipt; backdate; yesterday's receipt; late stamp; forgot to log; what does late mean
+p: short
+z: 把小票的日期设成比今天早，就是补记；小票上会标「补记」。补记的账照样入账，照样盖章，也不会扣什么。
+e: Set a receipt's date earlier than today and it becomes a late entry, marked LATE on the receipt. It is recorded all the same, still earns its stamp, and costs you nothing.
+p: why
+z: 补记的判断是：记账那天比小票上的日期晚。按手机的日历日比，同一天里补早上的账不算补记；过了 0 点再记昨晚的账就算。补记的小票也算告示上的题，按小票上的日子算在那一周。
+e: An entry counts as late when the day you logged it is later than the date on the receipt. It's compared by calendar day, so logging this morning's purchase this evening isn't late, but logging last night's after midnight is. Late entries count towards Board tasks too, in the week of the receipt's date.
+p: change
+z: 不想让补记也盖章：设置里关掉「补记也盖章」。只影响以后记的账，以前盖好的章不动。
+e: To stop late entries earning stamps, turn off Late entries get stamps in Settings. It only affects entries from then on; stamps already earned stay.
+
+@ receipt.printed_undo | receipts | editing | history
+refs: receipts.undo_payment, entry-printed-receipt, receipt-undo-latest, history_undo.undo
+related: history.list, receipt.edit_amount, receipt.delete
+t: 刚付完款，怎么撤销 || Undoing a payment right after paying
+kz: 付款后撤销; 刚记的账撤销; 打出小票后撤销; 记错了怎么办; 撤销刚才那笔; 撤回; 刚才的账不要了; 小票底部撤销; 补一句备注
+ke: undo a payment; undo just logged; cancel the receipt I just logged; logged by mistake; take back; undo last receipt
+p: short
+z: 付完款，屏幕上会打出一张小票，上面有「撤销」；点它就把这次付款退回去，连同这次顺手学到的规则一起。小票上也能直接补一句备注。
+e: After you pay, a printed receipt appears with an Undo button. Tap it to take that payment back, along with any rule the Keeper learned from it. You can also add a note to the receipt right there.
+p: follows
+z: 过了这个时刻，到小票页底部点「撤销」，会撤掉这张小票上最近一次可以撤的改动；任何改动也都能在设置里的回执中找到并撤销。
+e: Later on, the Undo button at the bottom of the receipt page reverses the latest change that can still be undone for that receipt, and every change can also be found and undone in History from Settings.
+p: why
+z: 小票页底部的「撤销」是灰的，说明这张小票上现在没有还能撤的改动。比如快捷指令记的账没有回执，这里就是灰的，只能删除。
+e: If the Undo button at the bottom of a receipt page is greyed out, that receipt has no change left that can be undone. A receipt logged by a Shortcut has no History entry, for example, so it's greyed and can only be deleted.
+
+@ receipt.edit_amount | receipts | editing | -
+refs: receipts.edit_amount, receipt-edit-amount, receipts.keeper_set_amount
+related: receipt.edit_time, receipt.edit_note, history.list
+t: 改一张小票的金额 || Changing a receipt's amount
+kz: 改金额; 金额记错了; 修改金额; 改价格; 改币种; 改小票金额; 金额填错; 把 32 改成 23; 能不能改币种
+ke: change amount; edit amount; wrong amount; fix the price; change currency; edit receipt amount
+p: short
+z: 打开小票，点 AMOUNT 旁边的「改」，输入新的金额就行。退款仍然是退款，只改大小，符号跟着原来走。
+e: Open the receipt and tap edit next to AMOUNT, then type the new amount. A refund stays a refund; only the size changes and the sign follows the original.
+p: follows
+z: 币种不能改，记错了币种就删掉重记。金额不能是 0；和原来一样就什么都不改。改金额不增减章，改完在回执里能撤销。
+e: The currency can't be changed; if it's wrong, delete the receipt and log it again. The amount can't be zero, and entering the same amount changes nothing. Editing doesn't add or remove stamps, and you can undo it from History.
+p: change
+z: 也可以跟掌柜说「刚才那笔改成 30」，掌柜会摆出确认小票，你点「好」才改；掌柜这里只认阿拉伯数字。
+e: You can also tell the Keeper "change the last one to 30"; it shows a confirmation slip and only changes it when you tap OK. The Keeper only understands digits here.
+
+@ receipt.edit_time | receipts | editing | -
+refs: receipts.edit_time, receipt-edit-time
+related: entry.late_entry, num.business_day_key, receipt.edit_amount
+t: 改一张小票的日期和时间 || Changing a receipt's date and time
+kz: 改时间; 改日期; 日期记错了; 挪到别的日子; 改小票日期; 改到昨天; 修改时间; 把这张挪到另一天
+ke: change date; change time; edit receipt date; move receipt to another day; wrong date; edit time
+p: short
+z: 打开小票，点 TIME 旁边的「改」，选新的日期和时间。可以改到任何一个过去的时刻，不能改到未来。
+e: Open the receipt and tap edit next to TIME, then choose a new date and time. Any moment in the past works, but not one in the future.
+p: follows
+z: 改的是小票上的日期，不是记账的时刻；改得比记账那天早，这一张就会标成补记。这张小票上的章会跟着挪到新的那一天。改完能在回执里撤销。
+e: This changes the date on the receipt, not the moment you logged it, so moving it earlier than the day you logged it makes it a late entry. Its stamps move to the new day with it, and you can undo the change from History.
+
+@ receipt.edit_note | receipts | editing | -
+refs: receipts.edit_note, receipt-edit-note, stamps.note_stamp
+related: rewards.stamps, receipt.edit_amount
+t: 给小票写一句备注 || Adding a note to a receipt
+kz: 写备注; 备注; 加一句备注; 小票备注; 写一句; 备注能多得章吗; 备注有什么用; 改备注; 清空备注
+ke: add a note; receipt note; write a note; does a note give a stamp; edit note; clear note
+p: short
+z: 打开小票，点 NOTE 旁边的「改」写一句。每张小票第一次写下备注，会多得一个章。
+e: Open the receipt and tap edit next to NOTE to write a line. The first time a receipt gets a note, you earn an extra stamp.
+p: follows
+z: 只给一次：之后清空备注不扣章，再写也不会再发。常写的备注（用过两次以上、不超过 12 个字）会出现在前几个建议里。建议最多 4 个，不够就用「和同事」「和朋友」「加班」「出差」补上，没有开关能关；你常写的凑够 4 个，默认的就不出现了。在 App 里写备注没有字数上限，跟掌柜说的备注最长 80 个字。备注也能被搜索找到。
+e: It's only given once: clearing the note later doesn't take the stamp back and writing it again doesn't give another. Notes you use often (twice or more, up to 12 characters) show up among the first suggestions, and notes are searchable. There are at most 4 suggestions, topped up with "with colleagues", "with friends", "overtime" and "work trip"; there's no switch to hide them, and once you have 4 of your own the defaults disappear. A note typed in the app has no length limit; one given through the Keeper can be up to 80 characters.
+
+@ receipt.edit_shop | shops | editing | -
+refs: receipts.edit_shop, receipt-move-shop, rules.remember_on_edit_shop, receipts.recategorize_merchant_history_1_0
+related: rules.what, rules.set, shops.manage
+t: 给小票换一家店 || Moving a receipt to another shop
+kz: 换店; 分类错了; 改分类; 改店; 换到别的店; 记错店了; 把这笔挪到另一家店; 改分类并记住; 修改分类
+ke: change shop; move to another shop; wrong category; change category; recategorize; edit shop
+p: short
+z: 打开小票，点 SHOP 旁边的「换店」，选新的店。「记住这家商户」打开的话，会同时给这个商家记一条你定的规则，以后都进这家店。
+e: Open the receipt, tap move next to SHOP and pick another shop. If "remember this merchant" is on, a rule you set is also added so that merchant goes to the new shop from now on.
+p: follows
+z: 只换这一张，同商家的老小票不会跟着搬（要搬去规则里设）。换店和规则是两条回执，各自可以撤销。章不动。换店的列表里只有开着的店；要换进关掉的店，先在设置 · 店里把它再开。
+e: Only this receipt moves; older receipts from the same merchant stay put (use a rule to move those). The move and the rule are two separate History entries, each can be undone, and stamps aren't affected. The list only has open shops; to move a receipt into a closed one, reopen it in Settings · Shops first.
+
+@ receipt.delete | receipts | editing | -
+refs: receipts.delete_single, receipts.delete_consequence_sheet, receipt-delete, stamps.revoke_on_delete, num.delete_consequences, receipts.keeper_delete_one
+related: history.undo, aa.split, warranty.add
+t: 删掉一张小票 || Deleting a receipt
+kz: 删除小票; 删掉一笔; 删了章会少吗; 删账; 怎么删除一笔; 删了能恢复吗; 删小票后果; 删了会怎样; 删除后保修
+ke: delete a receipt; remove a transaction; does deleting remove stamps; can i undo a delete; what happens when i delete
+p: short
+z: 打开小票，点底部的「删除」，确认弹窗里会先列出删了以后的变化：这家店本期变成多少、那天账本格子变成多少、收回几个章、电力退回多少，点「删掉」才删。
+e: Open the receipt and tap Delete at the bottom. The confirmation lists what will change first: the shop's total for the period, that day's cell in the Ledger, how many stamps are taken back, and how much power is returned. It's only deleted when you tap Delete.
+p: follows
+z: 这张小票上的章会收回；已经收过摊的日结单和封不动。删了以后马上回到街区，回执里有一条，点撤销就原样回来，章也回来。
+e: Stamps on that receipt are taken back, while a day close and seal you already earned stay. You're sent back to the Street, History has an entry, and undoing it brings the receipt back as it was, stamps included.
+p: why
+z: 删掉小票不会删掉它的保修件：保修柜里那一件还在，只是不再指向一张存在的小票。删的是 AA 里你的那份时，一笔还款都没有的欠条跟着一起删，还过钱的留着；确认弹窗会点名是哪几张，撤销时一起回来。
+e: Deleting a receipt doesn't delete its warranty item; the Warranties cabinet keeps it, no longer pointing at an existing receipt. If it's your share of an AA split, its IOUs with no repayment yet are deleted with it and any with a repayment stay; the confirmation names them, and undoing brings them back too.
+
+@ receipt.detail | receipts | logging | -
+refs: receipt-detail, num.receipt_visit_index, num.big_receipt_threshold, num.receipt_number, receipts.update_transaction_1_0
+related: receipt.edit_amount, stickers.overview
+t: 小票页上都有什么 || What's on a receipt page
+kz: 小票页; 小票上的字; 大额是什么意思; 本月第几次来; 补记标记; 小票详情; 小票号; BIG 标记; ADDED 是什么; 来了几次; 这家店本月第几次; 这家店去了几次
+ke: receipt page; receipt details; what does BIG mean; visit number; late tag; receipt number; how many times did I go to this shop; visit number
+p: short
+z: 小票页有金额、店、时间、备注和贴纸，每一行旁边都有「改」或「换店」；下面还会写「本月第几次来这家店」、补记的标记和章。
+e: A receipt page shows the amount, shop, time, note and stickers, each with an edit or move button beside it, plus which visit of the month it is to that shop, the LATE tag and stamps.
+p: follows
+z: 「大额」标记：那一期、同币种的普通正数小票（不含固定账单）至少有 5 张时，金额达到中位数 3 倍的那些。钱庄里的小票页会写「不算花掉、不算电力」。
+e: The BIG mark is for large receipts: when that period has at least five ordinary positive receipts in the same currency (fixed-bill ones aside), those at three times the median or more. A receipt that lives in the Bank says it isn't spending and doesn't use power.
+p: change
+z: 小票页只能改金额、时间、备注、店和贴纸：商家名没有改的入口，写错了要删掉重记；金额和时间是分开的两次修改，不能在一个页面里同时改。
+e: A receipt page lets you change the amount, time, note, shop and stickers only: there's no way to edit the merchant name, so if it's wrong delete the receipt and log it again, and amount and time are separate edits rather than one page.
+p: why
+z: 一张小票只显示一个标记：「补记」优先于「大额」。小票页下面的 ADDED 一行写这张是什么时候记下的，补记的会写补记的时间，并标出这张得了几个章。
+e: A receipt shows only one tag, and LATE takes priority over BIG. The ADDED line at the bottom says when it was logged, with the time of a late entry spelled out, and notes how many stamps it earned.

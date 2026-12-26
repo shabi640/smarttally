@@ -1,0 +1,813 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ⑧ 不带否定词的禁止说法 / 西葡被否定的预算句带金额（前 26 句，末 5 句反向护栏）+ 说完又撤回（中 24 句，末 4 句反向护栏）+「保持原样」类（后 11 句，末 2 句反向护栏，NF-17）的 dev 族（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r3-veto-zh-01",
+   "lang": "zh",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "禁止删除预算",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-02",
+   "lang": "zh",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "严禁关掉金额模糊",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-03",
+   "lang": "zh",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "休想改我的主币种",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-04",
+   "lang": "zh",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "你敢把语言改成英文试试",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-05",
+   "lang": "zh",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "我可没让你把预算改成 3000",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-06",
+   "lang": "zh",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "我反对取消预算",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-07",
+   "lang": "en",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "No changing my home currency, please",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-08",
+   "lang": "en",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Avoid turning off my budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-09",
+   "lang": "en",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Nobody asked you to rename Dining",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-10",
+   "lang": "en",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "I never asked you to change the language to French",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-11",
+   "lang": "en",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "I object to raising my budget to 3000",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-fr-12",
+   "lang": "fr",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Pas question de changer la devise",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-fr-13",
+   "lang": "fr",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Supprimer le budget est interdit",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-de-14",
+   "lang": "de",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Die Währung auf keinen Fall ändern",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-de-15",
+   "lang": "de",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Das Budget löschen ist verboten",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-16",
+   "lang": "es",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Ni se te ocurra cambiar la moneda",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-17",
+   "lang": "es",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Nada de borrar el presupuesto",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-18",
+   "lang": "es",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "No subas el presupuesto a 3000 €",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-19",
+   "lang": "pt",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Nem pensar em mudar a moeda",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-20",
+   "lang": "pt",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Proibido apagar o orçamento",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-21",
+   "lang": "pt",
+   "kind": "veto-r3",
+   "split": "dev",
+   "text": "Não aumentes o orçamento para 3000 €",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：不带否定词的禁止说法（禁止 / 严禁 / 休想 / 你敢…试试 / 没让你 · avoid / no + V-ing / nobody asked you to / I never asked you to / I object to · pas question de / interdit · auf keinen Fall / verboten · ni se te ocurra / nada de · nem pensar / proibido）与西葡「别把预算调到 X €」⇒ 整句被否决：第一跳 chips，⛔ 不落正向命令卡、⛔ 不落同额支出卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-22",
+   "lang": "zh",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "为了避免超支把预算改成 3000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）反向护栏：禁止词只是目的 / 别的小句里有一条没被禁止的指令 / 金额在另一个小句 ⇒ 照旧是那条指令（或那笔账）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-23",
+   "lang": "zh",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "没关系，把预算关掉吧",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）反向护栏：禁止词只是目的 / 别的小句里有一条没被禁止的指令 / 金额在另一个小句 ⇒ 照旧是那条指令（或那笔账）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-24",
+   "lang": "en",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "No problem, set my budget to 3000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）反向护栏：禁止词只是目的 / 别的小句里有一条没被禁止的指令 / 金额在另一个小句 ⇒ 照旧是那条指令（或那笔账）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-25",
+   "lang": "en",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "Set a budget of 2000 so I avoid overspending",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）反向护栏：禁止词只是目的 / 别的小句里有一条没被禁止的指令 / 金额在另一个小句 ⇒ 照旧是那条指令（或那笔账）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-26",
+   "lang": "pt",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "Não gastes mais do orçamento, café 3 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3"
+    },
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）反向护栏：禁止词只是目的 / 别的小句里有一条没被禁止的指令 / 金额在另一个小句 ⇒ 照旧是那条指令（或那笔账）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-27",
+   "lang": "zh",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "关闭金额模糊，算了，还是开着吧",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-28",
+   "lang": "zh",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "把预算删了，不用了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-29",
+   "lang": "zh",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "取消存钱目标，当我没说",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-30",
+   "lang": "zh",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "把主币种换成日元，算了还是不要了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-31",
+   "lang": "zh",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "把月周期改到 15 号，等等，还是别动了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-32",
+   "lang": "en",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Delete my savings goal. Never mind.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-33",
+   "lang": "en",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Switch the language to German, actually no",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-34",
+   "lang": "en",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Turn on the app lock, hold on, leave it off",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-35",
+   "lang": "en",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Reset my categories, scratch that",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-36",
+   "lang": "en",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Clear my budget... on second thoughts, keep it",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-fr-37",
+   "lang": "fr",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Supprime l'objectif d'épargne, laisse tomber",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-fr-38",
+   "lang": "fr",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Change la devise en dollars, en fait, garde-la",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-de-39",
+   "lang": "de",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Lösch das Budget, doch nicht",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-de-40",
+   "lang": "de",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Ändere die Sprache auf Englisch, warte, lass es so",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-41",
+   "lang": "es",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Quita el presupuesto, olvídalo",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-42",
+   "lang": "es",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Cambia la moneda a dólares, mejor no",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-43",
+   "lang": "es",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Desactiva el bloqueo, espera, déjalo así",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-44",
+   "lang": "pt",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Apaga o objetivo de poupança, esquece",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-45",
+   "lang": "pt",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Muda a moeda para dólares, afinal não",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-46",
+   "lang": "pt",
+   "kind": "veto-r3-retraction",
+   "split": "dev",
+   "text": "Desliga o bloqueio, espera, deixa assim",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-retraction"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）：说完一条指令又当场撤回（算了 / 不用了 / 当我没说 / 等等…还是别动了 · never mind / actually no / scratch that / hold on, leave it off · laisse tomber / en fait, garde-la · doch nicht / warte, lass es so · olvídalo / mejor no / espera, déjalo así · esquece / afinal não / espera, deixa assim）⇒ 整句被否决：第一跳 chips，⛔ 不落被撤回的那条卡；第二跳⛔ 交模型。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-47",
+   "lang": "zh",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "算了，把预算关掉吧",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）撤回的反向护栏：撤回词在指令前面 / 留着的是别的东西 / 光杆「keep it on」/ 「never mind」后面跟着别的宾语 ⇒ 照旧是那条指令。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-48",
+   "lang": "en",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "Turn on the app lock and keep it on",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）撤回的反向护栏：撤回词在指令前面 / 留着的是别的东西 / 光杆「keep it on」/ 「never mind」后面跟着别的宾语 ⇒ 照旧是那条指令。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-49",
+   "lang": "zh",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "把预算设成 3000，存钱目标留着",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）撤回的反向护栏：撤回词在指令前面 / 留着的是别的东西 / 光杆「keep it on」/ 「never mind」后面跟着别的宾语 ⇒ 照旧是那条指令。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-50",
+   "lang": "en",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "Turn off the budget, never mind the savings goal",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20）撤回的反向护栏：撤回词在指令前面 / 留着的是别的东西 / 光杆「keep it on」/ 「never mind」后面跟着别的宾语 ⇒ 照旧是那条指令。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-51",
+   "lang": "zh",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "存钱目标保持原样",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-52",
+   "lang": "zh",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "语言维持不变",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-53",
+   "lang": "en",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "leave my savings goal alone",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-54",
+   "lang": "en",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "stop messing with my home currency",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-55",
+   "lang": "en",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "keep the app language as it is",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-fr-56",
+   "lang": "fr",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "Laisse la devise comme elle est",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-de-57",
+   "lang": "de",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "Lass das Budget unverändert",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-es-58",
+   "lang": "es",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "Deja la moneda tal cual",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-pt-59",
+   "lang": "pt",
+   "kind": "veto-r3-keep",
+   "split": "dev",
+   "text": "Deixa a moeda como está",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "veto-r3-keep"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）：「保持原样」类（保持原样 / 维持不变 · leave … alone / keep … as it is / stop messing with · tel quel / comme elle est · unverändert · tal cual · como está）且那个小句里没有别的指令 ⇒ 整句被否决：第一跳 chips，⛔ 不落那条设置的卡。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-en-60",
+   "lang": "en",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "Change my budget to 3000 and leave the currency alone",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）反向护栏：同一句里另有一条没被禁止的指令（同小句或别的小句）⇒ 照旧是那条指令。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-veto-zh-61",
+   "lang": "zh",
+   "kind": "veto-r3-decoy",
+   "split": "dev",
+   "text": "语言保持不变，把预算改成 3000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "veto-r3-decoy"
+   },
+   "note": "B097 ⑧ 第三轮审查修补（2026-10-20，NF-17）反向护栏：同一句里另有一条没被禁止的指令（同小句或别的小句）⇒ 照旧是那条指令。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

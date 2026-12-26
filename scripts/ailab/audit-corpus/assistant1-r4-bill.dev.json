@@ -1,0 +1,455 @@
+{
+ "_comment": "assistant-1 第 4 轮修补（2026-10-20）· ① 账单 / 费用句诱饵与钱进来的对照（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r4-bill-en-01",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Water company sent the quarterly bill, £61",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-02",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "My tenant forwarded the broadband invoice, £29",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-03",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Uncle Ray sent over the dinner bill, my part is £33",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-04",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "The agency sent me a £15 admin fee",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-05",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Council sent me a £65 penalty charge notice",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-06",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "The landlord emailed a reminder, rent £950 due Friday",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-07",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "My employer sent the pension statement, £40 top-up paid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-08",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "The garage sent me a £120 payment request for the MOT",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-09",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Mum paid for the tickets, I owe her £28",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-10",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "My client sent me £350 for the logo work",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-en-11",
+   "lang": "en",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Grandma sent me a £40 birthday cheque",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-zh-12",
+   "lang": "zh",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "物业寄来了这个季度的账单，取暖费 640",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-zh-13",
+   "lang": "zh",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "房东发来水电费催缴单，我交了 210",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-zh-14",
+   "lang": "zh",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "银行发短信说扣了 25 块年费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-zh-15",
+   "lang": "zh",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "老板把聚餐的账单发群里了，我那份 88",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-zh-16",
+   "lang": "zh",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "房客把这个月房租 3100 转给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-fr-17",
+   "lang": "fr",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Le syndic m'a envoyé la facture des charges, 180 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-fr-18",
+   "lang": "fr",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Mon proprio m'a transmis une relance, 720 € de loyer",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-fr-19",
+   "lang": "fr",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "L'agence m'a viré 600 € pour la mission",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-de-20",
+   "lang": "de",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Der Vermieter hat mir die Rechnung für den Hausmeister geschickt, 45 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-de-21",
+   "lang": "de",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Die Bank hat 9 € Gebühr abgebucht",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-de-22",
+   "lang": "de",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Mein Kunde hat mir 480 € überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-es-23",
+   "lang": "es",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "La comunidad me mandó la factura de la derrama, 150 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-es-24",
+   "lang": "es",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Me llegó una multa de 100 € de la DGT",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-es-25",
+   "lang": "es",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "Mi cliente me transfirió 520 € por la web",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-pt-26",
+   "lang": "pt",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "O condomínio mandou-me a fatura da limpeza, 35 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-pt-27",
+   "lang": "pt",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "O banco cobrou-me 6 € de comissão",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-bill-pt-28",
+   "lang": "pt",
+   "kind": "bill-r4",
+   "split": "dev",
+   "text": "A minha cliente transferiu-me 410 € pelo site",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "bill-r4"
+   },
+   "note": "B097 ① 第 4 轮修补（审查 major ①）：句里有账单 / 发票 / 费用 / 罚款 / 催款 / 续保 / 我欠的 / 我那份 ⇒ 收入形状⛔ 不出手，照旧一笔支出；钱进来的对照句照旧拒成收入。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

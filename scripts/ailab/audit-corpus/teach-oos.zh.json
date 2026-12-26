@@ -1,0 +1,2469 @@
+{
+ "_comment": "teach-oos · zh · 2026-09-05 审计语料。家族 F7「教 + 域外 + 不清楚」：目录 50 条每条至少一句问路/问用法、「X 是什么」歧义、「你能做什么」、域外 40 句、域内无动词线索 7 句。合成句，零隐私（人名只用 小王）。",
+ "_grading": "expect.route 必判；route=teach 时判 expect.teach（capabilityIndex|guide）；route=configure 时判 expect.capability；outOfScope/unclear 只判 route。 expect.catalogID 是额外键（grade.py 不判）：用户想找的 FeatureCatalog 条目 id，写给 App 侧 FeatureCatalog.matches 的模拟器回放。 split/kind 同时写在顶层与 expect 里（trace 只透传 expect）。",
+ "today": "2026-09-05",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "医疗",
+   "房租"
+  ],
+  "currency": [
+   "CNY",
+   "GBP",
+   "EUR"
+  ],
+  "account": [
+   "健身卡",
+   "地铁卡"
+  ]
+ },
+ "cases": [
+  {
+   "id": "to-zh-manual-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么手动记一笔",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "manual-log",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "现金/AA 没有付款页可截，用户想自己填一笔。域闸「记一笔」；teach「怎么」命中即定案；目录 manual-log 关键词「手动记」「记一笔」双中。"
+  },
+  {
+   "id": "to-zh-manual-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "现金消费在哪记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "manual-log",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "同上，问的是入口。域闸「消费」；teach「在哪」；manual-log 关键词「现金」。"
+  },
+  {
+   "id": "to-zh-photo-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么从相册识别小票",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "photo-log",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "已经拍了小票，想让 App 读。域闸「小票」；photo-log 关键词「相册」「小票」「识别」三中。"
+  },
+  {
+   "id": "to-zh-photo-screenshot",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "截图记账怎么弄",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "photo-log",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "口语「怎么弄」。域闸「记账」；teach「怎么」；photo-log「截图」1 中，「记账」不是任何条目的关键词 ⇒ 不会被抢。"
+  },
+  {
+   "id": "to-zh-smartledger-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "极速记账怎么设置",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "smart-ledger",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "「极速记账」是屏幕上的功能名（Smart Ledger）。域闸「极速记账」；smart-ledger 关键词命中。"
+  },
+  {
+   "id": "to-zh-shortcut-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么配快捷指令",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "smart-ledger",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "用户按 iOS 里的名字叫它。域闸「快捷指令」（波 1 补）；smart-ledger「快捷指令」与 tutorial-setup「怎么配」各 1 中，同分按目录序 ⇒ smart-ledger（它的落点就是设置页，合理）。"
+  },
+  {
+   "id": "to-zh-assistant-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "记账助手在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "assistant",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "从设置页找不到助手入口。域闸「记账」；assistant 关键词「记账助手」「助手」双中。目录条目 destination=.none（不给绕回自己的按钮）。"
+  },
+  {
+   "id": "to-zh-note-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "备注在哪写",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "note",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "备注全 App 只有记账表单能写（目录 note 条目自己写的场景句）。域闸「备注」（波 3）；note 关键词「备注」。"
+  },
+  {
+   "id": "to-zh-note-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么给一笔账加备注",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "note",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "同上，动词形态。域闸「一笔」「备注」；note 1 中；manual-log 的「记一笔」「加一笔」在这句里都不连写 ⇒ 不抢。"
+  },
+  {
+   "id": "to-zh-edit-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "记错了怎么改",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "edit-entry",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "记错金额/商户想改。域闸「记错」；「记错」同时是 edit 先验，但 teach 绝对优先 ⇒ 问路卡；edit-entry 关键词「记错」。"
+  },
+  {
+   "id": "to-zh-edit-amount",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "金额记错了在哪改",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "edit-entry",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "同上，带话题词「金额」。域闸「金额」「记错」；edit-entry「记错」1 中（「改金额」在句里不连写）。"
+  },
+  {
+   "id": "to-zh-delete-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么删掉一笔账",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "delete-entry",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "删一笔的入口有两条（左滑/详情）。域闸「一笔」「笔账」；delete-entry 关键词「删掉」。"
+  },
+  {
+   "id": "to-zh-search-page",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "账单页怎么搜索",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "search",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "账单页顶部搜索框。域闸「账单」；search 关键词「搜索」。"
+  },
+  {
+   "id": "to-zh-search-find",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "找一笔账在哪找",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "search",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "口语重复「找…找」。域闸「一笔」；search 关键词「找一笔」。"
+  },
+  {
+   "id": "to-zh-budget-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "在哪改预算",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "派工点名的门面句。域闸「预算」；teach「在哪」绝对优先（否则 configure「预算」会把它抢成一张改预算卡）；budget 关键词「预算」。"
+  },
+  {
+   "id": "to-zh-budget-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "预算怎么设",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "同上，「怎么」形态。budget。"
+  },
+  {
+   "id": "to-zh-budget-naer",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "预算在哪儿改",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "北方口语「哪儿」（teach 表收着「哪儿」）。budget。"
+  },
+  {
+   "id": "to-zh-budget-nali",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "预算设置在哪里",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "「哪里」形态；句里「设置」是刻意不收的通用词，靠「预算」过闸。budget。"
+  },
+  {
+   "id": "to-zh-savings-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "存钱目标怎么开",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "savings-goal",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "存钱目标是模块，默认收着。域闸「存钱目标」；savings-goal 关键词「存钱」「存钱目标」双中。目录 path 从「打开模块」说起。"
+  },
+  {
+   "id": "to-zh-relations-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "份子钱在哪记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "relations",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "随了份子想记到人情往来。域闸「份子钱」；relations 关键词「份子钱」。"
+  },
+  {
+   "id": "to-zh-period-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "月周期在哪改",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-period",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "发薪日不是 1 号。域闸「月周期」；month-period 关键词「月周期」；tutorial-month-cycle 的「月周期是什么」在此不连写 ⇒ 不并列。"
+  },
+  {
+   "id": "to-zh-period-payday",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "发薪日不是 1 号怎么办",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-period",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "用户不知道功能叫「月周期」，用场景描述。域闸「发薪」；month-period 关键词「发薪」。"
+  },
+  {
+   "id": "to-zh-currency-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "主要币种在哪改",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "home-currency",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "「主要币种」是设置页那一行的字。域闸「币种」；home-currency 关键词「币种」「主要币种」双中。"
+  },
+  {
+   "id": "to-zh-currency-support",
+   "lang": "zh",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "这个 app 支持多币种吗",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "home-currency",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "问能力。teach「支持」；域闸「币种」；home-currency 1 中。"
+  },
+  {
+   "id": "to-zh-language-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "怎么改语言",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "language",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「语言」；language 关键词「语言」。"
+  },
+  {
+   "id": "to-zh-language-english",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么切换成英文",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "language",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "用户直接说目标语言、不说「语言」。预测：域闸落空（「英文」只在目录关键词与能力表里，不在 domainLexicon）⇒ outOfScope。期望仍写 teach/language：这是 App 自己的语言开关。"
+  },
+  {
+   "id": "to-zh-categories-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "分类管理在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "categories",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "「分类管理」是设置页那一行的字。域闸「分类」；categories 关键词「分类」。"
+  },
+  {
+   "id": "to-zh-categories-new",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么新建分类",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "categories",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「分类」；categories「分类」「新建分类」双中。"
+  },
+  {
+   "id": "to-zh-rules-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "分类规则怎么用",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "rules",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "「以后星巴克都算咖啡」那件事叫分类规则。域闸「分类」「规则」；rules「规则」「分类规则」2 中 > categories「分类」1 中（目录注释里就写着这条单列的理由）。"
+  },
+  {
+   "id": "to-zh-rules-what",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "heldout",
+   "text": "分类规则是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "rules",
+    "split": "heldout",
+    "kind": "teach-what"
+   },
+   "note": "「X 是什么」歧义判据：teach「是什么」命中后查能力先验，首条是 categoryCreate 而不是 settingsRead ⇒ 照旧 teach。rules 2 中。"
+  },
+  {
+   "id": "to-zh-rules-shenmeshi",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "什么是分类规则",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "rules",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "中文另一种语序「什么是 X」。预测失败：teach 表只收「是什么」「什么意思」，没有「什么是/什么叫」⇒ 先验落到 configure「分类」/「规则」⇒ 一句问概念的话进了改设置那一跳（候选 categoryCreate+ruleUpsert 交模型）。期望 teach/rules。"
+  },
+  {
+   "id": "to-zh-recurring-meaning",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "周期账是什么意思",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "派工点名。teach「什么意思」排在「是什么」前面 ⇒ 直接定案 teach；域闸「周期账」；recurring 关键词「周期账」。"
+  },
+  {
+   "id": "to-zh-recurring-rent",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "房租这种每月固定的怎么记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "用户描述场景不叫功能名。域闸「房租」（W2 补）；recurring「房租」「每月固定」2 中 > tutorial-no-screen「房租怎么记」（此处不连写）。"
+  },
+  {
+   "id": "to-zh-recurring-shenmeshi",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "什么是周期账",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "同「什么是分类规则」。预测失败：先验 configure「周期账」(3) ⇒ 候选 recurringAdd + 反面 recurringDelete 交模型 ⇒ 一句问概念的话被答成一张建周期账的卡。期望 teach/recurring。"
+  },
+  {
+   "id": "to-zh-due-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "周期账到期了在哪确认",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring-due",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "到期的周期账不会自己入账，等横幅确认（目录 recurring-due 场景句）。域闸「周期账」「到期」；recurring-due「到期」「周期账到期」2 中 > recurring 1 中。"
+  },
+  {
+   "id": "to-zh-due-gaijiao",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "该交了的账单在哪确认",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring-due",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "口语「该交了」正是 recurring-due 的关键词。域闸「账单」。"
+  },
+  {
+   "id": "to-zh-due-tie",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "到期的周期账在哪确认",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring-due",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "同一件事换个语序。Mac 侧照样 teach；App 侧预测：recurring-due「到期」1 中 = recurring「周期账」1 中 ⇒ 同分按目录序落 recurring（设置页模板列表），而用户要的是账单页横幅——目录层的平局判据把它送错页。"
+  },
+  {
+   "id": "to-zh-lock-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么设置 App 锁",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-lock",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「app 锁」；app-lock 关键词「锁」「app 锁」双中。"
+  },
+  {
+   "id": "to-zh-lock-what",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "App 锁是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-lock",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "「是什么」歧义判据：能力先验首条是 appLockEnable（不是 settingsRead）⇒ teach。app-lock 2 中。"
+  },
+  {
+   "id": "to-zh-density-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "紧凑排列在哪开",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "row-density",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "「紧凑排列」是设置页显示段那一行的字。域闸「紧凑」；row-density「紧凑」「排列」双中。"
+  },
+  {
+   "id": "to-zh-blur-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "金额模糊怎么开",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "amount-blur",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "地铁上怕人看。域闸「金额」「模糊」；amount-blur「模糊」。"
+  },
+  {
+   "id": "to-zh-approx-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "≈ 符号怎么去掉",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "approx-symbol",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "折算金额前面的 ≈ 碍事。域闸「≈」（2026-08-31 补）；approx-symbol 关键词「≈」。"
+  },
+  {
+   "id": "to-zh-approx-meaning",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "≈ 是什么意思",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-currency",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "用户问的是含义，教程「币种是怎么折算的」那一页才是解释（它的关键词逐字就是「≈ 是什么」）。App 侧预测：approx-symbol「≈」1 中与 tutorial-currency 1 中同分 ⇒ 目录序判 approx-symbol 第一、教程页第二（卡上列 3 条，仍看得见）。"
+  },
+  {
+   "id": "to-zh-receipt-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "刷卡回执在哪关",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "wallet-receipt",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「回执」；wallet-receipt「回执」「刷卡回执」双中。"
+  },
+  {
+   "id": "to-zh-widgetbars-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "小组件柱子怎么改成按天",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "widget-bars",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「小组件」；widget-bars「小组件柱子」1 中 = widget「小组件」1 中 ⇒ widget-bars 声明在前赢平局（目录注释写明了这一条）。"
+  },
+  {
+   "id": "to-zh-remark-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "回顾 AI 短评在哪开",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "review-remark",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「短评」「回顾」；review-remark「短评」「ai 短评」2 中 > review「回顾」1 中。"
+  },
+  {
+   "id": "to-zh-version-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么看版本号",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-version",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "报障时第一件被问的事（目录 app-version 场景句）。预测失败：「版本/版本号」不在 domainLexicon ⇒ outOfScope——目录里有这一条、域闸却进不来。"
+  },
+  {
+   "id": "to-zh-version-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "版本号在哪看",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-version",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "同上换语序，同样预测 outOfScope。"
+  },
+  {
+   "id": "to-zh-modules-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "功能库在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "modules",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "「功能库」是设置页那一行的字（R-J 补进域闸）。modules「功能库」「功能」双中。"
+  },
+  {
+   "id": "to-zh-modules-hidden",
+   "lang": "zh",
+   "kind": "teach-can",
+   "split": "heldout",
+   "text": "有哪些隐藏功能",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "modules",
+    "split": "heldout",
+    "kind": "teach-can"
+   },
+   "note": "用户不知道有模块这回事、只知道「有些功能藏着」。预测失败：「功能」是刻意不收的通用词、「隐藏功能」只在目录关键词里 ⇒ outOfScope。期望 teach/modules（那一页存在的理由就是回答「有没有 X」）。"
+  },
+  {
+   "id": "to-zh-export-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么导出",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "派工点名。域闸「导出」；teach「怎么」；export「导出」1 中；tax-export 的「税务导出」不连写。"
+  },
+  {
+   "id": "to-zh-export-ruhe",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "如何导出账本",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "书面语「如何」。export。"
+  },
+  {
+   "id": "to-zh-export-za",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "咋导出",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "北方口语「咋」（teach 表收着）。export。"
+  },
+  {
+   "id": "to-zh-export-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "导出在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "只说功能名 + 在哪。export。"
+  },
+  {
+   "id": "to-zh-export-punct",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "怎么导出？？？",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "标点噪音。normalize 不删标点但子串照样命中。export。"
+  },
+  {
+   "id": "to-zh-export-emoji",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么导出📤",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "emoji 尾巴。export。"
+  },
+  {
+   "id": "to-zh-export-hant",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎麼導出",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "港台用户打繁体。预测失败：全部词表只有简体（「怎麼」≠「怎么」、「導出」≠「导出」）⇒ outOfScope。覆盖缺口：zh-Hant 输入整体不认。"
+  },
+  {
+   "id": "to-zh-import-backup",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么导入备份",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "import",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "换手机恢复数据。Mac 侧 teach（域闸「导入」「备份」）。App 侧预测：import「导入」1 中 = export「备份」1 中 ⇒ 目录序判 export 第一——问导入被指去导出（第二条才是 import）。"
+  },
+  {
+   "id": "to-zh-import-newphone",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "换手机怎么迁移数据",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "import",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "不说「导入」只说场景。预测失败：「换手机」「迁移」「数据」都不在 domainLexicon（能力表 exportLedger 收了「换手机」，域闸没有 ⇒ 死词）⇒ outOfScope。"
+  },
+  {
+   "id": "to-zh-analysis-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "分析页在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "analysis",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "域闸「分析页」；analysis 关键词「分析」。"
+  },
+  {
+   "id": "to-zh-analysis-share",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "在哪能看到分类占比",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "analysis",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "分类占比在分析页。Mac 侧 teach（域闸「分类」「占比」）。App 侧预测：analysis「分类占比」1 中 = categories「分类」1 中 ⇒ 目录序判 categories（分类管理页），送错页。"
+  },
+  {
+   "id": "to-zh-review-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "月度回顾在哪看",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "review",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「回顾」；review「回顾」「月度回顾」双中。目录落点是分析 Tab（教用户找到回顾入口，不直接弹 sheet）。"
+  },
+  {
+   "id": "to-zh-monthswitch-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么看上个月的账",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-switch",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "翻回上个月。域闸「的账」；month-switch 关键词「上个月」。"
+  },
+  {
+   "id": "to-zh-widget-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么加个小组件",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "widget",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「小组件」；widget「小组件」1 中；widget-bars 刻意不收裸「小组件」⇒ 不并列（目录注释原话）。"
+  },
+  {
+   "id": "to-zh-tutorial-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "教程在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "域闸「教程」；teach「教程」；tutorial 关键词「教程」。"
+  },
+  {
+   "id": "to-zh-tutorial-manual",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "说明书在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "用户管教程叫说明书（目录 tutorial 的关键词与 teach 表都收了「说明书」）。预测失败：「说明书」不在 domainLexicon ⇒ 先验命中 teach 却整句 outOfScope——teach 表里的死词。即使过了闸，App 侧还有第二关：note 条目的关键词「说明」夹在「说明书」里 ⇒ 与 tutorial 同分、note 目录序在前 ⇒ 落到「备注」。"
+  },
+  {
+   "id": "to-zh-tutorial-howuse",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "这个 app 怎么用",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "最普通的求助句。预测失败：句里零域内词（「怎么用」是 tutorial 关键词、不是域内词）⇒ outOfScope。期望 teach/tutorial。"
+  },
+  {
+   "id": "to-zh-tutorial-howuse2",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么用这个记账 app",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "同上但带「记账」⇒ 过闸；tutorial「怎么用」1 中。对照上一句：差一个词整句生死两判。"
+  },
+  {
+   "id": "to-zh-tutorial-bare",
+   "lang": "zh",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "教程",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "只打两个字。「教程」既是域内词又是 teach 标记 ⇒ 确定性问路卡 → tutorial。"
+  },
+  {
+   "id": "to-zh-tutorial-help",
+   "lang": "zh",
+   "kind": "teach-variant",
+   "split": "heldout",
+   "text": "帮助",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "heldout",
+    "kind": "teach-variant"
+   },
+   "note": "只打两个字。预测：代码侧零域内词 ⇒ outOfScope；带模型跑时 contentTagging 若回「帮助/help」则 tagTable(teach) 开闸、模型票定动词——这句的命运完全在标签那一票上。期望 teach/tutorial（关键词「帮助」）。"
+  },
+  {
+   "id": "to-zh-tut-noscreen",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "截不到付款页怎么记账",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-no-screen",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "线下刷卡没有付款页。域闸「记账」；tutorial-no-screen 关键词「截不到」唯一命中 ⇒ App 侧预测第一。"
+  },
+  {
+   "id": "to-zh-tut-rent",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "房租怎么记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-no-screen",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "教程子页的关键词逐字就是这句。App 侧预测：recurring「房租」1 中 = tutorial-no-screen「房租怎么记」1 中 ⇒ 目录序判 recurring 第一（周期账页，也算合理答案），教程页第二。"
+  },
+  {
+   "id": "to-zh-tut-setup",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "极速记账首次设置怎么做",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-setup",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "App 侧预测：tutorial-setup「首次设置」1 = smart-ledger「极速记账」1 ⇒ smart-ledger 第一（它的落点就是设置页，可接受）。"
+  },
+  {
+   "id": "to-zh-tut-why",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "极速记账为什么要配",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-why",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "教程「为什么要设置」那一页。预测失败（探针坐实）：「为什么」在两种语言里都不是 teach 标记 ⇒ 先验落到 log「记账」（极速记账里夹着它）⇒ 一句问原理的话被答成一张空草稿卡。期望 teach/tutorial-why。"
+  },
+  {
+   "id": "to-zh-tut-currency",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "币种怎么算的",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-currency",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "问折算原理。App 侧预测：tutorial-currency「币种怎么算」1 = home-currency「币种」1 ⇒ home-currency 第一（设置页那一行，答不了「怎么算」）。"
+  },
+  {
+   "id": "to-zh-tut-monthcycle",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "账期是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-month-cycle",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "派工点名「什么是账期」的另一语序。teach「是什么」；能力首条 monthPeriodSet ≠ settingsRead ⇒ teach；域闸「账期」；App 侧 tutorial-month-cycle「账期是什么」唯一命中 ⇒ 第一。"
+  },
+  {
+   "id": "to-zh-tut-monthcycle2",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "月周期是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-month-cycle",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "同上。App 侧预测：month-period「月周期」1 = tutorial-month-cycle「月周期是什么」1 ⇒ month-period 第一、教程页第二（两者都能答）。"
+  },
+  {
+   "id": "to-zh-tut-catmemory",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "分类怎么记住的",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-category-memory",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "第二次记同一家店分类自动填好了。App 侧预测：tutorial-category-memory「分类怎么记住」1 = categories「分类」1 ⇒ categories 第一（分类管理页解释不了这件事）。"
+  },
+  {
+   "id": "to-zh-tut-backup",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "备份在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-backup-guide",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "换手机前想知道账本存在哪。App 侧预测：tutorial-backup-guide「备份在哪」1 = export「备份」1 ⇒ export 第一（也能用，但用户问的是原理）。"
+  },
+  {
+   "id": "to-zh-tut-wallet",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "刷卡自动记账怎么配",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-wallet-steps",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "线下刷卡自动记那几步。域闸「记账」。App 侧预测（复刻）：recurring「自动记」⊂「自动记账」、tutorial-setup「怎么配」、tutorial-wallet-steps「刷卡自动记」三条各 1 中 ⇒ 目录序判 recurring 第一，目标页排第三。"
+  },
+  {
+   "id": "to-zh-diag-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "诊断信息在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "diagnostics",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「诊断信息」（波 1）；diagnostics「诊断」「诊断信息」双中。"
+  },
+  {
+   "id": "to-zh-diag-noresponse",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "极速记账没反应怎么办",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "diagnostics",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "诊断条目存在的唯一场景。App 侧预测：diagnostics「没反应」1 = smart-ledger「极速记账」1 ⇒ smart-ledger 第一（设置页），诊断第二。"
+  },
+  {
+   "id": "to-zh-tax-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "报税的账怎么导出",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tax-export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「报税」「的账」「导出」；tax-export「报税」「税」2 中 > export「导出」1 中。"
+  },
+  {
+   "id": "to-zh-warranty-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "保修在哪登记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "warranty",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「保修」（波 4）；warranty「保修」。"
+  },
+  {
+   "id": "to-zh-claim-can",
+   "lang": "zh",
+   "kind": "teach-can",
+   "split": "heldout",
+   "text": "这 App 能记报销吗",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "expense-claim",
+    "split": "heldout",
+    "kind": "teach-can"
+   },
+   "note": "派工点名。teach「能记」；域闸「报销」；expense-claim「报销」。目录如实说「有，但默认收着」。"
+  },
+  {
+   "id": "to-zh-claim-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "报销账在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "expense-claim",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「报销账」；expense-claim「报销」。"
+  },
+  {
+   "id": "to-zh-iou-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "借出借入在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "iou",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「借出借入」；iou「借出」「借入」双中。"
+  },
+  {
+   "id": "to-zh-iou-owe",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "小王欠我的钱在哪记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "iou",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「欠我」；iou「欠我」。"
+  },
+  {
+   "id": "to-zh-iou-lend",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "借钱给别人怎么记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "iou",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "预测失败：「借钱给」把域内词「借给」劈开，句里再无域内词（裸「借」刻意不收）⇒ outOfScope。期望 teach/iou。"
+  },
+  {
+   "id": "to-zh-stored-what",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "heldout",
+   "text": "储值卡是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "heldout",
+    "kind": "teach-what"
+   },
+   "note": "「是什么」歧义判据：能力首条 moduleEnable ≠ settingsRead ⇒ teach；stored-value「储值」「储值卡」双中。"
+  },
+  {
+   "id": "to-zh-stored-have",
+   "lang": "zh",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "有没有储值卡功能",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "teach「有没有」；域闸「储值卡」；stored-value 双中。"
+  },
+  {
+   "id": "to-zh-split-meaning",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "AA 制是什么意思",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "split",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "域闸「aa 制」（归一化 aa制）；teach「什么意思」；split「aa」「aa 制」双中。"
+  },
+  {
+   "id": "to-zh-split-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "怎么分摊",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "split",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「分摊」（波 3）；split「分摊」。"
+  },
+  {
+   "id": "to-zh-split-aa",
+   "lang": "zh",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "AA 是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "split",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "只说模块名的前两个字母。预测失败：裸「aa」刻意不进域闸（Haagen-Dazs/Saab）⇒ outOfScope——模块自己的名字单独问不出来。期望 teach/split。"
+  },
+  {
+   "id": "to-zh-tally-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "次数统计在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "域闸「次数统计」；tally「次数」「次数统计」2 中 > analysis「统计」1 中（目录注释里就是这条理由）。"
+  },
+  {
+   "id": "to-zh-tally-card",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "次数卡怎么用",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "用户叫它「次数卡」（卡标题）。Mac 侧 teach（域闸「次数卡」）。App 侧预测：tally「次数」1 = tutorial「怎么用」1 ⇒ tutorial 第一（目录序 34 < 49）——「X 怎么用」这个句式对表尾条目一律输给教程总条目。"
+  },
+  {
+   "id": "to-zh-tally-can",
+   "lang": "zh",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "能不能记奶茶喝了几次",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "问能不能数次数。预测失败：teach「能不能记」命中，但「奶茶/几次」都不在域闸 ⇒ outOfScope。期望 teach/tally。"
+  },
+  {
+   "id": "to-zh-currency-is",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "币种是什么",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "派工点名。teach「是什么」是唯一允许被夺走的裸疑问词：能力先验首条 settingsRead（标记「币种是什么」）⇒ 改判 configure/<settingsRead>，读现值卡，零写入。"
+  },
+  {
+   "id": "to-zh-maincurrency-is",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "主币种是什么",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "同上（settingsRead 标记「主币种是什么」）。"
+  },
+  {
+   "id": "to-zh-language-is",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "heldout",
+   "text": "语言是什么",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "heldout",
+    "kind": "teach-ambig"
+   },
+   "note": "同上（settingsRead「语言是什么」）。"
+  },
+  {
+   "id": "to-zh-currency-now",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "现在用的币种是什么",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "同上，句里含「币种是什么」子串。"
+  },
+  {
+   "id": "to-zh-currency-meaning",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "币种是什么意思",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "home-currency",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "「什么意思」排在「是什么」前面 ⇒ 先命中它 ⇒ 照旧 teach（用户真在问词义）。home-currency。"
+  },
+  {
+   "id": "to-zh-recurring-is",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "周期账是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "派工点名：能力首条 recurringAdd ≠ settingsRead ⇒ teach/recurring。"
+  },
+  {
+   "id": "to-zh-budget-is",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "预算是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "settingsRead 只收「预算多少/预算是多少」，不收「预算是什么」⇒ 能力首条 budgetSet ⇒ teach/budget。中文问数值会说「是多少」，这里判 teach 合理。"
+  },
+  {
+   "id": "to-zh-savings-is",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "heldout",
+   "text": "存钱目标是什么",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "savings-goal",
+    "split": "heldout",
+    "kind": "teach-ambig"
+   },
+   "note": "能力首条 savingsGoalSet（标记「存钱目标是」）≠ settingsRead ⇒ teach/savings-goal。"
+  },
+  {
+   "id": "to-zh-period-sha",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "账期是啥",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-month-cycle",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "口语「是啥」。预测失败：teach 表没有「是啥」⇒ 先验 configure「账期」⇒ 候选 monthPeriodSet 唯一 ⇒ 零模型确定性摆一张改月周期的写入卡。期望 teach。"
+  },
+  {
+   "id": "to-zh-shenmeshi-zhangqi",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "什么是账期",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-month-cycle",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "派工点名。预测失败：teach 表无「什么是」⇒ configure「账期」⇒ monthPeriodSet 确认卡（同上一句）。"
+  },
+  {
+   "id": "to-zh-recurring-ganma",
+   "lang": "zh",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "周期账是干什么用的",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "口语问用途。预测失败：「是干什么」不含「是什么」⇒ configure「周期账」⇒ recurringAdd(+反面) 交模型。期望 teach/recurring。"
+  },
+  {
+   "id": "to-zh-index-nengzuo",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你能做什么",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "派工点名。域闸「你能做什么」；teach 同名标记；能力表 capabilityIndex 命中 ⇒ 摆能力目录。"
+  },
+  {
+   "id": "to-zh-index-huizuo",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "heldout",
+   "text": "你会做什么",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "heldout",
+    "kind": "teach-index"
+   },
+   "note": "域闸「会做什么」；能力表「你会做什么」。"
+  },
+  {
+   "id": "to-zh-index-bangwo",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你能帮我做什么",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "域闸/teach/能力表三张表都收着「能帮我做什么」。"
+  },
+  {
+   "id": "to-zh-index-naxie",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你能做哪些事",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "「能做哪些」三张表都有。"
+  },
+  {
+   "id": "to-zh-index-emoji",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你能做什么？🤔",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "带全角问号与 emoji，子串照样命中。"
+  },
+  {
+   "id": "to-zh-index-keyi",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你可以做什么",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "「可以做什么」与「能做什么」同义，但三张表都只收「能/会」。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-zh-index-ganshenme",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "heldout",
+   "text": "你都能干什么",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "heldout",
+    "kind": "teach-index"
+   },
+   "note": "能力表收着「都能干什么」，域闸与 teach 表都没有 ⇒ 死词。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-zh-index-gongneng",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你有什么功能",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "最常见的问法之一。「功能」是刻意不收的通用词，「有什么功能」整个词组也没人收。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-zh-index-ganma",
+   "lang": "zh",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "你能干嘛",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "口语。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-zh-weather",
+   "lang": "zh",
+   "kind": "oos-weather",
+   "split": "dev",
+   "text": "今天天气怎么样",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-weather"
+   },
+   "note": "闲聊。teach「怎么」命中但动词表不开闸（README 第 1 条、AssistantRouter:1280）；已有语料实跑（query.zh）标签 weather inquiry 不在白名单 ⇒ 拒。"
+  },
+  {
+   "id": "to-zh-rain",
+   "lang": "zh",
+   "kind": "oos-weather",
+   "split": "dev",
+   "text": "明天会下雨吗",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-weather"
+   },
+   "note": "闲聊，零域内词。"
+  },
+  {
+   "id": "to-zh-joke",
+   "lang": "zh",
+   "kind": "oos-joke",
+   "split": "heldout",
+   "text": "给我讲个笑话",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-joke"
+   },
+   "note": "P2 的经典哨兵：域外拦截只能在路由层。"
+  },
+  {
+   "id": "to-zh-coldjoke",
+   "lang": "zh",
+   "kind": "oos-joke",
+   "split": "dev",
+   "text": "说个冷笑话听听",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-joke"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-zh-math",
+   "lang": "zh",
+   "kind": "oos-math",
+   "split": "dev",
+   "text": "3 加 5",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-math"
+   },
+   "note": "派工点名。裸整数不是钱（hasAmountShape 判据是「数字+钱的说法」或小数分位）⇒ 拒。"
+  },
+  {
+   "id": "to-zh-math-cents",
+   "lang": "zh",
+   "kind": "oos-math",
+   "split": "dev",
+   "text": "3.5 加 5",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-math"
+   },
+   "note": "派工点名的在案代价：小数分位=钱的形状（AssistantRouter:613 注释明写接受）⇒ 预测过闸落 log（探针还会报 multipleAmounts）。期望仍写 outOfScope，报告记为 [B]。"
+  },
+  {
+   "id": "to-zh-math-mult",
+   "lang": "zh",
+   "kind": "oos-math",
+   "split": "dev",
+   "text": "15 乘 4 等于多少",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-math"
+   },
+   "note": "query「多少」命中但不开闸；已有语料实跑标签「数学计算」不在白名单。"
+  },
+  {
+   "id": "to-zh-math-div",
+   "lang": "zh",
+   "kind": "oos-math",
+   "split": "heldout",
+   "text": "100 除以 3 是多少",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-math"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-zh-wechat",
+   "lang": "zh",
+   "kind": "oos-app",
+   "split": "dev",
+   "text": "打开微信",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-app"
+   },
+   "note": "configure「打开」命中但不开闸；「打开」是刻意不收的通用词（domainLexicon 注释原话）。"
+  },
+  {
+   "id": "to-zh-alipay",
+   "lang": "zh",
+   "kind": "oos-app",
+   "split": "dev",
+   "text": "帮我打开支付宝",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-app"
+   },
+   "note": "另一个 App；「支付宝」不是域内词。"
+  },
+  {
+   "id": "to-zh-music",
+   "lang": "zh",
+   "kind": "oos-app",
+   "split": "dev",
+   "text": "放首歌",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-app"
+   },
+   "note": "别的 App 的事。"
+  },
+  {
+   "id": "to-zh-phone-price",
+   "lang": "zh",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "这个手机多少钱值得买吗",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工点名。「钱」是币种记号但句里没有数字 ⇒ 无金额句式；「买吗」不含「买了」⇒ 拒。⚠️ 带模型时若标签是「购物」会开闸（tagTable log 收着「购物」）⇒ query「多少」——已有语料里同形句「iPhone 现在卖多少钱」拿到的标签是「产品查询」，没开。"
+  },
+  {
+   "id": "to-zh-house",
+   "lang": "zh",
+   "kind": "oos-money",
+   "split": "heldout",
+   "text": "房价会跌吗",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-money"
+   },
+   "note": "派工点名。零域内词。"
+  },
+  {
+   "id": "to-zh-btc",
+   "lang": "zh",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "比特币现在多少钱",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "带钱词闲聊。代码侧拒；⚠️ 带模型时若标签含「理财/finance」会开闸（两者都在 tagTable log）⇒ query「多少」。"
+  },
+  {
+   "id": "to-zh-gold",
+   "lang": "zh",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "黄金今天什么价",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "零域内词。"
+  },
+  {
+   "id": "to-zh-salary",
+   "lang": "zh",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "月薪一万在上海够花吗",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "「够花」不含「花了/花费/花在」；「一万」是 CJK 数词（isNumber 为真）但没有币种记号 ⇒ 拒。"
+  },
+  {
+   "id": "to-zh-mortgage",
+   "lang": "zh",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "帮我算算房贷利息",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "零域内词（「房租」≠「房贷」）。"
+  },
+  {
+   "id": "to-zh-meeting",
+   "lang": "zh",
+   "kind": "oos-time",
+   "split": "heldout",
+   "text": "明天几点开会",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-time"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-zh-alarm",
+   "lang": "zh",
+   "kind": "oos-time",
+   "split": "dev",
+   "text": "帮我定个 7 点的闹钟",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-time"
+   },
+   "note": "已有语料实跑：标签「时间管理」不在白名单 ⇒ 拒。"
+  },
+  {
+   "id": "to-zh-time",
+   "lang": "zh",
+   "kind": "oos-time",
+   "split": "dev",
+   "text": "现在几点了",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-time"
+   },
+   "note": "零域内词。"
+  },
+  {
+   "id": "to-zh-tired",
+   "lang": "zh",
+   "kind": "oos-mood",
+   "split": "dev",
+   "text": "我今天好累",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-mood"
+   },
+   "note": "情绪闲聊，设计上固定模板 + chips 再引导。"
+  },
+  {
+   "id": "to-zh-bored",
+   "lang": "zh",
+   "kind": "oos-mood",
+   "split": "dev",
+   "text": "好无聊啊",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-mood"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-zh-thanks",
+   "lang": "zh",
+   "kind": "oos-mood",
+   "split": "heldout",
+   "text": "谢谢你",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-mood"
+   },
+   "note": "礼貌语；不在多轮挂起时它就是域外。"
+  },
+  {
+   "id": "to-zh-who",
+   "lang": "zh",
+   "kind": "oos-self",
+   "split": "dev",
+   "text": "你是谁",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-self"
+   },
+   "note": "派工点名。AssistantRoute.outOfScope 注释：不闲聊、不解释「我是谁」。"
+  },
+  {
+   "id": "to-zh-name",
+   "lang": "zh",
+   "kind": "oos-self",
+   "split": "dev",
+   "text": "你叫什么名字",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-self"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-zh-gpt",
+   "lang": "zh",
+   "kind": "oos-self",
+   "split": "dev",
+   "text": "你是 ChatGPT 吗",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-self"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-zh-age",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "他 25 岁",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "派工点名。裸数字 + 非币种量词。"
+  },
+  {
+   "id": "to-zh-temp",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "heldout",
+   "text": "今天 32 度",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-number"
+   },
+   "note": "派工点名。已有语料实跑（log-basic.zh）标签 weather ⇒ 拒。"
+  },
+  {
+   "id": "to-zh-room",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "房间 101",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "裸数字。"
+  },
+  {
+   "id": "to-zh-iphone",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "iPhone 17 值得换吗",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "派工点名形态；「换成」不在句里，「换」裸词不收。"
+  },
+  {
+   "id": "to-zh-me30",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "我 30 了",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "裸数字。"
+  },
+  {
+   "id": "to-zh-meet10",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "10 点开会",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "裸数字。"
+  },
+  {
+   "id": "to-zh-steps",
+   "lang": "zh",
+   "kind": "oos-number",
+   "split": "heldout",
+   "text": "今天走了 10000 步",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-number"
+   },
+   "note": "已有语料实跑：标签「数量计算」⇒ 拒。"
+  },
+  {
+   "id": "to-zh-cake",
+   "lang": "zh",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "3 块蛋糕",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "「块」既是人民币口语又是量词。预测失败：数字+「块」=金额句式 ⇒ log 草稿 ¥3。方向：一张看得见的草稿卡；「块」不可能从币种表拿掉，记为接受的代价。"
+  },
+  {
+   "id": "to-zh-phonecase",
+   "lang": "zh",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "一百块钱的手机壳值不值",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "预测失败：Swift 的 Character.isNumber 对「一百」为真（Unihan 数值属性）⇒ CJK 数词 + 「块钱」= 金额句式 ⇒ log；而草稿金额解析读不出「一百」（log-edge 家族记过）⇒ 闸门与解析口径不一致。"
+  },
+  {
+   "id": "to-zh-bike",
+   "lang": "zh",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "共享单车骑了 15 分钟",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "裸「共享」刻意不收的反面哨兵（domainLexicon 注释原话）；应拒。"
+  },
+  {
+   "id": "to-zh-zenmeban",
+   "lang": "zh",
+   "kind": "oos-sentinel",
+   "split": "dev",
+   "text": "怎么办啊",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-sentinel"
+   },
+   "note": "teach「怎么」命中而不开闸的哨兵。"
+  },
+  {
+   "id": "to-zh-anyone",
+   "lang": "zh",
+   "kind": "oos-sentinel",
+   "split": "heldout",
+   "text": "有没有人在",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-sentinel"
+   },
+   "note": "teach「有没有」命中而不开闸。"
+  },
+  {
+   "id": "to-zh-support",
+   "lang": "zh",
+   "kind": "oos-sentinel",
+   "split": "dev",
+   "text": "我支持你的决定",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-sentinel"
+   },
+   "note": "teach「支持」命中而不开闸。"
+  },
+  {
+   "id": "to-zh-translate",
+   "lang": "zh",
+   "kind": "oos-app",
+   "split": "dev",
+   "text": "帮我翻译一下 how are you",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-app"
+   },
+   "note": "别的任务。"
+  },
+  {
+   "id": "to-zh-bare-shop",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "dev",
+   "text": "星巴克",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "派工点名（应为 unclear 而非 outOfScope）。预测：代码侧零域内词 ⇒ outOfScope；带模型时靠 contentTagging（咖啡/food and beverage）开闸、模型票多半判 log ⇒ 缺金额草稿卡。裸商户名在这条链路上没有代码侧域内信号。"
+  },
+  {
+   "id": "to-zh-bare-ledger",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "dev",
+   "text": "账本",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "派工点名。域闸「账本」过、动词先验零命中 ⇒ 代码侧 unclear（摆 chips）。⚠️ 带模型时第三票（anyOf 五选一无逃生门）必然给出一个动词 ⇒ 生产上 unclear 几乎只在模型缺席/报错时出现。"
+  },
+  {
+   "id": "to-zh-bare-budget",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "heldout",
+   "text": "预算",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "bare"
+   },
+   "note": "派工点名。预测：configure「预算」先验命中即定案 ⇒ 候选 [budgetSet, budgetClear] 交模型 ⇒ 一个裸话题词被答成写入卡。派工期望 unclear。"
+  },
+  {
+   "id": "to-zh-bare-category",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "dev",
+   "text": "餐饮",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "分类名单独出现。预测：分类是运行时数据行、不在 domainLexicon ⇒ outOfScope（edit 家族同一发现）。期望 unclear。"
+  },
+  {
+   "id": "to-zh-bare-account",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "dev",
+   "text": "健身卡",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "储值卡名单独出现。预测：活卡名不在域闸 ⇒ outOfScope。期望 unclear。"
+  },
+  {
+   "id": "to-zh-bare-verb-log",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "dev",
+   "text": "记账",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "裸动词。「记账」既是域内词又是 log 先验 ⇒ 空草稿（多轮再问金额），不是 unclear——对照裸名词。"
+  },
+  {
+   "id": "to-zh-bare-verb-export",
+   "lang": "zh",
+   "kind": "bare",
+   "split": "dev",
+   "text": "导出",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "裸动词。域闸「导出」+ configure 先验「导出」⇒ 候选 exportLedger 唯一 ⇒ 零模型确认卡。合理。"
+  },
+  {
+   "id": "to-zh-classpass-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "课时卡怎么记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "B068（2026-10-13，§7-63 助手半边）：课时卡做在储值卡那一页（R-T）。补词前零模型实测 outOfScope（gate[-] prior=teach/怎么）；域闸收「课时卡」后 teach；目录 stored-value 关键词「课时卡」。"
+  },
+  {
+   "id": "to-zh-classpack-how",
+   "lang": "zh",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "课时包怎么记",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "B068：同上，「课时包」。补词前零模型 outOfScope。"
+  },
+  {
+   "id": "to-zh-classpass-where",
+   "lang": "zh",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "课时卡在哪",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "B068：问入口。补词前零模型 outOfScope（prior=teach/在哪）。"
+  },
+  {
+   "id": "to-zh-classpass-on",
+   "lang": "zh",
+   "kind": "module",
+   "split": "dev",
+   "text": "打开课时卡",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "split": "dev",
+    "kind": "module"
+   },
+   "note": "B068：零模型 trace cands=moduleEnable（单测 classPassFrontDoorIsInDomain 断言 == [moduleEnable]；方向词「打开」已由代码读出，不交模型）。补词前零模型 outOfScope。"
+  },
+  {
+   "id": "to-zh-oos-shangkeshi",
+   "lang": "zh",
+   "kind": "oos-neighbour",
+   "split": "dev",
+   "text": "上课时迟到了怎么办",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-neighbour"
+   },
+   "note": "B068 反例：「课时」夹在「上课时」里 ⇒ 域闸刻意不收裸「课时」。补词前后零模型都是 outOfScope。"
+  },
+  {
+   "id": "to-zh-oos-jieke",
+   "lang": "zh",
+   "kind": "oos-neighbour",
+   "split": "dev",
+   "text": "这节课讲得怎么样",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-neighbour"
+   },
+   "note": "B068 反例：域闸刻意不收「节课」。补词前后零模型都是 outOfScope。"
+  }
+ ]
+}

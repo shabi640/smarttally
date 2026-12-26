@@ -1,0 +1,34 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take a photo of the receipt to keep in Warranties." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍下发票，留在保修柜里。" } }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Used to dictate what you tell the Keeper." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "跟掌柜说一句时用麦克风听写。" } }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pick a receipt photo to keep in Warranties." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选一张发票照片，存进保修柜。" } }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Turns what you say into text, processed only on this phone." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "把你说的那句话转成文字，只在手机上处理。" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

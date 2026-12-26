@@ -1,0 +1,20 @@
+# ailab golden · P1 · 温度 0 确定性（同 prompt × N 次逐字节一致）
+# recorded         : 2026-09-22
+# macOS            : 27.0 (26A428), arm64
+# macOS SDK        : 27.0
+# swift            : Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+# model .default   : available
+# model .tagging   : available
+# respond() smoke  : OK (ok)
+# options          : temperature=0, maximumResponseTokens=160
+# ⚠️ `#` 行不进 diff（环境戳）；其余行逐字节比。重录：scripts/ailab/run.sh --update-golden
+case            : multi-recurring
+capability      : recurringAdd
+repeats         : 5
+distinct outputs: 1
+verdict         : DETERMINISTIC
+run[1]          : merchant=Netflix amount=9.99 currency=GBP period=monthly due=2026-10-01 category=· entryKind=· accountName=·
+run[2]          : merchant=Netflix amount=9.99 currency=GBP period=monthly due=2026-10-01 category=· entryKind=· accountName=·
+run[3]          : merchant=Netflix amount=9.99 currency=GBP period=monthly due=2026-10-01 category=· entryKind=· accountName=·
+run[4]          : merchant=Netflix amount=9.99 currency=GBP period=monthly due=2026-10-01 category=· entryKind=· accountName=·
+run[5]          : merchant=Netflix amount=9.99 currency=GBP period=monthly due=2026-10-01 category=· entryKind=· accountName=·

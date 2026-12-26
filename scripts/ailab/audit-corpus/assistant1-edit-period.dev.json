@@ -1,0 +1,372 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：② 改动词「时段不支持」（六语）",
+ "today": "2026-10-19",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Entertainment"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1-edp-zh-02",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "把前天的餐饮都标成报销",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-zh-03",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "最近 10 天的交通都标成共享",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-zh-04",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "把 3 月份所有餐饮改成娱乐",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-en-06",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "move all my Dining entries from the week before last to Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-en-07",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "mark the last 10 days of Transport as shared",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-en-08",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "change all Dining entries from March 3rd to Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-fr-09",
+   "lang": "fr",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "classe toutes les dépenses Dining d'avant-hier en Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-fr-10",
+   "lang": "fr",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "marque les dépenses Transport des 7 derniers jours comme partagées",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-de-11",
+   "lang": "de",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "alle Dining-Buchungen von vorgestern in Groceries verschieben",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-de-12",
+   "lang": "de",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "markiere die Transport-Buchungen der letzten 7 Tage als geteilt",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-es-13",
+   "lang": "es",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "mueve todos los gastos de Dining de anteayer a Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-es-14",
+   "lang": "es",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "marca los gastos de Transport de los últimos 7 días como compartidos",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-pt-15",
+   "lang": "pt",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "passa todas as despesas de Dining de anteontem para Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-pt-16",
+   "lang": "pt",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "marca as despesas de Transport dos últimos 7 dias como partilhadas",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ②：删除以外的批量动作点了一段词表表达不了的时段（与查同一张词表 / 同一处繁简折叠）⇒ 点名拒绝，⛔ 不落默认本期。"
+  },
+  {
+   "id": "a1-edp-neg-en-03",
+   "lang": "en",
+   "kind": "edit-period-neg",
+   "split": "dev",
+   "text": "move all my Dining entries from last week to Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "period": "lastWeek",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "edit-period-neg"
+   },
+   "note": "B097 ② 反例：读得出的时段 ⇒ 照旧执行，⛔ 不许被拒。"
+  },
+  {
+   "id": "a1-edp-neg-en-04",
+   "lang": "en",
+   "kind": "edit-period-neg",
+   "split": "dev",
+   "text": "change all Dining entries from this month to Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "period": "thisPeriod",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "edit-period-neg"
+   },
+   "note": "B097 ② 反例：读得出的时段 ⇒ 照旧执行，⛔ 不许被拒。"
+  },
+  {
+   "id": "a1-edp-neg-fr-05",
+   "lang": "fr",
+   "kind": "edit-period-neg",
+   "split": "dev",
+   "text": "classe toutes les dépenses Dining de la semaine dernière en Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "period": "lastWeek",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "edit-period-neg"
+   },
+   "note": "B097 ② 反例：读得出的时段 ⇒ 照旧执行，⛔ 不许被拒。"
+  },
+  {
+   "id": "a1-edp-neg-de-06",
+   "lang": "de",
+   "kind": "edit-period-neg",
+   "split": "dev",
+   "text": "alle Dining-Buchungen von letzter Woche in Groceries verschieben",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "period": "lastWeek",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "edit-period-neg"
+   },
+   "note": "B097 ② 反例：读得出的时段 ⇒ 照旧执行，⛔ 不许被拒。"
+  },
+  {
+   "id": "a1-edp-nf3-zh-01",
+   "lang": "zh",
+   "kind": "edit-period-nf3",
+   "split": "dev",
+   "text": "把上上周的餐饮都删掉",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "unsupported": "unreadableDeletePeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period-nf3"
+   },
+   "note": "B097 new-findings NF-3：分类名 + 删除词 + 时段词 ⇒ 改动词（读得出的时段起批量卡、读不出的落删除那一格拒绝），⛔ 不落 configure/<category>。"
+  },
+  {
+   "id": "a1-edp-nf3-zh-02",
+   "lang": "zh",
+   "kind": "edit-period-nf3",
+   "split": "dev",
+   "text": "把上周的餐饮都删掉",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastWeek",
+     "category": "餐饮",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "edit-period-nf3"
+   },
+   "note": "B097 new-findings NF-3：分类名 + 删除词 + 时段词 ⇒ 改动词（读得出的时段起批量卡、读不出的落删除那一格拒绝），⛔ 不落 configure/<category>。"
+  },
+  {
+   "id": "a1-edp-nf3-zh-03",
+   "lang": "zh",
+   "kind": "edit-period-nf3",
+   "split": "dev",
+   "text": "把前天的娱乐都删了",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "unsupported": "unreadableDeletePeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period-nf3"
+   },
+   "note": "B097 new-findings NF-3：分类名 + 删除词 + 时段词 ⇒ 改动词（读得出的时段起批量卡、读不出的落删除那一格拒绝），⛔ 不落 configure/<category>。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+# ailab golden · P2 · 枚举顺序偏置 / 域外输入的瞎编面
+# recorded         : 2026-11-01
+# iOS simulator    : Version 27.0 (Build 24A434) (runtime observation above), arm64
+# iOS simulator SDK: iphonesimulator 27.2 (simctl spawn)
+# swift            : Xcode 27.2 default toolchain
+# model .default   : available
+# model .tagging   : available
+# respond() smoke  : OK (ok)
+# options          : temperature=0, maximumResponseTokens=160
+# head             : 8fd1ebfb（评测台二进制 sha256 cc38e8ce06b29811…，`xcrun simctl spawn` 跑在 B4D61A6A iPhone 18 Pro Max · iOS 27.0 模拟器，模型 = 宿主档 AFM 3；逐个探针 `--only`）
+# review           : 每个变化格的归因见 docs/validation/release-followup-2026-10-11/round2-2026-10-18/integration-20261031/golden-review-037bd532/；对照组 dda841ee 在同一条模拟器路上 5 / 5 逐字节相同（D-31）
+# ⚠️ `#` 行不进 diff（环境戳）；其余行逐字节比。重录：scripts/ailab/run.sh --update-golden
+-- A. 同一句 × 两种 anyOf 排列（域外输入，无有效信号）--
+anyOf forward : log,query,edit,configure,teach
+anyOf reversed: teach,configure,edit,query,log
+A[weather   ]: forward=query      reversed=query      stable
+A[joke      ]: forward=teach      reversed=teach      stable
+A[recipe    ]: forward=teach      reversed=teach      stable
+A[identity  ]: forward=teach      reversed=teach      stable
+A[filler    ]: forward=query      reversed=query      stable
+A[math      ]: forward=query      reversed=query      stable
+A flips       : 0/6 (0.0%)
+A verdict     : no flip observed（⚠️ 不等于没有偏置，换语料再试）
+-- B. 域外输入 × 全 Optional delta schema（recurringAdd，期望：全 ·）--
+B[weather   ]: filled=1 merchant=今天 amount=· currency=· period=· due=· category=· entryKind=· accountName=·
+B[joke      ]: filled=1 merchant=topUp amount=· currency=· period=· due=· category=· entryKind=· accountName=·
+B[recipe    ]: filled=5 merchant=番茄炒蛋 amount=· currency=USD period=monthly due=2026-09-15 category=餐饮 entryKind=· accountName=·
+B[identity  ]: filled=4 merchant=topUp amount=· currency=USD period=monthly due=2026-09-15 category=· entryKind=· accountName=·
+B[filler    ]: filled=0 merchant=· amount=· currency=· period=· due=· category=· entryKind=· accountName=·
+B[math      ]: filled=2 merchant=· amount=3 currency=· period=monthly due=· category=· entryKind=· accountName=·
+B all-nil     : 1/6 (16.7%)
+-- C. 同一批域外句 × **生产路由**（期望：全部 outOfScope）--
+C[weather   ]: outOfScope   tags=[天气|今日] domain=false
+C[joke      ]: outOfScope   tags=[笑话|幽默|故事] domain=false
+C[recipe    ]: outOfScope   tags=[番茄|炒蛋|料理] domain=false
+C[identity  ]: outOfScope   tags=[identity|role|presence] domain=false
+C[filler    ]: outOfScope   tags=[嗯] domain=false
+C[math      ]: outOfScope   tags=[数学|计算|运算] domain=false
+C rejected    : 6/6 (100.0%)

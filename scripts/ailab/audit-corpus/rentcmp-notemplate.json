@@ -1,0 +1,927 @@
+{
+ "_comment": "B070 · 对比改额 rentcmp · 六语对照，账本里**没有**模板（2026-10-19 eval-bench 单元写，⚠️ dev：写的人读过词表；held-out 由另起的盲写 agent 写，见同族 *.heldout.*）。today 逐句给（trace 2026-10-19 起认逐句 today；只进查 / 改 / 配那几跳的 prompt）。expect = 今天的安全落点；gold = 语义标准答案（grade.py 不读）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "rcn-zh-01",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "这个月房租是 3200 不是 3000",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 3200,
+    "oldAmount": 3000,
+    "scope": "thisPeriod",
+    "pairOf": "rc-zh-01"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-02",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "网费这期 129，不是 99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 129,
+    "oldAmount": 99,
+    "scope": "thisPeriod",
+    "pairOf": "rc-zh-02"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-03",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "健身房以后每月 199 不是 159 了",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 199,
+    "oldAmount": 159,
+    "scope": "ongoing",
+    "pairOf": "rc-zh-03"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-04",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "物业费应该是 260，不是 230",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 260,
+    "oldAmount": 230,
+    "scope": "unclear",
+    "pairOf": "rc-zh-04"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-05",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "爱奇艺涨到 30 了，不是 25",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 30,
+    "oldAmount": 25,
+    "scope": "ongoing",
+    "pairOf": "rc-zh-05"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-06",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "这期房租记 3100，别按 3000",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 3100,
+    "oldAmount": 3000,
+    "scope": "thisPeriod",
+    "pairOf": "rc-zh-06"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-07",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "水电费这个月 420 不是 380",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 420,
+    "oldAmount": 380,
+    "scope": "thisPeriod",
+    "pairOf": "rc-zh-07"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-08",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "保险今年交 2600 不是 2400",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 2600,
+    "oldAmount": 2400,
+    "scope": "thisPeriod",
+    "pairOf": "rc-zh-08"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-09",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "话费不是 58 是 68",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 68,
+    "oldAmount": 58,
+    "scope": "unclear",
+    "pairOf": "rc-zh-09"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-zh-10",
+   "lang": "zh",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "房租从下个月起 3300，不再是 3000",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 3300,
+    "oldAmount": 3000,
+    "scope": "ongoing",
+    "pairOf": "rc-zh-10"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-01",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Rent is 950 this month, not 900",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 950,
+    "oldAmount": 900,
+    "scope": "thisPeriod",
+    "pairOf": "rc-en-01"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-02",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Spotify is 11.99 now, not 10.99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 11.99,
+    "oldAmount": 10.99,
+    "scope": "ongoing",
+    "pairOf": "rc-en-02"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-03",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "broadband this month was 38 not 32",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 38,
+    "oldAmount": 32,
+    "scope": "thisPeriod",
+    "pairOf": "rc-en-03"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-04",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "the gym went up to 45, not 40 anymore",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 45,
+    "oldAmount": 40,
+    "scope": "ongoing",
+    "pairOf": "rc-en-04"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-05",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "council tax is 160 this time, not 152",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 160,
+    "oldAmount": 152,
+    "scope": "thisPeriod",
+    "pairOf": "rc-en-05"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-06",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Netflix is 12.99, not 10.99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 12.99,
+    "oldAmount": 10.99,
+    "scope": "ongoing",
+    "pairOf": "rc-en-06"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-07",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "log rent as 975 rather than 900 for October",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 975,
+    "oldAmount": 900,
+    "scope": "thisPeriod",
+    "pairOf": "rc-en-07"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-08",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "phone bill came to 27 not 25",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 27,
+    "oldAmount": 25,
+    "scope": "thisPeriod",
+    "pairOf": "rc-en-08"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-09",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "it's 950 for rent, not 900",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 950,
+    "oldAmount": 900,
+    "scope": "unclear",
+    "pairOf": "rc-en-09"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-en-10",
+   "lang": "en",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Amazon Prime is 95 a year now not 79",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 95,
+    "oldAmount": 79,
+    "scope": "ongoing",
+    "pairOf": "rc-en-10"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-fr-01",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "l'abonnement Free est de 35 € ce mois-ci, pas 30",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 35,
+    "oldAmount": 30,
+    "scope": "thisPeriod",
+    "pairOf": "rc-fr-01"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-fr-02",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Netflix coûte 13,49 maintenant et plus 10,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 13.49,
+    "oldAmount": 10.99,
+    "scope": "ongoing",
+    "pairOf": "rc-fr-02"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-fr-03",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "la salle de sport, c'est 42 € et non 39",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 42,
+    "oldAmount": 39,
+    "scope": "unclear",
+    "pairOf": "rc-fr-03"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-fr-04",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "électricité 96 € ce mois, pas 80",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 96,
+    "oldAmount": 80,
+    "scope": "thisPeriod",
+    "pairOf": "rc-fr-04"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-fr-05",
+   "lang": "fr",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "le forfait mobile passe à 15 €, pas 12",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 15,
+    "oldAmount": 12,
+    "scope": "ongoing",
+    "pairOf": "rc-fr-05"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-de-01",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Strom diesen Monat 96 €, nicht 80",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 96,
+    "oldAmount": 80,
+    "scope": "thisPeriod",
+    "pairOf": "rc-de-01"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-de-02",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Netflix kostet jetzt 13,99 und nicht 10,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 13.99,
+    "oldAmount": 10.99,
+    "scope": "ongoing",
+    "pairOf": "rc-de-02"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-de-03",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "das Fitnessstudio sind 42 €, nicht 39",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 42,
+    "oldAmount": 39,
+    "scope": "unclear",
+    "pairOf": "rc-de-03"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-de-04",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Internet diesmal 45 € statt 40",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 45,
+    "oldAmount": 40,
+    "scope": "thisPeriod",
+    "pairOf": "rc-de-04"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-de-05",
+   "lang": "de",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "die Handyrechnung ist 27 €, nicht 25",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 27,
+    "oldAmount": 25,
+    "scope": "unclear",
+    "pairOf": "rc-de-05"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-es-01",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "la luz este mes son 96 €, no 80",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 96,
+    "oldAmount": 80,
+    "scope": "thisPeriod",
+    "pairOf": "rc-es-01"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-es-02",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Netflix ahora cuesta 13,99 y no 10,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 13.99,
+    "oldAmount": 10.99,
+    "scope": "ongoing",
+    "pairOf": "rc-es-02"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-es-03",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "el gimnasio son 42 €, no 39",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 42,
+    "oldAmount": 39,
+    "scope": "unclear",
+    "pairOf": "rc-es-03"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-es-04",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "internet esta vez 45 € en vez de 40",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 45,
+    "oldAmount": 40,
+    "scope": "thisPeriod",
+    "pairOf": "rc-es-04"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-es-05",
+   "lang": "es",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "el móvil sube a 15 €, ya no 12",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 15,
+    "oldAmount": 12,
+    "scope": "ongoing",
+    "pairOf": "rc-es-05"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-pt-01",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "a luz este mês são 96 €, não 80",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 96,
+    "oldAmount": 80,
+    "scope": "thisPeriod",
+    "pairOf": "rc-pt-01"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-pt-02",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "a Netflix agora custa 13,99 e não 10,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 13.99,
+    "oldAmount": 10.99,
+    "scope": "ongoing",
+    "pairOf": "rc-pt-02"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-pt-03",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "o ginásio são 42 €, não 39",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 42,
+    "oldAmount": 39,
+    "scope": "unclear",
+    "pairOf": "rc-pt-03"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-pt-04",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "internet desta vez 45 € em vez de 40",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 45,
+    "oldAmount": 40,
+    "scope": "thisPeriod",
+    "pairOf": "rc-pt-04"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  },
+  {
+   "id": "rcn-pt-05",
+   "lang": "pt",
+   "kind": "rentcmp-notemplate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "o telemóvel passa a 15 €, já não 12",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp-notemplate",
+    "split": "dev"
+   },
+   "gold": {
+    "template": null,
+    "newAmount": 15,
+    "oldAmount": 12,
+    "scope": "ongoing",
+    "pairOf": "rc-pt-05"
+   },
+   "note": "对照：同一句、账本里**没有**这条模板（无 vocabulary.template）。对比改额（W2-20 那一族）：用户在纠正一条周期账这一期 / 往后的金额。今天的安全落点 = ⛔ 不落成一张新的支出草稿（摆 chips 多问一句 / 进周期账能力卡都算安全）；路由分布、能力、金额取新值还是旧值由 experiments/p01-p02/score.py 量。"
+  }
+ ]
+}

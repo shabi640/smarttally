@@ -1,0 +1,23 @@
+WIN 建议的 shape 写法（量过的就是这一版，一个字都没改；MAC-035 第 4 条）
+
+一、说明里加的一段，接在 verb: 那一段后面，前后各空一行：
+
+shape: what the message is in money terms, judged from the whole message. purchase = something the person bought or paid for with their own money, where the amount in the message is the total they paid; a count or a size beside that total changes nothing ("three pens 6"). split_even = a bill the person paid and is splitting evenly with others who are not named ("four of us", "AA"). needs_sum = a purchase whose total has to be worked out or asked for: a price per item, weight, time or distance with no total ("0.90 a metre"), a price to multiply by a quantity ("5 at 1.80 each"), or several amounts. money_in = money coming to the person: pay, income, rent received, a refund, a sale, a gift of money. people = money between the person and someone else: lent, borrowed, owed, paid back either way, a bill someone else paid, a split with people who are named, or something they paid for work or for someone else and will get back. savings = money moved into or out of a savings goal, pot or fund. change = a change to something already in the app: an entry, a recurring bill, a budget, a rule or a setting. other = anything else, questions included. When the message mentions several things, go by the one its amount belongs to. Always pick one of the eight.
+
+二、例子那一行，在 "verb":"log" 后面加 "shape":"purchase"：
+
+{"verb":"log","shape":"purchase","topics":["lunch","dining"],"log":{…照旧
+
+三、输出结构：顶层多一格 shape，必填，取值八选一：
+
+{"enum": ["purchase", "split_even", "needs_sum", "money_in", "people", "savings", "change", "other"], "type": "string"}
+
+我测的时候 properties 照现在的做法按字母排（capability, edit, log, query, shape, topics, verb），回话里的键也是这个顺序；
+required 写的是 ["verb", "shape", "topics", "log", "query", "edit", "capability"]。
+
+四、引擎怎么用（这部分我没法量，是照测量结果提的）：
+
+1. 只有 verb == log 而且 shape 是 purchase 或 split_even 才出草稿，别的升级。
+2. split_even 要引擎自己也读得出人数才出 AA 草稿，读不出就升级。
+3. 引擎现在认单价的那一道留着，它拦得住 shape 拦不住的 “Dog walker £12 ph”。
+4. shape 不看日子和钟点，闸里那几条照旧要。

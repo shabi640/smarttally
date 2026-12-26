@@ -1,0 +1,488 @@
+{
+ "_comment": "assistant-1 第 5 轮修补（2026-10-20）· ⑧ 存疑尾片 / 词干撤回 / 威胁 / 评价句与反向护栏（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r5-ret-en-01",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Switch the app language to Italian. Ha, as if.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-en-02",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Disable the app lock — nah, forget I said that",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-en-03",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Set the savings goal to 2,000. Wishful thinking, ignore it.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-en-04",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Remove the Tesco rule — only messing with you",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-en-05",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Change my month start to the 25th. Scratch that.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-en-06",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Unblur my amounts and you'll regret it",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-en-07",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Moving my budget to zero is never going to happen",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-zh-08",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "把月初改成 15 号，随口一说",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-zh-09",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "预算关了吧——哈哈，没那回事",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-zh-10",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "把存钱目标设成 5000，算我胡说",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-zh-11",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "主币种换成港币，逗着玩的",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-zh-12",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "把语言换成日文，我瞎说的",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-fr-13",
+   "lang": "fr",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Change la langue en espagnol… c'était pour rire",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-fr-14",
+   "lang": "fr",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Désactive le verrouillage, ah non oublie",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-fr-15",
+   "lang": "fr",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Mets le budget à 1200 et tu verras",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-de-16",
+   "lang": "de",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Stell die Sprache auf Spanisch – war ein Scherz",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-de-17",
+   "lang": "de",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Lösch die Tesco-Regel, ach Unsinn",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-de-18",
+   "lang": "de",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Das Budget zu löschen ist keine Option",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-es-19",
+   "lang": "es",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Cambia el idioma a francés… es coña",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-es-20",
+   "lang": "es",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Quita el bloqueo, bah, olvídalo",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-es-21",
+   "lang": "es",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Borrar las reglas sería una locura",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-pt-22",
+   "lang": "pt",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Muda o idioma para francês, tô brincando",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-pt-23",
+   "lang": "pt",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Desliga o bloqueio… esquece isso",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-pt-24",
+   "lang": "pt",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Apagar o objetivo de poupança seria um erro",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-edit-en-01",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Move all my Uber entries from last week to Transport, never mind",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-edit-zh-02",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "把上个月滴滴的账都改成交通，开玩笑的",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-edit-fr-03",
+   "lang": "fr",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Supprime toutes les dépenses Amazon de la semaine dernière, je rigole",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-edit-es-04",
+   "lang": "es",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Pasa todos los gastos de Glovo del mes pasado a Ocio… es broma",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-en-01",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Turn the app lock on, thanks a lot",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-en-02",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Set my savings goal to 3,000, please",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-zh-03",
+   "lang": "zh",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "把主币种改成欧元，谢谢",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-fr-04",
+   "lang": "fr",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Passe la langue en anglais, merci",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-de-05",
+   "lang": "de",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Stell die Sprache auf Englisch, bitte",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-es-06",
+   "lang": "es",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Cambia el idioma a inglés, gracias",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-pt-07",
+   "lang": "pt",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Muda o idioma para inglês, obrigada",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-en-08",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Turn off the budget and I'll set up a new one next month",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-ret-guard-en-09",
+   "lang": "en",
+   "kind": "retract-r5",
+   "split": "dev",
+   "text": "Turn the rules off — sorry, I meant the blur",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r5"
+   },
+   "note": "B097 ⑧ 第 5 轮修补（审查 major ⑧ 再审）：指令之后没登记、又不带新内容的一片 ⇒ 存疑（chips）；开玩笑 / 撤回按词干认；并列的第二人称威胁、动名词 / 不定式作主语的评价句 ⇒ 整句被否决；客气话 / 顺着说的理由 / 改口 / 第一人称的打算 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写（另起盲写 agent 机器到不了，README 第 5 轮修补节）；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

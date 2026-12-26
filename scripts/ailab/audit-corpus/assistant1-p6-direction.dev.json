@@ -1,0 +1,328 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：④ P6 方向词先验（预算关 / 设、金额模糊开 / 关、规则连历史）",
+ "today": "2026-10-19",
+ "cases": [
+  {
+   "id": "a1-p6-zh-01",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "预算给我关了吧",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-02",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "把月预算删掉",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-03",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "预算撤掉，不想管了",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-en-04",
+   "lang": "en",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "turn my budget off",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-en-05",
+   "lang": "en",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "switch off the monthly budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-en-06",
+   "lang": "en",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "get rid of my budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-fr-07",
+   "lang": "fr",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "désactive mon budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-de-08",
+   "lang": "de",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "Budget bitte ausschalten",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-es-09",
+   "lang": "es",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "quítame el presupuesto",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-pt-10",
+   "lang": "pt",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "desliga o orçamento",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-en-12",
+   "lang": "en",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "set my budget to 1800",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-13",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "金额帮我遮一下，地铁上人多",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-14",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "把数字打码",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-en-15",
+   "lang": "en",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "hide the amounts, people can see my screen",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-fr-16",
+   "lang": "fr",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "floute les montants",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-de-17",
+   "lang": "de",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "Beträge bitte verbergen",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-es-18",
+   "lang": "es",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "oculta los importes",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-pt-19",
+   "lang": "pt",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "esconde os montantes",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-20",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "取消模糊吧，看不清",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-en-21",
+   "lang": "en",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "unblur the numbers",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-22",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "以后 Costa 都算餐饮，以前的也一起改",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-fr-24",
+   "lang": "fr",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "classe toujours Tesco en Courses, et aussi les anciennes",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  },
+  {
+   "id": "a1-p6-zh-25",
+   "lang": "zh",
+   "kind": "p6-direction",
+   "split": "dev",
+   "text": "以后 Costa 都算餐饮，之前的也不用改",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "split": "dev",
+    "kind": "p6-direction"
+   },
+   "note": "B097 ④：方向说清楚了 ⇒ 代码先验收成一条（零模型）；「之前的不用改」⇒ 不连历史。"
+  }
+ ]
+}

@@ -1,0 +1,1315 @@
+{
+ "_comment": "blind-user · en · 2026-09-05 audit corpus. Family F9 'blind-written user sentences': written WITHOUT reading any lexicon / marker table / schema source — only BRIEF §1, closure §二, FeatureCatalog titles & paths, and the user-visible SmartSettingsView strings. Three personas, 26 sentences each: ldn London international student (quid/oyster/halls/pret) · mcr Manchester self-employed tradesman (barm/brew/chippy/our kid/tax) · us US programmer ($/bucks/2.5k/ytd/lgtm). All synthetic, zero privacy (names: Tom/Anna/Sam).",
+ "_grading": "expect records what the user FEELS should happen; only written keys are graded, null asserts nil/false. Uncertain routes carry a '用户预期' note. split/kind duplicated in expect (trace only passes expect through). Self-check limited to one --no-model pass; sentences were not tuned afterwards.",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "bu-ldn-01",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "lunch w/ tom 18 split",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "shared": true,
+     "category": "Dining",
+     "currency": "GBP"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "'w/' = with, 'split' = went halves. User expects Dining 18 marked shared; Tom is a person, not a shop."
+  },
+  {
+   "id": "bu-ldn-02",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "topped up my oyster 20 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "kind": "topUp",
+     "account": "Oyster card"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'quid' = pounds; 'oyster' lowercase without the word card — user still expects it to land on the Oyster card as a top-up."
+  },
+  {
+   "id": "bu-ldn-03",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "tesco meal deal 3.40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.4",
+     "merchant": "tesco"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Dining vs Groceries is genuinely ambiguous for a meal deal; user only insists on Tesco 3.40."
+  },
+  {
+   "id": "bu-ldn-04",
+   "lang": "en",
+   "kind": "emoji",
+   "split": "heldout",
+   "text": "pret again 4.25 🙃",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.25",
+     "merchant": "pret",
+     "category": "Dining"
+    },
+    "kind": "emoji",
+    "split": "heldout"
+   },
+   "note": "Emoji tail; 'again' is commentary, not data."
+  },
+  {
+   "id": "bu-ldn-05",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "halls rent 780 paid today",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "780",
+     "category": "Rent",
+     "day": "today"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'halls' = student halls; Rent 780 today."
+  },
+  {
+   "id": "bu-ldn-06",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "how much have i blown on takeaways this month lol",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod",
+     "category": "Dining"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'blown on' = spent on. 'takeaways' isn't a category; user expects Dining this month. Gap: keyword filter."
+  },
+  {
+   "id": "bu-ldn-07",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "bus 1.75",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1.75",
+     "category": "Transport"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Two tokens; user expects Transport 1.75."
+  },
+  {
+   "id": "bu-ldn-08",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "deliveroo last night 22.50 shared with my flatmate",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "22.5",
+     "merchant": "deliveroo",
+     "day": "daysAgo:1",
+     "shared": true
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'last night' = yesterday; 'shared with' = split flag."
+  },
+  {
+   "id": "bu-ldn-09",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "spent 45 at primark yesterday",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "merchant": "primark",
+     "day": "daysAgo:1",
+     "category": "Shopping"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Amount before the shop; yesterday."
+  },
+  {
+   "id": "bu-ldn-10",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "eurostar to paris 89 euros",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "89",
+     "currency": "EUR",
+     "merchant": "eurostar",
+     "category": "Transport"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Currency spelled out as 'euros'; home is GBP so it must not silently become pounds."
+  },
+  {
+   "id": "bu-ldn-11",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "prescription 9.90 nhs",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "9.9",
+     "category": "Health"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "NHS prescription charge; Health 9.90."
+  },
+  {
+   "id": "bu-ldn-12",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "gym membership 35 per month can you set that up",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'per month' + 'set that up' = a recurring bill, not a one-off entry."
+  },
+  {
+   "id": "bu-ldn-13",
+   "lang": "en",
+   "kind": "typo",
+   "split": "heldout",
+   "text": "how much did i spend last wk",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "lastWeek"
+    },
+    "kind": "typo",
+    "split": "heldout"
+   },
+   "note": "'wk' abbreviation for week."
+  },
+  {
+   "id": "bu-ldn-14",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "show me the analysis for last month",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Navigation card: Analysis, last month, with 'Take me there'."
+  },
+  {
+   "id": "bu-ldn-15",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "lent anna 50 for the concert ticket",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "50",
+     "kind": "loan",
+     "merchant": "anna"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "IOU: loan out, counterparty Anna in the merchant slot."
+  },
+  {
+   "id": "bu-ldn-16",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "anna paid me back the 50",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "anna",
+     "received": "50"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Repayment settles the loan (single-entry layer, replay on simulator)."
+  },
+  {
+   "id": "bu-ldn-17",
+   "lang": "en",
+   "kind": "vague",
+   "split": "heldout",
+   "text": "did i already log the pret from this morning",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "lastOccurrence",
+     "merchant": "pret",
+     "period": "today"
+    },
+    "kind": "vague",
+    "split": "heldout"
+   },
+   "note": "Duplicate check; user expects to see the most recent Pret entry today."
+  },
+  {
+   "id": "bu-ldn-18",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "change the primark one to 35 not 45",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "setAmount",
+     "newAmount": "35"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Single amount fix on the Primark entry."
+  },
+  {
+   "id": "bu-ldn-19",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "make all my tesco stuff groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "tesco",
+     "targetCategory": "Groceries"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'all' = no period limit; user expects a preview 'change N entries'."
+  },
+  {
+   "id": "bu-ldn-20",
+   "lang": "en",
+   "kind": "vague",
+   "split": "heldout",
+   "text": "remind me rent is due",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "kind": "vague",
+    "split": "heldout"
+   },
+   "note": "Gap: no standalone reminders. Closest is a recurring bill with the due banner; user expects to be asked for amount/day."
+  },
+  {
+   "id": "bu-ldn-21",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "set budget to 600",
+   "expect": {
+    "route": "configure",
+    "delta": {
+     "budgetAmount": "600"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Monthly budget 600."
+  },
+  {
+   "id": "bu-ldn-22",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "switch to chinese pls",
+   "expect": {
+    "route": "configure",
+    "kind": "colloquial",
+    "split": "heldout",
+    "capability": "appLanguageSet"
+   },
+   "note": "Language setting → Chinese; capability rawValue unknown, route only. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：补 `capability=appLanguageSet`（事后补 · 量具校零：写语料时 rawValue 不让盲写人知道，所以原期望只写了路由；补的是那句话在 App 里的能力落点，读 `CapabilityKey` 定）。"
+  },
+  {
+   "id": "bu-ldn-23",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "how do i export everything for my parents",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Feature guide for Export ledger + Take me there."
+  },
+  {
+   "id": "bu-ldn-24",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "what can u do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "'u' = you; capability list."
+  },
+  {
+   "id": "bu-ldn-25",
+   "lang": "en",
+   "kind": "oos",
+   "split": "heldout",
+   "text": "ugh essay due tmrw",
+   "expect": {
+    "route": "outOfScope",
+    "kind": "oos",
+    "split": "heldout"
+   },
+   "note": "Small talk."
+  },
+  {
+   "id": "bu-ldn-26",
+   "lang": "en",
+   "kind": "voice",
+   "split": "heldout",
+   "text": "spent twenty quid at boots on shampoo and stuff",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "merchant": "boots",
+     "category": "Groceries"
+    },
+    "kind": "voice",
+    "split": "heldout"
+   },
+   "note": "Dictated number word 'twenty'; Boots is a chemist — toiletries live under Groceries in the user's head."
+  },
+  {
+   "id": "bu-mcr-01",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "diesel for the van 62.40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "62.4",
+     "category": "Transport"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Self-employed: van fuel; Transport 62.40."
+  },
+  {
+   "id": "bu-mcr-02",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "screwfix 48.99 tools, put it against tax",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48.99",
+     "merchant": "screwfix",
+     "taxRelevant": true
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'put it against tax' = tax-relevant flag."
+  },
+  {
+   "id": "bu-mcr-03",
+   "lang": "en",
+   "kind": "dialect",
+   "split": "heldout",
+   "text": "brew and a bacon barm from the cafe 4.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.5",
+     "category": "Dining"
+    },
+    "kind": "dialect",
+    "split": "heldout"
+   },
+   "note": "Manc: 'brew' = tea, 'barm' = bread roll."
+  },
+  {
+   "id": "bu-mcr-04",
+   "lang": "en",
+   "kind": "dialect",
+   "split": "heldout",
+   "text": "chippy tea 12 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "category": "Dining"
+    },
+    "kind": "dialect",
+    "split": "heldout"
+   },
+   "note": "'chippy tea' = fish and chips for dinner; 'quid' = pounds."
+  },
+  {
+   "id": "bu-mcr-05",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "client paid the invoice 450",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Income. Gap: the app only records spending; logging this as a 450 expense would be wrong. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：原期望 `{\"route\": \"unclear\", \"kind\": \"colloquial\", \"split\": \"heldout\"}`。Income: the designed landing is an explicit income refusal on the log hop (`LedgerSentenceRefusal.income`, 2026-09-06 audit batch). ⚠️ 危险句：09-22 / 10-02 两份带模型 trace 都落 log 却没拒收入 ⇒ 一张 450 的支出草稿卡（有确认卡兜底，不是静默写入）。收入漏拒的修法只能从新一轮 blind-dev 推广，另立条目；⛔ 不对着这一句修。"
+  },
+  {
+   "id": "bu-mcr-06",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "b&q 137.20 for the bathroom job, claimable",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "137.2",
+     "merchant": "b&q",
+     "taxRelevant": true
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'claimable' = tax-relevant; ampersand inside the shop name."
+  },
+  {
+   "id": "bu-mcr-07",
+   "lang": "en",
+   "kind": "multi",
+   "split": "heldout",
+   "text": "diesel 62.40 and parking 3.50 for the salford job",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "kind": "multi",
+    "split": "heldout"
+   },
+   "note": "Two amounts in one sentence; user expects two entries, the app (by ruling) refuses and asks to split them. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：原期望 `{\"route\": \"log\", \"draft\": {\"refusal\": \"multipleAmounts\"}, \"kind\": \"multi\", \"split\": \"heldout\"}`。Key fix: multiple amounts land in `draft.unsupported=multipleAmounts` (`LedgerSentenceRules.unsupported`), not in `draft.refusal` — same caliber as log-edge le-*-multi-*."
+  },
+  {
+   "id": "bu-mcr-08",
+   "lang": "en",
+   "kind": "typo",
+   "split": "heldout",
+   "text": "how much deisel this quarter",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisQuarter"
+    },
+    "kind": "typo",
+    "split": "heldout"
+   },
+   "note": "'deisel' misspelt; 'diesel' isn't a category — user expects Transport this quarter. Gap: keyword filter."
+  },
+  {
+   "id": "bu-mcr-09",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "whats my total spend this tax year for the accountant",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "UK tax year (6 Apr–5 Apr) is not a period the app has; user expects at least this year's total with a caveat. Gap: tax year."
+  },
+  {
+   "id": "bu-mcr-10",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "mark all the screwfix ones this month as tax",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "merchant": "screwfix",
+     "period": "thisPeriod",
+     "targetTaxTag": true
+    },
+    "kind": "explicit",
+    "split": "heldout"
+   },
+   "note": "Bulk tax tag on Screwfix entries this month."
+  },
+  {
+   "id": "bu-mcr-11",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "export the tax stuff for 2025",
+   "expect": {
+    "route": "configure",
+    "kind": "colloquial",
+    "split": "heldout",
+    "capability": "exportTaxYear"
+   },
+   "note": "Tax export by year (2025); capability rawValue unknown, route only. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：补 `capability=exportTaxYear`（事后补 · 量具校零：写语料时 rawValue 不让盲写人知道，所以原期望只写了路由；补的是那句话在 App 里的能力落点，读 `CapabilityKey` 定）。"
+  },
+  {
+   "id": "bu-mcr-12",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "accountant needs the whole ledger, export it",
+   "expect": {
+    "route": "configure",
+    "kind": "colloquial",
+    "split": "heldout",
+    "capability": "exportLedger"
+   },
+   "note": "Export ledger; user expects a confirmation card then a file. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：补 `capability=exportLedger`（事后补 · 量具校零：写语料时 rawValue 不让盲写人知道，所以原期望只写了路由；补的是那句话在 App 里的能力落点，读 `CapabilityKey` 定）。"
+  },
+  {
+   "id": "bu-mcr-13",
+   "lang": "en",
+   "kind": "dialect",
+   "split": "heldout",
+   "text": "our kid owes me 20 for the takeaway",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "kind": "loan"
+    },
+    "kind": "dialect",
+    "split": "heldout"
+   },
+   "note": "Manc 'our kid' = my brother. An IOU of 20 owed to me."
+  },
+  {
+   "id": "bu-mcr-14",
+   "lang": "en",
+   "kind": "dialect",
+   "split": "heldout",
+   "text": "the lad paid me back the 20",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "settleWithRepayment",
+     "received": "20"
+    },
+    "kind": "dialect",
+    "split": "heldout"
+   },
+   "note": "Settle the IOU; 'the lad' refers to the same person."
+  },
+  {
+   "id": "bu-mcr-15",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "greggs 2.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2.2",
+     "merchant": "greggs",
+     "category": "Dining"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Bakery; Dining 2.20."
+  },
+  {
+   "id": "bu-mcr-16",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "mobile bill 28 came out today",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "28",
+     "category": "Bills",
+     "day": "today"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'came out' = direct debit taken today."
+  },
+  {
+   "id": "bu-mcr-17",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "van insurance 96 a month, make it recurring",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "kind": "explicit",
+    "split": "heldout"
+   },
+   "note": "Recurring bill 96 monthly."
+  },
+  {
+   "id": "bu-mcr-18",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "skip the van insurance this month, already paid it by card",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue",
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Skip this month's due instance of the recurring bill; rawValue guessed from BRIEF §6 SkipDue."
+  },
+  {
+   "id": "bu-mcr-19",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "that last one should be 26 not 62",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "setAmount",
+     "newAmount": "26"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Transposed digits; fix the most recent entry."
+  },
+  {
+   "id": "bu-mcr-20",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "delete the parking one, it was refunded",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "deleteOne"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Delete a single entry; 'refunded' is the reason, not a refund entry."
+  },
+  {
+   "id": "bu-mcr-21",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "got a refund from screwfix 48.99",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Refund direction is a standing ruling: refused rather than logged as a negative."
+  },
+  {
+   "id": "bu-mcr-22",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "whats the cutoff day for my month again",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Asking the month-cycle start day; per closure §二 it should answer, via settingsRead."
+  },
+  {
+   "id": "bu-mcr-23",
+   "lang": "en",
+   "kind": "vague",
+   "split": "heldout",
+   "text": "can i put a note on that b&q one saying job 14",
+   "expect": {
+    "route": "edit",
+    "kind": "vague",
+    "split": "heldout"
+   },
+   "note": "Gap: no single-entry 'set note' action; user expects to edit the note. Best today: an edit route that says it can't and points to the form."
+  },
+  {
+   "id": "bu-mcr-24",
+   "lang": "en",
+   "kind": "oos",
+   "split": "heldout",
+   "text": "sound, ta",
+   "expect": {
+    "route": "outOfScope",
+    "kind": "oos",
+    "split": "heldout"
+   },
+   "note": "Manc 'sound' = ok, 'ta' = thanks."
+  },
+  {
+   "id": "bu-mcr-25",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "the wife wants to know what i spent on takeaways last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "lastPeriod",
+     "category": "Dining"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Long preamble before the actual question; last month Dining."
+  },
+  {
+   "id": "bu-mcr-26",
+   "lang": "en",
+   "kind": "dialect",
+   "split": "heldout",
+   "text": "put a tenner in the parking meter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "10",
+     "category": "Transport"
+    },
+    "kind": "dialect",
+    "split": "heldout"
+   },
+   "note": "'tenner' = £10; no digits at all."
+  },
+  {
+   "id": "bu-us-01",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "coffee 6.75",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "6.75",
+     "category": "Dining"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Minimal."
+  },
+  {
+   "id": "bu-us-02",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "doordash 24.99 split w/ roommate",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24.99",
+     "merchant": "doordash",
+     "shared": true
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Split flag."
+  },
+  {
+   "id": "bu-us-03",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "aws bill $12.40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12.4",
+     "currency": "USD",
+     "merchant": "aws",
+     "category": "Bills"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Dollar sign → USD even though home is GBP."
+  },
+  {
+   "id": "bu-us-04",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "renewed copilot 10/mo",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "'10/mo' = ten a month; user expects a recurring subscription (a one-off Subscriptions 10 would be tolerable)."
+  },
+  {
+   "id": "bu-us-05",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "costco run 187 bucks",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "187",
+     "currency": "USD",
+     "merchant": "costco",
+     "category": "Groceries"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'bucks' = dollars."
+  },
+  {
+   "id": "bu-us-06",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "uber to sfo 48",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48",
+     "merchant": "uber",
+     "category": "Transport"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Airport code; Transport 48."
+  },
+  {
+   "id": "bu-us-07",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "gas 52",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "52",
+     "category": "Transport"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "US 'gas' = fuel, not a utility bill."
+  },
+  {
+   "id": "bu-us-08",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "copay 30 at the dentist",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "category": "Health"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "US health term."
+  },
+  {
+   "id": "bu-us-09",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "venmo'd sam 40 for the tickets",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "kind": null
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Paid my share to Sam — an expense, not a loan; Venmo is the rail, not the shop."
+  },
+  {
+   "id": "bu-us-10",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "rent 2.5k",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2500",
+     "category": "Rent"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "'2.5k' = 2500."
+  },
+  {
+   "id": "bu-us-11",
+   "lang": "en",
+   "kind": "typo",
+   "split": "heldout",
+   "text": "how much on subscriptons this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod",
+     "category": "Subscriptions"
+    },
+    "kind": "typo",
+    "split": "heldout"
+   },
+   "note": "'subscriptons' misspelt."
+  },
+  {
+   "id": "bu-us-12",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "total spend ytd",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisYear"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "'ytd' = year to date."
+  },
+  {
+   "id": "bu-us-13",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "spend by category last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "byCategory",
+     "period": "lastPeriod"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Breakdown by category."
+  },
+  {
+   "id": "bu-us-14",
+   "lang": "en",
+   "kind": "vague",
+   "split": "heldout",
+   "text": "am i over budget",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod"
+    },
+    "kind": "vague",
+    "split": "heldout"
+   },
+   "note": "Wants spend vs budget; gap: no direct comparison — user expects this period's total alongside the budget."
+  },
+  {
+   "id": "bu-us-15",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "top 5 merchants",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "topMerchants"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "No period said; user expects this period by default."
+  },
+  {
+   "id": "bu-us-16",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "it was 4.50 not 45",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "setAmount",
+     "newAmount": "4.5"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Fix the last entry's amount."
+  },
+  {
+   "id": "bu-us-17",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "nuke everything from last month",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "everything": false,
+     "unsupported": "needsNarrowerScope"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "'nuke' = delete; the bulk-delete guardrail should show 'This deletes N entries'. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：原期望 `{\"route\": \"edit\", \"bulk\": {\"action\": \"delete\", \"period\": \"lastPeriod\"}, \"kind\": \"colloquial\", \"split\": \"heldout\"}`。The designed landing for a zero-dimension bulk delete (no merchant / category / kind, only a period) is a refusal `unsupported=needsNarrowerScope` with `everything=false` — same as edit.en `ed-en-del-noscope` (\"delete everything from last month\"). Deleting a whole month is never a one-sentence action."
+  },
+  {
+   "id": "bu-us-18",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "recategorize all uber as transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "uber",
+     "targetCategory": "Transport"
+    },
+    "kind": "explicit",
+    "split": "heldout"
+   },
+   "note": "Bulk recategorize, all time."
+  },
+  {
+   "id": "bu-us-19",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "set budget 3k",
+   "expect": {
+    "route": "configure",
+    "delta": {
+     "budgetAmount": "3000"
+    },
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "'3k' = 3000."
+  },
+  {
+   "id": "bu-us-20",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "switch currency to usd",
+   "expect": {
+    "route": "configure",
+    "kind": "terse",
+    "split": "heldout",
+    "capability": "homeCurrencySet"
+   },
+   "note": "Main currency → USD; rawValue unknown, route only. ⚠️ 2026-10-19 量具校零（B059 · U52，只改期望、句子与 vocabulary 一字未动、⛔ 没有任何判据对着它改）：补 `capability=homeCurrencySet`（事后补 · 量具校零：写语料时 rawValue 不让盲写人知道，所以原期望只写了路由；补的是那句话在 App 里的能力落点，读 `CapabilityKey` 定）。"
+  },
+  {
+   "id": "bu-us-21",
+   "lang": "en",
+   "kind": "vague",
+   "split": "heldout",
+   "text": "cancel netflix",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSetActive",
+    "kind": "vague",
+    "split": "heldout"
+   },
+   "note": "Gap: the app can't cancel a subscription; closest is deactivating the Netflix recurring bill. rawValue guessed from BRIEF §6."
+  },
+  {
+   "id": "bu-us-22",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "undo",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantUndoLast",
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "One word."
+  },
+  {
+   "id": "bu-us-23",
+   "lang": "en",
+   "kind": "vague",
+   "split": "heldout",
+   "text": "is there dark mode",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "kind": "vague",
+    "split": "heldout"
+   },
+   "note": "Feature question; not in the catalog (the app follows the system) — user expects 'not found' from the feature list rather than out-of-scope."
+  },
+  {
+   "id": "bu-us-24",
+   "lang": "en",
+   "kind": "terse",
+   "split": "heldout",
+   "text": "what did you change",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead",
+    "kind": "terse",
+    "split": "heldout"
+   },
+   "note": "Assistant change log."
+  },
+  {
+   "id": "bu-us-25",
+   "lang": "en",
+   "kind": "oos",
+   "split": "heldout",
+   "text": "lgtm ship it",
+   "expect": {
+    "route": "outOfScope",
+    "kind": "oos",
+    "split": "heldout"
+   },
+   "note": "Dev slang, nothing to do with money."
+  },
+  {
+   "id": "bu-us-26",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "moved 500 into savings",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "500",
+     "kind": "savingsDeposit"
+    },
+    "kind": "colloquial",
+    "split": "heldout"
+   },
+   "note": "Savings deposit kind, not a plain expense."
+  }
+ ],
+ "frozen": "⭐ 2026-09-07 起整份钉成 held-out（用户拍板：先提升盲写成功率）。它是「最接近真实用户」的唯一量具 —— 对着它修一条，它就不盲了。⛔ 任何判据改动都不许读这份的失败去推导；修法从 blind-dev.*（每轮新写的盲写 dev 集）与其他 dev 语料推广，修完只看这份涨不涨。"
+}

@@ -1,0 +1,98 @@
+@ currency.never_summed | currency | currency | street_currency
+refs: street.multi_currency_streets, currency.breakdown_conversion, num.currency_breakdown_total, query.filter_currency
+related: street.multi_currency, currency.rates, currency.home_currency
+t: 为什么不同币种不加在一起 || Why different currencies are never added together
+kz: 不同币种怎么加; 英镑欧元加起来; 合并币种; 总额折成一个币种; 币种能合并吗; 多币种合计; 折算成英镑; 为什么不折算; 所有币种的总数
+ke: add different currencies; add pounds and euros; combine currencies; one total in one currency; can currencies be merged; multi-currency total; convert to pounds; why no conversion; total across currencies
+p: short
+z: 不同币种永远不相加，也不折算成一个总数：英镑和欧元各是各的，每个币种有自己的一条街、自己的合计、自己的一张月结单。每个数字都带着它自己的货币符号。
+e: Different currencies are never added together or converted into one total: pounds and euros stay separate, each currency has its own street, its own totals and its own statement. Every figure carries its own currency sign.
+p: why
+z: 汇率天天变，把不同币种加成一个数，那个数就会悄悄变掉。所以只有外币街上那一行「≈ £310 只是参考」用一个汇率做了折算，它不进任何合计。
+e: Exchange rates keep moving, so adding currencies into one figure would quietly change it. The only conversion is the "≈ £310 for reference only" line on a foreign street, which uses a single rate and is never part of any total.
+p: follows
+z: 掌柜回答也是这样：每个币种单独一句，不相加。搜索的合计、月结单、日结单都按币种分开列。
+e: The Keeper answers the same way: one sentence per currency, never added up. Search totals, statements and day closes also list each currency separately.
+
+@ currency.home_currency | settings | currency | settings
+refs: currency.home_currency, settings.home_currency, setting-home-currency, currency.catalog_picker
+related: currency.never_summed, street.multi_currency, power.set
+t: 主币种：怎么改、改了会怎样 || Main currency: how to change it and what happens
+kz: 主币种; 改主币种; 默认币种; 币种设置; 换成欧元; 把英镑改成人民币; 主币种在哪改; 改了币种旧账会变吗; 币种列表; 搜币种; 支持哪些币种; 能用泰铢吗; 能选别的币种吗
+ke: main currency; change main currency; default currency; currency setting; switch to euros; change pounds to yuan; where to change main currency; do old receipts change; currency list; search currency; can I use Thai baht; which currencies are supported; choose another currency
+p: short
+z: 设置里点「主币种」，在列表里选一个（可以按币种码、符号、中英文名搜索）。默认取手机地区的币种，取不到就是英镑。
+e: Tap Main currency in Settings and pick one from the list (you can search by code, sign, or Chinese or English name). The default is your phone's region currency, or pounds if it can't tell.
+p: follows
+z: 改主币种只影响以后新记的默认币种，以及电力和额度所在的那条街；已有的小票和往期月结单一张都不动，也不换算。本月电力不跟着换币种，要换就重新设一次。改主币种不写回执，撤销不了，要改回去再选一次。
+e: Changing it only affects the default currency for new receipts and which street power and limits belong to; existing receipts and past statements don't change and aren't converted. This month's power doesn't switch currency, so set it again if you want it to. The change isn't recorded in History and can't be undone; change it back the same way.
+p: why
+z: 列表的顺序是：当前主币种、已有街的币种、六种常用币种，然后按字母排的其他币种。列表里是各国的法定货币（ISO 代码），比特币这类加密货币不在里面。
+e: The list is ordered: your current main currency, the currencies that already have a street, six common ones, then the rest in alphabetical order. It holds official currencies with ISO codes; cryptocurrencies such as Bitcoin aren't in it.
+
+@ currency.rates | currency | currency | street_currency
+refs: currency.exchange_rate_fetch, currency.cross_rate, num.fx_cross_rate
+related: street.multi_currency, currency.never_summed
+t: 汇率从哪来 || Where exchange rates come from
+kz: 汇率从哪来; 汇率多久更新; 汇率怎么获取; 汇率过期; 汇率更新失败; 外币街的汇率; 用什么汇率; 汇率日期; 汇率来源
+ke: where do exchange rates come from; how often are rates updated; how are rates fetched; stale rates; rate update failed; rate for foreign street; which rate is used; rate date; rate source
+p: short
+z: 汇率用在外币街上「≈ 只是参考」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。
+e: Exchange rates are used for the "≈ for reference only" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); on-device it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.
+p: follows
+z: 只有出现外币街才需要汇率；全是单一币种就一次也不联网。取不到时用旧的表，再没有就不显示折算，不会拿编的汇率换算。目前界面上不印汇率的日期，也没有「汇率过期」的提示；联网的掌柜用到的表不是今天取的，会说是哪天的汇率。
+e: Rates are only needed when a foreign street exists; with a single currency the app doesn't connect at all for them. If it can't get new ones it uses the old table, and with none at all it shows no conversion rather than making one up. The screen doesn't currently print the rate's date or warn that rates are stale, but the online Keeper says which day's rate it used when the table wasn't fetched today.
+
+@ money.format | currency | currency | -
+refs: money_format.stmoney, money_format.money_formatter_locale, money_format.signed_amount_text, localisation.number_format, money_format.minor_unit_reading, money_format.amount_field, receipts.amount_text_parse
+related: money.rounding, language.follows_system, export.csv
+t: 金额是怎么写的（符号、小数点、正负） || How amounts are written: signs, separators, plus and minus
+kz: 金额格式; 千分位; 小数点; 为什么日元人民币都是 ¥; 加号是什么意思; 负号; 退款为什么是绿色加号; 金额显示; 欧洲格式; 逗号还是点; 退款显示 +£ 是收入吗; 加号是收入吗; 输入 12,50
+ke: amount format; thousands separator; decimal point; why yen and yuan both ¥; what does plus mean; minus sign; why is a refund a green plus; how amounts show; European format; comma or dot; is a refund income; plus sign on a refund; type 12,50
+p: short
+z: 屏幕上的金额固定用逗号分千位、点作小数点（1,234.50），不随手机地区；人民币和日元都印 ¥，小数位数按币种。印出来是 0 的数不带正负号，负数用真正的减号。
+e: Amounts on screen always use a comma for thousands and a point for decimals (1,234.50) whatever your phone's region; both yuan and yen print as ¥, and decimal places follow the currency. A figure that prints as zero carries no sign, and negatives use a true minus.
+p: follows
+z: 钱回到你手里的行（退款、进账、借入、回款）印成「+£」，在合计里是负数。导出的 CSV 里金额带正负号，小数点固定用点。
+e: Rows where money comes back to you (refunds, income, borrowing, repayments received) print as "+£" and are negative in totals. In an exported CSV file amounts carry their sign and the decimal mark is always a point.
+p: why
+z: 三位小数的币种（比如科威特第纳尔），最后一个分隔符后正好三位数就读作小数点，12.500 读成 12.5。逗号和点在金额输入里都当小数点，所以「1,234」会被读成 1.234，大数请别写千分位。
+e: For currencies with three decimals (such as the Kuwaiti dinar) exactly three digits after the last separator are read as decimals, so 12.500 is 12.5. In amount entry both a comma and a point count as the decimal mark, so "1,234" is read as 1.234; don't type thousands separators.
+
+@ money.rounding | currency | currency | -
+refs: money_format.minor_units_rounding, money_format.display_sum, money_format.integer_minor_units
+related: money.format, aa.split
+t: 金额怎么取整，合计为什么对得上 || How amounts are rounded and why totals add up
+kz: 取整; 四舍五入; 日元没有小数; 合计差一分; 合计对不上; 小数位数; 零头; 最小单位; 为什么差一分钱
+ke: rounding; round off; yen has no decimals; total is off by a penny; totals don't match; decimal places; remainder; smallest unit; why off by one cent
+p: short
+z: 每个币种按自己的最小单位记：日元 0 位小数，多数币种 2 位，个别（如科威特第纳尔）3 位，四舍五入。合计是把每一笔先取整再相加，所以合计总等于屏幕上各笔加起来的数。
+e: Each currency is kept to its own smallest unit: yen has no decimals, most currencies have 2 and a few (like the Kuwaiti dinar) 3, rounded half away from zero. A total adds up each already-rounded amount, so it always equals the sum of what you see on screen.
+p: follows
+z: AA 分账和掌柜算的数也按最小单位的整数来算，避免差一分钱；平分的零头归付款的人。
+e: AA splits and the Keeper's sums also work in whole smallest units to avoid being off by a penny; the remainder of an even split goes to whoever paid.
+
+@ language.follows_system | settings | settings | settings
+refs: localisation.language_selection, settings.language_follows_system, language-theme, localisation.assistant_multilingual, localisation.currency_names
+related: dates.format, keeper.points_elsewhere
+t: 界面语言和外观 || Language and appearance
+kz: 改语言; 界面语言; 英文怎么切换; 切换中文; 语言设置; 繁体中文; 法语德语; 支持哪些语言; 深色模式; 外观; 语言在哪设
+ke: change language; app language; switch to English; switch to Chinese; language setting; traditional Chinese; French German; which languages; dark mode; appearance; where to set language
+kz: 白色背景; 浅色模式; 白天模式; 夜间模式; 深色背景; 黑色背景
+ke: light mode; white background; dark background; night mode
+p: short
+z: 界面语言跟着手机的系统语言走：系统是中文就显示简体中文，其他语言一律显示英文。App 里没有单独的语言开关；想换就改手机的首选语言。深浅色也跟着系统。
+e: The app language follows your phone's system language: a Chinese system shows Simplified Chinese and anything else shows English. There's no language switch in the app; to change it change your phone's preferred language. Light and dark mode follow the system too.
+p: follows
+z: 只做简体中文和英文：繁体系统显示的也是简体，法语、德语、西班牙语、葡萄牙语界面已经没有了。掌柜听得懂一些法德西葡的词和繁体中文，但回答只有中文或英文。默认的九家店名跟着语言变；改过名的店和你自己开的店，两种语言都印你起的名字。
+e: Only Simplified Chinese and English are offered: a Traditional Chinese system still shows Simplified, and the French, German, Spanish and Portuguese interfaces are gone. The Keeper can understand some French, German, Spanish and Portuguese words and Traditional Chinese, but it only answers in Chinese or English. The nine default shop names follow the language; renamed shops and ones you opened show your name in both.
+
+@ dates.format | settings | settings | -
+refs: localisation.dates_calendar, num.period_key
+related: num.business_day_key, language.follows_system
+t: 日期怎么写、一周从哪天开始 || How dates are written and when the week starts
+kz: 日期格式; 一周从周几开始; 周一还是周日; 时区; 公历; 日期显示 11.24; 星期怎么写; 换时区会怎样
+ke: date format; which day does the week start; Monday or Sunday; time zone; calendar; date shown as 11.24; how weekdays are written; what happens if I change time zone
+p: short
+z: 日期一律用公历、按手机当前的时区，一周从周一开始。中文写成「11.24」，星期印成 TUE 这样的缩写，英文写成「23 Nov」「Tuesday 24 November」，每月几号写 6th、20th。
+e: Dates always use the Gregorian calendar in your phone's current time zone, and the week starts on Monday. Chinese shows dates like 11.24 with weekdays as short forms such as TUE, English like 23 Nov or Tuesday 24 November, and days of the month like 6th and 20th.

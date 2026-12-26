@@ -1,0 +1,29 @@
+# ailab golden · P3 · 无状态 delta 等价（每轮新 session vs 保留历史，单变量）
+# recorded         : 2026-09-22
+# macOS            : 27.0 (26A428), arm64
+# macOS SDK        : 27.0
+# swift            : Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+# model .default   : available
+# model .tagging   : available
+# respond() smoke  : OK (ok)
+# options          : temperature=0, maximumResponseTokens=160
+# ⚠️ `#` 行不进 diff（环境戳）；其余行逐字节比。重录：scripts/ailab/run.sh --update-golden
+turn[1] same=true capability=budgetSet
+  A(fresh)   : budget=2000
+  B(history) : budget=2000
+turn[2] same=true capability=homeCurrencySet
+  A(fresh)   : cur=EUR
+  B(history) : cur=EUR
+turn[3] same=true capability=monthPeriodSet
+  A(fresh)   : day=15
+  B(history) : day=15
+turn[4] same=true capability=budgetSet
+  A(fresh)   : budget=2500
+  B(history) : budget=2500
+turn[5] same=true capability=appLanguageSet
+  A(fresh)   : lang=en
+  B(history) : lang=en
+agreement    : 5/5 (100.0%)
+finalState(A): appLanguage=en, budgetAmount=2500, homeCurrency=EUR, monthPeriodDay=15
+armB errored : false
+verdict      : EQUIVALENT → 无状态可用，不需要滑窗/摘要

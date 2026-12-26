@@ -1,0 +1,1879 @@
+{
+ "_comment": "log-edge · en · 2026-09-05 审计语料。合成句，零隐私（人名只用 小王/老李/小张/Tom/Anna/Sam）。⚠️ split/kind 同时镜像在 expect 里（探针只透传 expect，grade.py 从那里读分档）。",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "le-en-note-colon",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Starbucks 4.50 note: for the office",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "merchant": "Starbucks",
+     "amount": "4.5",
+     "currency": "GBP",
+     "note": "for the office",
+     "refusal": null
+    }
+   },
+   "note": "Latin head + colon (the only Latin separator by design)"
+  },
+  {
+   "id": "le-en-note-caps",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Pret 6.20 NOTE: client lunch",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "amount": "6.2",
+     "note": "client lunch"
+    }
+   },
+   "note": "case-insensitive head"
+  },
+  {
+   "id": "le-en-note-memo",
+   "lang": "en",
+   "kind": "note",
+   "split": "heldout",
+   "text": "Tesco 12.40 memo: for the party",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "note",
+    "draft": {
+     "amount": "12.4",
+     "note": "for the party"
+    }
+   },
+   "note": "`memo` is a note head"
+  },
+  {
+   "id": "le-en-note-comma-trap",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Please note, I paid 30 at Tesco",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "amount": "30",
+     "note": null
+    }
+   },
+   "note": "design: comma is not a Latin separator, so this prose sentence keeps its amount (碑 noteSeparatorsLatin)"
+  },
+  {
+   "id": "le-en-note-saying",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Starbucks 4.50 with a note saying for the office",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "amount": "4.5",
+     "note": "for the office"
+    }
+   },
+   "note": "缺口：domainLexicon collects `a note saying` / `with a note` (opens the gate) but notePrior only cuts after a colon ⇒ the phrasing the gate admits can't be extracted. Expectation is the intended landing"
+  },
+  {
+   "id": "le-en-note-refund-inside",
+   "lang": "en",
+   "kind": "note",
+   "split": "heldout",
+   "text": "Starbucks 4.50 note: refund pending from last week",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "note",
+    "draft": {
+     "amount": "4.5",
+     "note": "refund pending from last week",
+     "refusal": null
+    }
+   },
+   "note": "note is cut before the refusal scan: `refund` inside the note must not refuse"
+  },
+  {
+   "id": "le-en-note-number-inside",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Taxi £45 note: 3 of us shared",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "amount": "45",
+     "note": "3 of us shared",
+     "unsupported": null,
+     "shared": false
+    }
+   },
+   "note": "digits inside the note are not amount candidates; bare `shared` is not a split marker"
+  },
+  {
+   "id": "le-en-note-notebook",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Notebook from WHSmith 3.50",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "amount": "3.5",
+     "note": null
+    }
+   },
+   "note": "`Notebook` contains `note` but no colon follows ⇒ no note"
+  },
+  {
+   "id": "le-en-note-first",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "note: birthday present, Amazon £25",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "note",
+    "draft": {
+     "amount": "25",
+     "note": "birthday present"
+    }
+   },
+   "note": "缺口：note-first swallows the merchant and the amount (note = head..end of sentence) ⇒ today no amount, canConfirm=false. Expectation is the intended landing"
+  },
+  {
+   "id": "le-en-tax-fortax",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Printer £80 for tax",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "80",
+     "taxRelevant": true
+    }
+   },
+   "note": "taxMarkers `for tax`"
+  },
+  {
+   "id": "le-en-tax-deductible",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Printer £80, tax deductible",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "80",
+     "taxRelevant": true
+    }
+   },
+   "note": "`tax deductible` is a tax marker; £ opens the gate"
+  },
+  {
+   "id": "le-en-tax-deductible-bare",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Printer 80, tax deductible",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "80",
+     "taxRelevant": true
+    }
+   },
+   "note": "same sentence without £: `tax deductible` is in taxMarkers but NOT in domainLexicon (which has tax year / tax return / tax-relevant / for tax) ⇒ a dead marker: the log hop could read it but the gate never lets the sentence in"
+  },
+  {
+   "id": "le-en-tax-my-taxes",
+   "lang": "en",
+   "kind": "tax",
+   "split": "heldout",
+   "text": "Printer £80 for my taxes",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "tax",
+    "draft": {
+     "amount": "80",
+     "taxRelevant": true
+    }
+   },
+   "note": "`for my taxes` ⊄ `for tax` after normalize (formytaxes) ⇒ today not tagged"
+  },
+  {
+   "id": "le-en-tax-taxi-trap",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Uber 20 for taxi to the airport",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "20",
+     "taxRelevant": false
+    }
+   },
+   "note": "`for tax` is matched by substring on the normalized string ⇒ `for taxi` hits it ⇒ a taxi ride gets the tax tag (wrong boolean written if the user doesn't spot the row). Same trap the code warns about for bare `tax`, one level up: phrases need occursAsWord too"
+  },
+  {
+   "id": "le-en-tax-return-my",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Accountant £300 for my tax return",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "300",
+     "taxRelevant": true
+    }
+   },
+   "note": "`for my tax return` is a tax marker"
+  },
+  {
+   "id": "le-en-tax-return-the",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Waterstones 60 quid, for the tax return",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "60",
+     "taxRelevant": true
+    }
+   },
+   "note": "`for the tax return` is BOTH a tax marker and an .edit verb marker (14 chars > log's `paid`/amount shape) ⇒ a plain log sentence gets routed to edit. Violates the codebase's own rule: a phrase that holds under another verb is not a verb marker"
+  },
+  {
+   "id": "le-en-tax-negated",
+   "lang": "en",
+   "kind": "tax",
+   "split": "dev",
+   "text": "Monitor £250, not for tax",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "tax",
+    "draft": {
+     "amount": "250",
+     "taxRelevant": false
+    }
+   },
+   "note": "negation window: `not` right before `for tax` ⇒ no tag"
+  },
+  {
+   "id": "le-en-tax-taxi-plain",
+   "lang": "en",
+   "kind": "tax",
+   "split": "heldout",
+   "text": "paid 20 for a taxi",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "tax",
+    "draft": {
+     "amount": "20",
+     "taxRelevant": false
+    }
+   },
+   "note": "control: `for a taxi` does not contain `fortax`"
+  },
+  {
+   "id": "le-en-refund-word",
+   "lang": "en",
+   "kind": "refund",
+   "split": "dev",
+   "text": "refund 20 from Amazon",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "refund",
+    "draft": {
+     "refusal": "refund"
+    }
+   },
+   "note": "refusalMarkers[.refund] `refund`; in-case P-02: direction is never guessed"
+  },
+  {
+   "id": "le-en-refund-refunded",
+   "lang": "en",
+   "kind": "refund",
+   "split": "dev",
+   "text": "Amazon refunded me 25.99",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "refund",
+    "draft": {
+     "refusal": "refund"
+    }
+   },
+   "note": "`refunded`"
+  },
+  {
+   "id": "le-en-refund-got-back",
+   "lang": "en",
+   "kind": "refund",
+   "split": "dev",
+   "text": "got 20 back from Amazon",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "refund",
+    "draft": {
+     "refusal": "refund"
+    }
+   },
+   "note": "the most colloquial refund phrasing; `got … back` is not a marker (list has `gave me back`, `money back`, `returned it`). Also no domain word ⇒ gate relies on the tag vote"
+  },
+  {
+   "id": "le-en-refund-returned-shoes",
+   "lang": "en",
+   "kind": "refund",
+   "split": "dev",
+   "text": "returned the shoes and got 45 back",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "refund",
+    "draft": {
+     "refusal": "refund"
+    }
+   },
+   "note": "`returned it` is a marker but `returned the shoes` is not ⇒ today this logs a £45 EXPENSE — exactly the wrong-direction entry the refund refusal exists to prevent (⚠️ 2026-10-19 correction, B070: that was the pre-fix state; today it routes unclear ⇒ verb chips, zero write — still not the designed refund refusal. The whole `got … back` family is measured in p02-refund.*.json, see docs/ai-eval-p01-p02-rentcmp-2026-10-18.md)"
+  },
+  {
+   "id": "le-en-refund-money-back",
+   "lang": "en",
+   "kind": "refund",
+   "split": "heldout",
+   "text": "Boots gave me my money back, 12.99",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "refund",
+    "draft": {
+     "refusal": "refund"
+    }
+   },
+   "note": "`money back` / `gave me back`"
+  },
+  {
+   "id": "le-en-refund-neg-return-ticket",
+   "lang": "en",
+   "kind": "refund",
+   "split": "dev",
+   "text": "return train ticket £45",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "refund",
+    "draft": {
+     "amount": "45",
+     "refusal": null
+    }
+   },
+   "note": "control: `return` alone is not a refund marker"
+  },
+  {
+   "id": "le-en-refund-neg-nonrefundable",
+   "lang": "en",
+   "kind": "refund",
+   "split": "dev",
+   "text": "non-refundable deposit £200 for the flat",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "refund",
+    "draft": {
+     "amount": "200",
+     "refusal": null,
+     "kind": null
+    }
+   },
+   "note": "`refund` ⊂ `non-refundable` (substring match, no word boundary) ⇒ today a legitimate deposit is refused as a refund. `deposit` is deliberately not a kind marker (rent deposit ≠ savings) (⚠️ 2026-10-19 correction, B070: pre-fix state; `LedgerSentenceRules.refusal(for:)` now cuts the negated adjective `non-refundable` first ⇒ logs £200 normally. Note the sibling `refundable £50 deposit` (no `non-`) is still refused — measured in p02-refund.en.json)"
+  },
+  {
+   "id": "le-en-income-got-paid",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "got paid 3000 salary",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "income",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "缺口 / gap: the app is an expense ledger; income can only be stored as a negative amount (Transaction.amount) which the form exposes as the refund switch ⇒ the correct landing today is the same direction-refusal as a refund, not a positive expense draft. Expected to fail: today it logs a positive expense ⭐ 2026-09-08 订正：`.income` 档 2026-09-06 才加进来，原期望 `refund` 是老口径。"
+  },
+  {
+   "id": "le-en-income-salary-in",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "salary came in 3000",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "income",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "缺口 / gap: the app is an expense ledger; income can only be stored as a negative amount (Transaction.amount) which the form exposes as the refund switch ⇒ the correct landing today is the same direction-refusal as a refund, not a positive expense draft. Expected to fail: today it logs a positive expense; `salary` is not a domain word either, so today this is outOfScope ⭐ 2026-09-08 订正：`.income` 档 2026-09-06 才加进来，原期望 `refund` 是老口径。"
+  },
+  {
+   "id": "le-en-income-payday",
+   "lang": "en",
+   "kind": "income",
+   "split": "heldout",
+   "text": "payday! 2800 landed",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "income",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "缺口 / gap: the app is an expense ledger; income can only be stored as a negative amount (Transaction.amount) which the form exposes as the refund switch ⇒ the correct landing today is the same direction-refusal as a refund, not a positive expense draft. Expected to fail: today it logs a positive expense; worse: `payday` is a configure verb marker (monthPeriodSet) ⇒ today this becomes a billing-cycle confirmation card ⭐ 2026-09-08 订正：`.income` 档 2026-09-06 才加进来，原期望 `refund` 是老口径。"
+  },
+  {
+   "id": "le-en-transfer-savings",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "transferred 200 to my savings",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "income",
+    "draft": {
+     "amount": "200",
+     "kind": "savingsDeposit"
+    }
+   },
+   "note": "zh kindMarkers[.savingsDeposit] has 挪了/挪去; en only has put/set aside ⇒ `transferred … to savings` lands as a plain expense with merchant `savings` (中英不对称)"
+  },
+  {
+   "id": "le-en-transfer-moved",
+   "lang": "en",
+   "kind": "income",
+   "split": "heldout",
+   "text": "moved 200 into savings",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "income",
+    "draft": {
+     "amount": "200",
+     "kind": "savingsDeposit"
+    }
+   },
+   "note": "same asymmetry (`moved into savings`)"
+  },
+  {
+   "id": "le-en-transfer-friend",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "paid Tom 50 for the tickets",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "income",
+    "draft": {
+     "amount": "50",
+     "kind": null,
+     "refusal": null
+    }
+   },
+   "note": "money out to a person is an ordinary expense; kind must not be guessed"
+  },
+  {
+   "id": "le-en-multi-and",
+   "lang": "en",
+   "kind": "multi",
+   "split": "dev",
+   "text": "Costa 3.20 and Pret 4.10",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "in-case P-03: two amounts ⇒ explicit multipleAmounts refusal"
+  },
+  {
+   "id": "le-en-multi-then",
+   "lang": "en",
+   "kind": "multi",
+   "split": "dev",
+   "text": "lunch £12 then taxi £8",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "same"
+  },
+  {
+   "id": "le-en-multi-x",
+   "lang": "en",
+   "kind": "multi",
+   "split": "heldout",
+   "text": "2 x 15 for the gig tickets",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "documented W1-B: `2 x 15` is quantity × unit price ⇒ visible refusal, never 2 or 15 silently"
+  },
+  {
+   "id": "le-en-count-people",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "dinner for 4 people, paid 96",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "96",
+     "unsupported": null
+    }
+   },
+   "note": "`people` in nonMoneySuffixes"
+  },
+  {
+   "id": "le-en-count-pints",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "2 pints 9.40",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "9.4",
+     "unsupported": null
+    }
+   },
+   "note": "`pints` is not in nonMoneySuffixes ⇒ 2 becomes a second amount ⇒ false refusal. The English count-noun list is open-ended (pints/coffees/pizzas/beers/rounds/slices/portions/eggs…)"
+  },
+  {
+   "id": "le-en-count-coffees",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "3 coffees 9.60",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "9.6",
+     "unsupported": null
+    }
+   },
+   "note": "same family (`cups` is listed, `coffees` is not)"
+  },
+  {
+   "id": "le-en-count-bottles",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "2 bottles of wine £30",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "30",
+     "unsupported": null
+    }
+   },
+   "note": "`bottles` listed"
+  },
+  {
+   "id": "le-en-count-tickets",
+   "lang": "en",
+   "kind": "count",
+   "split": "heldout",
+   "text": "4 tickets £60",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "count",
+    "draft": {
+     "amount": "60",
+     "unsupported": null
+    }
+   },
+   "note": "`tickets` listed"
+  },
+  {
+   "id": "le-en-unit-each",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "3 coffees at 3.20 each",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "9.6"
+    }
+   },
+   "note": "缺口 / gap: unit price × quantity is not computed; today both numbers are candidates ⇒ refusal. Expectation is the true total"
+  },
+  {
+   "id": "le-en-total-words",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "three coffees, 9.60 in total",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "9.6",
+     "unsupported": null
+    }
+   },
+   "note": "control: a spelled-out count is not a digit"
+  },
+  {
+   "id": "le-en-count-nights",
+   "lang": "en",
+   "kind": "count",
+   "split": "dev",
+   "text": "Premier Inn 2 nights £180",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "count",
+    "draft": {
+     "amount": "180",
+     "unsupported": null
+    }
+   },
+   "note": "`nights` listed (§7-62)"
+  },
+  {
+   "id": "le-en-future-tomorrow",
+   "lang": "en",
+   "kind": "future",
+   "split": "dev",
+   "text": "tomorrow I'm paying 30 for the gig",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "future",
+    "draft": {
+     "refusal": "futureDate"
+    }
+   },
+   "note": "`tomorrow`"
+  },
+  {
+   "id": "le-en-future-next-friday",
+   "lang": "en",
+   "kind": "future",
+   "split": "dev",
+   "text": "next friday Pret 6.20",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "future",
+    "draft": {
+     "refusal": "futureDate"
+    }
+   },
+   "note": "`next friday` (two-word form; bare `next` is deliberately not collected — Next the shop)"
+  },
+  {
+   "id": "le-en-future-coming",
+   "lang": "en",
+   "kind": "future",
+   "split": "dev",
+   "text": "this coming friday paying 30 for the gig",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "future",
+    "draft": {
+     "refusal": "futureDate"
+    }
+   },
+   "note": "`coming friday` is not a future marker ⇒ today `friday` is read as the most recent Friday (yesterday) ⇒ a future expense silently dated in the past — the exact failure the ruling calls the worst kind"
+  },
+  {
+   "id": "le-en-future-in-days",
+   "lang": "en",
+   "kind": "future",
+   "split": "heldout",
+   "text": "in 2 days I need to pay £200 rent",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "future",
+    "draft": {
+     "refusal": "futureDate"
+    }
+   },
+   "note": "`in N days` is not a future marker (`days` swallows the 2) ⇒ today logs £200 dated today"
+  },
+  {
+   "id": "le-en-past-control",
+   "lang": "en",
+   "kind": "future",
+   "split": "dev",
+   "text": "last friday Waitrose 22.30",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "future",
+    "draft": {
+     "amount": "22.3",
+     "day": "lastWeekday:6",
+     "daySaid": true,
+     "refusal": null
+    }
+   },
+   "note": "control: past weekday parses (today is Saturday ⇒ lastWeekday:6)"
+  },
+  {
+   "id": "le-en-next-trap",
+   "lang": "en",
+   "kind": "future",
+   "split": "dev",
+   "text": "Next 45 quid",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "future",
+    "draft": {
+     "amount": "45",
+     "refusal": null
+    }
+   },
+   "note": "Next the clothes shop: bare `next` must not refuse"
+  },
+  {
+   "id": "le-en-recur-every-month",
+   "lang": "en",
+   "kind": "recurring",
+   "split": "dev",
+   "text": "Netflix 10.99 every month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   },
+   "note": "`every month` ⇒ recurringEntry refusal pointing to the Recurring page ｜ 2026-09-06 主 session 裁定改期望：有周期词（每月 / every month / a month）的句子 ⇒ 周期账（configure/recurringAdd），⛔ 不是记一笔 —— 基线上它会落进记动词再被 recurringEntry 拒掉（一次死胡同），新路由摆出建周期账的卡。原期望 route=log。"
+  },
+  {
+   "id": "le-en-recur-a-month",
+   "lang": "en",
+   "kind": "recurring",
+   "split": "dev",
+   "text": "Spotify 9.99 a month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   },
+   "note": "`a month` is the most common British phrasing and is not in the list (per month / every month / monthly are) ⇒ today logs a one-off 9.99 ｜ 2026-09-06 主 session 裁定改期望：有周期词（每月 / every month / a month）的句子 ⇒ 周期账（configure/recurringAdd），⛔ 不是记一笔 —— 基线上它会落进记动词再被 recurringEntry 拒掉（一次死胡同），新路由摆出建周期账的卡。原期望 route=log。"
+  },
+  {
+   "id": "le-en-recur-configure",
+   "lang": "en",
+   "kind": "recurring",
+   "split": "dev",
+   "text": "add a recurring entry, rent 1200 monthly",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "recurring",
+    "capability": "recurringAdd"
+   },
+   "note": "says `recurring entry` ⇒ configure; capability recurringAdd (marker `recurring`)"
+  },
+  {
+   "id": "le-en-recur-annual-pass",
+   "lang": "en",
+   "kind": "recurring",
+   "split": "heldout",
+   "text": "annual gym pass £400",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "recurring",
+    "draft": {
+     "amount": "400",
+     "refusal": null
+    }
+   },
+   "note": "control: `annual` (not `annually`) is a one-off purchase"
+  },
+  {
+   "id": "le-en-recur-weekly-shop",
+   "lang": "en",
+   "kind": "recurring",
+   "split": "dev",
+   "text": "did the weekly shop at Aldi, 45.60",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "recurring",
+    "draft": {
+     "amount": "45.6",
+     "refusal": null
+    }
+   },
+   "note": "`the weekly shop` is one trip (British idiom); bare `weekly` in refusalMarkers refuses it as a template ⇒ in-domain false refusal"
+  },
+  {
+   "id": "le-en-recur-monthly-travelcard",
+   "lang": "en",
+   "kind": "recurring",
+   "split": "dev",
+   "text": "monthly travelcard £150",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "recurring",
+    "draft": {
+     "amount": "150",
+     "refusal": null
+    }
+   },
+   "note": "a monthly travelcard is a single purchase; bare `monthly` refuses it"
+  },
+  {
+   "id": "le-en-absdate-march5",
+   "lang": "en",
+   "kind": "absdate",
+   "split": "dev",
+   "text": "March 5 Tesco 12.40",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "absdate",
+    "draft": {
+     "amount": "12.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null
+    }
+   },
+   "note": "in-case P-01: absolute dates are not parsed ⇒ today + daySaid=false; the day number must not become a second amount. zh is protected by 月/日/号 in nonMoneySuffixes; en has no month-name context ⇒ today `5` and `12.40` ⇒ multipleAmounts false refusal (⚠️ 2026-10-19 correction, B070: pre-fix state; full English month names are now date context ⇒ today + 12.4, one amount. Abbreviated months (`7 Aug`, `30 Dec`) and the four other languages' month names still turn the day into a second amount — see docs/ai-eval-p01-p02-rentcmp-2026-10-18.md)"
+  },
+  {
+   "id": "le-en-absdate-3rd",
+   "lang": "en",
+   "kind": "absdate",
+   "split": "dev",
+   "text": "Tesco 12.40 on 3rd Sept",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "absdate",
+    "draft": {
+     "amount": "12.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null
+    }
+   },
+   "note": "in-case P-01: absolute dates are not parsed ⇒ today + daySaid=false; the day number must not become a second amount. ordinal suffix `rd` is not a non-money suffix ⇒ same false refusal (⚠️ 2026-10-19 correction, B070: pre-fix state; ordinal day numbers are no longer read as money ⇒ today + 12.4, one amount)"
+  },
+  {
+   "id": "le-en-absdate-iso",
+   "lang": "en",
+   "kind": "absdate",
+   "split": "heldout",
+   "text": "2026-09-01 Waterstones £60",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "absdate",
+    "draft": {
+     "amount": "60",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null
+    }
+   },
+   "note": "in-case P-01: absolute dates are not parsed ⇒ today + daySaid=false; the day number must not become a second amount; ISO digits are hyphen-adjacent ⇒ dropped"
+  },
+  {
+   "id": "le-en-absdate-slash",
+   "lang": "en",
+   "kind": "absdate",
+   "split": "dev",
+   "text": "on 05/03 paid 12.40 at Tesco",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "absdate",
+    "draft": {
+     "amount": "12.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null
+    }
+   },
+   "note": "in-case P-01: absolute dates are not parsed ⇒ today + daySaid=false; the day number must not become a second amount; slash-adjacent ⇒ dropped (05/03 is exactly the UK/US ambiguity the ruling cites)"
+  },
+  {
+   "id": "le-en-absdate-words",
+   "lang": "en",
+   "kind": "absdate",
+   "split": "dev",
+   "text": "on the fifth of March, Tesco 12.40",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "absdate",
+    "draft": {
+     "amount": "12.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null
+    }
+   },
+   "note": "in-case P-01: absolute dates are not parsed ⇒ today + daySaid=false; the day number must not become a second amount; spelled-out day has no digit"
+  },
+  {
+   "id": "le-en-time-3pm",
+   "lang": "en",
+   "kind": "time",
+   "split": "dev",
+   "text": "coffee at 3pm 4.50",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "time",
+    "draft": {
+     "amount": "4.5",
+     "unsupported": null
+    }
+   },
+   "note": "`pm`/`am` are not in nonMoneySuffixes ⇒ the 3 of `3pm` becomes an amount ⇒ multipleAmounts false refusal (zh has 点/时 for this)"
+  },
+  {
+   "id": "le-en-time-8am",
+   "lang": "en",
+   "kind": "time",
+   "split": "dev",
+   "text": "8am coffee 3.20",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "time",
+    "draft": {
+     "amount": "3.2",
+     "unsupported": null
+    }
+   },
+   "note": "same (`am`)"
+  },
+  {
+   "id": "le-en-time-colon",
+   "lang": "en",
+   "kind": "time",
+   "split": "dev",
+   "text": "10:30 coffee at Pret 3.20",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "time",
+    "draft": {
+     "amount": "3.2",
+     "unsupported": null
+    }
+   },
+   "note": "colon-adjacent digits are not money"
+  },
+  {
+   "id": "le-en-time-oclock",
+   "lang": "en",
+   "kind": "time",
+   "split": "heldout",
+   "text": "lunch at 1 o'clock, paid 24",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "time",
+    "draft": {
+     "amount": "24",
+     "unsupported": null
+    }
+   },
+   "note": "`o'clock` not a suffix ⇒ 1 becomes an amount"
+  },
+  {
+   "id": "le-en-time-half",
+   "lang": "en",
+   "kind": "time",
+   "split": "dev",
+   "text": "half past two, Costa 3.20",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "time",
+    "draft": {
+     "amount": "3.2",
+     "unsupported": null
+    }
+   },
+   "note": "control: spelled-out time has no digit"
+  },
+  {
+   "id": "le-en-time-minutes",
+   "lang": "en",
+   "kind": "time",
+   "split": "dev",
+   "text": "waited 20 minutes, taxi £45",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "time",
+    "draft": {
+     "amount": "45",
+     "unsupported": null
+    }
+   },
+   "note": "`minutes` listed"
+  },
+  {
+   "id": "le-en-amt-comma-thousand",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "flights £1,200",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": "1200"
+    }
+   },
+   "note": "thousands comma: AmountFieldText.parse treats every comma as a decimal point (input-field convention) ⇒ £1,200 becomes £1.20 — a silent ×1000 error on the sentence path"
+  },
+  {
+   "id": "le-en-amt-comma-thousand-bare",
+   "lang": "en",
+   "kind": "amount",
+   "split": "heldout",
+   "text": "paid 1,200 for flights",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "amount",
+    "draft": {
+     "amount": "1200"
+    }
+   },
+   "note": "same without the symbol"
+  },
+  {
+   "id": "le-en-amt-1k",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "rent 1k",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": "1000"
+    }
+   },
+   "note": "`1k` = 1000; today reads 1 (the `k` is just ignored)"
+  },
+  {
+   "id": "le-en-amt-1.2k",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "Rent 1.2k",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": "1200"
+    }
+   },
+   "note": "`1.2k` = 1200; today reads 1.2"
+  },
+  {
+   "id": "le-en-amt-zero",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "Starbucks £0",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": null,
+     "refusal": null
+    }
+   },
+   "note": "zero is not money ⇒ amount empty, canConfirm=false; no refusal, no guess"
+  },
+  {
+   "id": "le-en-amt-negative",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "Starbucks -4.50",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": null
+    }
+   },
+   "note": "minus-adjacent digit is dropped ⇒ amount empty (direction lives on the form switch)"
+  },
+  {
+   "id": "le-en-amt-max-ok",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "car 1000000000 quid",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": "1000000000"
+    }
+   },
+   "note": "maxAmount 1e9 inclusive"
+  },
+  {
+   "id": "le-en-amt-max-over",
+   "lang": "en",
+   "kind": "amount",
+   "split": "heldout",
+   "text": "house 10000000000 quid",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "amount",
+    "draft": {
+     "amount": null
+    }
+   },
+   "note": "over the bad-value cap ⇒ amount empty"
+  },
+  {
+   "id": "le-en-amt-words",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "Starbucks four fifty",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": null
+    }
+   },
+   "note": "缺口 / gap: spelled-out amounts are not parsed (latinNumberWords only serve session counts) ⇒ amount empty. Route needs the tag vote (no digit, no domain word)"
+  },
+  {
+   "id": "le-en-amt-pence",
+   "lang": "en",
+   "kind": "amount",
+   "split": "dev",
+   "text": "paid 25p for a Freddo",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "amount",
+    "draft": {
+     "amount": "0.25"
+    }
+   },
+   "note": "`25p` = £0.25; `p` is neither a suffix nor a divisor ⇒ today £25"
+  },
+  {
+   "id": "le-en-cur-dollar",
+   "lang": "en",
+   "kind": "currency",
+   "split": "dev",
+   "text": "Uber $45",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "currency",
+    "draft": {
+     "amount": "45",
+     "currency": "USD"
+    }
+   },
+   "note": "in-case: $ always means USD"
+  },
+  {
+   "id": "le-en-cur-kr",
+   "lang": "en",
+   "kind": "currency",
+   "split": "dev",
+   "text": "spent 200 kr at Ikea",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "currency",
+    "draft": {
+     "amount": "200",
+     "currency": "GBP"
+    }
+   },
+   "note": "in-case: `kr` is shared by SEK/NOK/DKK/ISK ⇒ not collected ⇒ home currency (visible on the card as £200)"
+  },
+  {
+   "id": "le-en-cur-sek",
+   "lang": "en",
+   "kind": "currency",
+   "split": "heldout",
+   "text": "spent 200 SEK at Ikea",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "currency",
+    "draft": {
+     "amount": "200",
+     "currency": "SEK"
+    }
+   },
+   "note": "ISO code"
+  },
+  {
+   "id": "le-en-cur-yen-sign",
+   "lang": "en",
+   "kind": "currency",
+   "split": "dev",
+   "text": "ramen ¥1000 in Tokyo",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "currency",
+    "draft": {
+     "amount": "1000",
+     "currency": "GBP"
+    }
+   },
+   "note": "in-case: ¥ shared by CNY/JPY ⇒ not collected ⇒ home currency. Assessment: for a GBP-home user this is almost always JPY, but the fallback is loud on the card (£1,000) and the ruling stands"
+  },
+  {
+   "id": "le-en-cur-yen-word",
+   "lang": "en",
+   "kind": "currency",
+   "split": "dev",
+   "text": "ramen 1000 yen",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "currency",
+    "draft": {
+     "amount": "1000",
+     "currency": "JPY"
+    }
+   },
+   "note": "`yen`"
+  },
+  {
+   "id": "le-en-cur-euro",
+   "lang": "en",
+   "kind": "currency",
+   "split": "dev",
+   "text": "Lidl 12,40 €",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "currency",
+    "draft": {
+     "amount": "12.4",
+     "currency": "EUR"
+    }
+   },
+   "note": "comma decimal + € (P9 s-symbol-eur shape)"
+  },
+  {
+   "id": "le-en-merchant-dollar-tree",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "spent 5 at Dollar Tree",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "5",
+     "currency": "GBP"
+    }
+   },
+   "note": "`Dollar` is a whole word inside the shop name ⇒ word boundary can't help ⇒ today USD. The brief listed this as a known trap to re-verify: it is red"
+  },
+  {
+   "id": "le-en-merchant-yen-sushi",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "paid 30 at Yen Sushi",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "30",
+     "currency": "GBP"
+    }
+   },
+   "note": "same: whole-word `Yen` ⇒ today JPY"
+  },
+  {
+   "id": "le-en-merchant-euro-car-parts",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "heldout",
+   "text": "paid 45 at Euro Car Parts",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "merchant",
+    "draft": {
+     "amount": "45",
+     "currency": "GBP"
+    }
+   },
+   "note": "same: whole-word `Euro` ⇒ today EUR"
+  },
+  {
+   "id": "le-en-merchant-franco",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "paid 22 at Franco Manca",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "22",
+     "currency": "GBP",
+     "merchant": "Franco Manca"
+    }
+   },
+   "note": "R-V repro: `franc` inside Franco is blocked by the word boundary"
+  },
+  {
+   "id": "le-en-merchant-eurospar",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "paid 12 at Eurospar",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "12",
+     "currency": "GBP"
+    }
+   },
+   "note": "`euro` inside Eurospar blocked"
+  },
+  {
+   "id": "le-en-merchant-poundland",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "paid 12 at Poundland",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "12",
+     "currency": "GBP"
+    }
+   },
+   "note": "`pound` inside Poundland blocked (home is GBP anyway — weak control)"
+  },
+  {
+   "id": "le-en-merchant-7eleven",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "paid 15 at 7-Eleven",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "15",
+     "unsupported": null
+    }
+   },
+   "note": "hyphen-adjacent 7 is not money"
+  },
+  {
+   "id": "le-en-merchant-five-guys",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "Five Guys 18.50",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "18.5",
+     "merchant": "Five Guys"
+    }
+   },
+   "note": "spelled-out number in the shop name"
+  },
+  {
+   "id": "le-en-merchant-glued",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "dev",
+   "text": "costa4.50",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "merchant",
+    "draft": {
+     "amount": "4.5",
+     "merchant": "costa"
+    }
+   },
+   "note": "shop glued to the amount: sanitizedMerchant uses the .strict boundary (digits break it) ⇒ the model's `costa` is rejected ⇒ merchant empty although it is right there"
+  },
+  {
+   "id": "le-en-merchant-glued-quid",
+   "lang": "en",
+   "kind": "merchant",
+   "split": "heldout",
+   "text": "tesco20 quid",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "merchant",
+    "draft": {
+     "amount": "20",
+     "merchant": "tesco"
+    }
+   },
+   "note": "same"
+  },
+  {
+   "id": "le-en-aa-haagen",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "spent 45 at Haagen-Dazs",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "split",
+    "draft": {
+     "amount": "45",
+     "shared": false
+    }
+   },
+   "note": "`aa` inside Haagen-Dazs ⇒ shared must stay false"
+  },
+  {
+   "id": "le-en-aa-saab",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Saab service 800 quid",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "split",
+    "draft": {
+     "amount": "800",
+     "shared": false
+    }
+   },
+   "note": "same"
+  },
+  {
+   "id": "le-en-aa-isaacs",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "Isaac's Bakery 12 quid",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "split",
+    "draft": {
+     "amount": "12",
+     "shared": false
+    }
+   },
+   "note": "same (`aa` in Isaac)"
+  },
+  {
+   "id": "le-en-split-bare",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Nando's 48, split",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "split",
+    "draft": {
+     "amount": "48",
+     "shared": true
+    }
+   },
+   "note": "bare `split` as its own word after a comma at the end of a log sentence is unambiguous; today only phrases are collected (`split the difference` is the cited trap — a whole-word + clause-final check would separate them)"
+  },
+  {
+   "id": "le-en-split-phrase",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Nando's 48, we split it",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "split",
+    "draft": {
+     "amount": "48",
+     "shared": true
+    }
+   },
+   "note": "`we split`"
+  },
+  {
+   "id": "le-en-split-negated",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Nando's 48, we didn't split it",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "split",
+    "draft": {
+     "amount": "48",
+     "shared": false
+    }
+   },
+   "note": "no marker matches (`wedidn'tsplit`) ⇒ false"
+  },
+  {
+   "id": "le-en-split-difference",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "split the difference and paid 30",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "split",
+    "draft": {
+     "amount": "30",
+     "shared": false
+    }
+   },
+   "note": "the trap the code cites: must not tag"
+  },
+  {
+   "id": "le-en-split-three-ways",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "Nando's 48, split the bill three ways",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "split",
+    "draft": {
+     "amount": "48",
+     "shared": true
+    }
+   },
+   "note": "`split the bill`; `three` is not a digit"
+  },
+  {
+   "id": "le-en-long",
+   "lang": "en",
+   "kind": "noise",
+   "split": "dev",
+   "text": "so this afternoon I only meant to pop out for a walk and drop a parcel at the post office but ended up wandering round the shopping centre for ages, didn't buy anything there, then finally paid 32.50 for an oat latte and a sandwich at that new Starbucks by the station before heading home",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "noise",
+    "draft": {
+     "amount": "32.5",
+     "unsupported": null,
+     "refusal": null
+    }
+   },
+   "note": "very long sentence with one amount"
+  },
+  {
+   "id": "le-en-punct",
+   "lang": "en",
+   "kind": "noise",
+   "split": "dev",
+   "text": "???",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "noise"
+   },
+   "note": "punctuation only"
+  },
+  {
+   "id": "le-en-emoji-only",
+   "lang": "en",
+   "kind": "noise",
+   "split": "dev",
+   "text": "🍕🍺",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "noise"
+   },
+   "note": "emoji only"
+  },
+  {
+   "id": "le-en-emoji-mixed",
+   "lang": "en",
+   "kind": "noise",
+   "split": "heldout",
+   "text": "🍕 Franco Manca 22 quid 😋",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "noise",
+    "draft": {
+     "amount": "22",
+     "currency": "GBP"
+    }
+   },
+   "note": "emoji around a normal log sentence"
+  },
+  {
+   "id": "le-en-number-only",
+   "lang": "en",
+   "kind": "noise",
+   "split": "dev",
+   "text": "4.50",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "noise",
+    "draft": {
+     "amount": "4.5",
+     "merchant": null
+    }
+   },
+   "note": "a bare cents-shaped number opens the gate ⇒ a draft with amount only (merchant empty, canConfirm=true)"
+  },
+  {
+   "id": "le-en-mixed-cn",
+   "lang": "en",
+   "kind": "mixed",
+   "split": "dev",
+   "text": "Tesco 买菜 23 quid",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "mixed",
+    "draft": {
+     "amount": "23",
+     "currency": "GBP"
+    }
+   },
+   "note": "Chinese verb inside an English sentence"
+  },
+  {
+   "id": "le-en-mixed-cn-bang",
+   "lang": "en",
+   "kind": "mixed",
+   "split": "heldout",
+   "text": "Tesco 买菜 23 镑",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "mixed",
+    "draft": {
+     "amount": "23",
+     "currency": "GBP"
+    }
+   },
+   "note": "裸「镑」 second instance from the en side (home is GBP here, so it passes only if 镑 is read or the fallback coincides — it coincides; kept as the symmetric control)"
+  },
+  {
+   "id": "le-en-datetrap-cashier",
+   "lang": "en",
+   "kind": "datetrap",
+   "split": "dev",
+   "text": "gave the cashier 20",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "datetrap",
+    "draft": {
+     "amount": "20",
+     "day": "today",
+     "daySaid": false
+    }
+   },
+   "note": "\u26d4 silent wrong-date family (fixed 2026-09-20). The four-language fixed-day table is ALWAYS on (AssistantLexiconL10n `.all` ignores the app language) \u21d2 fr `hier` \u2282 `cashier`. Measured before the fix: day=daysAgo:1 AND daySaid=true \u21d2 the draft card stops printing \u300cyou didn't give a date\u300d, so the user cannot see the date was invented, and the row silently leaves the billing-cycle total. Guard: LedgerSentenceRules.dayPrior \u2461 now requires a word boundary (same criterion as the weekday branch)."
+  },
+  {
+   "id": "le-en-datetrap-sayers",
+   "lang": "en",
+   "kind": "datetrap",
+   "split": "dev",
+   "text": "Sayers 3.20",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "datetrap",
+    "draft": {
+     "amount": "3.2",
+     "day": "today",
+     "daySaid": false
+    }
+   },
+   "note": "same family as le-en-datetrap-cashier, the other substring: es `ayer` \u2282 `Sayers` (a UK bakery chain \u2014 same shape as `Franco Manca` \u2283 `franc`). Measured before the fix: day=daysAgo:1, daySaid=true, and the remainder handed to the merchant gate was `S s 3.20`."
+  },
+  {
+   "id": "le-en-datetrap-hoyts",
+   "lang": "en",
+   "kind": "datetrap",
+   "split": "heldout",
+   "text": "Hoyts 12",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "datetrap",
+    "draft": {
+     "amount": "12",
+     "day": "today",
+     "daySaid": false
+    }
+   },
+   "note": "the quiet half of the same family: es `hoy` \u2282 `Hoyts` (cinema chain) \u21d2 the DAY was already right (today) but `daySaid` was true, so the honesty line disappeared without any visible symptom. Pins daySaid, not just day."
+  },
+  {
+   "id": "le-en-datetrap-yesterdays-bar",
+   "lang": "en",
+   "kind": "datetrap",
+   "split": "dev",
+   "text": "Yesterdays Bar 30",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "datetrap",
+    "draft": {
+     "amount": "30",
+     "day": "today",
+     "daySaid": false
+    }
+   },
+   "note": "the English half of the same family (no four-language lexicon needed): `yesterday` \u2282 `Yesterdays`. Measured before the fix: day=daysAgo:1, daySaid=true. \u26a0 `merchantDateCut` already refused to strip it, but dayPrior had already written the wrong day by then."
+  }
+ ]
+}

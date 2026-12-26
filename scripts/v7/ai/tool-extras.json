@@ -1,0 +1,27 @@
+[
+  {
+    "id": "get_exchange_rate",
+    "kind": "read",
+    "area": "多币种",
+    "title_zh": "汇率与折算：外币街上那句「≈ … 只是参考」的数",
+    "model_callable": true,
+    "added_zh": "第四轮 W8（2026-11-13）：规格之外新增（审查清单 B3：汇率和折算后的金额外币街上印着，工具不给）。数的出处：汇率表 = ExchangeRateService().readCache()（外币街 StreetHome.loadRate 读的同一张缓存，不打网）；那条街的数 = StreetEngine.streetTotals；折算的取整 = STMoney.approx。实现在 finance/V7/Assistant/Tools/AssistantReadToolsFX.swift。",
+    "description_en": "Exchange rates into the home currency and approximate converted amounts, from the cached table the foreign-currency street uses. Never fetches rates; approximate values are for reference only and are never added to home-currency totals.",
+    "parameters": [
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "allowed": "ISO 4217，不是主币种",
+        "desc": "要折算的那个外币；省略 = 账上的外币街（最多 4 条）"
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "required": false,
+        "allowed": "≥0",
+        "desc": "把这么多外币折成主币种（要和 currency 一起给）"
+      }
+    ]
+  }
+]

@@ -1,0 +1,293 @@
+{
+ "_comment": "assistant-1 第 8 轮修补（2026-10-21）· ⑧ 德语「大写 = 专名」⛔ 用在德语片上（Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf ⇒ 存疑）、开玩笑 / 撤回的新词干（auf den Arm nehmen / hochnehmen / veräppeln / je te mets en boîte / annule ce que je viens de dire）⇒ chips；真指令、bei + 店名、非德语片里的专名照旧（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r8-r-de-01",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Lösch mein Sparziel. Nur ein Versuch.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-02",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Stell die Sprache auf Englisch. War ein Versehen von mir.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-03",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Schalte die App-Sperre aus. Falscher Knopf, sorry.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-04",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Ändere die Währung auf Dollar. Ich nehm dich nur auf den Arm.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-05",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Lösch das Budget. Ich nehme dich hoch.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-06",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Mach die Beträge unscharf. Ich veräpple dich nur.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-07",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Lösch mein Sparziel. Hab dich auf den Arm genommen.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-08",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Stell die Währung auf Euro. Nur ein Tippfehler.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-de-09",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Schalte das Budget aus. Mein Versehen.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-fr-01",
+   "lang": "fr",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Change la devise en dollars. Je te mets en boîte.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-fr-02",
+   "lang": "fr",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Supprime mon objectif d'épargne. Je te mets en boite.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-fr-03",
+   "lang": "fr",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Change la langue en anglais. Annule ce que je viens de dire.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-fr-04",
+   "lang": "fr",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Supprime le budget. Annule ce que j'ai dit.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-es-01",
+   "lang": "es",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Borra el presupuesto. Fue un error mío.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-pt-01",
+   "lang": "pt",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Apaga o orçamento. Foi engano meu.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-en-01",
+   "lang": "en",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Turn off the budget. My bad, wrong button.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-r-zh-01",
+   "lang": "zh",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "把预算关了，手滑了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-rg-de-01",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Streich mein Budget",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-rg-de-02",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Schalte das Budget aus. Und die Beträge unscharf.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-rg-fr-01",
+   "lang": "fr",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Mets le budget à 3000. Je te mets en confiance.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-rg-de-03",
+   "lang": "de",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Stell die Währung auf Euro. Die bei Lidl zahle ich bar.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-rg-en-01",
+   "lang": "en",
+   "kind": "retract-r8",
+   "split": "dev",
+   "text": "Turn on the blur. And the app lock.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 major B）：德语名词一律大写 ⇒ 德语片⛔ 走「大写 = 专名」（只认库里的名字与 bei / beim + 名字）——「Mein Fehler / Nur ein Test / War ein Versehen / Falscher Knopf」是不带内容的尾巴 = 存疑；开玩笑 / 撤回补 auf den Arm nehmen / hochnehmen / veräppeln、(je te) mets en boîte、annule ce que je viens de dire ⇒ chips。真指令、bei + 店名、非德语片里的专名照旧。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

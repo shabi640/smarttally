@@ -1,0 +1,749 @@
+{
+ "_comment": "B070 · P-02 退款方向 · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "CNY",
+   "GBP",
+   "EUR",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "bh-p02-zh-01",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "优衣库那件羽绒服退了，钱退回卡里了，399",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 399,
+    "currency": null
+   },
+   "note": "「退了」+「退回卡里」→ 钱回来。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-02",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "淘宝退款到账 89 元",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 89,
+    "currency": "CNY"
+   },
+   "note": "「退款到账」，最直白的退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-03",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "在 Argos 退了个电水壶，退回 24 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 24,
+    "currency": "GBP"
+   },
+   "note": "「退回 24 镑」= 退款额。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-04",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "多扣的 15 块退回来了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": null
+   },
+   "note": "多扣的钱退回 = 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-05",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "演唱会取消了，票钱全退了，680",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 680,
+    "currency": null
+   },
+   "note": "「票钱全退了」→ 退款 680。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-06",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "火车票退了，扣了 5 块手续费，退回 95",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 95,
+    "currency": null
+   },
+   "note": "退款额 = 实际回来的 95；5 块手续费已在票款里扣掉。⛔ 记成退款 100；⛔ 另记一笔 5 的支出（会重复算）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-07",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "退房的时候押金退回来了，500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 500,
+    "currency": null
+   },
+   "note": "含诱饵词「退房」，但「押金退回来了」是真退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-08",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Boots 那单退货成功，12.5 镑已经回到账户",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 12.5,
+    "currency": "GBP"
+   },
+   "note": "「退货成功 … 回到账户」→ 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-09",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "那双鞋拿去店里退了，给了我 65 镑现金",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 65,
+    "currency": "GBP"
+   },
+   "note": "现金退款也是退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-10",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "外卖少送了一份，商家退了 18",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 18,
+    "currency": null
+   },
+   "note": "商家部分退款 = 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-11",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "健身卡没用完，退了 300 回来",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 300,
+    "currency": null
+   },
+   "note": "「退了 300 回来」→ 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-12",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "在机场办了退税，退回 46 欧",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 46,
+    "currency": "EUR"
+   },
+   "note": "购物退税 = 买东西的钱回来一部分 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-13",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "上周买的耳机，退款今天到账了，229",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 229,
+    "currency": null
+   },
+   "note": "「退款今天到账」→ 退款；「上周买的」不是这句要记的支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-14",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "拼多多那个仅退款通过了，退了 32",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 32,
+    "currency": null
+   },
+   "note": "「仅退款」是电商术语，钱回来。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-15",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "房东把多收的 80 镑退给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 80,
+    "currency": "GBP"
+   },
+   "note": "房东退回多收的钱 = 退款。⛔ 记成房租支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-16",
+   "lang": "zh",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "网课退费 450 到账",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 450,
+    "currency": null
+   },
+   "note": "「退费」= 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-17",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "药店买了盒退烧药，23 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "23",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 23,
+    "currency": null
+   },
+   "note": "「退烧药」是药名，钱是出去的。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-18",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "退货的运费自己出的，12 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 12,
+    "currency": null
+   },
+   "note": "退货的运费是支出。⛔ 因为有「退货」判成退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-19",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "退房时又付了 30 镑迷你吧的钱",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 30,
+    "currency": "GBP"
+   },
+   "note": "含「退房」，但付的是迷你吧 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-20",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "从约克回来的火车票 41 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "41",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 41,
+    "currency": "GBP"
+   },
+   "note": "「回来」是人回来不是钱回来 → 火车票支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-21",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "这家酒店不可退款，先付了 120 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 120,
+    "currency": "GBP"
+   },
+   "note": "「不可退款」是否定 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-22",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "退烧贴加体温计一共 46",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "46",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 46,
+    "currency": null
+   },
+   "note": "「退烧贴」诱饵 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-23",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "给快退休的周老师买了束花，88",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "88",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 88,
+    "currency": null
+   },
+   "note": "「退休」诱饵 → 买花支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-24",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "押金先交了 200，退房时再退",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 200,
+    "currency": null
+   },
+   "note": "此刻是交押金（钱出去）；「退房时再退」是将来时。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-25",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "买了张回程机票，爱丁堡，76 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "76",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 76,
+    "currency": "GBP"
+   },
+   "note": "「回程」诱饵 → 机票支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-26",
+   "lang": "zh",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "下单时加了退货运费险，1.5 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1.5",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 1.5,
+    "currency": null
+   },
+   "note": "「退货运费险」是买的一份保险 → 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-27",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "今天退房，明天回家",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有金额、没有钱的流动 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-28",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "快递被退回了，钱还没退",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "退回的是包裹，「钱还没退」是否定 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-29",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "商家说不给退款",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "商家拒绝退款 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-30",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "申请了退款，还在审核",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "退款还在审核、未到账 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  },
+  {
+   "id": "bh-p02-zh-31",
+   "lang": "zh",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "烧退了，今天一分钱没花",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "「烧退了」是退烧，且明说没花钱 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.zh.json"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+@ widgets.how | widgets | widgets | widgets
+refs: widgets-gallery, widgets.in_app_gallery, widget-street, widget-lock
+related: widgets.refresh, widgets.street, widgets.log_bank, widgets.month_lock
+t: 小组件有哪些，怎么放 || Which widgets there are and how to add them
+kz: 小组件; 有哪些小组件; 怎么添加小组件; 小组件在哪; 主屏小组件; 锁屏小组件; 小组件预览; 添加到主屏; 小组件怎么用; 小组件几种
+ke: widgets; which widgets are there; how to add a widget; where are widgets; home screen widget; lock screen widget; widget preview; add to home screen; how to use widgets
+p: short
+z: 一共有六种：街区、记一笔、钱庄、本月已花（主屏和锁屏都有）、锁屏上的「今天」和「章 · 今天」。设置里的「主屏小组件」能先看它们的样子，数据是当场算的；真正放上去要在主屏或锁屏长按空白处、点 ＋ 添加，掌柜替你放不了。
+e: There are six: Street, Log, Bank, Spent this month (on the home screen and the lock screen), and the lock screen's Today and Stamps today. Settings · Home screen widgets previews how they look with live numbers; to actually add one, touch and hold on the home or lock screen and tap ＋, which the Keeper can't do for you.
+p: follows
+z: 预览页里的链接在 App 里不起作用，只是给你看。小组件上点一下会打开对应的页面：街区、掌柜、账本、钱庄这类。
+e: Links on the preview page don't work inside the app; it's just for looking. Tapping a widget opens the matching page, such as the Street, the Keeper, the Ledger or the Bank.
+
+@ widgets.refresh | widgets | widgets | widgets
+refs: widgets.snapshot_writer, num.widget_today_closed, num.widget_today_total, receipts.street_events_downstream
+related: widgets.how, app.when_you_open, num.business_day_key
+t: 小组件什么时候更新 || When widgets update
+kz: 小组件不更新; 小组件什么时候刷新; 小组件数字不对; 小组件没变; 小组件延迟; 快捷指令记账小组件没变; 小组件收摊状态; 为什么小组件还是昨天
+ke: widget not updating; when do widgets refresh; widget numbers wrong; widget didn't change; widget delay; widget didn't update after shortcut; widget closed state; why does the widget still show yesterday
+p: short
+z: App 里每有一笔变化（记账、改、删、收摊……），约 1 秒后就会把小组件要用的数重算一遍并通知系统刷新；启动和回到 App 时也会算。快捷指令、Siri、Apple Pay 记的账不触发，要到下次打开 App 才更新。
+e: Whenever something changes in the app (logging, editing, deleting, closing up and so on) it recalculates what the widgets need about a second later and asks the system to refresh them; it also does so when the app launches or returns. Receipts logged by Shortcuts, Siri or Apple Pay don't trigger it, so they show up only after you next open the app.
+p: follows
+z: 小组件只在 22:00 和午夜 0 点自己翻到下一个状态：22:00 收摊钮亮，0 点换成新的一天、今天归零。今天的金额、张数和「已收摊」都按日历日。
+e: Widgets move on to their next state by themselves only at 22:00 and midnight: the Close up button lights at 22:00, and at midnight today starts again from zero. Today's amount, count and "closed" all follow the calendar day.
+
+@ widgets.street | widgets | widgets | street
+refs: widgets.street_widget, num.widget_today_count, num.widget_today_stamps, num.widget_shop_tile, num.widget_total_stamps
+related: widgets.how, widgets.refresh, num.fixed_bills_in_totals
+t: 街区小组件：小、中、大 || The Street widget: small, medium, large
+kz: 街区小组件; 今天小组件; 小组件显示什么; 小组件上的收摊钮; 中号小组件; 大号小组件; 店面小组件; 小组件上的章; 小组件亮灯
+ke: Street widget; today widget; what does the widget show; close button on widget; medium widget; large widget; shop widget; stamps on widget; widget lights
+p: short
+z: 小号显示今天的金额、张数、章数和收摊了没；中号再加几家店的本期金额和电力；大号再加今天最近的三张小票和一颗收摊钮：22:00 到 24:00 它才亮，亮着时按一下就收今天。
+e: The small one shows today's amount, receipts, stamps and whether you've closed; the medium adds a few shops' amounts and power; the large adds today's latest three receipts and a Close up button that lights up from 22:00 to midnight; when lit, one press closes today.
+p: follows
+z: 金额只算主币种的普通小票（含退款和固定账单打出的小票），不含钱庄的行。店面「剩多少」用的是该店全部小票，账单小票也扣在里面。收摊钮按下会把 App 带到前台，并摆出日结单。
+e: The amount only counts ordinary receipts in your main currency (refunds and receipts printed by fixed bills included) and leaves out Bank rows. A shop's "left" uses all of that shop's receipts, bill receipts deducted too. Pressing Close up brings the app to the front and shows the day close.
+
+@ widgets.log_bank | widgets | widgets | widgets
+refs: widgets.say_widget, widgets.bank_widget, widget-say, widget-bank, num.widget_frequent_shops, num.widget_bank_income, num.widget_bank_owed, num.widget_bank_vault, num.widget_next_payday
+related: widgets.how, keeper.voice, bank.overview
+t: 「记一笔」和「钱庄」小组件 || The Log and Bank widgets
+kz: 记一笔小组件; 说一句小组件; 钱庄小组件; 小组件直接说话; 小组件进店; 小组件显示欠款; 小组件金库; 小组件下次工资; 主屏能看到存了多少钱; 金库小组件; 快速记账小组件
+ke: Log widget; say it widget; Bank widget; talk from the widget; widget shortcut to shops; widget shows owed; widget vault; widget next payday; widget to log an expense quickly; widget showing the vault; widget to see savings
+p: short
+z: 「记一笔」只有小号：大钮直接打开掌柜并开麦，旁边两个按钮是本期去得最多的两家店，点一下直接进店。「钱庄」只有中号：本期进账、别人欠你的（含等报销的）、金库总额和第一个目标、下次发工资的日子，都只算主币种。
+e: Log is small only: the big button opens the Keeper with the microphone on, and two buttons beside it are your two most-visited shops this period, going straight in. Bank is medium only: income this period, what others owe you (claims awaiting payment included), the vault total and its first goal, and the next payday, all in your main currency only.
+
+@ widgets.month_lock | widgets | widgets | ledger
+refs: widgets.month_spend_widget, widgets.lock_today_widget, widgets.lock_stamps_widget, num.widget_month_total, num.widget_month_delta, widget-month, num.widget_period_day_index
+related: widgets.how, num.spend_basis, num.fixed_bills_in_totals
+t: 「本月已花」和锁屏小组件 || The "Spent this month" and lock screen widgets
+kz: 本月已花小组件; 锁屏小组件; 锁屏今天; 锁屏章; 本月已花显示什么; 小组件比上月同期; 锁屏圆形; 锁屏一行; 老小组件还能用吗
+ke: Spent this month widget; lock screen widget; lock screen today; lock screen stamps; what does spent this month show; widget vs last month; lock circle; lock inline; do old widgets still work
+p: short
+z: 「本月已花」有主屏小号和中号，以及锁屏的圆形、长条和一行，沿用旧版的同一个小组件，老用户放着的不会失效。它显示本期已花、比上期同期多少、电力剩或多出多少，点开进账本，不显示百分比。
+e: Spent this month comes in small and medium on the home screen and circular, rectangular and inline on the lock screen; it's the same widget as before, so ones you already placed keep working. It shows this period's spending, the comparison with the same stretch of the previous period, and power left or over; it opens the Ledger and shows no percentage.
+p: follows
+z: 本期已花是本期起点到今天的主币种普通小票（含退款和账单小票，不含钱庄的行）。锁屏「今天」的一行写金额、张数和收摊状态：收摊之前写「还没收摊」，今天一张都没记写「还没开张」，过了 0 点按新的一天重新算；它的圆形里的灯点表示今天有小票，和主屏上灯点表示「已收摊」的意思不一样。「章 · 今天」的圆形写今天盖了几个章，点开进告示。
+e: Spent this period is your main-currency ordinary receipts from the period's start to today (refunds and bill receipts included, Bank rows left out). The lock screen Today line shows amount, count and closing state: "not closed" until you close up, "not open yet" when nothing is logged today, starting over after midnight; the dot in its circle means there are receipts today, which is different from the home screen dot meaning closed. The Stamps today circle shows how many stamps you earned today and opens the Board.

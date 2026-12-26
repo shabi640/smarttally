@@ -1,0 +1,177 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：③ 查询口语类目（zh 账本，播种名 = 该语言那七个）",
+ "today": "2026-10-19",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "医疗"
+  ],
+  "merchant": [
+   "Uber",
+   "滴滴",
+   "Tesco"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1-qc-zh-01",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "这个月下馆子花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "餐饮"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-zh-02",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "上个月打的花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "交通"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-zh-03",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "今年坐公交一共花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "交通"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-zh-04",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "这个月点外卖花了多少钱",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "餐饮"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-zh-05",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "今年买药花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "医疗"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-neg-zh-01",
+   "lang": "zh",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "除了打车这个月花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：排除说法"
+  },
+  {
+   "id": "a1-qc-neg-zh-02",
+   "lang": "zh",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "这个月吃饭和坐地铁一共多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：两个槽位"
+  },
+  {
+   "id": "a1-qc-neg-zh-03",
+   "lang": "zh",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "上个月在滴滴打车花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：点了商户（滴滴在商户名单里）"
+  },
+  {
+   "id": "a1-qc-neg-zh-04",
+   "lang": "zh",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "这个月吃的花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：「吃的」横跨餐饮 / 日用，⛔ 不收"
+  }
+ ]
+}

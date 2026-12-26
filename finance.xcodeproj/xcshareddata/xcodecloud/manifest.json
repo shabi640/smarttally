@@ -1,0 +1,9 @@
+{
+  "id" : "d8823de7-096e-4f19-b244-c416950d6f00",
+  "targets" : [
+    {
+      "id" : "BDE9EF7B-62FA-433E-8336-FF76BFCE2CFE",
+      "name" : "smart tally"
+    }
+  ]
+}

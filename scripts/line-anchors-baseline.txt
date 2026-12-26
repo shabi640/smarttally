@@ -1,0 +1,55 @@
+# 跨文件行号锚点的**存量清单** —— `scripts/check-line-anchors.py` 的输入。
+#
+# ⛔⛔ 这不是一张「允许写行号锚点」的白名单，是一份**存量快照**：
+#     门只管增量，清单里这些是 §7-90 立案那天就在的，按常设裁定「⛔ 不许群体重算」放着。
+# ⭐ 它**只能变小**：`--prune` 会把条数收到今天实测的数、删掉归零的条目，⛔ 从不新增任何键。
+#     ⇒ 「新写一个锚点 → 红了 → 跑一下 --prune 就绿」这条捷径结构性地不存在。
+# ⛔ 别手工往这里加行 —— 那是把这道门当天废掉的唯一方式。
+#     真要放行一条**新**锚点，只有一条路：它得是含「原实现 / 原注释」字样的历史留档，
+#     进脚本里的 `EXEMPT` 并写下理由（那条会被前提判据当场验证）。
+#
+# 每行：`条数 <TAB> 锚点所在文件 <TAB> 锚点文本`
+# ⚠️ 键里**没有锚点所在的行号** —— 碑文在文件里上下漂多少行都不该惊动这道门。
+1	PayLogNotificationContent/NotificationViewController.swift	RecurringTemplatesView.swift:87
+1	finance/AddTransactionFormView.swift	DraftEditIntents.swift:33
+1	finance/CalendarView.swift	Localization.swift:312
+1	finance/ContentView.swift	AddTransactionFormView.swift:59
+1	finance/ContentView.swift	SettingsView.swift:130
+1	finance/CurrencyBreakdownSheet.swift	ReviewView.swift:137
+1	finance/DesignSystem.swift	TutorialView.swift:243
+1	finance/DraftEditSession.swift	TransactionManager.swift:152-159
+1	finance/DraftEditSession.swift	TransactionSharedEntities.swift:31
+1	finance/LedgerDiagnostics.swift	DraftEditIntents.swift:243
+1	finance/LedgerIntentError.swift	SmartLedgerImageIntent.swift:121-122
+1	finance/LogSentenceIntent.swift	TutorialView.swift:418
+1	finance/LogWalletTransactionIntent.swift	CurrencyConversion.swift:79
+1	finance/LogWalletTransactionIntent.swift	DraftAudit.swift:451
+1	finance/LogWalletTransactionIntent.swift	LedgerDiagnostics.swift:67
+1	finance/LogWalletTransactionIntent.swift	SettingsView.swift:422-431
+1	finance/LogWalletTransactionIntent.swift	TransactionListView.swift:570
+1	finance/ModuleLibraryView.swift	DesignSystem.swift:1083-1090
+1	finance/MoneyBlur.swift	AppLock.swift:39-41
+1	finance/RecurringTemplatesView.swift	CapabilityRegistry.swift:1650/1688
+1	finance/ReviewView.swift	MonthSpendWidget.swift:177
+1	finance/Services/CurrencyMarks.swift	WalletAmountParser.swift:197
+1	finance/Services/Customization/ModuleRegistry.swift	DesignSystem.swift:1083-1090
+1	finance/Services/DisplayPreferences.swift	AppLock.swift:39-41
+2	finance/Services/DraftAudit.swift	TransactionAIAnalyzer.swift:175
+1	finance/Services/DraftAudit.swift	TransactionAIAnalyzer.swift:181
+1	finance/Services/LedgerSentenceSchema.swift	DraftAudit.swift:1121
+1	finance/Services/MinorUnitReading.swift	TransactionAIAnalyzer.swift:181
+1	finance/Services/ReviewDigest.swift	TransactionListView.swift:1178-1204
+1	finance/Services/ReviewReminders.swift	TransactionListView.swift:1098
+1	finance/Services/WidgetSnapshotStore.swift	Services/LedgerExport.swift:86
+1	finance/SmartLedgerImageIntent.swift	DraftEditIntents.swift:226
+1	finance/SmartLedgerImageIntent.swift	LedgerDiagnostics.swift:14-15
+1	finance/TransactionConfirmationFlow.swift	TransactionManager.swift:152-159
+1	finance/TransactionConfirmationFlow.swift	TransactionManager.swift:217
+1	finance/TransactionConfirmationFlow.swift	TransactionManager.swift:36
+1	finance/TransactionConfirmationFlow.swift	TransactionManager.swift:51-65
+1	finance/TransactionListView.swift	Services/AssistantRouter.swift:56
+1	finance/TransactionManager.swift	MonthPeriod.swift:58
+1	finance/TransactionManager.swift	Services/MonthPeriod.swift:60
+1	financeTests/LogWalletTransactionDraftTests.swift	TransactionConfirmationFlow.swift:63-75
+1	financeTests/SheetGateTests.swift	RecurringTemplatesView.swift:1589
+1	financeTests/WalletAmountParserTests.swift	TransactionManager.swift:55-60

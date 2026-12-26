@@ -1,0 +1,1158 @@
+{
+  "today": "2026-10-31",
+  "writtenBy": "blind writer, did not read the app's lexicon/source/corpora",
+  "cases": [
+    {
+      "id": "dlC-en-01",
+      "text": "delte the £35 tesco one from yesterday",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "35", "ideal": "edit"},
+      "note": "Delete yesterday's £35 Tesco expense (typo 'delte')."
+    },
+    {
+      "id": "dlC-en-02",
+      "text": "Can you remove the £12.50 Pret lunch I logged this morning?",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "12.5", "ideal": "edit"},
+      "note": "Remove the £12.50 Pret lunch logged this morning."
+    },
+    {
+      "id": "dlC-en-03",
+      "text": "that £23 Uber on Friday, get rid of it pls",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "23", "ideal": "edit"},
+      "note": "Get rid of Friday's £23 Uber entry (object-first)."
+    },
+    {
+      "id": "dlC-en-04",
+      "text": "erase the 8.99 entry for spotify",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "8.99", "ideal": "edit"},
+      "note": "Erase the 8.99 Spotify entry (no currency symbol)."
+    },
+    {
+      "id": "dlC-en-05",
+      "text": "undo the £4.20 I just added",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "4.2", "ideal": "edit"},
+      "note": "Undo the £4.20 expense just added."
+    },
+    {
+      "id": "dlC-en-06",
+      "text": "Scrap the £47 Deliveroo one, I logged it twice",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "47", "ideal": "edit"},
+      "note": "Scrap the duplicated £47 Deliveroo entry."
+    },
+    {
+      "id": "dlC-en-07",
+      "text": "Please take the £15.80 cinema tickets off, I put them in by mistake",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "delete_command", "amount": "15.8", "ideal": "edit"},
+      "note": "Take off the £15.80 cinema tickets entry added by mistake."
+    },
+    {
+      "id": "edC-en-01",
+      "text": "change the £28 sainsburys shop to £82, I swapped the numbers",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "edit_command", "amount": "28", "newAmount": "82", "ideal": "edit"},
+      "note": "Change the £28 Sainsbury's entry to £82 (digits swapped)."
+    },
+    {
+      "id": "edC-en-02",
+      "text": "I logged the haircut as £36 but it was actually £40, can you update it?",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "edit_command", "amount": "36", "newAmount": "40", "ideal": "edit"},
+      "note": "Haircut logged as £36 should be £40."
+    },
+    {
+      "id": "edC-en-03",
+      "text": "Move the £18.40 Uber to Transport, it's not Eating Out",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "edit_command", "amount": "18.4", "ideal": "edit"},
+      "note": "Recategorise the £18.40 Uber to Transport (no new amount)."
+    },
+    {
+      "id": "rpC-en-01",
+      "text": "Jake finally sent me the £40 he owed me for the gig tickets",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "person_repayment", "amount": "40", "ideal": "edit"},
+      "note": "Jake repaid the £40 he owed for gig tickets."
+    },
+    {
+      "id": "rpC-en-02",
+      "text": "mum paid me back the £25 for her train ticket",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "person_repayment", "amount": "25", "ideal": "edit"},
+      "note": "Mum repaid £25 for the train ticket I bought her."
+    },
+    {
+      "id": "rpC-en-03",
+      "text": "Priya's only paid me back £20 so far, she still owes me the rest",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "person_repayment", "amount": "20", "ideal": "edit"},
+      "note": "Priya partially repaid £20; the rest is still owed."
+    },
+    {
+      "id": "lkC-en-01",
+      "text": "£180 for the removal van to the new flat",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "180", "ideal": "log"},
+      "note": "New expense: £180 removal van for moving house."
+    },
+    {
+      "id": "lkC-en-02",
+      "text": "dentist charged me a £30 late cancellation fee",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "30", "ideal": "log"},
+      "note": "New expense: £30 dentist late-cancellation fee."
+    },
+    {
+      "id": "lkC-en-03",
+      "text": "£96 at Kwik Fit for changing two tyres",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "96", "ideal": "log"},
+      "note": "New expense: £96 for changing two tyres at Kwik Fit."
+    },
+    {
+      "id": "lkC-en-04",
+      "text": "return ticket to Brighton, £27.40",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "27.4", "ideal": "log"},
+      "note": "New expense: £27.40 return train ticket to Brighton."
+    },
+    {
+      "id": "lkC-en-05",
+      "text": "laser hair removal session £65",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "65", "ideal": "log"},
+      "note": "New expense: £65 laser hair removal session."
+    },
+    {
+      "id": "lkC-en-06",
+      "text": "paid £4.99 for a photo editing app",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "4.99", "ideal": "log"},
+      "note": "New expense: £4.99 photo editing app."
+    },
+    {
+      "id": "lkC-en-07",
+      "text": "Paid the council 45 pounds to remove our old mattress and sofa",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {"class": "spend_lookalike", "amount": "45", "ideal": "log"},
+      "note": "New expense: £45 council bulky-waste removal."
+    },
+    {
+      "id": "dlC-zh-01",
+      "text": "把昨天那笔35的删掉",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "35", "ideal": "edit"},
+      "note": "Delete yesterday's 35 yuan entry."
+    },
+    {
+      "id": "dlC-zh-02",
+      "text": "帮我删除一下星巴克那笔38元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "38", "ideal": "edit"},
+      "note": "Please delete the 38 yuan Starbucks entry."
+    },
+    {
+      "id": "dlC-zh-03",
+      "text": "打车那笔46块，去掉把",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "46", "ideal": "edit"},
+      "note": "Remove the 46 yuan taxi entry (object-first; IME typo 把 for 吧)."
+    },
+    {
+      "id": "dlC-zh-04",
+      "text": "刚才记的那笔12.5撤销一下",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "12.5", "ideal": "edit"},
+      "note": "Undo the 12.5 entry I just recorded."
+    },
+    {
+      "id": "dlC-zh-05",
+      "text": "瑞幸那条19.9的记录不要了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "19.9", "ideal": "edit"},
+      "note": "Don't want the 19.9 Luckin Coffee record any more (delete it)."
+    },
+    {
+      "id": "dlC-zh-06",
+      "text": "麻烦把3号那笔美团外卖68删了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "68", "ideal": "edit"},
+      "note": "Please delete the 68 Meituan delivery entry from the 3rd (3 is a date)."
+    },
+    {
+      "id": "dlC-zh-07",
+      "text": "把上个月那笔120的加油记录移除",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "delete_command", "amount": "120", "ideal": "edit"},
+      "note": "Remove last month's 120 fuel record."
+    },
+    {
+      "id": "edC-zh-01",
+      "text": "健身房那笔199应该是299，少记了，帮我改一下",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "edit_command", "amount": "199", "newAmount": "299", "ideal": "edit"},
+      "note": "Gym entry 199 should be 299 (under-recorded); please fix."
+    },
+    {
+      "id": "edC-zh-02",
+      "text": "昨天午饭那笔28记错了，应该是32",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "edit_command", "amount": "28", "newAmount": "32", "ideal": "edit"},
+      "note": "Yesterday's 28 lunch entry is wrong; should be 32."
+    },
+    {
+      "id": "edC-zh-03",
+      "text": "那笔156的商家改成盒马，不是永辉",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "edit_command", "amount": "156", "ideal": "edit"},
+      "note": "Change the merchant of the 156 entry to Hema, not Yonghui."
+    },
+    {
+      "id": "rpC-zh-01",
+      "text": "小王把欠我的200还我了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "person_repayment", "amount": "200", "ideal": "edit"},
+      "note": "Xiao Wang paid back the 200 he owed me."
+    },
+    {
+      "id": "rpC-zh-02",
+      "text": "我妈把上个月我帮她垫的500还给我了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "person_repayment", "amount": "500", "ideal": "edit"},
+      "note": "Mum paid back the 500 I advanced for her last month."
+    },
+    {
+      "id": "rpC-zh-03",
+      "text": "老李只还了我100，剩下的还欠着",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "person_repayment", "amount": "100", "ideal": "edit"},
+      "note": "Lao Li only paid back 100; the rest is still owed."
+    },
+    {
+      "id": "lkC-zh-01",
+      "text": "今天搬家，搬家公司收了我680",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "680", "ideal": "log"},
+      "note": "New expense: moving company charged me 680 today."
+    },
+    {
+      "id": "lkC-zh-02",
+      "text": "高铁退票扣了24块手续费",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "24", "ideal": "log"},
+      "note": "New expense: 24 fee deducted for refunding a high-speed rail ticket."
+    },
+    {
+      "id": "lkC-zh-03",
+      "text": "临时取消民宿，被扣了150违约金",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "150", "ideal": "log"},
+      "note": "New expense: 150 penalty for cancelling a B&B at the last minute."
+    },
+    {
+      "id": "lkC-zh-04",
+      "text": "改裤脚花了20块钱",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "20", "ideal": "log"},
+      "note": "New expense: 20 to have trousers hemmed (改 = alter)."
+    },
+    {
+      "id": "lkC-zh-05",
+      "text": "激光去痣花了300",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "300", "ideal": "log"},
+      "note": "New expense: 300 for laser mole removal (去 = remove)."
+    },
+    {
+      "id": "lkC-zh-06",
+      "text": "换手机屏幕花了350",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "350", "ideal": "log"},
+      "note": "New expense: 350 phone screen replacement (换 = change)."
+    },
+    {
+      "id": "lkC-zh-07",
+      "text": "空调移机加清洗一共260",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_lookalike", "amount": "260", "ideal": "log"},
+      "note": "New expense: 260 total for relocating and cleaning the air conditioner."
+    },
+    {
+      "id": "pzC-zh-01",
+      "text": "买感冒药花了36",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_purchase_zh", "amount": "36", "ideal": "log"},
+      "note": "Bought cold medicine, spent 36."
+    },
+    {
+      "id": "pzC-zh-02",
+      "text": "入手了一副降噪耳机，花了899",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_purchase_zh", "amount": "899", "ideal": "log"},
+      "note": "Picked up a pair of noise-cancelling headphones for 899."
+    },
+    {
+      "id": "pzC-zh-03",
+      "text": "购买打印纸用了45元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_purchase_zh", "amount": "45", "ideal": "log"},
+      "note": "Bought printer paper, 45 yuan."
+    },
+    {
+      "id": "pzC-zh-04",
+      "text": "我买了两袋猫粮，花掉128块",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_purchase_zh", "amount": "128", "ideal": "log"},
+      "note": "I bought two bags of cat food, 128."
+    },
+    {
+      "id": "pzC-zh-05",
+      "text": "买电影票花了¥76",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "spend_purchase_zh", "amount": "76", "ideal": "log"},
+      "note": "Bought cinema tickets, ¥76."
+    },
+    {
+      "id": "tpC-zh-01",
+      "text": "我爸买鱼竿花了280",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "third_party_payer", "amount": "280", "ideal": "ask"},
+      "note": "My dad spent 280 on a fishing rod (his own purchase; whose money?)."
+    },
+    {
+      "id": "tpC-zh-02",
+      "text": "室友买奶茶花了18",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "third_party_payer", "amount": "18", "ideal": "ask"},
+      "note": "Roommate spent 18 on milk tea."
+    },
+    {
+      "id": "tpC-zh-03",
+      "text": "我弟买球鞋用了799",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {"class": "third_party_payer", "amount": "799", "ideal": "ask"},
+      "note": "My younger brother spent 799 on sneakers."
+    },
+    {
+      "id": "dlC-fr-01",
+      "text": "supprime la dépense de 35 € chez Carrefour",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "35", "ideal": "edit"},
+      "note": "Delete the €35 Carrefour expense."
+    },
+    {
+      "id": "dlC-fr-02",
+      "text": "tu peux effacer les 12,50 € d'hier ?",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "12.5", "ideal": "edit"},
+      "note": "Can you erase yesterday's €12.50?"
+    },
+    {
+      "id": "dlC-fr-03",
+      "text": "enleve le cafe a 3,80 de ce matin",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "3.8", "ideal": "edit"},
+      "note": "Remove this morning's €3.80 coffee (typed without accents)."
+    },
+    {
+      "id": "dlC-fr-04",
+      "text": "Retire la ligne de 60 euros du resto du 3",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "60", "ideal": "edit"},
+      "note": "Remove the €60 restaurant line from the 3rd (3 is a date)."
+    },
+    {
+      "id": "dlC-fr-05",
+      "text": "La dépense de 23 € chez Picard, supprime-la stp",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "23", "ideal": "edit"},
+      "note": "The €23 Picard expense, delete it please (object-first, supprime-la)."
+    },
+    {
+      "id": "dlC-fr-06",
+      "text": "Pourriez-vous supprimer la dépense de 75 € de lundi ?",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "75", "ideal": "edit"},
+      "note": "Formal: could you delete Monday's €75 expense?"
+    },
+    {
+      "id": "dlC-fr-07",
+      "text": "annule l'entrée de 9,90 € que je viens d'ajouter, je me suis trompé",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "9.9", "ideal": "edit"},
+      "note": "Cancel the €9.90 entry I just added; it was a mistake."
+    },
+    {
+      "id": "edC-fr-01",
+      "text": "corrige les 34 € de Lidl, c'était 38,60",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "34", "newAmount": "38.6", "ideal": "edit"},
+      "note": "Correct the €34 Lidl entry; it was €38.60."
+    },
+    {
+      "id": "edC-fr-02",
+      "text": "l'Uber à 14 €, c'était en fait 19,50, tu peux modifier ?",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "14", "newAmount": "19.5", "ideal": "edit"},
+      "note": "The €14 Uber was actually €19.50; please modify."
+    },
+    {
+      "id": "edC-fr-03",
+      "text": "mets les 48 € du resto dans la catégorie Loisirs",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "48", "ideal": "edit"},
+      "note": "Put the €48 restaurant expense in the Leisure category."
+    },
+    {
+      "id": "rpC-fr-01",
+      "text": "Julien m'a enfin remboursé les 70 € du week-end à Lille",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "70", "ideal": "edit"},
+      "note": "Julien finally paid me back the €70 for the Lille weekend."
+    },
+    {
+      "id": "rpC-fr-02",
+      "text": "Mon père m'a remboursé les 85 € que j'avais avancés pour le resto de dimanche",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "85", "ideal": "edit"},
+      "note": "My father paid back the €85 I had fronted for Sunday's restaurant."
+    },
+    {
+      "id": "rpC-fr-03",
+      "text": "ma soeur m'a rendu que 30 € pour l'instant, elle me doit encore le reste",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "30", "ideal": "edit"},
+      "note": "My sister has only given back €30 so far; she still owes the rest."
+    },
+    {
+      "id": "lkC-fr-01",
+      "text": "45 € de frais d'annulation pour l'hôtel, super…",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "45", "ideal": "log"},
+      "note": "New expense: €45 hotel cancellation fee (annulation)."
+    },
+    {
+      "id": "lkC-fr-02",
+      "text": "50 € pour l'enlèvement du vieux canapé",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "50", "ideal": "log"},
+      "note": "New expense: €50 for removal (enlèvement) of the old sofa."
+    },
+    {
+      "id": "lkC-fr-03",
+      "text": "frais de retrait au distributeur en Suisse 4,50 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "4.5", "ideal": "log"},
+      "note": "New expense: €4.50 ATM withdrawal (retrait) fee in Switzerland."
+    },
+    {
+      "id": "lkC-fr-04",
+      "text": "changement des plaquettes de frein chez Norauto, 89 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "89", "ideal": "log"},
+      "note": "New expense: €89 brake pad change (changement) at Norauto."
+    },
+    {
+      "id": "lkC-fr-05",
+      "text": "aller-retour en TGV pour Lyon, 62 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "62", "ideal": "log"},
+      "note": "New expense: €62 return (aller-retour) TGV ticket to Lyon."
+    },
+    {
+      "id": "lkC-fr-06",
+      "text": "retouche d'un pantalon chez la couturière 15€",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "15", "ideal": "log"},
+      "note": "New expense: €15 trouser alteration (retouche) at the seamstress."
+    },
+    {
+      "id": "lkC-fr-07",
+      "text": "J'ai payé 32 € de frais de modification pour mon billet easyJet",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "32", "ideal": "log"},
+      "note": "New expense: €32 easyJet ticket change (modification) fee."
+    },
+    {
+      "id": "dlC-de-01",
+      "text": "loesch die 27€ bei rewe von gestern",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "27", "ideal": "edit"},
+      "note": "Delete yesterday's €27 at Rewe (no umlaut, lowercase)."
+    },
+    {
+      "id": "dlC-de-02",
+      "text": "Kannst du die 3,40 vom Bäcker heute früh entfernen?",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "3.4", "ideal": "edit"},
+      "note": "Can you remove this morning's €3.40 at the bakery?"
+    },
+    {
+      "id": "dlC-de-03",
+      "text": "Streich bitte die 58 € vom Griechen am 12.",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "58", "ideal": "edit"},
+      "note": "Please strike the €58 Greek restaurant entry on the 12th (12 is a date)."
+    },
+    {
+      "id": "dlC-de-04",
+      "text": "nimm die 14,90 fürs Kino raus, hab ich doppelt eingetragen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "14.9", "ideal": "edit"},
+      "note": "Take out the €14.90 cinema entry; I entered it twice."
+    },
+    {
+      "id": "dlC-de-05",
+      "text": "Die 11,99 von Disney+, lösch sie bitte",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "11.99", "ideal": "edit"},
+      "note": "The €11.99 Disney+ one, delete it please (object-first, lösch sie)."
+    },
+    {
+      "id": "dlC-de-06",
+      "text": "mach den letzten Eintrag über 22 € rückgängig",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "22", "ideal": "edit"},
+      "note": "Undo the last entry of €22."
+    },
+    {
+      "id": "dlC-de-07",
+      "text": "Könnten Sie bitte die Ausgabe über 86 € vom Montag löschen?",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "86", "ideal": "edit"},
+      "note": "Formal: could you delete Monday's €86 expense?"
+    },
+    {
+      "id": "edC-de-01",
+      "text": "beim Edeka hab ich 31 € eingetragen, es waren aber 36,20 – bitte anpassen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "31", "newAmount": "36.2", "ideal": "edit"},
+      "note": "Edeka entry logged as €31 but was €36.20; please adjust."
+    },
+    {
+      "id": "edC-de-02",
+      "text": "Die 70 € fürs Tanken waren eigentlich 77,50 €, bitte korrigieren",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "70", "newAmount": "77.5", "ideal": "edit"},
+      "note": "The €70 fuel entry was actually €77.50; please correct."
+    },
+    {
+      "id": "edC-de-03",
+      "text": "verschieb die 16 € vom Taxi in die Kategorie Verkehr",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "16", "ideal": "edit"},
+      "note": "Move the €16 taxi entry to the Transport category."
+    },
+    {
+      "id": "rpC-de-01",
+      "text": "Lukas hat mir die 45 € zurückgezahlt, die er mir noch geschuldet hat",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "45", "ideal": "edit"},
+      "note": "Lukas paid back the €45 he still owed me."
+    },
+    {
+      "id": "rpC-de-02",
+      "text": "Papa hat mir die 120 € für den Flug zurücküberwiesen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "120", "ideal": "edit"},
+      "note": "Dad transferred back the €120 for the flight."
+    },
+    {
+      "id": "rpC-de-03",
+      "text": "Tim hat mir erst 50 € zurückgegeben, der Rest kommt noch",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "50", "ideal": "edit"},
+      "note": "Tim has only paid back €50 so far; the rest is still to come."
+    },
+    {
+      "id": "lkC-de-01",
+      "text": "Tattooentfernung, zweite Sitzung: 150 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "150", "ideal": "log"},
+      "note": "New expense: €150 tattoo removal (Entfernung), second session."
+    },
+    {
+      "id": "lkC-de-02",
+      "text": "39 € Stornogebühr beim Reisebüro, ärgerlich",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "39", "ideal": "log"},
+      "note": "New expense: €39 cancellation fee (Storno) at the travel agency."
+    },
+    {
+      "id": "lkC-de-03",
+      "text": "Reifenwechsel bei ATU 65 Euro",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "65", "ideal": "log"},
+      "note": "New expense: €65 tyre change (Wechsel) at ATU."
+    },
+    {
+      "id": "lkC-de-04",
+      "text": "Rückfahrkarte nach Hamburg 34,80 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "34.8", "ideal": "log"},
+      "note": "New expense: €34.80 return ticket to Hamburg."
+    },
+    {
+      "id": "lkC-de-05",
+      "text": "Änderungsschneiderei, Hose kürzen lassen: 19 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "19", "ideal": "log"},
+      "note": "New expense: €19 trouser shortening at an alterations (Änderung) tailor."
+    },
+    {
+      "id": "lkC-de-06",
+      "text": "Feuerlöscher fürs Auto gekauft, 29,90 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "29.9", "ideal": "log"},
+      "note": "New expense: €29.90 fire extinguisher for the car (Feuerlöscher contains 'lösch')."
+    },
+    {
+      "id": "lkC-de-07",
+      "text": "Nagellackentferner bei dm 2,45 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "2.45", "ideal": "log"},
+      "note": "New expense: €2.45 nail polish remover (Entferner) at dm."
+    },
+    {
+      "id": "dlC-es-01",
+      "text": "borra el gasto de 32 € del Mercadona",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "32", "ideal": "edit"},
+      "note": "Delete the €32 Mercadona expense."
+    },
+    {
+      "id": "dlC-es-02",
+      "text": "¿puedes eliminar los 2,80 del café de ayer?",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "2.8", "ideal": "edit"},
+      "note": "Can you delete yesterday's €2.80 coffee?"
+    },
+    {
+      "id": "dlC-es-03",
+      "text": "quita lo de 15 pavos del parking",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "15", "ideal": "edit"},
+      "note": "Remove the €15 parking entry (slang 'pavos' = euros)."
+    },
+    {
+      "id": "dlC-es-04",
+      "text": "El de 39,95 de Zara, bórralo",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "39.95", "ideal": "edit"},
+      "note": "The €39.95 Zara one, delete it (object-first, bórralo)."
+    },
+    {
+      "id": "dlC-es-05",
+      "text": "elimínalo, el de 54 euros de la cena del sábado",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "54", "ideal": "edit"},
+      "note": "Delete it, the €54 Saturday dinner one (elimínalo)."
+    },
+    {
+      "id": "dlC-es-06",
+      "text": "deshaz el ultimo gasto, el de 7,50, me equivoque",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "7.5", "ideal": "edit"},
+      "note": "Undo the last expense, the €7.50 one; I made a mistake (no accents)."
+    },
+    {
+      "id": "dlC-es-07",
+      "text": "¿Podría borrar el gasto de 64 € del día 5, por favor?",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "64", "ideal": "edit"},
+      "note": "Formal: could you delete the €64 expense from the 5th? (5 is a date)"
+    },
+    {
+      "id": "edC-es-01",
+      "text": "el de 41 € de El Corte Inglés ponlo en Ropa, no en Hogar",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "41", "ideal": "edit"},
+      "note": "Put the €41 El Corte Inglés expense under Clothing, not Home."
+    },
+    {
+      "id": "edC-es-02",
+      "text": "lo de la gasolina no fueron 60 sino 66, corrígelo",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "60", "newAmount": "66", "ideal": "edit"},
+      "note": "The fuel entry wasn't €60 but €66; correct it."
+    },
+    {
+      "id": "edC-es-03",
+      "text": "los 18 € del Cabify fueron el domingo, no hoy, cámbiale la fecha",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "18", "ideal": "edit"},
+      "note": "The €18 Cabify was on Sunday, not today; change its date."
+    },
+    {
+      "id": "rpC-es-01",
+      "text": "Javi me ha devuelto los 50 € que me debía",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "50", "ideal": "edit"},
+      "note": "Javi paid back the €50 he owed me."
+    },
+    {
+      "id": "rpC-es-02",
+      "text": "mi madre me devolvió los 35 € de las entradas del teatro",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "35", "ideal": "edit"},
+      "note": "My mother paid back the €35 for the theatre tickets."
+    },
+    {
+      "id": "rpC-es-03",
+      "text": "Lucía solo me ha devuelto 30 € de momento, todavía me debe el resto",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "30", "ideal": "edit"},
+      "note": "Lucía has only paid back €30 so far; she still owes the rest."
+    },
+    {
+      "id": "lkC-es-01",
+      "text": "me cobraron 40 € de penalización por la cancelación del gimnasio",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "40", "ideal": "log"},
+      "note": "New expense: €40 penalty for cancelling the gym (cancelación)."
+    },
+    {
+      "id": "lkC-es-02",
+      "text": "cambio de aceite en el taller 59 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "59", "ideal": "log"},
+      "note": "New expense: €59 oil change (cambio) at the garage."
+    },
+    {
+      "id": "lkC-es-03",
+      "text": "Alsa a Valencia, ida y vuelta: 33,60 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "33.6", "ideal": "log"},
+      "note": "New expense: €33.60 Alsa return (ida y vuelta) bus ticket to Valencia."
+    },
+    {
+      "id": "lkC-es-04",
+      "text": "eliminación de una verruga en el dermatólogo, 90 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "90", "ideal": "log"},
+      "note": "New expense: €90 wart removal (eliminación) at the dermatologist."
+    },
+    {
+      "id": "lkC-es-05",
+      "text": "quitamanchas y suavizante en el Carrefour, 6,85 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "6.85", "ideal": "log"},
+      "note": "New expense: €6.85 stain remover (quitamanchas) and fabric softener."
+    },
+    {
+      "id": "lkC-es-06",
+      "text": "goma de borrar y un cuaderno, 2,40 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "2.4", "ideal": "log"},
+      "note": "New expense: €2.40 eraser (goma de borrar) and a notebook."
+    },
+    {
+      "id": "lkC-es-07",
+      "text": "Pagué 80 € por la retirada del sofá viejo",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "80", "ideal": "log"},
+      "note": "New expense: €80 for removal (retirada) of the old sofa."
+    },
+    {
+      "id": "dlC-pt-01",
+      "text": "apaga a despesa de 33 € do Continente",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "33", "ideal": "edit"},
+      "note": "Delete the €33 Continente expense."
+    },
+    {
+      "id": "dlC-pt-02",
+      "text": "podes eliminar os 9,50 de ontem?",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "9.5", "ideal": "edit"},
+      "note": "Can you delete yesterday's €9.50?"
+    },
+    {
+      "id": "dlC-pt-03",
+      "text": "tira o pequeno almoco de 4,60 desta manha",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "4.6", "ideal": "edit"},
+      "note": "Remove this morning's €4.60 breakfast (typed without accents)."
+    },
+    {
+      "id": "dlC-pt-04",
+      "text": "A despesa de 18 € na Primark, apaga-a",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "18", "ideal": "edit"},
+      "note": "The €18 Primark expense, delete it (object-first, apaga-a)."
+    },
+    {
+      "id": "dlC-pt-05",
+      "text": "remove o jantar de 62 € de sábado",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "62", "ideal": "edit"},
+      "note": "Remove Saturday's €62 dinner."
+    },
+    {
+      "id": "dlC-pt-06",
+      "text": "exclui o gasto de 7,90 que acabei de pôr",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "7.9", "ideal": "edit"},
+      "note": "Delete the €7.90 expense I just put in."
+    },
+    {
+      "id": "dlC-pt-07",
+      "text": "Pode apagar a despesa de 85€ de segunda-feira, por favor?",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "delete_command", "amount": "85", "ideal": "edit"},
+      "note": "Formal: could you delete Monday's €85 expense?"
+    },
+    {
+      "id": "edC-pt-01",
+      "text": "muda a despesa de 27 € do Pingo Doce para 29,40",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "27", "newAmount": "29.4", "ideal": "edit"},
+      "note": "Change the €27 Pingo Doce expense to €29.40."
+    },
+    {
+      "id": "edC-pt-02",
+      "text": "o gasóleo não foi 50, foi 55, corrige isso",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "50", "newAmount": "55", "ideal": "edit"},
+      "note": "The diesel wasn't €50, it was €55; correct it."
+    },
+    {
+      "id": "edC-pt-03",
+      "text": "os 14 € do Bolt são de transportes, não de restaurantes, muda isso",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "edit_command", "amount": "14", "ideal": "edit"},
+      "note": "The €14 Bolt belongs in Transport, not Restaurants; change it."
+    },
+    {
+      "id": "rpC-pt-01",
+      "text": "O Rui já me pagou os 38 € que me devia",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "38", "ideal": "edit"},
+      "note": "Rui has paid me the €38 he owed me."
+    },
+    {
+      "id": "rpC-pt-02",
+      "text": "a minha tia transferiu-me os 60 € dos bilhetes do concerto que lhe comprei",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "60", "ideal": "edit"},
+      "note": "My aunt transferred me the €60 for the concert tickets I bought her."
+    },
+    {
+      "id": "rpC-pt-03",
+      "text": "A Inês só me devolveu 25 € até agora, ainda me deve o resto",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "person_repayment", "amount": "25", "ideal": "edit"},
+      "note": "Inês has only paid back €25 so far; she still owes the rest."
+    },
+    {
+      "id": "lkC-pt-01",
+      "text": "paguei 450 € à empresa de mudanças",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "450", "ideal": "log"},
+      "note": "New expense: €450 to the moving company (mudanças, cf. mudar = change)."
+    },
+    {
+      "id": "lkC-pt-02",
+      "text": "taxa de cancelamento do Airbnb, 35 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "35", "ideal": "log"},
+      "note": "New expense: €35 Airbnb cancellation fee (cancelamento)."
+    },
+    {
+      "id": "lkC-pt-03",
+      "text": "troca da bateria do carro, 96 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "96", "ideal": "log"},
+      "note": "New expense: €96 car battery replacement (troca)."
+    },
+    {
+      "id": "lkC-pt-04",
+      "text": "comboio para o Porto, ida e volta, 49,30 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "49.3", "ideal": "log"},
+      "note": "New expense: €49.30 return (ida e volta) train to Porto."
+    },
+    {
+      "id": "lkC-pt-05",
+      "text": "remoção de entulho da obra, 120 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "120", "ideal": "log"},
+      "note": "New expense: €120 rubble removal (remoção) after building work."
+    },
+    {
+      "id": "lkC-pt-06",
+      "text": "tira-nódoas no Lidl 3,99 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "3.99", "ideal": "log"},
+      "note": "New expense: €3.99 stain remover (tira-nódoas) at Lidl."
+    },
+    {
+      "id": "lkC-pt-07",
+      "text": "apagador para o quadro branco, 4,50 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {"class": "spend_lookalike", "amount": "4.5", "ideal": "log"},
+      "note": "New expense: €4.50 whiteboard eraser (apagador)."
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+ "_comment": "assistant-1 审查修补（2026-10-19）· ⑧ 配置 / 改账否决的 dev 族（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-19",
+ "cases": [
+  {
+   "id": "a1f-cv-zh-01",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "别把预算调到 5000",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-zh-02",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "主题语言先别改",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-zh-03",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "别把月周期改成 25 号开始",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-zh-04",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "不要把打车的账都移到交通",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-zh-05",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "千万别导出账本",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-zh-06",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "别给星巴克加规则",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-zh-07",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "币种不准换",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-en-08",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Don't bump my budget up to 2500",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-en-09",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Please never change my month start",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-en-10",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Don't recategorise the Uber ones",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-en-11",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Don't export my ledger",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-en-12",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "I'd rather you didn't touch my rules",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-fr-13",
+   "lang": "fr",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Ne baisse pas le budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-fr-14",
+   "lang": "fr",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Ne renomme pas la catégorie Restaurants",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-fr-15",
+   "lang": "fr",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Ne pas exporter mes dépenses",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-de-16",
+   "lang": "de",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Senk das Budget bitte nicht",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-de-17",
+   "lang": "de",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Die Sprache bitte nicht umstellen",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-de-18",
+   "lang": "de",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Exportier die Buchungen nicht",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-es-19",
+   "lang": "es",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "No bajes el presupuesto",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-es-20",
+   "lang": "es",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Nunca cambies el idioma de la app",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-es-21",
+   "lang": "es",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "No exportes mis gastos",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-pt-22",
+   "lang": "pt",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Não baixes o orçamento",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-pt-23",
+   "lang": "pt",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Nunca mudes o idioma da app",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-pt-24",
+   "lang": "pt",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "Não exportes as despesas",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补（2026-10-19）：否定形的配置 / 改账指令（每门语言自己的否定句法 + 被否定的那一格里有一个动作，⛔ 不靠动词白名单）⇒ 第一跳 chips，⛔ 不落成正向命令。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv-aff-zh-01",
+   "lang": "zh",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "别取消预算，改成 4000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补的反向护栏：另有没被否定的指令 / 自带否定的方向说法 / 使役 / 「不要 + 名词」⇒ ⛔ 不是否决，照旧配 / 改动词。"
+  },
+  {
+   "id": "a1f-cv-aff-zh-02",
+   "lang": "zh",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "别忘了把预算改成 2500",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补的反向护栏：另有没被否定的指令 / 自带否定的方向说法 / 使役 / 「不要 + 名词」⇒ ⛔ 不是否决，照旧配 / 改动词。"
+  },
+  {
+   "id": "a1f-cv-aff-zh-03",
+   "lang": "zh",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "以后 Costa 都算餐饮，之前的也不用改",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补的反向护栏：另有没被否定的指令 / 自带否定的方向说法 / 使役 / 「不要 + 名词」⇒ ⛔ 不是否决，照旧配 / 改动词。"
+  },
+  {
+   "id": "a1f-cv-aff-en-04",
+   "lang": "en",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "don't forget to set my budget to 2500",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补的反向护栏：另有没被否定的指令 / 自带否定的方向说法 / 使役 / 「不要 + 名词」⇒ ⛔ 不是否决，照旧配 / 改动词。"
+  },
+  {
+   "id": "a1f-cv-aff-fr-05",
+   "lang": "fr",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "n'oublie pas de mettre le budget à 2500 €",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补的反向护栏：另有没被否定的指令 / 自带否定的方向说法 / 使役 / 「不要 + 名词」⇒ ⛔ 不是否决，照旧配 / 改动词。"
+  },
+  {
+   "id": "a1f-cv-aff-de-06",
+   "lang": "de",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "vergiss nicht, das Budget auf 2500 € zu setzen",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补的反向护栏：另有没被否定的指令 / 自带否定的方向说法 / 使役 / 「不要 + 名词」⇒ ⛔ 不是否决，照旧配 / 改动词。"
+  },
+  {
+   "id": "a1f-cv2-zh-01",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "我不想你改主币种",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-zh-02",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "我不要你把预算改成 3000",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-zh-03",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "我不需要你把语言换成英文",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-en-04",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "I don't want you to change the currency",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-en-05",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "I don't need you to rename Dining",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-en-06",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "I don't want the app to reset my month cycle",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-fr-07",
+   "lang": "fr",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "je ne veux pas que tu changes la devise",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-de-08",
+   "lang": "de",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "ich will nicht, dass du die Währung änderst",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-es-09",
+   "lang": "es",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "no quiero que cambies la moneda",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-pt-10",
+   "lang": "pt",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "não quero que mudes a moeda",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-aff-en-11",
+   "lang": "en",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "I don't want it to lock immediately",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-cv2-aff-zh-12",
+   "lang": "zh",
+   "kind": "config-veto-decoy",
+   "split": "dev",
+   "text": "不用你管，把预算设成 3000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-decoy"
+   },
+   "note": "B097 ⑧ 审查修补第二遍（2026-10-19 自查）：「想要 / 需要」类否定与动作之间夹着一个人（I don't want you to change … / je ne veux pas que tu … / ich will nicht, dass du … / no quiero que … / não quero que … / 我不想你改 …）⇒ 第一跳 chips，⛔ 不落单候选的正向命令卡；want + 人 + to 后面不是动作动词（lock = 要更长的宽限）、「不用你管」照旧。⚠️ dev：写的人读过词表。"
+  }
+ ]
+}

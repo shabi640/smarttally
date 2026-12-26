@@ -1,0 +1,32 @@
+# Caddy：自动申请并续期 HTTPS 证书，把请求转给 relay。
+#
+# 全局选项：Caddy 自己的日志（默认写 stderr，Docker 收着、留在磁盘上）里不留访客的 IP（第四轮 W6，审查清单 E2）。
+# 访问日志本来就没开（下面的站点块里没有 log 指令）；但不开访问日志，下面三类条目照样会进默认日志，而且带着访客的 IP：
+#  · http.log.error —— 处理出错、状态码 ≥ 500 时记一条 ERROR（例如 relay 重启 / 崩了、反向代理连不上 → 502），
+#    带整个请求：remote_ip、remote_port、client_ip、方法、主机、路径、请求头（Authorization 默认记成 REDACTED，别的头原样）；
+#  · http.handlers.reverse_proxy —— 反向代理自己的日志，有的条目会带上整个请求（没逐条核它们的级别），一并排除；
+#  · http.stdlib —— Go 标准库 HTTP 服务的日志，其中 "http: panic serving <IP:端口>" 是 ERROR 级（别的如 TLS 握手出错是 DEBUG，默认不出）。
+# exclude 按带点的前缀匹配（排除 http.log.error 也就排除了 http.log.error.*）。证书的申请 / 续期日志不受影响，照常能看。
+# 依据是 Caddy 的源码（logging.go、modules/caddyhttp/server.go、app.go、marshalers.go，2026-11-13 读的 master）；
+# 这套配置写的时候本机没有 Caddy / Docker，没起过验证 —— 部署时照 README.zh-CN.md 第 12 节第 26 条验一遍。
+# 代价：relay 连不上时 Caddy 那头不再留「502 了」的记录；看 relay 好不好用 `docker compose ps`（健康检查）与 relay 自己的日志。
+{
+	log {
+		exclude http.log.error http.handlers.reverse_proxy http.stdlib
+	}
+}
+
+{$RELAY_DOMAIN} {
+	request_body {
+		# 必须大于 relay 的 MAX_BODY_BYTES（默认 4 MiB），让超限由 relay 回 413 payload_too_large（App 认得的错误码）
+		max_size 6MB
+	}
+	reverse_proxy relay:8080 {
+		# SSE 透传：收到就转，不攒
+		flush_interval -1
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

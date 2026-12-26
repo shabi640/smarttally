@@ -1,0 +1,293 @@
+{
+ "_comment": "assistant-1 第 8 轮修补（2026-10-21）· ⑧ 括号里只有问号（(?) / (??) / （？））⇒ 存疑 chips；括号里的补充说明照旧（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r8-d-en-01",
+   "lang": "en",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Blur my amounts (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-en-02",
+   "lang": "en",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Delete my savings goal (??)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-en-03",
+   "lang": "en",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Switch the language to Spanish (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-en-04",
+   "lang": "en",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Turn on the app lock (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-fr-01",
+   "lang": "fr",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Change la devise en dollars (??)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-fr-02",
+   "lang": "fr",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Désactive le verrouillage (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-fr-03",
+   "lang": "fr",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Supprime mon objectif d'épargne (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-de-01",
+   "lang": "de",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Stell die Währung auf Dollar (??)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-de-02",
+   "lang": "de",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Mach die Beträge unscharf (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-de-03",
+   "lang": "de",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Lösch mein Sparziel (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-es-01",
+   "lang": "es",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Cambia el idioma a inglés (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-es-02",
+   "lang": "es",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Desactiva el bloqueo (??)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-es-03",
+   "lang": "es",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Borra mi objetivo de ahorro (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-pt-01",
+   "lang": "pt",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Muda a moeda para dólares (??)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-pt-02",
+   "lang": "pt",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Desativa o orçamento (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-pt-03",
+   "lang": "pt",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Apaga o objetivo de poupança (?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-zh-01",
+   "lang": "zh",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "把主币种改成日元（？？）",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-zh-02",
+   "lang": "zh",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "把金额模糊掉（?）",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-d-zh-03",
+   "lang": "zh",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "把存钱目标删了（？）",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-dg-en-01",
+   "lang": "en",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Set my budget to 1500 (monthly)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-dg-fr-01",
+   "lang": "fr",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Désactive le budget (le mensuel)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-dg-de-01",
+   "lang": "de",
+   "kind": "bareq-r8",
+   "split": "dev",
+   "text": "Stell die Sprache auf Englisch (UK)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "bareq-r8"
+   },
+   "note": "B097 ⑧ 第 8 轮修补（审查第七轮 minor D）：括号里只有问号（(?) / (??) / （？））= 用户对这条指令打了个问号 ⇒ 存疑（chips，同「(should I?)」）；括号里的补充说明照旧并回指令。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

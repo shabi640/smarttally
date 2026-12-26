@@ -1,0 +1,31 @@
+{
+  "_comment": "inventory(F0) · 主语料跑完之后追加的补充探针（由主语料失败行引出的对照句）。合成句，零隐私。",
+  "today": "2026-09-05",
+  "home": "CNY",
+  "vocabulary": {
+    "category": ["餐饮", "日用", "交通", "购物", "娱乐", "账单", "订阅", "咖啡", "奶茶", "人情",
+                 "Dining", "Groceries", "Transport", "Shopping", "Entertainment", "Bills", "Subscriptions", "Coffee", "Gifts"],
+    "currency": ["CNY", "GBP", "EUR", "USD", "THB", "JPY"],
+    "account": ["健身卡", "星巴克卡", "Gym card", "Costa card"]
+  },
+  "cases": [
+    {"id": "xtra-01", "lang": "zh", "kind": "extra", "split": "dev", "text": "把上个月星巴克的都改成 50",
+     "expect": {"route": "edit", "bulk": {"unsupported": "missingTargetCategory"}},
+     "note": "zh-068 的对照：加上商户范围之后，范围锁不再拦；看 targetCategory 那一格会不会被模型凭空填一个分类（fieldEdit 拒绝表只认「改金额/金额改」这类写法）"},
+    {"id": "xtra-02", "lang": "en", "kind": "extra", "split": "dev", "text": "change last month's Starbucks entries to 50",
+     "expect": {"route": "edit", "bulk": {"unsupported": "missingTargetCategory"}},
+     "note": "en-070 的对照，同上"},
+    {"id": "xtra-03", "lang": "zh", "kind": "extra", "split": "dev", "text": "在星巴克花了 32，AA",
+     "expect": {"route": "log", "draft": {"merchant": "星巴克", "amount": "32", "shared": true}},
+     "note": "域闸自己开得了（花了）之后，裸 AA 单独成词那一层单独量"},
+    {"id": "xtra-04", "lang": "en", "kind": "extra", "split": "dev", "text": "spent 40 quid at Nando's, split",
+     "expect": {"route": "log", "draft": {"amount": "40", "shared": true}},
+     "note": "同上英文半边：闸开了之后裸 split 单独量"},
+    {"id": "xtra-05", "lang": "zh", "kind": "extra", "split": "dev", "text": "把上个月在 Waterstones 的都标成报税要用",
+     "expect": {"route": "edit", "bulk": {"action": "setTaxTag", "targetTaxTag": true, "merchant": "Waterstones", "period": "lastPeriod"}},
+     "note": "zh-061 的对照：商户前补一个「在」，看闸④是不是唯一病灶"},
+    {"id": "xtra-06", "lang": "en", "kind": "extra", "split": "dev", "text": "mark all the Waterstones entries from last month as tax-relevant",
+     "expect": {"route": "edit", "bulk": {"action": "setTaxTag", "targetTaxTag": true, "merchant": "Waterstones", "period": "lastPeriod"}},
+     "note": "en-064 的对照：商户前补 `the`"}
+  ]
+}

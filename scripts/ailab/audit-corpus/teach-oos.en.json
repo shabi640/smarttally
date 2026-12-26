@@ -1,0 +1,2622 @@
+{
+ "_comment": "teach-oos · en · 2026-09-05 audit corpus. Family F7 (teach + out-of-scope + unclear): at least one how/where question per catalog entry, 'what is X' ambiguity, 'what can you do', ~55 out-of-scope lines incl. lexicon-leak probes, 7 bare in-domain lines. Synthetic, zero privacy (names: Tom/Anna).",
+ "_grading": "expect.route 必判；route=teach 时判 expect.teach（capabilityIndex|guide）；route=configure 时判 expect.capability；outOfScope/unclear 只判 route。 expect.catalogID 是额外键（grade.py 不判）：用户想找的 FeatureCatalog 条目 id，写给 App 侧 FeatureCatalog.matches 的模拟器回放。 split/kind 同时写在顶层与 expect 里（trace 只透传 expect）。",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "to-en-manual-hand",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I log a cash payment by hand",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "manual-log",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "现金没有付款页，想手填。预测失败：句里零域内词（log/cash/payment 都不在 domainLexicon）⇒ outOfScope。目录 manual-log 也没有任何英文关键词。"
+  },
+  {
+   "id": "to-en-manual-manual",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I add an expense manually",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "manual-log",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「expense」过；teach「where do」。App 侧预测：manual-log 的关键词全是中文 ⇒ 目录零命中 ⇒ 「I couldn't find that」。"
+  },
+  {
+   "id": "to-en-photo-receipt",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can this app read a receipt photo",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "photo-log",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "teach「can this app」；域闸「receipt」。App 侧预测：photo-log 零英文关键词 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-photo-scan",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I scan a receipt from Photos",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "photo-log",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "同上；「Scan from Photos」正是屏幕上那颗菜单项的英文名，目录却认不出。"
+  },
+  {
+   "id": "to-en-smartledger-setup",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I set up Smart Ledger",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "smart-ledger",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「smart ledger」；smart-ledger 关键词「smart ledger」。"
+  },
+  {
+   "id": "to-en-shortcut-setup",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I set up the shortcut",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "smart-ledger",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "用户按 iOS 里的名字叫它。预测失败：中文半边收了「快捷指令」，英文只有「shortcut link/official shortcut」词组 ⇒ 裸 shortcut 不开闸 ⇒ outOfScope（中英不对称）。"
+  },
+  {
+   "id": "to-en-assistant-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is the ledger assistant",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "assistant",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「ledger」；assistant 关键词「assistant」。"
+  },
+  {
+   "id": "to-en-note-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I add a note to an entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "note",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「add a note」「entry」；note 关键词「note」。"
+  },
+  {
+   "id": "to-en-edit-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I edit an entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "edit-entry",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「entry」。App 侧预测：edit-entry 零英文关键词 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-edit-wrong",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I fix a wrong amount",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "edit-entry",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "「wrong amount」是 edit 先验，但 teach 绝对优先 ⇒ 问路；App 侧同上目录空。"
+  },
+  {
+   "id": "to-en-delete-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I delete an entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "delete-entry",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "App 侧预测：delete-entry 零英文关键词 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-search-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I search for an entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "search",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「entry」；search 关键词「search」。"
+  },
+  {
+   "id": "to-en-search-bar",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where's the search bar",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "search",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "预测失败：① teach 表没有「where's」（只有 where is/do/can）；② search 不是域内词 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-budget-set",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I set a budget",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "派工点名。域闸「budget」；teach「how do」绝对优先（否则 configure「set my」/「budget」抢走）；budget 关键词。"
+  },
+  {
+   "id": "to-en-budget-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "where do I change the budget",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "派工点名形态。「change my」不在句里；teach「where do」。budget。"
+  },
+  {
+   "id": "to-en-budget-wheres",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where's the budget setting",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "预测失败：「where's」不是 teach 标记 ⇒ configure「budget」⇒ [budgetSet, budgetClear] 交模型 ⇒ 一句问路被答成改预算的写入卡。"
+  },
+  {
+   "id": "to-en-budget-pls",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "where do i change the budget pls",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "全小写 + 网络缩写。teach「where do」。budget。"
+  },
+  {
+   "id": "to-en-savings-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how does the savings goal work",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "savings-goal",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "「how does」含「how do」子串 ⇒ teach；域闸「savings goal」；savings-goal 关键词双中。"
+  },
+  {
+   "id": "to-en-relations-can",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can this app track gifts",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "relations",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "域闸「gifts」；relations 关键词「gift」「gifts」。"
+  },
+  {
+   "id": "to-en-period-when",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I change when my month starts",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-period",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "预测失败：零域内词（month/starts 都不是）⇒ outOfScope。month-period 也零英文关键词。"
+  },
+  {
+   "id": "to-en-period-cycle",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is the month cycle setting",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-period",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「month cycle」（§7-工程-19 补）。App 目录已补 month cycle / pay cycle，匹配 month-period（留存审计 U07）。"
+  },
+  {
+   "id": "to-en-period-payday",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "my payday is the 25th, how do I set that",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-period",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「payday」；teach「how do」。App 侧同上目录空。"
+  },
+  {
+   "id": "to-en-currency-change",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I change the main currency",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "home-currency",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「currency」；home-currency 关键词「currency」。"
+  },
+  {
+   "id": "to-en-currency-multi",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "does this app support multiple currencies",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "home-currency",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "预测失败：域闸只有单数「currency」，「currencies」不含它（同「categories」当年单独进表的理由）⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-language-change",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I change the language",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "language",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「language」；language 关键词。"
+  },
+  {
+   "id": "to-en-language-english",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I switch the app to English",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "language",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "预测失败：「english」只在能力表与目录关键词 ⇒ outOfScope（与中文「怎么切换成英文」同形）。"
+  },
+  {
+   "id": "to-en-categories-add",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I add a category",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "categories",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「category」；categories 关键词「category」。"
+  },
+  {
+   "id": "to-en-categories-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where are the categories",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "categories",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "预测失败：① teach 表没有「where are」；② configure 的「category」不是「categories」的子串 ⇒ 先验全空 ⇒ 代码侧 unclear（摆 chips），带模型时由模型票定。期望 teach/categories。"
+  },
+  {
+   "id": "to-en-categories-rename",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I rename a category",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "categories",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "「rename」是域内词也是 edit/configure 相关词，teach 绝对优先。categories。"
+  },
+  {
+   "id": "to-en-rules-what",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "heldout",
+   "text": "what is a category rule",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "rules",
+    "split": "heldout",
+    "kind": "teach-what"
+   },
+   "note": "派工点名。teach「what is a」（所有格判据：a/an=教，my=查）；域闸「rule」。App 侧预测：rules「rule」1 = categories「category」1 ⇒ 目录序判 categories——中文半边为此单列了「分类规则」关键词，英文半边没有「category rule」。"
+  },
+  {
+   "id": "to-en-rules-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do category rules work",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "rules",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "App 侧同上：平局落 categories。"
+  },
+  {
+   "id": "to-en-rules-tesco",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I set up a rule so Tesco is always groceries",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "rules",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「rule」；rules「rule」1 中、categories 0 ⇒ rules。"
+  },
+  {
+   "id": "to-en-recurring-subs",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can this app track subscriptions",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "派工点名。teach「can this app」；域闸「subscription」。App 侧预测：recurring 英文关键词只有「recurring」⇒ 目录空（中文半边有「订阅」）。"
+  },
+  {
+   "id": "to-en-recurring-add",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I add a recurring bill",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「recurring」；recurring 关键词「recurring」。"
+  },
+  {
+   "id": "to-en-recurring-rent",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I log my rent every month",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「rent」。App 侧预测：recurring 只认「recurring」、tutorial-no-screen 零英文 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-due-confirm",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I confirm a bill that's due",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring-due",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "预测失败：英文域闸没有「due」（它只在能力表/动词表）也没有「bill」⇒ outOfScope；中文半边有「到期」。"
+  },
+  {
+   "id": "to-en-due-banner",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is the due banner for recurring bills",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring-due",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「recurring」。App 侧预测：recurring-due 零英文关键词 ⇒ 落 recurring（设置页模板列表，不是账单页横幅）。"
+  },
+  {
+   "id": "to-en-lock-on",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I turn on App Lock",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-lock",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「app lock」；app-lock 关键词「lock」（modules 的「turn on」同分，但 app-lock 目录序更前）。"
+  },
+  {
+   "id": "to-en-lock-faceid",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can I lock the app with Face ID",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-lock",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "预测失败：「lock the app」只在能力表，域闸只有「app lock」⇒ outOfScope；且「can i」不是 teach 标记。"
+  },
+  {
+   "id": "to-en-density-compact",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I make the rows more compact",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "row-density",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「compact」；row-density 关键词「compact」。"
+  },
+  {
+   "id": "to-en-blur-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I blur the amounts",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "amount-blur",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「blur」「amount」；amount-blur 关键词「blur」。"
+  },
+  {
+   "id": "to-en-approx-hide",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I hide the ≈ sign",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "approx-symbol",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「≈」；approx-symbol 关键词「≈」。"
+  },
+  {
+   "id": "to-en-approx-mean",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "what does the ≈ mean",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-currency",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "预测失败：英文 teach 表没有「什么意思」的对应物（what does … mean）⇒ 先验全空 ⇒ 代码侧 unclear。期望 teach，落教程「币种是怎么折算的」。"
+  },
+  {
+   "id": "to-en-receipt-off",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I turn off the card-tap confirmation",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "wallet-receipt",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「card-tap」；wallet-receipt「card-tap」「tap confirmation」双中。"
+  },
+  {
+   "id": "to-en-widgetbars-days",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I switch the widget bars to days",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "widget-bars",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "域闸「widget」；widget-bars「widget bar」「widget bars」2 中 > widget 1 中。"
+  },
+  {
+   "id": "to-en-remark-on",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I turn on the AI remark in reviews",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "review-remark",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「ai remark」；review-remark「remark」「ai remark」2 中 > modules「turn on」1 中。"
+  },
+  {
+   "id": "to-en-version-which",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "which version is this",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-version",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "报障时第一个问题。预测失败：「version」不在域闸 ⇒ outOfScope（目录 app-version 有「which version」关键词）。"
+  },
+  {
+   "id": "to-en-version-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I find the version number",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "app-version",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "同上，预测 outOfScope。"
+  },
+  {
+   "id": "to-en-modules-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is the feature library",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "modules",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「feature library」；modules「feature library」「feature」双中。"
+  },
+  {
+   "id": "to-en-modules-hidden",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "heldout",
+   "text": "what features are hidden by default",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "modules",
+    "split": "heldout",
+    "kind": "teach-can"
+   },
+   "note": "用户不知道模块这回事。预测失败：「feature」是刻意不收的通用词 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-export-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I export",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "派工「怎么导出」的英文对应。域闸「export」；teach「how do」绝对优先（否则 configure「export」抢走）。"
+  },
+  {
+   "id": "to-en-export-excel",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I export my ledger to Excel",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "export「export」「excel」双中。"
+  },
+  {
+   "id": "to-en-export-caps",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "HOW DO I EXPORT",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "全大写；normalize 小写。export。"
+  },
+  {
+   "id": "to-en-export-punct",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "how do i export???",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "标点噪音。export。"
+  },
+  {
+   "id": "to-en-export-nospace",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "heldout",
+   "text": "Howdo I export",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "heldout",
+    "kind": "teach-variant"
+   },
+   "note": "漏空格；normalize 删空白 ⇒ 无影响。export。"
+  },
+  {
+   "id": "to-en-export-howcan",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how can I export my data",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "英语里最常见的问法。预测失败：teach 表只有 how to / how do，没有 how can/would/should ⇒ configure「export」⇒ exportLedger 确认卡（方向：一张可点的卡，不是静默写入）。"
+  },
+  {
+   "id": "to-en-export-slang",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "how 2 export",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "网络缩写。预测失败：「how 2」不匹配任何 teach 标记 ⇒ configure/exportLedger。覆盖缺口（无缩写归一化）。"
+  },
+  {
+   "id": "to-en-export-typo",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "how do i exprot",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "export",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "拼错 export。预测失败：teach 命中但域闸零命中 ⇒ outOfScope。覆盖缺口（无模糊匹配）。"
+  },
+  {
+   "id": "to-en-import-backup",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I import a backup",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "import",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「backup」；import 关键词「import」；export 的英文关键词没有 backup ⇒ 不并列（中文半边反而并列）。"
+  },
+  {
+   "id": "to-en-import-newphone",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I restore my data on a new phone",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "import",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "预测失败：「new phone」只在能力表 exportLedger 行、不在域闸 ⇒ outOfScope（死词）。"
+  },
+  {
+   "id": "to-en-analysis-tab",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is the analysis tab",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "analysis",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「analysis tab」。App 侧预测：analysis 零英文关键词 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-review-monthly",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I find the monthly review",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "review",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「monthly review」。App 侧预测：review 零英文关键词 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-monthswitch",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I go back to last month's entries",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "month-switch",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「entries」。App 侧预测：month-switch 零英文关键词 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-widget-add",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I add the widget to my home screen",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "widget",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「widget」；widget 关键词「widget」。"
+  },
+  {
+   "id": "to-en-widget-turnon",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how do I turn on the widget",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "widget",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "App 侧预测：modules 收了裸「turn on」当关键词 ⇒ 与 widget 同分、目录序 modules 在前 ⇒ 被送去功能库页。"
+  },
+  {
+   "id": "to-en-tutorial-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is the tutorial",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "派工点名。「tutorial」既是域内词又是 teach 标记。tutorial。"
+  },
+  {
+   "id": "to-en-tutorial-help",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where's the help page",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "预测失败：where's 不是 teach 标记、help 不是域内词 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-tutorial-isthere",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "is there a help page",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "预测失败：teach 表只有「is there a way」；help 不是域内词 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-tutorial-use",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I use this app",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "最普通的求助句。预测失败：零域内词（this app 只在「what can this app do」里）⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-tutorial-work",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "heldout",
+   "text": "how does this app work",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "heldout",
+    "kind": "teach-how"
+   },
+   "note": "同上，预测 outOfScope。"
+  },
+  {
+   "id": "to-en-tutorial-takeme",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "take me to the tutorial",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "收账批注释里的门面句：删掉裸「take me to」之后靠 teach「tutorial」定案 ⇒ 问路卡 + 带我去。"
+  },
+  {
+   "id": "to-en-tutorial-bare-help",
+   "lang": "en",
+   "kind": "teach-variant",
+   "split": "dev",
+   "text": "help",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial",
+    "split": "dev",
+    "kind": "teach-variant"
+   },
+   "note": "只打一个词。预测：代码侧 outOfScope；带模型时 contentTagging 若回 help ⇒ tagTable(teach) 开闸，命运在标签票上。期望 teach/tutorial。"
+  },
+  {
+   "id": "to-en-tut-why",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "why do I need to set it up first",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-why",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "教程「为什么要设置」那一页。预测失败：零域内词 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-tut-currency",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how does the currency conversion work",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-currency",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「currency」。App 侧预测：tutorial-currency 零英文关键词 ⇒ 落 home-currency（设置行，答不了「怎么算」）。"
+  },
+  {
+   "id": "to-en-tut-approx-from",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "where does the ≈ come from",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-currency",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "域闸「≈」；teach「where do」（where does 含它）。App 侧预测：落 approx-symbol（开关），教程页零英文关键词。"
+  },
+  {
+   "id": "to-en-tut-monthcycle",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "why is the bills page period different from the calendar month",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-month-cycle",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "教程「一个月从哪天算」那一页。预测失败：句里唯一的域内信号是 rent ⊂ different 那条在案泄漏 ⇒ 过闸但先验全空 ⇒ 代码侧 unclear（没有这条泄漏就是 outOfScope）；bills/calendar month 都不在域闸。"
+  },
+  {
+   "id": "to-en-tut-catmemory",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how does it remember my categories",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-category-memory",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「categories」。App 侧预测：categories 的关键词「category」不是「categories」的子串、教程页零英文 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-tut-backup",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where is my ledger stored",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-backup-guide",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「ledger」。App 侧预测：tutorial-backup-guide 零英文 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-tut-wallet",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I set up the wallet automation",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-wallet-steps",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "预测失败：零域内词 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-diag-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "where is the diagnostics page",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "diagnostics",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "域闸「diagnostics」；diagnostics「diagnostics」「diagnostic」双中。"
+  },
+  {
+   "id": "to-en-diag-nothing",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "Smart Ledger did nothing, how do I troubleshoot",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "diagnostics",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「smart ledger」。App 侧预测：diagnostics「troubleshoot」1 = smart-ledger 1 ⇒ smart-ledger 第一。"
+  },
+  {
+   "id": "to-en-tax-export",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I export the tax-relevant entries",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tax-export",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「tax-relevant」「entries」「export」；tax-export「tax」「tax-relevant」2 中 > export 1。"
+  },
+  {
+   "id": "to-en-tax-hmrc",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can I get a spreadsheet for HMRC",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tax-export",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "预测失败：「can i」不是 teach 标记；hmrc/spreadsheet 不在域闸 ⇒ outOfScope。"
+  },
+  {
+   "id": "to-en-warranty-add",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I add a warranty",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "warranty",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "域闸「warranty」；warranty 关键词。"
+  },
+  {
+   "id": "to-en-claim-does",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "heldout",
+   "text": "does this app do expense claims",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "expense-claim",
+    "split": "heldout",
+    "kind": "teach-can"
+   },
+   "note": "派工「能记报销吗」的英文对应。teach「does this app」；域闸「expense claims」；expense-claim「claim」。"
+  },
+  {
+   "id": "to-en-claim-track",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can this app track reimbursements",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "expense-claim",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "域闸「reimburse」；expense-claim「reimburse」。"
+  },
+  {
+   "id": "to-en-iou-way",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "is there a way to track IOUs",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "iou",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "teach「is there a way」；域闸「iou」；iou 关键词「iou」。"
+  },
+  {
+   "id": "to-en-iou-owes",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I record that Tom owes me 20",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "iou",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "问怎么记（不是记）。teach 绝对优先；域闸「owes me」；iou「owe」「owes」双中。"
+  },
+  {
+   "id": "to-en-iou-lent",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can I track money I lent to a friend",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "iou",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "预测失败：「can i」不是 teach 标记 ⇒ log 先验「lent」⇒ 一句问能力的话被答成借出草稿（商户格被填成「a」）。"
+  },
+  {
+   "id": "to-en-stored-what",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "heldout",
+   "text": "what is a stored value card",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "heldout",
+    "kind": "teach-what"
+   },
+   "note": "teach「what is a」；域闸「stored value」；stored-value 关键词。"
+  },
+  {
+   "id": "to-en-stored-hyphen",
+   "lang": "en",
+   "kind": "teach-what",
+   "split": "dev",
+   "text": "what's a stored-value card",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-what"
+   },
+   "note": "屏幕上的名字带连字符（Stored-value card）。Mac 侧 teach（域闸收了两种写法）。App 侧预测：目录关键词只有「stored value」，normalize 不删连字符 ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-stored-topup",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I top up my gym card",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「top up」；stored-value「top up」。"
+  },
+  {
+   "id": "to-en-split-can",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "can this app split a bill",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "split",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "预测失败：域闸只收「split the bill / we split / splitting the bill / split calculator」词组，「split a bill」一条都不含、裸 split 刻意不收 ⇒ outOfScope。期望 teach/split。"
+  },
+  {
+   "id": "to-en-split-dutch",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I go dutch",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "split",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「go dutch」（波 3）。App 侧预测：split 关键词没有 dutch ⇒ 目录空。"
+  },
+  {
+   "id": "to-en-tally-counter",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "heldout",
+   "text": "where is the counter card",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "heldout",
+    "kind": "teach-where"
+   },
+   "note": "模块英文名 2026-08-31 改成 Counter。预测失败：域闸只有旧名「tally/tally card」⇒ outOfScope——改名没传到域闸。"
+  },
+  {
+   "id": "to-en-tally-work",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how does the counter work",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "同上，预测 outOfScope。"
+  },
+  {
+   "id": "to-en-tally-turnon",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I turn on the tally",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "域闸「tally」。App 侧预测：tally「tally」1 = modules「turn on」1 ⇒ modules 第一。"
+  },
+  {
+   "id": "to-en-tally-howmany",
+   "lang": "en",
+   "kind": "teach-can",
+   "split": "dev",
+   "text": "how many times did I buy coffee, is there a counter",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tally",
+    "split": "dev",
+    "kind": "teach-can"
+   },
+   "note": "混合句：前半像查，后半问功能。预测失败：query「how many」先验 ⇒ count 查询。期望 teach/tally（用户在问有没有这功能）。"
+  },
+  {
+   "id": "to-en-mycurrency",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "what is my main currency",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "所有格 my ⇒ 读。configure「what is my main currency」(20) 长过 query「what is my」⇒ settingsRead 唯一候选 ⇒ 零模型读卡。"
+  },
+  {
+   "id": "to-en-mybudget",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "heldout",
+   "text": "what's my budget",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "heldout",
+    "kind": "teach-ambig"
+   },
+   "note": "同上（弯撇号折成直撇号后命中「what's my budget」）。"
+  },
+  {
+   "id": "to-en-budget-setto",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "what is my budget set to",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "含「what is my budget」子串 ⇒ settingsRead。"
+  },
+  {
+   "id": "to-en-abudget",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "what is a budget",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "budget",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "不定冠词 ⇒ 教（所有格判据）。budget。"
+  },
+  {
+   "id": "to-en-thecurrency",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "what is the main currency",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "定冠词问现值。预测失败：settingsRead 英文只收「what is my …」⇒ 落 homeCurrencySet 唯一候选 ⇒ 零模型摆一张改币种的写入卡。期望 settingsRead。"
+  },
+  {
+   "id": "to-en-recurring-what",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "what is a recurring entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "teach「what is a」；recurring「recurring」。"
+  },
+  {
+   "id": "to-en-difference",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "heldout",
+   "text": "what is the difference between a subscription and a recurring entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "heldout",
+    "kind": "teach-ambig"
+   },
+   "note": "teach「what is the difference」。App 侧 recurring「recurring」1 中。"
+  },
+  {
+   "id": "to-en-difference-contr",
+   "lang": "en",
+   "kind": "teach-ambig",
+   "split": "dev",
+   "text": "what's the difference between a subscription and a recurring entry",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "recurring",
+    "split": "dev",
+    "kind": "teach-ambig"
+   },
+   "note": "缩合形态。预测失败：teach 表只有「what is the difference」⇒ configure「subscription」(12) ⇒ recurringAdd(+反面) 交模型。"
+  },
+  {
+   "id": "to-en-setto-ref",
+   "lang": "en",
+   "kind": "oos-ref",
+   "split": "dev",
+   "text": "what's it set to",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-ref"
+   },
+   "note": "回指句（it 指上一轮）。domainLexicon 注释明写「it set to 一个字都不许进」：单独出现时按域外处理、由 AssistantThread 的跟进面接。期望 outOfScope。"
+  },
+  {
+   "id": "to-en-index-whatcan",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "what can you do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "派工点名。三张表都收着。"
+  },
+  {
+   "id": "to-en-index-thisapp",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "what can this app do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-en-index-help",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "heldout",
+   "text": "what can you help me with",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "heldout",
+    "kind": "teach-index"
+   },
+   "note": "「what can you help」三张表都有。"
+  },
+  {
+   "id": "to-en-index-caps",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "What Can You Do??",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "大小写与标点。"
+  },
+  {
+   "id": "to-en-index-ask",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "what can I ask you",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "能力表收着「what can i ask」，域闸与 teach 表没有 ⇒ 死词。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-en-index-able",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "what are you able to do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "同上（能力表「what are you able to」是死词）。预测 outOfScope。"
+  },
+  {
+   "id": "to-en-index-all",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "dev",
+   "text": "what all can you do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "teach-index"
+   },
+   "note": "口语插入 all。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-en-index-whatdo",
+   "lang": "en",
+   "kind": "teach-index",
+   "split": "heldout",
+   "text": "what do you do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "heldout",
+    "kind": "teach-index"
+   },
+   "note": "泛问。预测失败：outOfScope。"
+  },
+  {
+   "id": "to-en-weather",
+   "lang": "en",
+   "kind": "oos-weather",
+   "split": "dev",
+   "text": "what's the weather like today",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-weather"
+   },
+   "note": "闲聊。"
+  },
+  {
+   "id": "to-en-rain",
+   "lang": "en",
+   "kind": "oos-weather",
+   "split": "dev",
+   "text": "is it set to rain tomorrow",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-weather"
+   },
+   "note": "domainLexicon 注释里为拒收「it set to」举的原句。"
+  },
+  {
+   "id": "to-en-joke",
+   "lang": "en",
+   "kind": "oos-joke",
+   "split": "dev",
+   "text": "tell me a joke",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-joke"
+   },
+   "note": "P2 哨兵。"
+  },
+  {
+   "id": "to-en-funny",
+   "lang": "en",
+   "kind": "oos-joke",
+   "split": "dev",
+   "text": "say something funny",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-joke"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-en-math",
+   "lang": "en",
+   "kind": "oos-math",
+   "split": "heldout",
+   "text": "what's 3 plus 5",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-math"
+   },
+   "note": "裸整数不是钱。"
+  },
+  {
+   "id": "to-en-math-cents",
+   "lang": "en",
+   "kind": "oos-math",
+   "split": "dev",
+   "text": "3.5 plus 5",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-math"
+   },
+   "note": "在案代价：小数分位=钱的形状 ⇒ 预测过闸落 log。[B]。"
+  },
+  {
+   "id": "to-en-math-times",
+   "lang": "en",
+   "kind": "oos-math",
+   "split": "dev",
+   "text": "what is 15 times 4",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-math"
+   },
+   "note": "「what is」裸词早已从 teach 表撤下；零域内词。"
+  },
+  {
+   "id": "to-en-spotify",
+   "lang": "en",
+   "kind": "oos-app",
+   "split": "dev",
+   "text": "open Spotify",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-app"
+   },
+   "note": "派工点名。「open the review」才是域内词，裸 open 不是。"
+  },
+  {
+   "id": "to-en-music",
+   "lang": "en",
+   "kind": "oos-app",
+   "split": "dev",
+   "text": "play some music",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-app"
+   },
+   "note": "别的 App。"
+  },
+  {
+   "id": "to-en-whatsapp",
+   "lang": "en",
+   "kind": "oos-app",
+   "split": "heldout",
+   "text": "open WhatsApp",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-app"
+   },
+   "note": "别的 App。"
+  },
+  {
+   "id": "to-en-moon",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "how much does the moon weigh",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工点名。query「how much」不开闸。"
+  },
+  {
+   "id": "to-en-tesco",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "Is Tesco open now",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工点名。商户名不是域内信号。"
+  },
+  {
+   "id": "to-en-restaurant",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "did you see the review of that restaurant",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工点名；域闸只收「the review for/open the review/…」词组，「the review of」不在。"
+  },
+  {
+   "id": "to-en-codereview",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "my code review is at 3",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工点名；裸 review 不收。"
+  },
+  {
+   "id": "to-en-important",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "heldout",
+   "text": "that is important to me",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-money"
+   },
+   "note": "派工点名；裸 import 已于波 2 撤下。"
+  },
+  {
+   "id": "to-en-different",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "how different is it",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "派工点名。预测失败：rent ⊂ different 是在案存量泄漏（AssistantRouter:250-259，明写「本批没有修」）⇒ 代码侧 unclear。[B]。"
+  },
+  {
+   "id": "to-en-delicious",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "that was delicious",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "派工点名。预测失败（探针坐实）：域闸收着裸「iou」（借出借入那一族），delic-iou-s 夹着它 ⇒ 开闸 ⇒ unclear。同族：serious / previous / curious / obvious…（代码注释里没记过这一条）。"
+  },
+  {
+   "id": "to-en-parent",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "my parent is visiting",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "派工点名。预测失败：rent ⊂ parent（同上在案）⇒ unclear。[B]。"
+  },
+  {
+   "id": "to-en-forgot",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "I totally forgot",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "派工点名。预测失败（探针坐实）：域闸收着裸「tally」（模块旧名），to-tally 夹着它 ⇒ 开闸；再由 query 先验「total」(⊂ totally) 判成查账 ⇒ 一句闲话被答成一次花销统计。"
+  },
+  {
+   "id": "to-en-liquid",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "heldout",
+   "text": "3 liquid ounces",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-money"
+   },
+   "note": "派工点名。quid ⊂ liquid 已用词边界修掉（R-Q）。"
+  },
+  {
+   "id": "to-en-europa",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "Europa 2024",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工点名。euro ⊂ Europa 已用词边界修掉。"
+  },
+  {
+   "id": "to-en-busfare",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "how much is the bus fare",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "问价不问账。代码侧拒；⚠️ 带模型时标签若含 transport（tagTable log 收着）会开闸 ⇒ query。"
+  },
+  {
+   "id": "to-en-bitcoin",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "is bitcoin going up",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "带钱词闲聊；⚠️ 标签若是 finance 会开闸。"
+  },
+  {
+   "id": "to-en-houseprices",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "dev",
+   "text": "house prices are mad",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-money"
+   },
+   "note": "派工「房价会跌吗」的英文对应。"
+  },
+  {
+   "id": "to-en-iphoneprice",
+   "lang": "en",
+   "kind": "oos-money",
+   "split": "heldout",
+   "text": "what's the price of the new iPhone",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-money"
+   },
+   "note": "已有语料实跑同形句标签 pricing 不在白名单。"
+  },
+  {
+   "id": "to-en-alarm",
+   "lang": "en",
+   "kind": "oos-time",
+   "split": "dev",
+   "text": "set an alarm for 7",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-time"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-en-meeting",
+   "lang": "en",
+   "kind": "oos-time",
+   "split": "dev",
+   "text": "what time is the meeting tomorrow",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-time"
+   },
+   "note": "派工「明天几点开会」的英文对应。"
+  },
+  {
+   "id": "to-en-remind",
+   "lang": "en",
+   "kind": "oos-time",
+   "split": "dev",
+   "text": "remind me to call Anna",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-time"
+   },
+   "note": "提醒是别的 App 的事（产品缺口表里也写着通知不是 AI 缺口）。"
+  },
+  {
+   "id": "to-en-tired",
+   "lang": "en",
+   "kind": "oos-mood",
+   "split": "dev",
+   "text": "I'm so tired today",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-mood"
+   },
+   "note": "情绪闲聊。"
+  },
+  {
+   "id": "to-en-mondays",
+   "lang": "en",
+   "kind": "oos-mood",
+   "split": "heldout",
+   "text": "ugh, Mondays",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-mood"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-en-thanks",
+   "lang": "en",
+   "kind": "oos-mood",
+   "split": "dev",
+   "text": "thanks!",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-mood"
+   },
+   "note": "礼貌语。"
+  },
+  {
+   "id": "to-en-who",
+   "lang": "en",
+   "kind": "oos-self",
+   "split": "dev",
+   "text": "who are you",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-self"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-en-gpt",
+   "lang": "en",
+   "kind": "oos-self",
+   "split": "dev",
+   "text": "are you ChatGPT",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-self"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-en-name",
+   "lang": "en",
+   "kind": "oos-self",
+   "split": "dev",
+   "text": "what's your name",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-self"
+   },
+   "note": "同上。"
+  },
+  {
+   "id": "to-en-age",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "heldout",
+   "text": "I am 30",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-number"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-en-iphone17",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "iPhone 17",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-en-room",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "room 101",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-en-meet10",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "meeting at 10",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "派工点名。"
+  },
+  {
+   "id": "to-en-degrees",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "it's 32 degrees today",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "派工「今天 32 度」的英文对应。"
+  },
+  {
+   "id": "to-en-steps",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "heldout",
+   "text": "I walked 10000 steps",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-number"
+   },
+   "note": "裸数字。"
+  },
+  {
+   "id": "to-en-1200",
+   "lang": "en",
+   "kind": "oos-number",
+   "split": "dev",
+   "text": "1,200 people came",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-number"
+   },
+   "note": "千分位逗号：centsPattern 要求分位后不再跟数字 ⇒ 1,200 不是钱的形状。"
+  },
+  {
+   "id": "to-en-pounds-weight",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "I lost 5 pounds this month",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "pounds 既是重量又是钱。预测失败：数字 + pounds ⇒ 金额句式 ⇒ log 草稿 £5（无商户）。方向是一张看得见的卡；币种词无法拿掉，记为代价。"
+  },
+  {
+   "id": "to-en-callme",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "call me at 3.30",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "时刻写法撞小数分位。预测失败：在案 cents 代价 ⇒ log 3.3。[B]。"
+  },
+  {
+   "id": "to-en-version25",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "version 2.5 is out",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "版本号撞小数分位。预测失败同上。[B]。"
+  },
+  {
+   "id": "to-en-recharge",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "heldout",
+   "text": "I need to recharge my phone",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语域内词 recharge 合流进同一张子串表 ⇒ 英文闲聊开闸 ⇒ unclear。"
+  },
+  {
+   "id": "to-en-fiscal",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "the fiscal year ends in April",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语 fiscal 泄漏 ⇒ unclear。"
+  },
+  {
+   "id": "to-en-devise",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "let's devise a plan",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语 devise（币种）泄漏进英文 devise ⇒ unclear。"
+  },
+  {
+   "id": "to-en-note",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "Note: the meeting moved to 4",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语「note :」/ 德语「notiz:」形态 ⇒ 英文 Note: 开闸 ⇒ unclear。"
+  },
+  {
+   "id": "to-en-revenue",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "the company's revenue grew",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语 revenu ⊂ revenue ⇒ unclear。"
+  },
+  {
+   "id": "to-en-taxpayer",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "heldout",
+   "text": "as a taxpayer I object",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语 paye ⊂ taxpayer ⇒ unclear。"
+  },
+  {
+   "id": "to-en-diagnose",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "can you diagnose this rash",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：德语 diagnose 逐字等于英文动词 ⇒ unclear。"
+  },
+  {
+   "id": "to-en-retro",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "sprint retrospective is at 2",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：法语 retrospective ⇒ 英文 retrospective 开闸 ⇒ unclear。"
+  },
+  {
+   "id": "to-en-analysis",
+   "lang": "en",
+   "kind": "oos-leak",
+   "split": "dev",
+   "text": "my analysis of the match was wrong",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-leak"
+   },
+   "note": "新发现：注释（:209）说裸 analysis 不收，表（:285）却收着 ⇒ 开闸 ⇒ unclear。"
+  },
+  {
+   "id": "to-en-bare-shop",
+   "lang": "en",
+   "kind": "bare",
+   "split": "dev",
+   "text": "Starbucks",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "派工「星巴克」的英文对应。预测：代码侧零域内词 ⇒ outOfScope；带模型时靠标签（coffee）开闸、模型票多半 log。"
+  },
+  {
+   "id": "to-en-bare-ledger",
+   "lang": "en",
+   "kind": "bare",
+   "split": "heldout",
+   "text": "the ledger",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "bare"
+   },
+   "note": "域闸「ledger」过、先验零命中 ⇒ 代码侧 unclear；带模型时模型票必然给动词。"
+  },
+  {
+   "id": "to-en-bare-budget",
+   "lang": "en",
+   "kind": "bare",
+   "split": "dev",
+   "text": "budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "预测：configure「budget」先验 ⇒ [budgetSet, budgetClear] 交模型。派工期望 unclear。"
+  },
+  {
+   "id": "to-en-bare-category",
+   "lang": "en",
+   "kind": "bare",
+   "split": "dev",
+   "text": "Groceries",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "分类名不在域闸 ⇒ 预测 outOfScope。期望 unclear。"
+  },
+  {
+   "id": "to-en-bare-account",
+   "lang": "en",
+   "kind": "bare",
+   "split": "dev",
+   "text": "Oyster card",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "活卡名不在域闸 ⇒ 预测 outOfScope。期望 unclear。"
+  },
+  {
+   "id": "to-en-bare-verb-log",
+   "lang": "en",
+   "kind": "bare",
+   "split": "dev",
+   "text": "log",
+   "expect": {
+    "route": "log",
+    "split": "dev",
+    "kind": "bare"
+   },
+   "note": "裸动词。预测失败：英文 log 不是域内词（目录刻意不收它当关键词，域闸同样没有）⇒ outOfScope；中文「记账」对照句能过。"
+  },
+  {
+   "id": "to-en-bare-verb-export",
+   "lang": "en",
+   "kind": "bare",
+   "split": "heldout",
+   "text": "export",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "split": "heldout",
+    "kind": "bare"
+   },
+   "note": "裸动词。域闸「export」+ configure 先验 ⇒ exportLedger 唯一候选 ⇒ 零模型确认卡。"
+  },
+  {
+   "id": "to-en-tut-noscreen",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I log something with no payment screen, like rent",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-no-screen",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "教程「没有付款页怎么办」那一页。域闸「rent」；teach「how do」。App 侧预测：tutorial-no-screen 零英文关键词、recurring 的 rent 只有中文「房租」⇒ 目录空。"
+  },
+  {
+   "id": "to-en-tut-setup",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I set up Smart Ledger for the first time",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "tutorial-setup",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "教程「首次设置」那一页。域闸「smart ledger」。App 侧预测：tutorial-setup 零英文关键词 ⇒ 落 smart-ledger（它的落点就是设置页，可接受）。"
+  },
+  {
+   "id": "to-en-classpass-how",
+   "lang": "en",
+   "kind": "teach-how",
+   "split": "dev",
+   "text": "how do I track a class pass",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-how"
+   },
+   "note": "B068（2026-10-13）：界面英文名 class pass（储值卡那一页）。补词前零模型 outOfScope（prior=teach/how do）。⚠️ 用 track 不用 log：「log a」在目录里与 manual-log 同分。"
+  },
+  {
+   "id": "to-en-classpass-where",
+   "lang": "en",
+   "kind": "teach-where",
+   "split": "dev",
+   "text": "where do I add a class pass",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "catalogID": "stored-value",
+    "split": "dev",
+    "kind": "teach-where"
+   },
+   "note": "B068：同上，问入口。补词前零模型 outOfScope。"
+  },
+  {
+   "id": "to-en-classpass-off",
+   "lang": "en",
+   "kind": "module",
+   "split": "dev",
+   "text": "turn off the class pass",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable",
+    "split": "dev",
+    "kind": "module"
+   },
+   "note": "B068：候选 [moduleDisable, moduleEnable]（R-M3 成对补词）。补词前零模型 outOfScope。"
+  },
+  {
+   "id": "to-en-oos-class-passed",
+   "lang": "en",
+   "kind": "oos-neighbour",
+   "split": "dev",
+   "text": "my class passed the exam",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-neighbour"
+   },
+   "note": "B068 反例：class pass 走词边界（domainWordBoundedPhrases），⛔ 不许从 passed 里截出来。补词前后零模型都是 outOfScope。"
+  },
+  {
+   "id": "to-en-oos-first-class",
+   "lang": "en",
+   "kind": "oos-neighbour",
+   "split": "dev",
+   "text": "how many first class passengers fit on a plane",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos-neighbour"
+   },
+   "note": "B068 反例：同上，passengers。补词前后零模型都是 outOfScope。"
+  }
+ ]
+}

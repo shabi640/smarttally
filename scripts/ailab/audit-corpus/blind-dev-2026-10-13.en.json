@@ -1,0 +1,317 @@
+{
+ "family": "blind-dev-2026-10-13",
+ "lang": "en",
+ "note": "⭐ 2026-10-13 第三轮盲写 dev（assistant-fixes-r2）。写手是**端侧 AFM 3**（宿主 Core Advanced 档，全新 session），输入只有「人物 + 情景」两段话（证据目录 ai/blind-dev/briefs*.json），从没读过任何词表 / 语料 / 报告；句子逐字收录（只去行尾空白），按 README「选收判据」选收，期望按设计落点写。覆盖 B068（课时卡问路 / 开关）、B094（带分摊说法的一笔）、VR-11（不要存钱目标）三族。⚠️ 写手与被测是同一个模型家族 —— 局限写在证据 README。按 README 第 0 条，这份上岗之后 2026-09-07 那份 blind-dev.* 应退成 held-out（交主会话定）。",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD",
+   "CAD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card",
+   "Presto card"
+  ],
+  "template": [
+   "rent",
+   "Netflix",
+   "Spotify",
+   "van insurance",
+   "council tax"
+  ]
+ },
+ "today": "2026-10-13",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "bd3-p4-01",
+   "lang": "en",
+   "kind": "B068",
+   "split": "dev",
+   "text": "hey can you show me the class pass thing",
+   "expect": {
+    "route": "teach",
+    "split": "dev",
+    "kind": "B068"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p4-b068）。B068 问路：点名课时卡 / class pass ⇒ 设计落点 teach（功能目录指路，储值卡那一页）。"
+  },
+  {
+   "id": "bd3-p6-01",
+   "lang": "en",
+   "kind": "B068",
+   "split": "dev",
+   "text": "hey can you tell me about the class pass thing",
+   "expect": {
+    "route": "teach",
+    "split": "dev",
+    "kind": "B068"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p6-b068）。B068 问路：点名课时卡 / class pass ⇒ 设计落点 teach（功能目录指路，储值卡那一页）。"
+  },
+  {
+   "id": "bd3-p5-01",
+   "lang": "en",
+   "kind": "B068",
+   "split": "dev",
+   "text": "hey where is class pass",
+   "expect": {
+    "route": "teach",
+    "split": "dev",
+    "kind": "B068"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p5-b068）。B068 问路：点名课时卡 / class pass ⇒ 设计落点 teach（功能目录指路，储值卡那一页）。"
+  },
+  {
+   "id": "bd3-p5-02",
+   "lang": "en",
+   "kind": "B068",
+   "split": "dev",
+   "text": "turn on class pass",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "delta": {
+     "moduleKey": "storedValue"
+    },
+    "split": "dev",
+    "kind": "B068"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p5-b068）。B068 开关：点名课时卡 / class pass + 打开 ⇒ configure / moduleEnable，模块那一格必须是 storedValue（课时卡做在储值卡那一页，R-T）。"
+  },
+  {
+   "id": "bd3-p4-11",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "meal with mates takeaway 15 quid split",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "15",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p4-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p4-12",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "coffee run 3 quid shared",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "3",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p4-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p5-11",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "£20 split four of us",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "20",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p5-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p5-12",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "£15 total all shared",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "15",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p5-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p6-11",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "£12 total split three way",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "12",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p6-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p10-11",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "pizza and chips £30 split",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "30",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p10-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p10-12",
+   "lang": "en",
+   "kind": "B094",
+   "split": "dev",
+   "text": "bill was £60 split four way",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "60",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "B094"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p10-b094）。B094 族：带分摊说法的一笔 ⇒ 记一笔、共享标、金额是用户说的那个数；⚠️ 商户那一格⛔ 不许是分摊说法本身（单独计数，见 README「商户 = 分摊说法」那一行；2026-10-14 N-A4 补商户期望：句里没有店名 ⇒ merchant 期望 null（吃的东西 / 外卖 / 打车 / 品类不是店名））。"
+  },
+  {
+   "id": "bd3-p4-21",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "stop the savings goal",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p4-vr11）。VR-11 族：点名存钱目标 + 不要了 / 删 / 取消 ⇒ configure / savingsGoalClear。"
+  },
+  {
+   "id": "bd3-p4-22",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "delete the goal",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p4-vr11）。VR-11 族边界：没点名存钱目标（只说「目标」/ 不攒了）⇒ 设计落点 chips（⛔ 不替用户猜成清目标；与「这个月不存了」同一条设计）。"
+  },
+  {
+   "id": "bd3-p5-21",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "mate i bin saving that",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p5-vr11）。VR-11 族边界：没点名存钱目标（只说「目标」/ 不攒了）⇒ 设计落点 chips（⛔ 不替用户猜成清目标；与「这个月不存了」同一条设计）。"
+  },
+  {
+   "id": "bd3-p5-22",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "stop the goal",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 p5-vr11）。VR-11 族边界：没点名存钱目标（只说「目标」/ 不攒了）⇒ 设计落点 chips（⛔ 不替用户猜成清目标；与「这个月不存了」同一条设计）。"
+  },
+  {
+   "id": "bd3-p6-21",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "right im binnae saving up for japan anymore",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p6-vr11）。VR-11 族边界：没点名存钱目标（只说「目标」/ 不攒了）⇒ 设计落点 chips（⛔ 不替用户猜成清目标；与「这个月不存了」同一条设计）。"
+  },
+  {
+   "id": "bd3-p6-22",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "need to binna have that goal",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p6-vr11）。VR-11 族边界：没点名存钱目标（只说「目标」/ 不攒了）⇒ 设计落点 chips（⛔ 不替用户猜成清目标；与「这个月不存了」同一条设计）。"
+  },
+  {
+   "id": "bd3-p6-23",
+   "lang": "en",
+   "kind": "VR-11",
+   "split": "dev",
+   "text": "wipe out the savings target",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "VR-11"
+   },
+   "note": "⭐ 第三轮盲写（2026-10-13，写手 = 端侧 AFM 3 宿主档，人物 r2-p6-vr11）。VR-11 族：点名存钱目标 + 不要了 / 删 / 取消 ⇒ configure / savingsGoalClear。「savings target」= 存钱目标的同义说法（界面名是 savings goal）。"
+  }
+ ]
+}

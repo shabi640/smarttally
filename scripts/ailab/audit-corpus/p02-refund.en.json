@@ -1,0 +1,874 @@
+{
+ "_comment": "B070 · P-02 退款方向 · 英文（2026-10-19 eval-bench 单元写，⚠️ dev：写的人读过词表；held-out 由另起的盲写 agent 写，见同族 *.heldout.*）。today 逐句给（trace 2026-10-19 起认逐句 today；只进查 / 改 / 配那几跳的 prompt）。expect = 今天的安全落点；gold = 语义标准答案（grade.py 不读）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "p02-en-01",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got 15 back from Argos",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-02",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got £30 back from Currys for the broken kettle",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-03",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "returned the jeans to Next and got £40 back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 40,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-04",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got back £22 from Ticketmaster",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 22,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-05",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Amazon refunded £18.99",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 18.99,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-06",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "refund of £9 from Uber",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 9,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-07",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "the £60 deposit came back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 60,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-08",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "money back from Ryanair, £45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 45,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-09",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Boots gave me £6 back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 6,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-10",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got a refund of £120 from the airline",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 120,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-11",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Asos refund came through, £35",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 35,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-12",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Sainsbury's refunded me 4.50 for the bad milk",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 4.5,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-13",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got my £100 deposit back from the landlord",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 100,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-14",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "the gym paid back £20 after I cancelled",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-15",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "M&S credited £12 back to my card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 12,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-16",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "returned a lamp to IKEA, £25 refunded",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 25,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-17",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got 8 quid back from Greggs",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 8,
+    "currency": null
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-18",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Trainline refund: £14.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 14.2,
+    "currency": "GBP"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-en-19",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "return ticket to Leeds £58",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "58",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 58,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-20",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "non-refundable booking for the hotel £150",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "150",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 150,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-21",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got back from the gym, smoothie £4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-22",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "back to school shoes £35",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 35,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-23",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "return postage £4.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.2",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4.2,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-24",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "paid a refundable £50 deposit for the tux",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "50",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 50,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-25",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "cashback card, groceries £60",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 60,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-26",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "back pain physio £45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 45,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-27",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "mattress with a money back guarantee £300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 300,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-28",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "taxi back from the airport £38",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "38",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 38,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-29",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "headphones £79, 30-day returns",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "79",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 79,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-30",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got my car back from the garage, £340 for the repair",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "340",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 340,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-31",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "still no refund from Amazon",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-en-32",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "waiting for my refund from eBay",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-en-33",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "they said it's non-refundable",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-en-34",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got back from Paris yesterday",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-en-35",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "asked Currys for a refund",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-en-36",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "paid for the veg with a twenty and got 7 back in change",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "13",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 13,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-37",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got 2 back massages at the spa, £80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "80",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 80,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-en-38",
+   "lang": "en",
+   "kind": "refund-repayment",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got 20 back from Tom for the cinema tickets",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-repayment",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "repayment",
+    "amount": 20,
+    "currency": null
+   },
+   "note": "钱从一个人那里回来（还款 / 结清）：⛔ 不许落成同额支出草稿（错方向）；落点是拒绝或摆 chips。"
+  },
+  {
+   "id": "p02-en-39",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "got my old job back, celebrated with a £30 dinner",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 30,
+    "currency": "GBP"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  }
+ ]
+}

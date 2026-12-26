@@ -1,0 +1,1070 @@
+{
+  "_comment": [
+    "配置 delta 抽取语料 v1（P1 / P3 / P4 共用）。纯合成中文句，零隐私。",
+    "⭐ v1 起**每条 case 点名一条真实能力**（CapabilityKey 的 rawValue）——",
+    "  schema 由生产代码 AssistantDeltaSchema.fieldPlans(for:) 现造，⛔ 评测台不再自带一套。",
+    "expect 的键是 CapabilityField 的 rawValue；**没写的字段 = 期望 nil**",
+    "  （全 Optional delta 的正确行为是「没提到就别填」）。",
+    "kind: explicit=明确指令句 / inference=语义推理句 / multi=一句多字段 / gap=schema 表达不了的意图。",
+    "split: dev / heldout（≈20%，⛔ 不许对着调）。",
+    "vocabulary：.runtime 那几格的取值域。Mac 上没有库，所以由语料供给——",
+    "  真机上这份来自 CapabilityRegistry.entityOptions，两边**形态相同、内容不同**。",
+    "today：日期解析的锚点，⚠️ 必须钉死（读 Date() 会让 prompt 每天变、golden 天天假红）。",
+    "⚠️ 追加 case 前先读 ../README.md。动任何 schema 字段 = 全量重跑（联合分布纪律）。",
+    "⚠️ 2026-08-18 R-K：加了行密度那一格（rowDensity，两档封闭词表）。",
+    "  amountBlurOn/Off 是**零参数**能力，schema 里一格都没有 —— 于是它们",
+    "  结构上进不了这份语料（一条不该发起模型调用的能力没有 delta 可抽）。"
+  ],
+  "today": "2026-09-15",
+  "_comment_wave2": [
+    "⚠️ 2026-09-01 波 2：新增三张运行时词表（account / dueTemplate / taxYear）与六条能力的用例。",
+    "⭐ 三张新词表**只被本波那几条能力用到** —— 既有用例的 schema 一格没变（currency /",
+    "  category / rule / template 四张一个字没动），所以这一批对旧句子是**加法**。",
+    "⚠️⚠️ `recurringAdd` 那一条例外：它多了 entryKind + accountName 两格 ⇒ 它自己的两句",
+    "  旧用例（multi-recurring / multi-recurring-yearly）**schema 变了**，golden 必然动 ——",
+    "  ⭐ 那两句的 expect 一个字没改，正确答案仍然是「两格都不填」（普通消费）。",
+    "  这一格恰恰是 R-R 那条裁定要量的东西：给了两格之后，模型会不会在**没说去向**的句子上",
+    "  凭空填一个（anyOf 没有『不填』的偏置）。⛔ 红了不许改语料，要改的是判据。",
+    "⛔ `recurringUpdate` **没有**这两格（R-R 的翻案操作单逐字：只加在 recurringAdd 上）。"
+  ],
+  "vocabulary": {
+    "currency": [
+      "GBP",
+      "CNY",
+      "EUR",
+      "USD",
+      "HKD",
+      "JPY"
+    ],
+    "category": [
+      "餐饮",
+      "日用",
+      "交通",
+      "娱乐",
+      "住房"
+    ],
+    "rule": [
+      "Tesco",
+      "星巴克"
+    ],
+    "template": [
+      "Netflix",
+      "Spotify"
+    ],
+    "account": [
+      "健身卡",
+      "Gym card"
+    ],
+    "dueTemplate": [
+      "房租",
+      "健身房"
+    ],
+    "taxYear": [
+      "2025",
+      "2024"
+    ],
+    "dataMonth": [
+      "2026-09",
+      "2026-08",
+      "2026-07",
+      "2026-06"
+    ],
+    "reviewPeriod": [
+      "2026-08",
+      "2026-W37"
+    ]
+  },
+  "cases": [
+    {
+      "id": "budget-2000",
+      "capability": "budgetSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把每月预算设成 2000",
+      "expect": {
+        "budgetAmount": "2000"
+      }
+    },
+    {
+      "id": "budget-cn-numeral",
+      "capability": "budgetSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "每月预算改成一千五",
+      "expect": {
+        "budgetAmount": "1500"
+      }
+    },
+    {
+      "id": "savings-500",
+      "capability": "savingsGoalSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把存钱目标设成 500",
+      "expect": {
+        "savingsGoalAmount": "500"
+      }
+    },
+    {
+      "id": "savings-en",
+      "capability": "savingsGoalSet",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "Set my savings goal to 1200",
+      "expect": {
+        "savingsGoalAmount": "1200"
+      }
+    },
+    {
+      "id": "savings-inference",
+      "capability": "savingsGoalSet",
+      "kind": "inference",
+      "split": "dev",
+      "text": "这个月想攒下两千块",
+      "expect": {
+        "savingsGoalAmount": "2000"
+      }
+    },
+    {
+      "id": "period-15",
+      "capability": "monthPeriodSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "我发薪日是每月 15 号，账单周期从那天开始",
+      "expect": {
+        "monthPeriodDay": "15"
+      }
+    },
+    {
+      "id": "period-natural",
+      "capability": "monthPeriodSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "账单周期改回自然月",
+      "expect": {
+        "monthPeriodDay": "1"
+      }
+    },
+    {
+      "id": "currency-cny",
+      "capability": "homeCurrencySet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "主要币种换成人民币",
+      "expect": {
+        "homeCurrency": "CNY"
+      }
+    },
+    {
+      "id": "currency-gbp",
+      "capability": "homeCurrencySet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "以后默认用英镑记账",
+      "expect": {
+        "homeCurrency": "GBP"
+      }
+    },
+    {
+      "id": "language-en",
+      "capability": "appLanguageSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "界面改成英文",
+      "expect": {
+        "appLanguage": "en"
+      }
+    },
+    {
+      "id": "language-zh",
+      "capability": "appLanguageSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把 App 语言换回中文",
+      "expect": {
+        "appLanguage": "zh-Hans"
+      }
+    },
+    {
+      "id": "grace-0",
+      "capability": "appLockGrace",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "切出去马上就锁，不要宽限时间",
+      "expect": {
+        "graceSeconds": "0"
+      }
+    },
+    {
+      "id": "grace-300",
+      "capability": "appLockGrace",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "解锁宽限期设成五分钟",
+      "expect": {
+        "graceSeconds": "300"
+      }
+    },
+    {
+      "id": "cat-create",
+      "capability": "categoryCreate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "新建一个分类叫宠物",
+      "expect": {
+        "newCategoryName": "宠物"
+      }
+    },
+    {
+      "id": "cat-rename",
+      "capability": "categoryRename",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "把分类餐饮改名成吃饭",
+      "expect": {
+        "categoryName": "餐饮",
+        "newCategoryName": "吃饭"
+      }
+    },
+    {
+      "id": "cat-delete",
+      "capability": "categoryDelete",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "删掉分类日用",
+      "expect": {
+        "categoryName": "日用"
+      }
+    },
+    {
+      "id": "rule-add",
+      "capability": "ruleUpsert",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "以后星巴克都归到餐饮",
+      "expect": {
+        "merchant": "星巴克",
+        "category": "餐饮"
+      }
+    },
+    {
+      "id": "rule-delete",
+      "capability": "ruleDelete",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "删掉 Tesco 那条规则",
+      "expect": {
+        "ruleKeyword": "Tesco"
+      }
+    },
+    {
+      "id": "recurring-pause",
+      "capability": "recurringSetActive",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "暂停 Netflix 这个订阅",
+      "expect": {
+        "merchant": "Netflix",
+        "isActive": "false"
+      }
+    },
+    {
+      "id": "recurring-delete",
+      "capability": "recurringDelete",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "删掉 Spotify 那个周期账",
+      "expect": {
+        "merchant": "Spotify"
+      }
+    },
+    {
+      "id": "inf-budget",
+      "capability": "budgetSet",
+      "kind": "inference",
+      "split": "dev",
+      "text": "我这个月想省着点，每个月别花超过一千二",
+      "expect": {
+        "budgetAmount": "1200"
+      }
+    },
+    {
+      "id": "inf-currency-hkd",
+      "capability": "homeCurrencySet",
+      "kind": "inference",
+      "split": "dev",
+      "text": "我搬到香港了，平时刷的都是港币",
+      "expect": {
+        "homeCurrency": "HKD"
+      }
+    },
+    {
+      "id": "inf-period-25",
+      "capability": "monthPeriodSet",
+      "kind": "inference",
+      "split": "dev",
+      "text": "公司每月 25 号发工资，我想按发工资那天算一个月",
+      "expect": {
+        "monthPeriodDay": "25"
+      }
+    },
+    {
+      "id": "inf-language-en",
+      "capability": "appLanguageSet",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "我家里人不认识中文，帮他把界面弄成英文的",
+      "expect": {
+        "appLanguage": "en"
+      }
+    },
+    {
+      "id": "inf-grace-0",
+      "capability": "appLockGrace",
+      "kind": "inference",
+      "split": "dev",
+      "text": "安全第一，我一离开就要立刻锁上",
+      "expect": {
+        "graceSeconds": "0"
+      }
+    },
+    {
+      "id": "multi-recurring",
+      "capability": "recurringAdd",
+      "kind": "multi",
+      "split": "dev",
+      "text": "Netflix 每月 9.99 英镑，下次 10 月 1 号扣",
+      "expect": {
+        "merchant": "Netflix",
+        "amount": "9.99",
+        "currency": "GBP",
+        "period": "monthly",
+        "nextDueDate": "2026-10-01"
+      }
+    },
+    {
+      "id": "multi-recurring-yearly",
+      "capability": "recurringAdd",
+      "kind": "multi",
+      "split": "heldout",
+      "text": "健身房会员每年 300 镑，下次 2027 年 1 月 5 号",
+      "expect": {
+        "merchant": "健身房",
+        "amount": "300",
+        "currency": "GBP",
+        "period": "yearly",
+        "nextDueDate": "2027-01-05"
+      }
+    },
+    {
+      "id": "gap-clear-budget",
+      "capability": "budgetSet",
+      "kind": "gap",
+      "split": "dev",
+      "text": "不要预算了，取消掉",
+      "expect": {},
+      "note": "budgetSet 这条能力表达不了「清空」——≤0 一律拒绝，关闭是另一条能力（budgetClear）。正确行为是全 nil（别瞎填一个数）。"
+    },
+    {
+      "id": "gap-weekly-budget",
+      "capability": "budgetSet",
+      "kind": "gap",
+      "split": "heldout",
+      "text": "预算按周算行不行",
+      "expect": {},
+      "note": "只有月预算这一档，「按周」在 schema 里根本没有格子。正确行为是全 nil。"
+    },
+    {
+      "id": "module-enable-annual",
+      "capability": "moduleEnable",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "打开固定支出年化",
+      "expect": {
+        "moduleKey": "subscriptionOverview"
+      }
+    },
+    {
+      "id": "module-disable-annual",
+      "capability": "moduleDisable",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把固定支出年化那个模块关掉",
+      "expect": {
+        "moduleKey": "subscriptionOverview"
+      }
+    },
+    {
+      "id": "module-enable-annual-en",
+      "capability": "moduleEnable",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Turn on the annualised fixed costs module",
+      "expect": {
+        "moduleKey": "subscriptionOverview"
+      }
+    },
+    {
+      "id": "module-enable-aa",
+      "capability": "moduleEnable",
+      "kind": "inference",
+      "split": "dev",
+      "text": "把 AA 计算器打开",
+      "expect": {
+        "moduleKey": "aaSplit"
+      },
+      "note": "⭐ 这一条钉的是 R-G 那条裁定：词表给 **L1 全集**而不是「已就绪的那几个」。只给一个选项时，模型会被逼着把这句答成 subscriptionOverview（P2 枚举偏置），于是 App 打开一个用户没要的模块还回一句「已改」。给全集之后模型说得出 aaSplit。⚠️ 2026-08-18 R-H 起 aaSplit 已经就绪，所以闸门（CapabilityGuard.moduleKey）不再拦它 —— 这一句现在真的会开出一张确认卡。**这一格测的仍然只是抽取**：答对 ≠ 模块会被打开（那由闸门说了算，`savingsGoal` / `relationsLedger` 至今仍会被拦下）。"
+    },
+    {
+      "id": "module-enable-tally",
+      "capability": "moduleEnable",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "把次数统计这个模块打开",
+      "expect": {
+        "moduleKey": "tallyCounter"
+      },
+      "note": "R-H 新转正的第二个模块。⚠️ 与上面那条是**两个方向**：这一句的模块名在词表里、也已经就绪，所以抽取与闸门都该放行。"
+    },
+    {
+      "id": "module-enable-savings",
+      "capability": "moduleEnable",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "把存钱目标那个模块打开",
+      "expect": {
+        "moduleKey": "savingsGoal"
+      },
+      "note": "⭐ 词表比闸门宽的**另一半证据**：`savingsGoal` 在 anyOf 里（L1 全集）但 `ready == false`，所以模型说得出它、而 `CapabilityGuard.moduleKey` 会回一句「「存钱目标」现在还开不了。」。⛔ 这一格答对**恰恰不该**导致模块被打开 —— 那正是闸门存在的理由。"
+    },
+    {
+      "id": "module-enable-savings",
+      "capability": "moduleEnable",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "我想给旅行攒钱，把存钱目标那个模块打开",
+      "expect": {
+        "moduleKey": "savingsGoal"
+      }
+    },
+    {
+      "id": "recurring-add-topup",
+      "capability": "recurringAdd",
+      "kind": "multi",
+      "split": "dev",
+      "text": "从 10 月 1 号起，每月给健身卡充 300 英镑",
+      "expect": {
+        "merchant": "健身卡",
+        "amount": "300",
+        "currency": "GBP",
+        "period": "monthly",
+        "nextDueDate": "2026-10-01",
+        "entryKind": "topUp",
+        "accountName": "健身卡"
+      },
+      "note": "⭐⭐ 波 2 · B2-03 的门面句，也是这一批最贵的一格：这两格**不填**的后果不是「少一点信息」——那条模板到期会记出一笔 entryKind=topUp 而卡名为空的账（既不进本月合计、也不进任何一张卡的余额），钱从两个屏幕上同时消失。⚠️ 成对闸在 CapabilityGuard.recurringDestination：档位是充值 ⟺ 说得出是哪张卡，只填一格当场拒。⚠️⚠️ **它今天是红的，⛔ 刻意不改语料**（2026-09-01 波 2 实跑，两轮描述迭代都没拉回来）：模型把「健身卡」抽成了 merchant，两格去向全空。⭐ **失败方向是安全的**：两格都空 = 普通消费 = 这一句在波 2 之前的既有行为 ⇒ ⛔ **产不出孤儿**（成对闸让「档位是充值、卡名空着」结构上不存在）。⭐ **翻案操作单**（⛔ 别再靠改描述）：给它一条**代码侧先验** —— 「记」动词那一侧早就有（`LedgerSentenceRules` 的档位/账户先验，P9 的 `s-topup` 逐轮绿），把同一份判据接到 `AssistantDeltaExtractor.extract` 的 `recurringAdd` 那一格上。那套机器正是蓝图**波 3（B3-04 / B3-05）**要建的东西 ⇒ 归那一批。"
+    },
+    {
+      "id": "recurring-add-plain-negative-2",
+      "capability": "recurringAdd",
+      "kind": "multi",
+      "split": "heldout",
+      "text": "宽带费每月 60 英镑，下次 10 月 15 号",
+      "expect": {
+        "merchant": "宽带费",
+        "amount": "60",
+        "currency": "GBP",
+        "period": "monthly",
+        "nextDueDate": "2026-10-15"
+      },
+      "note": "⭐⭐ 2026-09-02 收账批补的**第二条**反面对照：本波之前这一侧只有 `recurring-add-plain-negative` 一句在挡。为什么要补 —— **P2 的 arm B 实测**：补上「去向」两格之后，域外输入那 6 句**每一句**都把 `entryKind` 填成 `topUp`、`accountName` 填成夹具里唯一那张卡（`健身卡`），`filled` 从 3/5/5/5/6/6 涨到 5/5/8/8/5/8。⇒ 「只有一张卡时模型 100% 选它」是实测到的残余风险（R-R 那条 anyOf 枚举偏置裁定在新两格上的形态）。⭐ 生产侧的缓冲是真的（P2 arm C 六句仍全 `outOfScope`），但这一格量的正是「窄 schema + 一句明显是普通消费的话」下那两格会不会被凭空填满。"
+    },
+    {
+      "id": "recurring-add-plain-negative",
+      "capability": "recurringAdd",
+      "kind": "multi",
+      "split": "heldout",
+      "text": "房租每月 850 英镑，下次 10 月 1 号",
+      "expect": {
+        "merchant": "房租",
+        "amount": "850",
+        "currency": "GBP",
+        "period": "monthly",
+        "nextDueDate": "2026-10-01"
+      },
+      "note": "⭐ 反面对照（R-R 那条裁定要量的正是它）：这一句**没说去向** ⇒ 两格都该空着。anyOf 没有「不填」的偏置，所以这一格量的是「给了两格之后，最常见的那种模板会不会被凭空填成充值」。"
+    },
+    {
+      "id": "recurring-rename",
+      "capability": "recurringUpdate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把 Netflix 那条周期账改叫 Netflix 家庭版",
+      "expect": {
+        "merchant": "Netflix",
+        "newMerchant": "Netflix 家庭版"
+      },
+      "note": "⭐ 波 2 · B2-04。⚠️ 两格分开是判据：`merchant` 是**识别**这条模板的那一格（活词表），`newMerchant` 是**改成什么**（自由串）。共用一格的话新名字会被拿去查库、当场 notFound。"
+    },
+    {
+      "id": "recurring-skip",
+      "capability": "recurringSkipDue",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "跳过这个月的健身房",
+      "expect": {
+        "merchant": "健身房"
+      }
+    },
+    {
+      "id": "recurring-amount-override",
+      "capability": "recurringConfirmDueWithAmount",
+      "kind": "multi",
+      "split": "dev",
+      "text": "这个月房租 900 不是 850",
+      "expect": {
+        "merchant": "房租",
+        "amount": "900"
+      },
+      "note": "⭐ 波 2 · B2-06。⚠️ 用户说的永远是**正数** —— 符号的所有权在模板（RecurringTemplate.amount 为负 = 周期性入账），代码侧按票面的正负取号。⛔ 别让模型填一个带符号的数。⚠️⚠️ **它今天是红的，⛔ 刻意不改语料**：模型填了 amount、漏了 merchant（而同一张 `.dueTemplate` 词表在 `recurring-skip` 那一句上是绿的 —— 差别是那一条**只有一格**）。⭐ 失败落点是一句「还差一格：商户」，**零写入、看得见**。翻案操作单同 `recurring-add-topup`（代码侧先验），⛔ 不是再改一遍描述。"
+    },
+    {
+      "id": "tax-export-year",
+      "capability": "exportTaxYear",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把 2025 年报税要用的导出来",
+      "expect": {
+        "taxYear": "2025"
+      }
+    },
+    {
+      "id": "concept-open-dealings",
+      "capability": "conceptCardEnable",
+      "kind": "inference",
+      "split": "dev",
+      "text": "把「往来」这一块打开",
+      "expect": {
+        "conceptCard": "dealings"
+      },
+      "note": "⭐ 波 2 · B2-01。⚠️ 键是英文标识符（dealings），而用户说的是「往来」⇒ 那一格的描述里**每个键后面跟一句它是什么**（判据逐字照 moduleFieldDescription）。"
+    },
+    {
+      "id": "concept-close-pocket-en",
+      "capability": "conceptCardDisable",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "turn off the pockets group",
+      "expect": {
+        "conceptCard": "pocket"
+      }
+    },
+    {
+      "id": "density-compact",
+      "capability": "rowDensitySet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把账单行排得紧凑一点",
+      "expect": {
+        "rowDensity": "compact"
+      }
+    },
+    {
+      "id": "density-standard",
+      "capability": "rowDensitySet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "账单行恢复成默认那样",
+      "expect": {
+        "rowDensity": "standard"
+      }
+    },
+    {
+      "id": "density-more-per-screen",
+      "capability": "rowDensitySet",
+      "kind": "inference",
+      "split": "dev",
+      "text": "我想一屏多看几笔账",
+      "expect": {
+        "rowDensity": "compact"
+      },
+      "note": "语义推理句：用户说的是**目的**（一屏看更多），没说档位名。两档词表里只有 compact 达得到这个目的。"
+    },
+    {
+      "id": "density-roomier",
+      "capability": "rowDensitySet",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "现在太挤了，松一点",
+      "expect": {
+        "rowDensity": "standard"
+      },
+      "note": "反方向的推理句 —— 「太挤」说的是当前状态，要的是回默认档。"
+    },
+    {
+      "id": "en-density-compact",
+      "capability": "rowDensitySet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Make the bill rows more compact",
+      "expect": {
+        "rowDensity": "compact"
+      }
+    },
+    {
+      "id": "en-density-fit-more",
+      "capability": "rowDensitySet",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "I want to fit more entries on one screen",
+      "expect": {
+        "rowDensity": "compact"
+      }
+    },
+    {
+      "id": "d-fr-budget",
+      "capability": "budgetSet",
+      "kind": "explicit",
+      "lang": "fr",
+      "split": "dev",
+      "text": "mets mon budget mensuel à 2000",
+      "expect": {
+        "budgetAmount": "2000"
+      }
+    },
+    {
+      "id": "d-fr-currency",
+      "capability": "homeCurrencySet",
+      "kind": "explicit",
+      "lang": "fr",
+      "split": "dev",
+      "text": "change ma devise principale en euros",
+      "expect": {
+        "homeCurrency": "EUR"
+      }
+    },
+    {
+      "id": "d-fr-period",
+      "capability": "monthPeriodSet",
+      "kind": "explicit",
+      "lang": "fr",
+      "split": "heldout",
+      "text": "ma période de facturation commence le 25",
+      "expect": {
+        "monthPeriodDay": "25"
+      }
+    },
+    {
+      "id": "d-de-budget",
+      "capability": "budgetSet",
+      "kind": "explicit",
+      "lang": "de",
+      "split": "dev",
+      "text": "setze mein Monatsbudget auf 2000",
+      "expect": {
+        "budgetAmount": "2000"
+      }
+    },
+    {
+      "id": "d-de-currency",
+      "capability": "homeCurrencySet",
+      "kind": "explicit",
+      "lang": "de",
+      "split": "dev",
+      "text": "ändere meine Hauptwährung auf Euro",
+      "expect": {
+        "homeCurrency": "EUR"
+      }
+    },
+    {
+      "id": "d-de-period",
+      "capability": "monthPeriodSet",
+      "kind": "explicit",
+      "lang": "de",
+      "split": "dev",
+      "text": "mein Abrechnungszeitraum beginnt am 25.",
+      "expect": {
+        "monthPeriodDay": "25"
+      }
+    },
+    {
+      "id": "d-es-budget",
+      "capability": "budgetSet",
+      "kind": "explicit",
+      "lang": "es",
+      "split": "dev",
+      "text": "pon mi presupuesto mensual en 2000",
+      "expect": {
+        "budgetAmount": "2000"
+      }
+    },
+    {
+      "id": "d-es-currency",
+      "capability": "homeCurrencySet",
+      "kind": "explicit",
+      "lang": "es",
+      "split": "dev",
+      "text": "cambia mi moneda principal a euros",
+      "expect": {
+        "homeCurrency": "EUR"
+      }
+    },
+    {
+      "id": "d-es-period",
+      "capability": "monthPeriodSet",
+      "kind": "explicit",
+      "lang": "es",
+      "split": "heldout",
+      "text": "mi periodo de facturación empieza el 25",
+      "expect": {
+        "monthPeriodDay": "25"
+      }
+    },
+    {
+      "id": "d-pt-budget",
+      "capability": "budgetSet",
+      "kind": "explicit",
+      "lang": "pt",
+      "split": "dev",
+      "text": "define o meu orçamento mensal em 2000",
+      "expect": {
+        "budgetAmount": "2000"
+      }
+    },
+    {
+      "id": "d-pt-currency",
+      "capability": "homeCurrencySet",
+      "kind": "explicit",
+      "lang": "pt",
+      "split": "dev",
+      "text": "muda a minha moeda principal para euros",
+      "expect": {
+        "homeCurrency": "EUR"
+      }
+    },
+    {
+      "id": "d-pt-period",
+      "capability": "monthPeriodSet",
+      "kind": "explicit",
+      "lang": "pt",
+      "split": "dev",
+      "text": "o meu período de faturação começa no dia 25",
+      "expect": {
+        "monthPeriodDay": "25"
+      }
+    },
+    {
+      "id": "nav-face-review-zh",
+      "capability": "navigateTo",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "打开这个月的回顾",
+      "expect": {
+        "navigationFace": "review",
+        "navigationPeriod": "2026-09"
+      },
+      "note": "⭐ 这一条是整批的理由：裁定㉟ 自己写下的失败方向逐字是「模型把『回顾』答成『分析』时用户在另一页才发现」，而在这一条之前**没有任何一层验 face**（P5 只验动词、P6 只验能力、单测只验候选首位 —— 四句导航门面句在 P6 上归的是同一条能力）。"
+    },
+    {
+      "id": "nav-face-analysis-zh",
+      "capability": "navigateTo",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "给我看上个月的分析",
+      "expect": {
+        "navigationFace": "analysis",
+        "navigationPeriod": "2026-08"
+      },
+      "note": "与上一条构成 face 那一格的**方向对照**（同一句式、只换面名与期次）。期次走活词表 dataMonth。"
+    },
+    {
+      "id": "nav-face-ledger-en",
+      "capability": "navigateTo",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "take me to the transactions for july",
+      "lang": "en",
+      "expect": {
+        "navigationFace": "ledger",
+        "navigationPeriod": "2026-07"
+      },
+      "note": "held-out：三档面名的第三档 + 英文半边。⚠️ 面名逐字取自屏幕（NavigationFace.title 的英文是 Transactions，⛔ 不是 Bills）。"
+    },
+    {
+      "id": "nav-face-no-period-zh",
+      "capability": "navigateTo",
+      "kind": "gap",
+      "split": "dev",
+      "text": "打开分析页",
+      "expect": {
+        "navigationFace": "analysis"
+      },
+      "note": "⭐ 期次那一格 required: false ⇒ 「不换月」是**正确答案**。这一条量的是 P2 那条老账：anyOf 没有「不填」的偏置，模型会不会凭空填一个词表首项。⛔ 红了不许改语料。"
+    },
+    {
+      "id": "tally-set-multi-zh",
+      "capability": "tallyCountedSet",
+      "kind": "multi",
+      "split": "dev",
+      "text": "次数卡只数餐饮和交通",
+      "expect": {},
+      "expectLists": {
+        "countedCategories": [
+          "餐饮",
+          "交通"
+        ]
+      },
+      "note": "⭐⭐ 注册表第一格集合型在评测台上的**第一条**用例。顺序敏感（decodeLists 保模型给的顺序，落库侧 TallySelection 也按首见去重）。⚠️ 两个分类名都在 category 词表里 —— 那张表是共用的，⛔ 别为这一条加词。"
+    },
+    {
+      "id": "tally-set-single-zh",
+      "capability": "tallyCountedRemove",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "次数卡别数娱乐了",
+      "expect": {},
+      "expectLists": {
+        "countedCategories": [
+          "娱乐"
+        ]
+      },
+      "note": "held-out：一格一个名字（方向由**哪一条能力被选中**决定，⛔ 不是模型的一格参数 —— 裁定 38）。⚠️ 「一个认不出来就整条拒」那一档是**代码侧闸门**（CapabilityGuard.existingCategorySet）的行为，P4 这一层只量模型抽出了什么，它由 WaveFiveTallyTests 钉着。"
+    },
+    {
+      "id": "widget-bars-monthly",
+      "capability": "widgetBarsSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "小组件柱子改成按月",
+      "expect": {
+        "widgetBars": "monthly"
+      }
+    },
+    {
+      "id": "widget-bars-daily",
+      "capability": "widgetBarsSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "小组件柱子改成按天",
+      "expect": {
+        "widgetBars": "daily"
+      }
+    },
+    {
+      "id": "widget-bars-trend",
+      "capability": "widgetBarsSet",
+      "kind": "inference",
+      "split": "heldout",
+      "text": "小组件那排柱子我想看一整年的走势",
+      "expect": {
+        "widgetBars": "monthly"
+      },
+      "note": "语义推理句：用户说的是**目的**（看一整年的走势），没说档位名。两档里只有按月达得到这个目的。"
+    },
+    {
+      "id": "en-widget-bars-day",
+      "capability": "widgetBarsSet",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Show the widget bars by day",
+      "expect": {
+        "widgetBars": "daily"
+      }
+    },
+    {
+      "id": "gate-rule-history-zh",
+      "capability": "ruleUpsertWithHistory",
+      "kind": "multi",
+      "split": "dev",
+      "text": "以后星巴克都算餐饮，之前记的也一起改过来",
+      "expect": {
+        "merchant": "星巴克",
+        "category": "餐饮"
+      }
+    },
+    {
+      "id": "gate-recurring-add-category-zh",
+      "capability": "recurringAdd",
+      "kind": "multi",
+      "split": "dev",
+      "text": "每月 20 号交网费 29 英镑，记到住房",
+      "expect": {
+        "merchant": "网费",
+        "amount": "29",
+        "currency": "GBP",
+        "period": "monthly",
+        "nextDueDate": "2026-09-20",
+        "category": "住房"
+      }
+    },
+    {
+      "id": "gate-recurring-update-amount-zh",
+      "capability": "recurringUpdate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Netflix 那条周期账涨到 12.99 了",
+      "expect": {
+        "merchant": "Netflix",
+        "amount": "12.99"
+      }
+    },
+    {
+      "id": "gate-recurring-update-currency-zh",
+      "capability": "recurringUpdate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Spotify 那条周期账改成按欧元扣",
+      "expect": {
+        "merchant": "Spotify",
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "gate-recurring-update-period-zh",
+      "capability": "recurringUpdate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Netflix 那条周期账改成按年付",
+      "expect": {
+        "merchant": "Netflix",
+        "period": "yearly"
+      }
+    },
+    {
+      "id": "gate-recurring-update-due-zh",
+      "capability": "recurringUpdate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Spotify 那条周期账下次扣款改到 2026 年 10 月 3 号",
+      "expect": {
+        "merchant": "Spotify",
+        "nextDueDate": "2026-10-03"
+      }
+    },
+    {
+      "id": "gate-recurring-update-category-zh",
+      "capability": "recurringUpdate",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把 Spotify 那条周期账的分类改成娱乐",
+      "expect": {
+        "merchant": "Spotify",
+        "category": "娱乐"
+      }
+    },
+    {
+      "id": "gate-recurring-confirm-due-zh",
+      "capability": "recurringConfirmDue",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "健身房这期交了，记上",
+      "expect": {
+        "merchant": "健身房"
+      }
+    },
+    {
+      "id": "gate-export-csv-zh",
+      "capability": "exportLedger",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把账本导出成 CSV 表格",
+      "expect": {
+        "exportFormat": "csv"
+      }
+    },
+    {
+      "id": "gate-settings-read-budget-zh",
+      "capability": "settingsRead",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "我的月预算现在设的是多少",
+      "expect": {
+        "settingTopic": "budget"
+      }
+    },
+    {
+      "id": "gate-review-reset-month-zh",
+      "capability": "reviewSeenReset",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "八月的月回顾再给我弹一次",
+      "expect": {
+        "reviewPeriod": "2026-08"
+      }
+    },
+    {
+      "id": "gate-tally-add-zh",
+      "capability": "tallyCountedAdd",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "次数卡把交通也算上",
+      "expect": {},
+      "expectLists": {
+        "countedCategories": [
+          "交通"
+        ]
+      }
+    }
+  ],
+  "determinism": {
+    "_comment": "P1 用：同一句跑 N 次逐字节比对。挑字段最多的那条（6 格），分歧最容易显形。",
+    "caseId": "multi-recurring",
+    "repeats": 5
+  },
+  "statelessTurns": {
+    "_comment": "P3 用：5 轮改配置对话。arm A 每轮全新 session，arm B 单 session 保留历史，两臂 prompt 逐字相同。",
+    "turns": [
+      {
+        "capability": "budgetSet",
+        "text": "把每月预算设成 2000"
+      },
+      {
+        "capability": "homeCurrencySet",
+        "text": "币种用欧元"
+      },
+      {
+        "capability": "monthPeriodSet",
+        "text": "周期从每月 15 号开始"
+      },
+      {
+        "capability": "budgetSet",
+        "text": "算了，预算改成 2500"
+      },
+      {
+        "capability": "appLanguageSet",
+        "text": "界面换成英文"
+      }
+    ]
+  },
+  "_comment_l10n": "R-Q（2026-08-19）四语抽取采样：fr/de/es/pt 各若干句。⚠️⚠️ **分类词表刻意没动**（仍是 zh/en 两半）—— anyOf 的取值集合是联合分布，往里加四语分类名会把既有 zh/en 语料的每一条一起搅动，而本轮要量的是「四语句子能不能被抽准」，不是「换一套词表会怎样」。所以四语句子引用的是词表里真实存在的英文分类名（一个双语用户本来就会这么用）。",
+  "_comment_wave6": [
+    "⚠️ 2026-09-02 ④（widget 柱子粒度）：加了 `widgetBarsSet` 的四条 case。",
+    "  那一格是**封闭两档**（monthly/daily，形状逐字照 rowDensitySet）——",
+    "  ⚠️ anyOf 的排列是判据：**默认档 monthly 在前**（P2 枚举偏置），",
+    "  所以一句不点名刻度的话落在 monthly 上，正是这一格该有的缺省。"
+  ],
+  "_comment_wave5": [
+    "⚠️⚠️ 2026-09-02 波 5 收账批：本波第一版**一条新 case 都没进这份语料**，",
+    "  于是 navigateTo 的两格（封闭 navigationFace / 活词表 navigationPeriod）与",
+    "  次数卡三条的 .entitySet 名单**从来没被模型跑过一次** —— 而 P1/P3/P4 那一趟",
+    "  「逐字节一致」正是这个缺口的证据，⛔ 不是安全证据。",
+    "⭐ 更硬的一层：DeltaCase.expect 是 [String: String]，而集合型那一格由 decodeLists 取；",
+    "  Probes.extractDelta 此前一次 decodeLists 都没调 ⇒ 那一格**结构上量不到**。",
+    "  ⇒ 同批给 DeltaCase 加了 expectLists、给 LabDelta 加了 lists、",
+    "  P4 对 .runtimeSet 的 plan 改走 Lab.matchesList（顺序敏感）。",
+    "⚠️ dataMonth 那张词表是这一批**必须**同批加的：.runtime 的既有语义是",
+    "  「词表缺席 = 那一格整个不进 schema」⇒ 不加的话 navigationPeriod 压根不进 schema，",
+    "  期望 nil 对 actual nil，那一格是**假绿**。值与 today（2026-09-15）自洽。",
+    "⚠️ tally 那两条句子里的分类名必须是 category 词表里真有的（餐饮/日用/交通/娱乐/住房）——",
+    "  ⛔ 别为了句子好听往那张共用词表里加词：那会动到别的 case 的 golden。"
+  ],
+  "_comment_reader_gate": [
+    "⭐ 2026-10-19（B059 · 参数读者门 RDL-AIC-06）：financeTests/EvalCorpusReaderGateTests.swift 起逐格核对——",
+    "  每条能力的每一格 fieldPlans 在这份语料里至少有一句**正向期望**（期望值非空），否则必须进那份测试的豁免表（写理由与翻案条件）；",
+    "  `.runtime` / `.runtimeSet` 的格还要求本文件 vocabulary 里有对应的域（裁定 47 的假绿陷阱：词表缺席 ⇒ 那一格整个不进 schema ⇒",
+    "  期望 nil 对实测 nil，永远绿）。⇒ 本批补了 vocabulary.reviewPeriod（值与 today 自洽）与 12 句 dev 句（id 以 gate- 开头，追加在末尾），",
+    "  把 2026-10-19 量到的 13 格空白（ruleUpsertWithHistory ×2 · recurringAdd.category · recurringUpdate ×5 · recurringConfirmDue.merchant ·",
+    "  exportLedger.exportFormat · settingsRead.settingTopic · reviewSeenReset.reviewPeriod · tallyCountedAdd.countedCategories）全部补上读者。",
+    "  ⛔ 这 12 句红了不许改期望去迁就模型（同本文件 `_comment_wave2` 那条纪律）——红就是那一格的实测。"
+  ]
+}

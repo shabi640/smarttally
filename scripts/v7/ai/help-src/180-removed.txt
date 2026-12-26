@@ -1,0 +1,195 @@
+@ removed.app_lock | removed | removed | -
+refs: removed-app-lock, auth_lock.app_lock_absent
+related: removed.display_switches, export.backup
+t: App 锁和 Face ID（这一版没有了） || App lock and Face ID (not in this version)
+kz: App 锁; 应用锁; 密码锁; Face ID; 面容解锁; 给 App 加锁; 隐私锁; 打开 App 要密码; 设个 App 锁; 解锁; 别人拿我手机能看到账吗; 别人能看我的账吗
+ke: app lock; passcode lock; Face ID; lock the app; privacy lock; require a password to open; set an app lock; unlock; can someone see my spending if they open my phone; someone else opens my phone
+p: short
+z: 这一版没有 App 锁了，也没有 Face ID 或密码。
+e: This version has no app lock any more, and no Face ID or passcode for the app.
+p: instead
+z: 想不让别人看到账本，用手机自己的锁屏和 Face ID。App 里能做到的是：账本只在你的手机上，设置里可以随时导出备份。
+e: To keep others out of your ledger, rely on your phone's own lock screen and Face ID. What the app does offer is a ledger stored on your phone, with a backup you can export from Settings at any time.
+
+@ removed.stored_value | removed | removed | -
+refs: stored_value.cut, removed-other-1x, query.filter_account, receipts.ledger_destination_1_0
+related: bank.overview, removed.tally
+t: 储值卡和充值（这一版没有了） || Prepaid cards and top-ups (not in this version)
+kz: 储值卡; 充值; 卡余额; 预付卡; 交通卡充值; 会员卡余额; 储值; 课时卡; 查卡里还剩多少; 卡充值怎么记
+ke: stored value card; top up; card balance; prepaid card; transit card top-up; membership balance; how much is left on my card; lesson card; how to log a top-up
+p: short
+z: 储值卡和充值这一版没有了：不能记卡的余额，也不能问掌柜卡里还剩多少，也不能按卡统计花销。
+e: Prepaid cards and top-ups aren't in this version: you can't keep a card's balance, the Keeper can't tell you how much is left on a card, and spending can't be totalled by card.
+p: instead
+z: 想记一笔预付的钱，可以当一张普通小票记在对应的店里；想记要存着不花的钱，用钱庄里的金库。
+e: To record money you prepaid, log it as an ordinary receipt in the matching shop; for money you want to put aside, use the vault in the Bank.
+
+@ removed.tally | removed | removed | -
+refs: removed-other-1x, settings.cut_1_0_settings
+related: removed.stored_value, removed.weekly_review
+t: 计次和课时卡（这一版没有了） || Tally and lesson cards (not in this version)
+kz: 计次; 课时卡; 按次记; 次卡; 健身次数; 计次卡; 记次数; 剩几次
+ke: tally; lesson card; count visits; punch card; gym visits; counted card; log count; how many left
+p: short
+z: 计次和课时卡这一版没有了，它们属于已经去掉的模块库；课时卡剩几次也没有地方记。
+e: Tally and lesson cards aren't in this version; they belonged to the module library, which has been removed, and there's nowhere to keep how many lessons a card has left.
+p: instead
+z: 每次去照常记一张小票；每块店招上写着这家店本期来了几次，次数能在那里看到。
+e: Log a receipt each time you go as usual; each shop sign shows how many visits you've made this period, so you can see the count there.
+
+@ removed.weekly_review | removed | removed | ledger
+refs: removed-other-1x, review.review_digest, review.recurring_annualized
+related: statement.view, trend.twelve_months
+t: 周回顾、年回顾（这一版没有了） || Weekly and yearly reviews (not in this version)
+kz: 周回顾; 年回顾; 每周总结; 每周回顾; 年度总结; 回顾评语; 年度报告; 一周总结; 每年回顾
+ke: weekly review; yearly review; weekly summary; annual summary; review comments; year in review; annual report
+p: short
+z: 周回顾和年回顾这一版没有了，掌柜也不再写回顾评语。
+e: Weekly and yearly reviews aren't in this version, and the Keeper no longer writes review comments.
+p: instead
+z: 最接近的是每期的月结单，还有账本里的「近 12 个月」，可以按店看占比。想看某一周，可以问掌柜「上周花了多少」。也没有一年的固定支出数，固定账单页顶上是每月的合计。
+e: The closest things are each period's statement and the last-12-months drawer in the Ledger, which shows shares by shop. To look at a particular week, ask the Keeper how much you spent last week. There's no yearly figure for fixed bills either; the top of the Fixed bills page shows the monthly total.
+
+@ removed.tip_jar | removed | removed | about
+refs: purchase_tips.tip_jar, removed-other-1x
+related: about.page, settings.subscription
+t: 打赏（这一版没有） || Tips (none in this version)
+kz: 打赏; 小费; 赞助开发者; 支持开发者; 请开发者喝杯咖啡; 去广告
+ke: tip jar; tip; support the developer; donate; buy the developer a coffee; remove ads
+p: short
+z: 这一版没有打赏。App 里唯一要付钱的是让掌柜联网的那个订阅，见「Smart Tally 的订阅」那一节。
+e: This version has no tip jar. The only thing in the app you pay for is the subscription that puts the Keeper online; see the section on your Smart Tally subscription.
+p: instead
+z: 喜欢的话，可以在设置最下面的「关于」里点「给个好评」。
+e: If you like the app, tap Rate the app in About at the bottom of Settings.
+
+@ removed.modules_tutorial | removed | removed | onboarding
+refs: removed-other-1x, settings.cut_1_0_settings
+related: street.first_day, keeper.what_i_can_do
+t: 模块库和教程页（这一版没有了） || The module library and tutorial page (not in this version)
+kz: 模块; 模块库; 打开模块; 教程页; 教程; 功能列表; 功能导览; 开启或关闭模块; 使用说明; 新手教程在哪
+ke: modules; module library; turn on a module; tutorial page; tutorial; feature list; feature guide; turn modules on or off; user guide; where is the tutorial
+p: short
+z: 模块库（打开或关闭功能模块）和那页长长的教程，这一版都没有了；掌柜也不能替你开关功能或带你去教程页。
+e: The module library (switching feature modules on and off) and the long tutorial page aren't in this version, and the Keeper can't switch features for you or take you to a tutorial page.
+p: instead
+z: 所有功能一直都开着。想再看一遍基础用法：设置里的「新手引导 · 再看一遍」；想了解某个功能，也可以直接问掌柜「怎么……」。
+e: Every feature is simply always on. To see the basics again use Settings · Guide, and to learn about a feature you can also just ask the Keeper "how do I …".
+
+@ removed.display_switches | removed | removed | settings
+refs: money_format.display_prefs_kept, settings.cut_1_0_settings, widgets.legacy_overview_widget_store
+related: removed.app_lock, currency.never_summed
+t: 金额模糊、≈ 开关、行密度、小组件柱子（这一版没有了） || Amount blur, the ≈ switch, row density and widget bars (not in this version)
+kz: 金额模糊; 隐藏金额; 金额打码; ≈ 开关; 近似符号; 行密度; 紧凑行; 小组件柱子; 柱状小组件; 显示偏好
+ke: amount blur; hide amounts; mask amounts; ≈ switch; approximate sign; row density; compact rows; widget bars; bar widget; display preferences
+p: short
+z: 金额模糊、≈ 符号开关、行密度、小组件柱子的粒度这几个显示设置，这一版都没有了。
+e: The display settings for blurring amounts, the ≈ sign switch, row density and widget bar size aren't in this version.
+p: instead
+z: 外币街上的「≈ 只是参考」一直会显示，不能关；其余金额也都按原样显示。
+e: The "≈ for reference only" line on a foreign street is always shown and can't be switched off, and all other amounts are shown as they are.
+
+@ removed.control_center | removed | removed | widgets
+refs: intents_shortcuts.control_center_control, intents_shortcuts.app_shortcuts_registry
+related: widgets.log_bank, shortcuts.overview
+t: 控制中心的「记一笔」控件（这一版没有了） || The Control Center Log control (not in this version)
+kz: 控制中心; 控制中心控件; 控制中心记一笔; 控制中心按钮; 锁屏控件; 记一笔控件; 控件不见了
+ke: Control Center; Control Center control; Control Center log; Control Center button; lock screen control; log control; control disappeared
+p: short
+z: 控制中心里的「记一笔」控件这一版已经删除，以前放着的按钮会消失。
+e: The Log control in Control Center has been removed in this version, and a button you had placed there will disappear.
+p: instead
+z: 最接近的是主屏的「记一笔」小组件（大钮直接对掌柜说话），或者用快捷指令里的 Log by Hand 磁贴。
+e: The nearest things are the Log widget on the home screen (a big button to talk to the Keeper) or the Log by Hand tile in Shortcuts.
+
+@ removed.legacy_budget_and_wallet | removed | removed | sheet_power
+refs: review.budget_store, settings.cut_1_0_settings, localisation.language_selection, vault.legacy_savings_goal_store
+related: power.set, language.follows_system
+t: 旧版的月预算、单一存钱目标、App 内语言开关（已被取代） || The older version's monthly budget, single savings goal and in-app language switch (replaced)
+kz: 月预算; 预算页; 原来的预算; 单个存钱目标; 存钱罐; App 内语言; 1.0 的功能; 旧版的功能; 升级后少了什么
+ke: monthly budget; budget page; old budget; single savings goal; piggy bank; in-app language; 1.0 features; old version features; what's missing after the update
+p: short
+z: 旧版的整月预算、单一存钱目标和 App 内的语言切换，这一版都换成了别的做法，原来的设置没有了。
+e: In this version the older version's monthly budget, the single savings goal and the in-app language switch have been replaced, and the old settings are gone.
+p: instead
+z: 预算改成了「本月电力」和「按店定额度」，存钱目标改成了钱庄里可以有多个的金库，语言跟着手机系统走。
+e: The budget is now Monthly power and Limits by shop, savings goals are now the vault in the Bank where you can have several, and the language follows your phone's system language.
+
+@ removed.concept_cards | removed | removed | -
+refs: settings.cut_1_0_settings
+related: removed.modules_tutorial, shops.close
+t: 功能库里的概念卡开关（这一版没有了） || Concept cards in the feature library (not in this version)
+kz: 概念卡; 功能库; 关掉概念卡; 打开概念卡; 概念卡怎么关; 功能卡片; 可选功能; 整组关掉功能
+ke: concept cards; feature library; turn off concept cards; turn on concept cards; how to turn off concept cards; feature cards; optional features; switch off a group of features
+p: short
+z: 旧版功能库里那几组能整组打开或关掉的概念卡，这一版没有了；掌柜也不能替你开关它们。
+e: The concept cards in the older version's feature library, which switched whole groups of features on or off, aren't in this version, and the Keeper can't switch them for you.
+p: instead
+z: 这一版所有功能一直都开着。用不上的店可以在设置 · 店里关掉，招牌就收起来，小票都留着；想了解某个功能，直接问掌柜「怎么……」。
+e: Every feature in this version is simply always on. A shop you don't use can be closed under Settings · Shops, which takes its sign down and keeps its receipts; to learn about a feature, just ask the Keeper "how do I …".
+
+@ removed.diagnostics_clear | removed | removed | about
+refs: diagnostics.ledger_breadcrumbs
+related: shortcuts.errors, about.page
+t: 清除快捷指令的诊断记录（这一版没有了） || Clearing a Shortcut's diagnostics record (not in this version)
+kz: 清除诊断; 清空诊断记录; 删掉诊断; 诊断记录; 清诊断; 能让掌柜清除诊断记录吗
+ke: clear diagnostics; clear the diagnostics log; delete diagnostics; diagnostics record; wipe diagnostics; can the keeper clear diagnostics
+p: short
+z: 旧版能清掉快捷指令上一次记账留下的诊断记录；这一版没有这个功能，App 里也没有地方看这份记录，掌柜也不能替你清。
+e: The older version could clear the diagnostics left by a Shortcut's last logging run; this version can't, there's nowhere in the app to view that record, and the Keeper can't clear it for you.
+p: instead
+z: 快捷指令出错时会直接弹出一句原因（见「快捷指令没反应或报错」）。要给开发者附诊断信息，在设置 · 关于里复制「诊断信息」：每次复制时现拼，不含金额、商家和备注，也没有要清的存档。
+e: When a Shortcut fails it shows a one-line reason straight away (see "A Shortcut does nothing or shows an error"). To send the developer diagnostics, copy Diagnostics in Settings · About: it's put together each time you copy it, has no amounts, merchants or notes, and leaves nothing stored to clear.
+
+@ removed.shortcut_link_reset | removed | removed | -
+refs: settings.cut_1_0_settings
+related: shortcuts.overview, shortcuts.errors
+t: 恢复官方快捷指令链接（这一版没有了） || Restoring the official Shortcut link (not in this version)
+kz: 恢复官方链接; 快捷指令链接; 重置快捷指令链接; 换回官方快捷指令; 官方快捷指令; 链接恢复
+ke: restore the official link; shortcut link; reset the shortcut link; official shortcut; default shortcut; restore link
+p: short
+z: 旧版设置里能把记账快捷指令的链接换回官方的那个；这一版没有换链接的设置。
+e: The older version had a setting that switched the logging Shortcut's link back to the official one; this version has no such setting.
+p: instead
+z: 截图记账那条快捷指令在设置 › 快捷指令 › 截图记账里一键添加；快捷指令 App 里 Smart Tally 下面另有 Scan & Log、Log by Hand、Log by Sentence、Set Up Wallet Logging 四块磁贴，可以直接用，也可以加进自己的快捷指令（见「快捷指令和 Siri：有哪些动作」）。
+e: Add the screenshot-logging shortcut with one tap in Settings › Shortcuts › Screenshot; the Shortcuts app also has four tiles under Smart Tally, Scan & Log, Log by Hand, Log by Sentence and Set Up Wallet Logging, to use as they are or add to your own shortcuts (see "Shortcuts and Siri: which actions there are").
+
+@ removed.wallet_receipt_switch | removed | removed | -
+refs: settings.cut_1_0_settings
+related: shortcuts.manual_wallet, shortcuts.records
+t: 刷卡记账回执的开关（这一版没有了） || The switch for the card-tap confirmation (not in this version)
+kz: 钱包回执开关; 刷卡记账回执; 关掉刷卡回执; 刷卡后别弹; 关闭 Apple Pay 确认; Apple Pay 回执; 自动记账回执开关
+ke: wallet receipt switch; card-tap confirmation; turn off the card-tap confirmation; don't show anything after I pay; turn off the Apple Pay confirmation; Apple Pay confirmation; automatic logging confirmation switch
+p: short
+z: 旧版能关掉钱包自动记账成功后那句回执；这一版没有这个开关，掌柜也不能替你关。
+e: The older version let you turn off the line shown after a Wallet automation logs a payment; this version has no such switch, and the Keeper can't turn it off for you.
+p: instead
+z: 刷卡记下的那张随时能在账本里看、改或删。不想再让刷卡自动记账，可以在快捷指令 App 的「自动化」里关掉或删掉那条钱包自动化。
+e: A receipt logged from a card tap can be viewed, changed or deleted in the Ledger at any time. To stop card taps logging automatically, turn off or delete that Wallet automation in the Automation tab of the Shortcuts app.
+
+@ na.sync_bank | settings | settings | -
+refs: storage.open_store, import.csv_or_other_apps, app_lifecycle.storage_and_permissions, export.legacy_shims_note
+related: export.backup, storage.where, shortcuts.manual_wallet
+t: iCloud 同步、连银行、导入别的 App（没有这些） || iCloud sync, bank connections and importing from other apps (not offered)
+kz: iCloud 同步; 多设备同步; 连银行; 自动同步银行流水; 银行账户; 从别的记账软件导入; 导入 Excel; 导入 CSV; 同步到 iPad; 云备份
+ke: iCloud sync; sync between devices; connect a bank; sync bank transactions; bank account; import from another app; import Excel; import CSV; sync to iPad; cloud backup
+p: short
+z: 没有 iCloud 同步，也不能连接银行账户或从别的记账软件、Excel、CSV 导入。账本只在这部手机上。
+e: There's no iCloud sync, and you can't connect a bank account or import from another bookkeeping app, Excel or a CSV. The ledger lives on this phone only.
+p: instead
+z: 换手机用 JSON 备份导出再导入（设置 · 导出 / 备份，导入在新手引导第一步）。想让刷卡自动记账，可以用快捷指令里的「钱包交易」自动化。
+e: To change phones export a JSON backup and import it (Settings · Export / backup, with import in step 1 of the guide). For automatic logging when you pay by card, use the Wallet transaction automation in Shortcuts.
+
+@ keeper.off_topic | keeper | keeper | keeper
+related: keeper.what_i_can_do, keeper.questions
+t: 掌柜管不了的事：闲聊、预测、投资建议 || What the Keeper doesn't do: small talk, forecasts, investment advice
+kz: 预测下个月; 投资建议; 理财建议; 闲聊; 掌柜会聊天吗; 帮我炒股; 下个月会花多少; 能不能帮我省钱; 天气; 讲个笑话
+kz: 今天天气怎么样; 明天下雨吗; 会下雪吗; 气温多少度; 股票涨了吗; 股价; 比特币价格; 比特币现在多少钱; 金价; 油价; 订机票; 订酒店; 订火车票; 帮我打车; 外卖; 附近的餐厅; 好看的电影; 最近的新闻; 写一首诗; 讲个故事; 翻译这句话; 定个闹钟; 你是谁; 你到底是谁; 谁在跟我说话; 你叫什么名字
+ke: forecast next month; investment advice; financial advice; small talk; can the keeper chat; help me trade; how much will I spend next month; help me save money; weather; tell me a joke
+ke: what's the weather like; will it rain; temperature outside; stock market; share price; bitcoin price; crypto price; gold price; oil price; book a flight; book a hotel; book a train; call a taxi; order food; restaurants nearby; a good movie; latest news; write a poem; tell me a story; translate this; set an alarm; who are you; what's your name
+p: short
+z: 掌柜只管这本账：记一笔、问账、改账。预测下个月花多少、投资和理财建议、闲聊、别的 App 的事，它都不做，会直接说帮不上。
+e: The Keeper only looks after this ledger: logging, looking up and fixing receipts. It doesn't forecast next month's spending, give investment or financial advice, make small talk or help with other apps, and it says so plainly.
+p: follows
+z: 它也不替你定「少花钱」的目标：电力用完，街只是暗一下，章一个不扣。想看过去的花销，可以问「这个月花了多少」「比上个月多吗」。
+e: It doesn't set "spend less" targets for you either: when power runs out the street just dims and no stamp is taken. To look back at your spending you can ask "how much this month" or "more than last month?".

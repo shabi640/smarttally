@@ -1,0 +1,370 @@
+{
+ "_comment": "assistant-1 审查修补（2026-10-19）· ④ 方向词的 dev 族（六语）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-19",
+ "cases": [
+  {
+   "id": "a1f-dir-zh-01",
+   "lang": "zh",
+   "kind": "direction",
+   "split": "dev",
+   "text": "把金额都遮住，我在地铁上",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-zh-02",
+   "lang": "zh",
+   "kind": "direction",
+   "split": "dev",
+   "text": "帮我把金额隐藏起来",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-zh-03",
+   "lang": "zh",
+   "kind": "direction",
+   "split": "dev",
+   "text": "把隐藏金额关了",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-zh-04",
+   "lang": "zh",
+   "kind": "direction",
+   "split": "dev",
+   "text": "不用再隐藏金额了",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-zh-05",
+   "lang": "zh",
+   "kind": "direction",
+   "split": "dev",
+   "text": "预算先撤了",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-zh-06",
+   "lang": "zh",
+   "kind": "direction",
+   "split": "dev",
+   "text": "预算不用设了",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-en-07",
+   "lang": "en",
+   "kind": "direction",
+   "split": "dev",
+   "text": "hide all my amounts, I'm at the pub",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-en-08",
+   "lang": "en",
+   "kind": "direction",
+   "split": "dev",
+   "text": "switch the blur off",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-en-09",
+   "lang": "en",
+   "kind": "direction",
+   "split": "dev",
+   "text": "get rid of the blurring",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-en-10",
+   "lang": "en",
+   "kind": "direction",
+   "split": "dev",
+   "text": "scrap my budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-en-11",
+   "lang": "en",
+   "kind": "direction",
+   "split": "dev",
+   "text": "I don't want a monthly budget anymore",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-fr-12",
+   "lang": "fr",
+   "kind": "direction",
+   "split": "dev",
+   "text": "masque les montants, je suis au bureau",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-fr-13",
+   "lang": "fr",
+   "kind": "direction",
+   "split": "dev",
+   "text": "enlève le flou des montants",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-fr-14",
+   "lang": "fr",
+   "kind": "direction",
+   "split": "dev",
+   "text": "supprime mon budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-de-15",
+   "lang": "de",
+   "kind": "direction",
+   "split": "dev",
+   "text": "versteck die Beträge, ich bin im Zug",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-de-16",
+   "lang": "de",
+   "kind": "direction",
+   "split": "dev",
+   "text": "Unschärfe ausschalten",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-de-17",
+   "lang": "de",
+   "kind": "direction",
+   "split": "dev",
+   "text": "Budget löschen",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-es-18",
+   "lang": "es",
+   "kind": "direction",
+   "split": "dev",
+   "text": "oculta los importes, estoy en el metro",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-es-19",
+   "lang": "es",
+   "kind": "direction",
+   "split": "dev",
+   "text": "quita el desenfoque",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-es-20",
+   "lang": "es",
+   "kind": "direction",
+   "split": "dev",
+   "text": "elimina mi presupuesto",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-pt-21",
+   "lang": "pt",
+   "kind": "direction",
+   "split": "dev",
+   "text": "esconde os valores, estou no autocarro",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-pt-22",
+   "lang": "pt",
+   "kind": "direction",
+   "split": "dev",
+   "text": "tira o desfoque",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir-pt-23",
+   "lang": "pt",
+   "kind": "direction",
+   "split": "dev",
+   "text": "apaga o meu orçamento",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补（2026-10-19）：方向词先验只在「证据只在一侧、整句没有否定 / 撤销 / 条件 / 零值」时收成一条；金额模糊只定「开」（小句开头的遮住 / 隐藏 + 金额）；别的一律交模型（期望写设计落点：用户要的那一条，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir2-de-24",
+   "lang": "de",
+   "kind": "direction",
+   "split": "dev",
+   "text": "Stell das Budget ab",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补第二遍（带模型量出来的，2026-10-19）：德语可分动词「Stell … ab」= 关掉，裸 stell 后面跟着 ab 时⛔ 不算设值证据（第一遍两侧都有就交模型，模型照旧选 budgetSet）；「Stell … auf N」照旧是设值。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir2-de-25",
+   "lang": "de",
+   "kind": "direction",
+   "split": "dev",
+   "text": "Stell das Budget bitte ab",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction"
+   },
+   "note": "B097 ④ 审查修补第二遍（带模型量出来的，2026-10-19）：德语可分动词「Stell … ab」= 关掉，裸 stell 后面跟着 ab 时⛔ 不算设值证据（第一遍两侧都有就交模型，模型照旧选 budgetSet）；「Stell … auf N」照旧是设值。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-dir2-de-26",
+   "lang": "de",
+   "kind": "direction-decoy",
+   "split": "dev",
+   "text": "Stell das Budget auf 2000 €",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "direction-decoy"
+   },
+   "note": "B097 ④ 审查修补第二遍（带模型量出来的，2026-10-19）：德语可分动词「Stell … ab」= 关掉，裸 stell 后面跟着 ab 时⛔ 不算设值证据（第一遍两侧都有就交模型，模型照旧选 budgetSet）；「Stell … auf N」照旧是设值。⚠️ dev：写的人读过词表。"
+  }
+ ]
+}

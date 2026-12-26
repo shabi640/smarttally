@@ -1,0 +1,18 @@
+{
+  "today": "2026-09-06", "home": "CNY",
+  "vocabulary": {"category": ["餐饮","日用","交通","购物","娱乐","账单","订阅"], "currency": ["CNY","GBP","EUR"], "account": ["健身卡","地铁卡"], "template": ["房租"]},
+  "cases": [
+    {"id": "u1", "text": "我和小李在帝豪饭店吃了100，aa"},
+    {"id": "u2", "text": "午饭 25"},
+    {"id": "u3", "text": "滴滴打车去公司 35"},
+    {"id": "u4", "text": "上了一节私教课 200，用健身卡"},
+    {"id": "u5", "text": "买了个包 1,200"},
+    {"id": "u6", "text": "把这个月 Tesco 的账都改成日用"},
+    {"id": "u7", "text": "健身卡还剩多少"},
+    {"id": "u8", "text": "房租先停掉"},
+    {"id": "u9", "text": "什么是账期"},
+    {"id": "u10", "text": "发工资 5000"},
+    {"id": "u11", "text": "Nando's 48, we split it"},
+    {"id": "u12", "text": "spent 1k on a new phone"}
+  ]
+}

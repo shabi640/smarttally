@@ -1,0 +1,99 @@
+@ stickers.overview | receipts | stickers | -
+refs: receipt-stickers, stickers.set, stickers.remove, stickers.apply_set, stickers.aa_tag
+related: stickers.tax, stickers.online, stickers.refund, stickers.claim
+t: 贴纸：税、保、线上、AA、报销、退款 || Stickers: Tax, Warranty, Online, Split, Claim, Refund
+kz: 贴纸; 贴纸是什么; 怎么贴贴纸; 撕掉贴纸; 六种贴纸; 税保线上; 小票标签; 贴纸有什么用; 贴纸能改金额吗; 标记
+ke: stickers; what are stickers; how to add a sticker; remove a sticker; tags on receipts; tax warranty online; do stickers change the amount
+p: short
+z: 贴纸是小票上的记号，一共六种：税、保、线上、AA、报销、退款。打开小票，点 TAGS 旁边的「贴纸」选好就行；搜索里能按其中的补记、AA、线上、退款、税、保筛。
+e: Stickers are marks on a receipt, six in all: Tax, Warranty, Online, Split, Claim and Refund. Open the receipt, tap stickers next to TAGS and choose; Search can filter by Late, Split, Online, Refund, Tax and Warranty.
+p: follows
+z: 贴纸不改章。只有「退款」会翻金额的正负号，「报销」会把小票挪到钱庄。AA、报销、退款只能贴在店里的普通小票上，报销还要金额为正；税、保、线上任何小票都能贴。一次可以贴好一组，每张小票记一条回执。
+e: Stickers don't change stamps. Only Refund flips the amount's sign, and Claim moves the receipt to the Bank. Split, Claim and Refund only go on ordinary shop receipts, and Claim also needs a positive amount; Tax, Warranty and Online go on any receipt. You can apply a set at once, and each receipt gets its own History entry.
+p: change
+z: 要撕掉：回到同一个弹层把它取消。贴上、撕掉都能在回执里撤销。
+e: To remove one, open the same sheet and clear it. Adding and removing stickers can both be undone from History.
+
+@ stickers.tax | tax | stickers | taxbox
+refs: stickers.tax, tax_shoebox.tag_receipt_tax, tax_shoebox.write_tax_note
+related: tax.shoebox, tax.year, tax.export
+t: 「税」贴纸和报税备注 || The Tax sticker and its tax note
+kz: 税贴纸; 贴税; 报税备注; 怎么把小票放进鞋盒; 撕掉税; 税 标记; 报税用的小票; 写报税备注; 鞋盒怎么放
+ke: tax sticker; tag a receipt for tax; tax note; put a receipt in the shoebox; remove tax sticker
+p: short
+z: 给小票贴「税」，它就进了账本里的鞋盒，年底可以导出给会计。贴的时候可以顺手写一句报税备注（可不写）。
+e: Put the Tax sticker on a receipt and it goes into the Shoebox in the Ledger, ready to export for your accountant. You can add a tax note while you're at it, but it's optional.
+p: follows
+z: 报税备注和小票上的备注是两回事：它只在鞋盒和导出里显示，写它不会多得章。撕掉「税」时报税备注一起清掉。在鞋盒里长按一行也能写或改它。
+e: A tax note is separate from the receipt's own note: it only shows in the Shoebox and exports, and writing it earns no stamp. Removing the Tax sticker clears the tax note, and a long-press on a Shoebox row lets you write or edit it.
+
+@ stickers.online | receipts | stickers | -
+refs: stickers.online, location_map.capture_location
+related: stickers.overview, location.where
+t: 「线上」贴纸 || The Online sticker
+kz: 线上贴纸; 网购标记; 线上是什么意思; 不上地图; 线上和线下; 撕掉线上; 清掉位置
+ke: online sticker; online purchase; what does online mean; off the map; remove online; clear location
+p: short
+z: 「线上」表示这张小票不是在店里花的：贴上以后，小票上存着的位置会清掉，也不会出现在当天的路线图上。
+e: The Online sticker says a receipt wasn't spent in a physical place. Once on, any location saved on the receipt is cleared and it no longer appears on that day's route map.
+p: follows
+z: 撕掉「线上」小票变回线下，但清掉的位置回不来，除非在回执里撤销这次贴纸。
+e: Removing Online makes it in-person again, but the cleared location doesn't come back unless you undo the sticker from History.
+
+@ stickers.refund | receipts | stickers | -
+refs: stickers.refund
+related: stickers.overview, num.spend_basis
+t: 「退款」贴纸 || The Refund sticker
+kz: 退款; 退款贴纸; 怎么记退款; 退货; 退钱; 退款算不算花销; 退款的符号; 撕掉退款; 怎么标记退款; 怎么把一笔改成退款; 能把这笔改成退款吗
+ke: refund sticker; how to log a refund; returned item; money back; does a refund reduce spending; how to mark a refund; turn a receipt into a refund; change a refund amount
+p: short
+z: 给一张普通小票贴「退款」，它的金额就翻成负数，在店里的合计里把那笔钱抵回去，数字显示成绿色的 +。撕掉就翻回来，绝对值不变。
+e: Put the Refund sticker on an ordinary receipt and its amount turns negative, taking that money back off the shop's total, and it shows as a green +. Removing it flips it back, with the same size.
+p: follows
+z: 退款只能贴在店里的普通小票上。退款在合计里是负数，所以会冲减花销，但不算「来一次」，店面的次数不数它。
+e: Refund can only go on ordinary shop receipts. In totals a refund is negative, so it reduces spending, but it doesn't count as a visit and shop visit counts skip it.
+
+@ stickers.claim | bank | stickers | bank_ious
+refs: stickers.claim, claims.mark, claims.unmark_sticker, claim-reimburse, claims.mark_engine
+related: claims.paid, num.spend_basis
+t: 「报销」贴纸（垫付待报销） || The Claim sticker (paid for work, waiting to be reimbursed)
+kz: 报销贴纸; 垫付怎么记; 公司报销; 贴报销; 待报销; 撕掉报销; 报销怎么处理; 垫付的钱
+ke: claim sticker; expense claim; paid for work; mark as reimbursable; waiting for reimbursement; remove claim
+p: short
+z: 给你垫付的小票贴「报销」，它就进了钱庄的「公司」欠你的那一栏，不再算花销和电力，等到账了再结。贴的小票金额要是正的。
+e: Put the Claim sticker on a receipt you paid for work and it moves to the Bank, listed as owed to you by the company, and it stops counting as spending or power until it's settled. The receipt's amount has to be positive.
+p: follows
+z: 小票在店里的位置不变，只是档位变了。报销还没到账，可以撕掉贴纸变回普通小票；到账了就撕不掉了，要在钱庄里处理。
+e: The receipt keeps its shop; only its kind changes. While the claim hasn't been paid you can remove the sticker to make it ordinary again; once it's paid it can't be removed and is handled in the Bank.
+
+@ history.list | keeper | editing | history
+refs: history_undo.record, history_undo.list, history_undo.trim, search.history_list, search.history_filter_summary, keeper-history, num.history_summary, storage.history_trim
+related: history.undo, receipt.printed_undo
+t: 回执：每次改动都有记录 || History: a record of every change
+kz: 回执; 回执在哪; 改动记录; 谁改的; 看最近改了什么; 回执只显示 20 条; 历史记录; 撤销记录; 回执页
+ke: history; where is history; change log; what changed; who changed it; last 20 changes; undo log; keeper history
+p: short
+z: 每次改动（记账、改、删、贴纸、收摊、改设置……）都会留一条回执，在设置里的「回执」可以看到最近 20 条，每条标着是掌柜、你还是自动做的，被撤销的会划掉。
+e: Every change (logging, editing, deleting, stickers, closing up, changing settings and so on) leaves a History entry. Settings · History shows the latest 20, each marked as done by the Keeper, by you or automatically, and undone ones are crossed out.
+p: follows
+z: 顶部可以按「掌柜 / 我 / 自动」筛，点一条会跳到被改的那一页。App 只留最新 200 条，更老的会被删掉，也就再不能撤销。快捷指令、Siri 和 Apple Pay 自动记的账不写回执，所以也没法在回执里撤销，只能删掉那张小票。
+e: You can filter by Keeper, me or automatic at the top, and tapping an entry jumps to what it changed. The app keeps only the latest 200 entries; older ones are deleted and can no longer be undone. Receipts logged by Shortcuts, Siri or Apple Pay automation don't leave an entry, so they can't be undone there; delete the receipt instead.
+p: change
+z: 回执页只列「改了什么」，「撤销了…」这种记录不出现在列表里。
+e: The History page lists what was changed; the "undid…" entries themselves don't appear in that list.
+
+@ history.undo | keeper | editing | history
+refs: history_undo.undo, history_undo.stamps_on_undo, history_undo.conflicts, receipt-undo-latest
+related: history.list, day_close.undo
+t: 怎么撤销，什么时候撤销不了 || How to undo, and when you can't
+kz: 怎么撤销; 撤销一条改动; 撤销不了; 为什么不能撤销; 撤销失败; 撤销会怎样; 撤销了章还在吗; 撤销撞车; 撤销有时限吗; 为什么不能撤销; 撤销按钮灰; 撤销一个月前; 上周的改动还能撤销吗; 撤销后规则还在吗
+ke: how to undo; undo a change; can't undo; why can't i undo; undo failed; what does undo do; does undo remove stamps; why can't I undo; undo button greyed; undo a week later; undo history limit
+p: short
+z: 在回执里点一条，选撤销，就把那一次改动原样退回去。撤销没有时间限制；之后还改过同一样东西的，要先撤后面那条。撤过的那一条不能再撤，撤销本身会记成一条不能再撤的新回执。
+e: Open an entry in History and choose Undo to reverse that change exactly. There's no time limit, but if the same thing was changed later, undo the later change first. An entry that's been undone can't be undone a second time, and the undo itself is logged as a new entry that can't be undone.
+p: why
+z: 有几种情况撤销不了，整个撤销作废、什么也不改：之后有没撤的改动动过同一样东西（同一张小票、同一条固定账单、同一家店、同一个目标、同一条规则；自动打的账单、自动存满的目标也算），要先撤后面那条；店名已经被别的店占了；新开的那家店里已经有小票了；那一天已经重新收过摊。
+e: Some undos are refused and change nothing at all: a later change that hasn't been undone touched the same thing (the same receipt, fixed bill, shop, goal or rule; bills printed automatically and auto-saves that fill a goal count too), so undo that one first; the shop name has since been taken by another shop; a newly opened shop already has receipts; or that day has been closed a second time.
+p: follows
+z: 章跟着改动走：撤销记账收回章，撤销删除把章还回来，撤销改备注收回那一个新发的章。设置里的开关（比如收摊提醒）和主币种不写回执，撤销不了。
+e: Stamps follow the change: undoing a log takes the stamp back, undoing a delete gives it back, and undoing a note takes back the extra stamp. Switches in Settings (such as the closing reminder) and the main currency aren't recorded in History and can't be undone.

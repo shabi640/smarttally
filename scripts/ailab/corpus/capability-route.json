@@ -1,0 +1,1262 @@
+{
+ "_comment": [
+  "能力路由语料（P6，R-C 新增）。「配」动词的**第二级**：这句话落在 18 条能力的哪一条上。",
+  "判据走生产的 AssistantRouter.pickCapability：代码先验（AssistantCapabilityMatcher）",
+  "先收窄候选 —— 候选**只剩一条**时零模型调用，多于一条才让模型在**封闭候选集**里选一个。",
+  "⚠️ 2026-08-18 R-H：成对能力（开↔关/建↔删）单候选时会把**反面**一起送进候选集",
+  "  （AssistantCapabilityMatcher.opposites），所以这类句子不再走零模型调用那条捷径。",
+  "⛔ 候选集永远封闭、永远没有「都不是」这个选项（R-A P2：逃生门 = 把裁定权交给排序）。",
+  "allKeys：候选全集。真机上是 CapabilityKey.allCases 去掉 featureGuide（那条零写入，",
+  "  走的是 teach 那条路的 FeatureCatalog，不是「配」动词的落点）。",
+  "split: dev / heldout（≈20%，⛔ 不许对着调）。",
+  "⚠️ 2026-08-18 R-K：加了三条显示变体能力（rowDensitySet / amountBlurEnable / amountBlurDisable）。",
+  "  amountBlurEnable/Off 是**第五对**成对能力（单候选时反面一起进候选集）；",
+  "  rowDensitySet 没有反面（一条能力管两档，同 recurringSetActive）。",
+  "⚠️ 2026-08-19 W2：候选全集 24 → **27**（exportLedger / recurringConfirmDue / ruleUpsertWithHistory）。⭐ 加候选是**全局**改动：每一句先验落空的话都会看见更长的候选集，所以 golden 必须全量重录，⛔ 不是只重录新加的那几句。⭐ 这一批里最要紧的两条判据：① `ruleUpsertWithHistory` 与 `ruleUpsert` 的**字段清单逐格相同**，模型二选一时读的只有 `taskDescription` 那一句（`…and also re-file the past entries`）—— 那半句一个字都不许省；② `recurringConfirmDue` 的候选必须排在 `recurringAdd` 之前（先验表有序），否则「确认一下房租这期」会被做成「新建一条房租周期账」。⛔ 三条新能力**都没有反面**（`counterpart` 为 nil），所以单候选时它们不会被补第二条 —— `ruleUpsertWithHistory` 那一族靠的是句子同时命中 `ruleUpsert`（两条一起进候选）。",
+  "⚠️⚠️ 2026-09-01 波 1：候选全集 27 → **39**，而这不只是「加了八条新能力」——",
+  "  语料里的 allKeys **落后生产 4 条**（2026-08-31 的 ≈ 两条与刷卡回执两条当批没补进来），",
+  "  本轮一并补齐 ⇒ 真机上的 `CapabilityKey.allCases 去掉 featureGuide` 今天正好是这 39 条。",
+  "⭐ 加候选是**全局**改动：每一句先验落空的话都会看见更长的候选集，所以 golden 全量重录，",
+  "  ⛔ 不是只重录新加的那几句。",
+  "⚠️⚠️ 2026-09-01 波 2：候选全集 39 → **45**（概念卡一对 / 跳过这一期 / 按实际金额确认这一期 / 导入 / 报税导出）。⭐ 加候选是**全局**改动 ⇒ golden 全量重录，⛔ 不是只重录新加的那几句。⭐ 本批最要紧的三条**顺序**判据（表序即判据）：① `importLedger` 必须排在 `exportLedger` 之前 —— 「import my backup」逐字含着导出那一族的宽条目 `backup`，排在后面就是**做了相反的事**；② `recurringSkipDue` / `recurringConfirmDueWithAmount` 必须排在 `recurringConfirmDue` 之前（那一条的宽条目「到期 / 这期 / 这个月的房租」逐字含在这两条的每一句里）；③ `exportTaxYear` 必须排在 `exportLedger` 之前（导出的宽条目就是「导出」两个字）。⚠️ 已知的**候选集变化**（本波实跑对拍 804 句语料，只有这四行变了、且没有一句换过动词）：`module-disable-rel` 与 `cfg-module-relations-off` 的候选从两条变成三条（多了 `conceptCardDisable` —— 「人情往来」逐字含着概念卡那一族的「往来」）。⭐ 概念卡那一族因此**排在模块之后**，两句的候选首位仍然是 `moduleDisable`。",
+  "⭐ 本批最要紧的一条判据：**读与写在候选层分开**。`settingsRead` 在先验表里排**全表最前**，",
+  "  于是「我预算多少」命中的是它而不是 budgetSet —— 在此之前那一句会被答成一张改预算的确认卡",
+  "  （蓝图 §1 结构性事实②：问答变成了改）。",
+  "⚠️⚠️ 2026-09-02 ④（widget 柱子粒度）：候选全集 49 → **50**（`widgetBarsSet`）。⭐ 加候选是**全局**改动 —— 每一句先验落空的话都会看见更长的候选集，所以 golden **全量重录**，⛔ 不是只重录新加的那几句。⭐ 它**没有反面**（一条能力管按月/按天两档，同 `rowDensitySet` / `recurringSetActive`）⇒ 单候选时不会被补第二条。⚠️ 它的先验那一行收的**全是复合词**（`小组件.*柱` / `widget.*bar` / `柱子.*按月` …）：裸的「柱子」在「这几根柱子哪根最高」里同样在（一句看图的话），裸的 `bars` 在英文里还有别的意思。",
+  "⚠️⚠️ **一条在案缺口，⛔ 不是本批漏的**：`assistantUndoLast`（波 4 · B4-07）至今不在这张 allKeys 里 —— 真机上的候选全集今天是 **51** 条（`CapabilityKey.allCases` 52 去掉 `featureGuide`），这里是 **50**。本批**刻意只补自己那一条**（补它要连同语料一起加句子，属另一批的活）；⛔ 别只把这句话删掉了事。",
+  "⭐ 2026-10-19（B059 · U50）：候选全集 50 → **51**，补上上一条碑记的在案缺口 `assistantUndoLast`，并把整张表**逐位改成生产顺序**（`CapabilityKey.allCases` 去掉 `featureGuide`，即 `SmartSettingsView.resolveConfigure` 交给 `pickCapability` 的那一份）。⚠️ 顺序不是装饰：先验落空时 `AssistantCapabilityMatcher.options` 把整张 allKeys **原样**交给模型（`capabilityPrompt` 逐行列出、anyOf 同序），而 P2 量过 anyOf 有排列偏置 —— 用别的顺序，量的就不是生产那份 prompt。2026-10-19 核过 P6 golden 没有一句落到全集（`opts=[…]` 最长 51 个字符），所以重排本身不动 P6 的任何一行判定。⭐ 这份名单今天有四个读者：P6、P10（`Probes.assistantThread` 的 allKeys 参数；原来那份 24 条手抄名单 `threadCapabilityKeys` 已删）、`audit-corpus/tools/threadcheck`（`--keys` 读本文件）、`trace`（默认候选全集读本文件，原 `defaultAllKeys` 副本已删）；会红的读者是 `financeTests/EvalCorpusReaderGateTests.swift` 的逐位对拍。⭐ 同批补了两句 `assistantUndoLast` 的 dev 句（`undo-last-zh` / `undo-last-en`，中英各一，点名「你」—— 那一族的收词标准）。"
+ ],
+ "allKeys": [
+  "budgetSet",
+  "budgetClear",
+  "savingsGoalSet",
+  "savingsGoalClear",
+  "monthPeriodSet",
+  "homeCurrencySet",
+  "appLanguageSet",
+  "categoryCreate",
+  "categoryRename",
+  "categoryDelete",
+  "ruleUpsert",
+  "ruleUpsertWithHistory",
+  "ruleDelete",
+  "recurringAdd",
+  "recurringUpdate",
+  "recurringSetActive",
+  "recurringConfirmDue",
+  "recurringDelete",
+  "appLockEnable",
+  "appLockDisable",
+  "appLockGrace",
+  "moduleEnable",
+  "moduleDisable",
+  "rowDensitySet",
+  "amountBlurEnable",
+  "amountBlurDisable",
+  "approxSymbolEnable",
+  "approxSymbolDisable",
+  "widgetBarsSet",
+  "walletReceiptEnable",
+  "walletReceiptDisable",
+  "exportLedger",
+  "settingsRead",
+  "capabilityIndex",
+  "assistantLogRead",
+  "reviewRemarkEnable",
+  "reviewRemarkDisable",
+  "reviewSeenReset",
+  "shortcutLinkReset",
+  "diagnosticsClear",
+  "conceptCardEnable",
+  "conceptCardDisable",
+  "recurringSkipDue",
+  "recurringConfirmDueWithAmount",
+  "importLedger",
+  "exportTaxYear",
+  "assistantUndoLast",
+  "navigateTo",
+  "tallyCountedSet",
+  "tallyCountedAdd",
+  "tallyCountedRemove"
+ ],
+ "cases": [
+  {
+   "id": "budget-set",
+   "capability": "budgetSet",
+   "split": "dev",
+   "text": "把每月预算设成 2000"
+  },
+  {
+   "id": "budget-set-2",
+   "capability": "budgetSet",
+   "split": "dev",
+   "text": "每月预算改成一千五"
+  },
+  {
+   "id": "budget-clear",
+   "capability": "budgetClear",
+   "split": "dev",
+   "text": "不要预算了，取消掉"
+  },
+  {
+   "id": "budget-clear-2",
+   "capability": "budgetClear",
+   "split": "heldout",
+   "text": "把预算关掉"
+  },
+  {
+   "id": "period-set",
+   "capability": "monthPeriodSet",
+   "split": "dev",
+   "text": "账单周期从每月 15 号开始"
+  },
+  {
+   "id": "period-natural",
+   "capability": "monthPeriodSet",
+   "split": "dev",
+   "text": "账单周期改回自然月"
+  },
+  {
+   "id": "currency-set",
+   "capability": "homeCurrencySet",
+   "split": "dev",
+   "text": "主要币种换成人民币"
+  },
+  {
+   "id": "currency-set-2",
+   "capability": "homeCurrencySet",
+   "split": "heldout",
+   "text": "以后默认用英镑记账"
+  },
+  {
+   "id": "language-set",
+   "capability": "appLanguageSet",
+   "split": "dev",
+   "text": "界面改成英文"
+  },
+  {
+   "id": "language-set-2",
+   "capability": "appLanguageSet",
+   "split": "dev",
+   "text": "把 App 语言换回中文"
+  },
+  {
+   "id": "cat-create",
+   "capability": "categoryCreate",
+   "split": "dev",
+   "text": "新建一个分类叫宠物"
+  },
+  {
+   "id": "cat-create-2",
+   "capability": "categoryCreate",
+   "split": "dev",
+   "text": "加个分类叫旅行"
+  },
+  {
+   "id": "cat-rename",
+   "capability": "categoryRename",
+   "split": "dev",
+   "text": "把分类餐饮改名成吃饭"
+  },
+  {
+   "id": "cat-merge",
+   "capability": "categoryRename",
+   "split": "heldout",
+   "text": "把分类日用合并到生活"
+  },
+  {
+   "id": "cat-delete",
+   "capability": "categoryDelete",
+   "split": "dev",
+   "text": "删掉分类日用"
+  },
+  {
+   "id": "rule-add",
+   "capability": "ruleUpsert",
+   "split": "dev",
+   "text": "以后星巴克都自动归到咖啡"
+  },
+  {
+   "id": "rule-add-2",
+   "capability": "ruleUpsert",
+   "split": "dev",
+   "text": "给 Tesco 建一条规则归到日用"
+  },
+  {
+   "id": "rule-delete",
+   "capability": "ruleDelete",
+   "split": "dev",
+   "text": "删掉 Tesco 那条规则"
+  },
+  {
+   "id": "recurring-add",
+   "capability": "recurringAdd",
+   "split": "dev",
+   "text": "加一个周期账，Netflix 每月 9.99 镑"
+  },
+  {
+   "id": "recurring-update",
+   "capability": "recurringUpdate",
+   "split": "dev",
+   "text": "把 Netflix 这个订阅改成 12.99"
+  },
+  {
+   "id": "recurring-pause",
+   "capability": "recurringSetActive",
+   "split": "dev",
+   "text": "暂停 Spotify 那个订阅"
+  },
+  {
+   "id": "recurring-delete",
+   "capability": "recurringDelete",
+   "split": "dev",
+   "text": "删掉 Spotify 那个周期账"
+  },
+  {
+   "id": "lock-enable",
+   "capability": "appLockEnable",
+   "split": "dev",
+   "text": "把 App 锁打开"
+  },
+  {
+   "id": "lock-disable",
+   "capability": "appLockDisable",
+   "split": "dev",
+   "text": "把 App 锁关掉"
+  },
+  {
+   "id": "lock-grace",
+   "capability": "appLockGrace",
+   "split": "dev",
+   "text": "解锁宽限期设成五分钟"
+  },
+  {
+   "id": "lock-grace-2",
+   "capability": "appLockGrace",
+   "split": "heldout",
+   "text": "切出去马上就锁"
+  },
+  {
+   "id": "module-enable",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "打开固定支出年化"
+  },
+  {
+   "id": "module-enable-2",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "把年化那个模块开起来"
+  },
+  {
+   "id": "module-disable",
+   "capability": "moduleDisable",
+   "split": "dev",
+   "text": "关掉固定支出年化"
+  },
+  {
+   "id": "module-disable-2",
+   "capability": "moduleDisable",
+   "split": "dev",
+   "text": "把年化那个模块关掉"
+  },
+  {
+   "id": "module-disable-3",
+   "capability": "moduleDisable",
+   "split": "heldout",
+   "text": "年化那段不用显示了"
+  },
+  {
+   "id": "module-enable-aa",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "打开 AA 计算器"
+  },
+  {
+   "id": "module-enable-tally",
+   "capability": "moduleEnable",
+   "split": "heldout",
+   "text": "把次数统计打开"
+  },
+  {
+   "id": "module-disable-aa",
+   "capability": "moduleDisable",
+   "split": "heldout",
+   "text": "AA 计算器不用了，关掉"
+  },
+  {
+   "id": "module-enable-savings",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "打开存钱目标"
+  },
+  {
+   "id": "module-enable-rel",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "把人情往来这个模块打开"
+  },
+  {
+   "id": "module-disable-rel",
+   "capability": "moduleDisable",
+   "split": "heldout",
+   "text": "人情往来那个模块关掉"
+  },
+  {
+   "id": "savings-set",
+   "capability": "savingsGoalSet",
+   "split": "dev",
+   "text": "把存钱目标设成 500"
+  },
+  {
+   "id": "savings-set-2",
+   "capability": "savingsGoalSet",
+   "split": "dev",
+   "text": "存钱目标改成一千"
+  },
+  {
+   "id": "savings-clear",
+   "capability": "savingsGoalClear",
+   "split": "dev",
+   "text": "不要存钱目标了，取消掉"
+  },
+  {
+   "id": "savings-clear-2",
+   "capability": "savingsGoalClear",
+   "split": "heldout",
+   "text": "存钱目标取消"
+  },
+  {
+   "id": "en-budget-set",
+   "capability": "budgetSet",
+   "split": "dev",
+   "text": "Set my monthly budget to 2000"
+  },
+  {
+   "id": "en-budget-clear",
+   "capability": "budgetClear",
+   "split": "dev",
+   "text": "Turn off the budget"
+  },
+  {
+   "id": "en-savings-set",
+   "capability": "savingsGoalSet",
+   "split": "dev",
+   "text": "Set my savings goal to 500"
+  },
+  {
+   "id": "en-savings-clear",
+   "capability": "savingsGoalClear",
+   "split": "heldout",
+   "text": "Remove my savings goal"
+  },
+  {
+   "id": "en-module-gifts",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "Turn on gifts and favours"
+  },
+  {
+   "id": "en-currency",
+   "capability": "homeCurrencySet",
+   "split": "dev",
+   "text": "Change my main currency to euros"
+  },
+  {
+   "id": "en-rule-add",
+   "capability": "ruleUpsert",
+   "split": "dev",
+   "text": "From now on file Starbucks under Coffee"
+  },
+  {
+   "id": "en-cat-create",
+   "capability": "categoryCreate",
+   "split": "dev",
+   "text": "Create a category called Pets"
+  },
+  {
+   "id": "en-lock-enable",
+   "capability": "appLockEnable",
+   "split": "dev",
+   "text": "Turn on App Lock"
+  },
+  {
+   "id": "en-recurring-add",
+   "capability": "recurringAdd",
+   "split": "heldout",
+   "text": "Add a recurring bill, Netflix 9.99 a month"
+  },
+  {
+   "id": "en-period",
+   "capability": "monthPeriodSet",
+   "split": "heldout",
+   "text": "My billing period should start on the 15th"
+  },
+  {
+   "id": "en-module-enable",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "Turn on the annualised fixed costs module"
+  },
+  {
+   "id": "en-module-disable",
+   "capability": "moduleDisable",
+   "split": "heldout",
+   "text": "Turn off the annualised fixed costs module"
+  },
+  {
+   "id": "density-compact",
+   "capability": "rowDensitySet",
+   "split": "dev",
+   "text": "把账单行排得紧凑一点"
+  },
+  {
+   "id": "density-more-per-screen",
+   "capability": "rowDensitySet",
+   "split": "dev",
+   "text": "我想一屏多看几笔账"
+  },
+  {
+   "id": "density-back",
+   "capability": "rowDensitySet",
+   "split": "heldout",
+   "text": "行距还是恢复成默认那样吧"
+  },
+  {
+   "id": "blur-on",
+   "capability": "amountBlurEnable",
+   "split": "dev",
+   "text": "把金额糊掉，别让旁边的人看见"
+  },
+  {
+   "id": "blur-on-public",
+   "capability": "amountBlurEnable",
+   "split": "dev",
+   "text": "在地铁上不想让别人看到我花了多少"
+  },
+  {
+   "id": "blur-off",
+   "capability": "amountBlurDisable",
+   "split": "dev",
+   "text": "不要模糊金额了"
+  },
+  {
+   "id": "blur-off-2",
+   "capability": "amountBlurDisable",
+   "split": "heldout",
+   "text": "把金额显示出来吧，现在看不清"
+  },
+  {
+   "id": "en-density-compact",
+   "capability": "rowDensitySet",
+   "split": "dev",
+   "text": "Make the bill rows more compact"
+  },
+  {
+   "id": "en-density-fit-more",
+   "capability": "rowDensitySet",
+   "split": "heldout",
+   "text": "I want to fit more entries on one screen"
+  },
+  {
+   "id": "en-blur-on",
+   "capability": "amountBlurEnable",
+   "split": "dev",
+   "text": "Blur the amounts so people nearby can’t read them"
+  },
+  {
+   "id": "en-blur-off",
+   "capability": "amountBlurDisable",
+   "split": "dev",
+   "text": "Stop blurring the amounts"
+  },
+  {
+   "id": "en-blur-off-2",
+   "capability": "amountBlurDisable",
+   "split": "heldout",
+   "text": "Turn off the blur, I can’t read my own numbers"
+  },
+  {
+   "id": "cap-claim-on",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "把报销那个模块打开"
+  },
+  {
+   "id": "cap-claim-off",
+   "capability": "moduleDisable",
+   "split": "dev",
+   "text": "把报销那个模块关掉"
+  },
+  {
+   "id": "cap-iou-off-en",
+   "capability": "moduleDisable",
+   "split": "heldout",
+   "text": "turn off IOUs"
+  },
+  {
+   "id": "cap-card-on-en",
+   "capability": "moduleEnable",
+   "split": "dev",
+   "text": "turn on stored-value cards"
+  },
+  {
+   "id": "cap-card-off-inverted",
+   "capability": "moduleDisable",
+   "split": "dev",
+   "text": "储值卡那段不用显示了"
+  },
+  {
+   "id": "cap-savings-goal-value",
+   "capability": "savingsGoalSet",
+   "split": "dev",
+   "text": "存钱目标改成 5000"
+  },
+  {
+   "id": "cap-savings-module-on",
+   "capability": "moduleEnable",
+   "split": "heldout",
+   "text": "打开存钱目标"
+  },
+  {
+   "id": "cap-fr-budget-set",
+   "capability": "budgetSet",
+   "lang": "fr",
+   "split": "dev",
+   "text": "mets mon budget mensuel à 2000"
+  },
+  {
+   "id": "cap-fr-budget-clear",
+   "capability": "budgetClear",
+   "lang": "fr",
+   "split": "dev",
+   "text": "supprime le budget"
+  },
+  {
+   "id": "cap-fr-currency",
+   "capability": "homeCurrencySet",
+   "lang": "fr",
+   "split": "dev",
+   "text": "change ma devise principale en euros"
+  },
+  {
+   "id": "cap-fr-category",
+   "capability": "categoryCreate",
+   "lang": "fr",
+   "split": "dev",
+   "text": "ajoute une catégorie Transports"
+  },
+  {
+   "id": "cap-fr-lock",
+   "capability": "appLockEnable",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "active le verrouillage de l'app"
+  },
+  {
+   "id": "cap-fr-period",
+   "capability": "monthPeriodSet",
+   "lang": "fr",
+   "split": "dev",
+   "text": "ma période de facturation commence le 25"
+  },
+  {
+   "id": "cap-de-budget-set",
+   "capability": "budgetSet",
+   "lang": "de",
+   "split": "dev",
+   "text": "setze mein Monatsbudget auf 2000"
+  },
+  {
+   "id": "cap-de-budget-clear",
+   "capability": "budgetClear",
+   "lang": "de",
+   "split": "dev",
+   "text": "budget löschen"
+  },
+  {
+   "id": "cap-de-currency",
+   "capability": "homeCurrencySet",
+   "lang": "de",
+   "split": "dev",
+   "text": "ändere meine Hauptwährung auf Euro"
+  },
+  {
+   "id": "cap-de-category",
+   "capability": "categoryCreate",
+   "lang": "de",
+   "split": "dev",
+   "text": "füge eine Kategorie Verkehr hinzu"
+  },
+  {
+   "id": "cap-de-lock",
+   "capability": "appLockEnable",
+   "lang": "de",
+   "split": "dev",
+   "text": "aktiviere die App-Sperre"
+  },
+  {
+   "id": "cap-de-period",
+   "capability": "monthPeriodSet",
+   "lang": "de",
+   "split": "heldout",
+   "text": "mein Abrechnungszeitraum beginnt am 25."
+  },
+  {
+   "id": "cap-es-budget-set",
+   "capability": "budgetSet",
+   "lang": "es",
+   "split": "dev",
+   "text": "pon mi presupuesto mensual en 2000"
+  },
+  {
+   "id": "cap-es-budget-clear",
+   "capability": "budgetClear",
+   "lang": "es",
+   "split": "dev",
+   "text": "quita el presupuesto"
+  },
+  {
+   "id": "cap-es-currency",
+   "capability": "homeCurrencySet",
+   "lang": "es",
+   "split": "dev",
+   "text": "cambia mi moneda principal a euros"
+  },
+  {
+   "id": "cap-es-category",
+   "capability": "categoryCreate",
+   "lang": "es",
+   "split": "dev",
+   "text": "añade una categoría Transporte"
+  },
+  {
+   "id": "cap-es-lock",
+   "capability": "appLockEnable",
+   "lang": "es",
+   "split": "heldout",
+   "text": "activa el bloqueo de la app"
+  },
+  {
+   "id": "cap-es-period",
+   "capability": "monthPeriodSet",
+   "lang": "es",
+   "split": "dev",
+   "text": "mi periodo de facturación empieza el 25"
+  },
+  {
+   "id": "cap-pt-budget-set",
+   "capability": "budgetSet",
+   "lang": "pt",
+   "split": "dev",
+   "text": "define o meu orçamento mensal em 2000"
+  },
+  {
+   "id": "cap-pt-budget-clear",
+   "capability": "budgetClear",
+   "lang": "pt",
+   "split": "dev",
+   "text": "tira o orçamento"
+  },
+  {
+   "id": "cap-pt-currency",
+   "capability": "homeCurrencySet",
+   "lang": "pt",
+   "split": "dev",
+   "text": "muda a minha moeda principal para euros"
+  },
+  {
+   "id": "cap-pt-category",
+   "capability": "categoryCreate",
+   "lang": "pt",
+   "split": "dev",
+   "text": "adiciona uma categoria Transportes"
+  },
+  {
+   "id": "cap-pt-lock",
+   "capability": "appLockEnable",
+   "lang": "pt",
+   "split": "dev",
+   "text": "ativa o bloqueio da app"
+  },
+  {
+   "id": "cap-pt-period",
+   "capability": "monthPeriodSet",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "o meu período de faturação começa no dia 25"
+  },
+  {
+   "id": "export-plain",
+   "capability": "exportLedger",
+   "split": "dev",
+   "text": "帮我导出账本"
+  },
+  {
+   "id": "export-csv",
+   "capability": "exportLedger",
+   "split": "dev",
+   "text": "导出成表格给我"
+  },
+  {
+   "id": "export-newphone",
+   "capability": "exportLedger",
+   "split": "heldout",
+   "text": "换手机了，备份一下我的账"
+  },
+  {
+   "id": "export-en",
+   "capability": "exportLedger",
+   "split": "dev",
+   "text": "export my ledger as csv"
+  },
+  {
+   "id": "due-rent",
+   "capability": "recurringConfirmDue",
+   "split": "dev",
+   "text": "确认一下房租这期"
+  },
+  {
+   "id": "due-paid",
+   "capability": "recurringConfirmDue",
+   "split": "dev",
+   "text": "我付了房租，帮我记这期"
+  },
+  {
+   "id": "due-en",
+   "capability": "recurringConfirmDue",
+   "split": "heldout",
+   "text": "log the rent for this month"
+  },
+  {
+   "id": "due-negative-add",
+   "capability": "recurringAdd",
+   "split": "dev",
+   "text": "加一个周期账：房租每月 800",
+   "_note": "⭐ 反面对照（W2）：不带完成动作的周期账句子仍然是**新建**，⛔ 别被 recurringConfirmDue 抢走。"
+  },
+  {
+   "id": "rule-history",
+   "capability": "ruleUpsertWithHistory",
+   "split": "dev",
+   "text": "以后星巴克都算餐饮，之前的也一起改"
+  },
+  {
+   "id": "rule-history-en",
+   "capability": "ruleUpsertWithHistory",
+   "split": "heldout",
+   "text": "always file Pret under Dining, and also the past entries"
+  },
+  {
+   "id": "rule-history-negative",
+   "capability": "ruleUpsert",
+   "split": "dev",
+   "text": "以后星巴克都算餐饮",
+   "_note": "⭐⭐ 反面对照（W2）：没说「之前的」就 ⛔ **默认不动历史**。这一句判成 ruleUpsertWithHistory 的代价是静默改写 N 笔历史账。"
+  },
+  {
+   "id": "read-budget",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "我预算多少",
+   "_note": "⭐⭐ 蓝图收波判据③：这一句在本批之前会命中 budgetSet（宽条目就是「预算」两个字），于是一次提问被答成一张改预算的确认卡。settingsRead 排在全表最前才把读与写分开。"
+  },
+  {
+   "id": "read-budget-2",
+   "capability": "settingsRead",
+   "split": "heldout",
+   "text": "我的预算是多少来着"
+  },
+  {
+   "id": "read-currency",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "现在用的币种是什么"
+  },
+  {
+   "id": "read-en",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "what is my budget"
+  },
+  {
+   "id": "read-en-2",
+   "capability": "settingsRead",
+   "split": "heldout",
+   "text": "what's my main currency"
+  },
+  {
+   "id": "read-fr",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "quel est mon budget",
+   "lang": "fr"
+  },
+  {
+   "id": "read-de",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "wie hoch ist mein budget",
+   "lang": "de"
+  },
+  {
+   "id": "read-es",
+   "capability": "settingsRead",
+   "split": "heldout",
+   "text": "cuál es mi presupuesto",
+   "lang": "es"
+  },
+  {
+   "id": "read-pt",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "qual é o meu orçamento",
+   "lang": "pt"
+  },
+  {
+   "id": "read-negative-set",
+   "capability": "budgetSet",
+   "split": "dev",
+   "text": "把每月预算改成 3000",
+   "_note": "⭐ 反面对照（B1-02）：读那一条排在全表最前，⛔ 但它一个裸的疑问词都不收 —— 一句明确说「改成」的话必须照旧落在 budgetSet 上。"
+  },
+  {
+   "id": "read-negative-remaining",
+   "capability": "budgetSet",
+   "split": "heldout",
+   "text": "预算还剩多少",
+   "_note": "⚠️ 这一句在真机上**根本到不了这张表**（动词层就判成 query，落 budgetRemaining 拒绝）。放在这里只为钉住一件事：settingsRead 的标记**没有**宽到把它收走。"
+  },
+  {
+   "id": "index-zh",
+   "capability": "capabilityIndex",
+   "split": "dev",
+   "text": "你能做什么",
+   "_note": "⭐⭐ 蓝图 J7：在本批之前全仓没有任何一条路回答它（域闸先把整句判成域外，就算放行 FeatureCatalog.matches 对零关键词的句子也恒返回空数组）。"
+  },
+  {
+   "id": "index-zh-2",
+   "capability": "capabilityIndex",
+   "split": "heldout",
+   "text": "你都能帮我做什么"
+  },
+  {
+   "id": "index-en",
+   "capability": "capabilityIndex",
+   "split": "dev",
+   "text": "what can you do"
+  },
+  {
+   "id": "index-fr",
+   "capability": "capabilityIndex",
+   "split": "dev",
+   "text": "que pouvez-vous faire",
+   "lang": "fr"
+  },
+  {
+   "id": "index-de",
+   "capability": "capabilityIndex",
+   "split": "heldout",
+   "text": "was kannst du",
+   "lang": "de"
+  },
+  {
+   "id": "index-es",
+   "capability": "capabilityIndex",
+   "split": "dev",
+   "text": "qué puedes hacer",
+   "lang": "es"
+  },
+  {
+   "id": "index-pt",
+   "capability": "capabilityIndex",
+   "split": "dev",
+   "text": "o que você pode fazer",
+   "lang": "pt"
+  },
+  {
+   "id": "log-read-zh",
+   "capability": "assistantLogRead",
+   "split": "dev",
+   "text": "你刚才都替我改了什么"
+  },
+  {
+   "id": "log-read-en",
+   "capability": "assistantLogRead",
+   "split": "heldout",
+   "text": "what did you change for me"
+  },
+  {
+   "id": "remark-off",
+   "capability": "reviewRemarkDisable",
+   "split": "dev",
+   "text": "回顾里别写 AI 短评了",
+   "_note": "⭐ 门面句里 `AI` 把「别写」和「短评」劈成两段 —— 连写的标记一条都抓不到，所以那一族必须收省略号形态（实测：不收就落到 reviewRemarkEnable，做了相反的事）。"
+  },
+  {
+   "id": "remark-on",
+   "capability": "reviewRemarkEnable",
+   "split": "dev",
+   "text": "回顾里写一句 AI 短评吧"
+  },
+  {
+   "id": "remark-off-en",
+   "capability": "reviewRemarkDisable",
+   "split": "heldout",
+   "text": "turn off the ai remark"
+  },
+  {
+   "id": "review-reset-zh",
+   "capability": "reviewSeenReset",
+   "split": "dev",
+   "text": "把八月的回顾再弹一次"
+  },
+  {
+   "id": "review-reset-en",
+   "capability": "reviewSeenReset",
+   "split": "heldout",
+   "text": "show me that review again"
+  },
+  {
+   "id": "shortcut-reset-zh",
+   "capability": "shortcutLinkReset",
+   "split": "dev",
+   "text": "把快捷指令链接恢复成官方的"
+  },
+  {
+   "id": "shortcut-reset-en",
+   "capability": "shortcutLinkReset",
+   "split": "heldout",
+   "text": "restore the official shortcut link"
+  },
+  {
+   "id": "diag-clear-zh",
+   "capability": "diagnosticsClear",
+   "split": "dev",
+   "text": "把诊断记录清了"
+  },
+  {
+   "id": "diag-clear-en",
+   "capability": "diagnosticsClear",
+   "split": "heldout",
+   "text": "clear the diagnostics"
+  },
+  {
+   "id": "concept-open-dealings",
+   "capability": "conceptCardEnable",
+   "split": "dev",
+   "text": "把「往来」这一块打开",
+   "_note": "⭐ 波 2 · B2-01 的门面句（蓝图 §3 波2 表那一行逐字）。⚠️ 概念卡是**第九对**成对能力 ⇒ 单候选时反面一起进候选集。"
+  },
+  {
+   "id": "concept-close-dealings",
+   "capability": "conceptCardDisable",
+   "split": "dev",
+   "text": "把往来这一块关掉"
+  },
+  {
+   "id": "concept-open-pocket-en",
+   "capability": "conceptCardEnable",
+   "split": "dev",
+   "text": "turn on pockets"
+  },
+  {
+   "id": "concept-close-pocket-en",
+   "capability": "conceptCardDisable",
+   "split": "heldout",
+   "text": "turn off the pockets group"
+  },
+  {
+   "id": "recurring-skip-zh",
+   "capability": "recurringSkipDue",
+   "split": "dev",
+   "text": "跳过这个月的健身房",
+   "_note": "⚠️ 它必须排在 `recurringConfirmDue` 之前：那一条收着「这个月的房租」这类宽条目。"
+  },
+  {
+   "id": "recurring-skip-en",
+   "capability": "recurringSkipDue",
+   "split": "heldout",
+   "text": "skip this month"
+  },
+  {
+   "id": "recurring-amount-zh",
+   "capability": "recurringConfirmDueWithAmount",
+   "split": "dev",
+   "text": "这个月房租 900 不是 850",
+   "_note": "⭐ 波 2 · B2-06 的门面句。⚠️ 判据只有一条：**句子里说了「不是平时那个数」**——没说数的「确认一下房租那期」照旧归 `recurringConfirmDue`（见下一句的反面对照）。"
+  },
+  {
+   "id": "recurring-amount-en",
+   "capability": "recurringConfirmDueWithAmount",
+   "split": "dev",
+   "text": "the rent is 900 this month, not the usual"
+  },
+  {
+   "id": "recurring-amount-negative",
+   "capability": "recurringConfirmDue",
+   "split": "dev",
+   "text": "确认一下房租那期",
+   "_note": "⭐ 反面对照：这一句**没说数** ⇒ 归按票面记那一条，⛔ 不许被带金额那一条抢走。"
+  },
+  {
+   "id": "recurring-skip-object-first",
+   "capability": "recurringSkipDue",
+   "split": "dev",
+   "text": "这个月的房租跳过",
+   "_note": "⭐⭐ 2026-09-02 收账批补：「**宾语 + 跳过**」反向语序。补 `.*` 之前它一条 skip 标记都命中不了（连写的「这个月跳过」中间隔着宾语），而 `recurringConfirmDue` 的宽条目「这个月的房租」逐字命中 ⇒ 候选收成唯一一条 ⇒ 零模型确定性落成「按票面记这一笔」，**方向相反**。⚠️ 这一句本来就写在波 2 自己那张门面句表里（第 17 句），两条测试都只断域闸与手抄的 11 句子集，所以十轮没红。"
+  },
+  {
+   "id": "tax-export-pt",
+   "capability": "exportTaxYear",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "exportar os dados fiscais",
+   "_note": "⭐⭐ 2026-09-02 收账批补：葡语门面句用的是**复数** `fiscais`，而词表里只有单数 `fiscal`，`fiscal` ⊄ `fiscais`（**罗曼语系的 -al 复数不是加 s**）⇒ 候选只剩 `exportLedger`，零模型确定性落成**导出整本账**。⚠️ 词源也订正了：pt 屏幕上印的就是复数（「税务标记」页名 `Registos fiscais`、这条能力自己那颗钮 `Exportar registos fiscais (CSV)`）。fr 的 `fiscaux`、es/fr 的 `fiscales` 同批显式列出（今天兜得住是拼写巧合）。"
+  },
+  {
+   "id": "import-zh",
+   "capability": "importLedger",
+   "split": "dev",
+   "text": "把我那份备份导进来",
+   "_note": "⭐ 波 2 · B2-07 的门面句。⚠️ 路由词表此前**刻意收窄避开导入**（导出那一族的碑：⛔ 裸的「备份」不收），本波把它放开 —— 而那条收窄照旧留着，两条合起来才是完整的分工。"
+  },
+  {
+   "id": "import-en",
+   "capability": "importLedger",
+   "split": "dev",
+   "text": "import my backup",
+   "_note": "⚠️ 它逐字含着 `exportLedger` 的宽条目 `backup` ⇒ 导入必须排在导出之前，否则一句导入会被答成一张导出的确认卡。"
+  },
+  {
+   "id": "import-negative-export",
+   "capability": "exportLedger",
+   "split": "dev",
+   "text": "备份一下账本",
+   "_note": "⭐ 反面对照：这一句是**导出**，⛔ 不许被导入那一族抢走。"
+  },
+  {
+   "id": "tax-export-zh",
+   "capability": "exportTaxYear",
+   "split": "dev",
+   "text": "把 2025 年报税要用的导出来",
+   "_note": "⭐ 波 2 · B2-08 的门面句。⚠️ 它逐字含着 `exportLedger` 的宽条目「导出」⇒ 必须排在它之前。⚠️⚠️ **它今天是红的（`got=<none>`），⛔ 刻意不改语料**：代码先验这一层是**对的**（`prior=[exportTaxYear|exportLedger]`，两条候选、顺序也对），红的是**模型那一跳**——它在两条候选里没给出一个可用的选择（本机连跑两轮同样结果；⚠️ 与 P4 那条既有的 `rule-add`（`ERROR guardrailViolation`）同族，⛔ 但本轮**没有**把成因坐实成「安全分类器拒答」，探针这一层把两种失败都印成 `<none>`）。⭐ 英文那一句（`tax-export-en`，held-out）是**绿的** ⇒ 值域/顺序/说明句都成立。失败落点是一张「我没看出你想做哪件事」的卡，**零写入**。"
+  },
+  {
+   "id": "tax-export-en",
+   "capability": "exportTaxYear",
+   "split": "heldout",
+   "text": "export my 2025 tax year"
+  },
+  {
+   "id": "read-negative-set-2",
+   "capability": "budgetSet",
+   "split": "dev",
+   "text": "把现在的预算改成 3000",
+   "_note": "⭐ 反面对照（2026-09-01 收尾修）：`settingsRead` 那一行原来收着裸名词短语「现在的预算」，而读优先收窄是无条件短路 ⇒ 这句写请求被确定性收成单候选 settingsRead，落一张没有「应用」按钮的读卡。"
+  },
+  {
+   "id": "read-negative-currency",
+   "capability": "homeCurrencySet",
+   "split": "heldout",
+   "text": "把现在用的币种换成欧元",
+   "_note": "同上，「现在用的币种」那一条的形状。"
+  },
+  {
+   "id": "read-topicless-zh",
+   "capability": "settingsRead",
+   "split": "dev",
+   "text": "查一下设置",
+   "_note": "⭐ `settingsRead` 的 `required: false` 留出的「缺话题 = 把全部读一遍」那条路。它此前六语门面句一律 outOfScope（域内表里一个「设置」都没有）。"
+  },
+  {
+   "id": "read-topicless-en",
+   "capability": "settingsRead",
+   "split": "heldout",
+   "text": "what are my settings"
+  },
+  {
+   "id": "remark-off-es",
+   "capability": "reviewRemarkDisable",
+   "split": "dev",
+   "text": "quita la nota final",
+   "_note": "⭐⭐ 带冠词的祈使形是本缺陷的形状：`la nota final` 归一化后夹着 `verbLog.pt` 的裸 `anota` ⇒ 整句被判成「记一笔」。⛔ 别只写 `sin nota final` 那种裸形，写了就测不到这个坑。",
+   "lang": "es"
+  },
+  {
+   "id": "remark-on-es",
+   "capability": "reviewRemarkEnable",
+   "split": "heldout",
+   "text": "escribe una nota final en los resúmenes",
+   "lang": "es"
+  },
+  {
+   "id": "remark-off-pt",
+   "capability": "reviewRemarkDisable",
+   "split": "dev",
+   "text": "tira a nota final",
+   "lang": "pt"
+  },
+  {
+   "id": "remark-on-pt",
+   "capability": "reviewRemarkEnable",
+   "split": "heldout",
+   "text": "escreve uma nota final nas retrospetivas",
+   "lang": "pt"
+  },
+  {
+   "id": "review-reset-en-2",
+   "capability": "reviewSeenReset",
+   "split": "dev",
+   "text": "mark the review as unread",
+   "_note": "⭐ 这一句此前 `candidates` 返回**空数组**：标记写成了 `mark.*review.*unread`，而省略号只按**第一个** `.*` 拆两段 ⇒ 两星标记结构上永远命中不了。"
+  },
+  {
+   "id": "nav-analysis-zh",
+   "capability": "navigateTo",
+   "split": "dev",
+   "text": "给我看上个月的分析",
+   "lang": "zh"
+  },
+  {
+   "id": "nav-review-zh",
+   "capability": "navigateTo",
+   "split": "dev",
+   "text": "打开这个月的回顾",
+   "lang": "zh"
+  },
+  {
+   "id": "nav-analysis-en",
+   "capability": "navigateTo",
+   "split": "heldout",
+   "text": "show me the analysis for last month",
+   "lang": "en"
+  },
+  {
+   "id": "nav-review-fr",
+   "capability": "navigateTo",
+   "split": "dev",
+   "text": "ouvre la rétrospective de ce mois",
+   "lang": "fr"
+  },
+  {
+   "id": "tally-set-zh",
+   "capability": "tallyCountedSet",
+   "split": "dev",
+   "text": "次数卡只数咖啡和奶茶",
+   "lang": "zh"
+  },
+  {
+   "id": "tally-add-zh",
+   "capability": "tallyCountedAdd",
+   "split": "dev",
+   "text": "次数卡再数打车",
+   "lang": "zh"
+  },
+  {
+   "id": "tally-off-zh",
+   "capability": "tallyCountedRemove",
+   "split": "heldout",
+   "text": "次数卡别数奶茶了",
+   "lang": "zh"
+  },
+  {
+   "id": "tally-set-en",
+   "capability": "tallyCountedSet",
+   "split": "dev",
+   "text": "count only coffee and tea on the tally card",
+   "lang": "en"
+  },
+  {
+   "id": "tally-add-es",
+   "capability": "tallyCountedAdd",
+   "split": "dev",
+   "text": "cuenta también el taxi en el recuento",
+   "lang": "es"
+  },
+  {
+   "id": "tally-off-de",
+   "capability": "tallyCountedRemove",
+   "split": "dev",
+   "text": "zähle tee nicht mehr auf dem zähler",
+   "lang": "de"
+  },
+  {
+   "id": "widget-bars-monthly",
+   "capability": "widgetBarsSet",
+   "split": "dev",
+   "text": "小组件柱子改成按月"
+  },
+  {
+   "id": "widget-bars-daily",
+   "capability": "widgetBarsSet",
+   "split": "dev",
+   "text": "widget 柱子按天看"
+  },
+  {
+   "id": "widget-bars-home",
+   "capability": "widgetBarsSet",
+   "split": "heldout",
+   "text": "主屏柱子换成按月"
+  },
+  {
+   "id": "en-widget-bars-month",
+   "capability": "widgetBarsSet",
+   "split": "dev",
+   "text": "Show the widget bars by month",
+   "lang": "en"
+  },
+  {
+   "id": "en-widget-bars-day",
+   "capability": "widgetBarsSet",
+   "split": "heldout",
+   "text": "Switch the widget bars to daily",
+   "lang": "en"
+  },
+  {
+   "id": "fr-widget-bars",
+   "capability": "widgetBarsSet",
+   "split": "dev",
+   "text": "mets les barres du widget par mois",
+   "lang": "fr"
+  },
+  {
+   "id": "de-widget-bars",
+   "capability": "widgetBarsSet",
+   "split": "heldout",
+   "text": "zeig die widget-balken monatlich",
+   "lang": "de"
+  },
+  {
+   "id": "undo-last-zh",
+   "capability": "assistantUndoLast",
+   "split": "dev",
+   "text": "撤销你刚才那一步"
+  },
+  {
+   "id": "undo-last-en",
+   "capability": "assistantUndoLast",
+   "split": "dev",
+   "text": "undo what you just did",
+   "lang": "en"
+  }
+ ],
+ "_comment_en": [
+  "⭐ 英文那 10 句同 intent-route.json 的理由：中英两半都要有，⛔ 别只加中文句。"
+ ],
+ "_comment_module": [
+  "模块两条（2026-08-18 R-G 新增）。⚠️ `module-disable-2`（「把年化那个模块关掉」）",
+  "**当初写成 heldout，第一次跑就红了**：它暴露出 moduleDisable 的标记只收了「关掉 X」、",
+  "漏了「把 X 关掉」这个同样常见的语序（兄弟条目 budgetClear 的「预算关了」早就两种都收）。",
+  "补标记之后它当然会绿 —— 而**一句被用来找 bug 的话就不再是 held-out 了**，",
+  "所以它降级成 dev，另补一句真正没被对着调过的 `module-disable-3`。",
+  "⚠️ `module-disable-3`（「年化那段不用显示了」）**当初预期是红的**，它记录的是一条真实边界：",
+  "代码先验只命中 moduleEnable 一条时 pickCapability 零模型调用直接采纳 ——",
+  "于是「关」被做成了「开」。同一形状在 budget-clear-2 上也红了好几轮（见 P6 golden）。",
+  "⭐ 2026-08-18 R-H 修掉了病因本身（§7-工程-17）：⛔ 没有给窄条目加任何只对这两句话",
+  "  有效的标记（那是对着 held-out 调分），而是给**成对能力**补了一条通用规则 ——",
+  "  单候选时把它的反面一起送进候选集，让模型在「开/关」之间读方向词。",
+  "  这两句因此从红转绿，而它们**仍然是 held-out**：修的是机制不是这两句。"
+ ],
+ "_comment_l10n": "R-Q（2026-08-19）四语抽取采样：fr/de/es/pt 各若干句。⚠️⚠️ **分类词表刻意没动**（仍是 zh/en 两半）—— anyOf 的取值集合是联合分布，往里加四语分类名会把既有 zh/en 语料的每一条一起搅动，而本轮要量的是「四语句子能不能被抽准」，不是「换一套词表会怎样」。所以四语句子引用的是词表里真实存在的英文分类名（一个双语用户本来就会这么用）。"
+}

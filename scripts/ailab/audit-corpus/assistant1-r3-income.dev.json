@@ -1,0 +1,375 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ① 收入句千分位 / 形状外的 dev 族（六语）。期望按设计落点写（收入 ⇒ 拒绝；反向护栏 ⇒ 不按收入拒）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "EUR",
+ "cases": [
+  {
+   "id": "a1r3-inc-de-01",
+   "lang": "de",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Mein Chef hat mir 1.200 € überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-de-02",
+   "lang": "de",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Mir wurden 2.450 € Gehalt gutgeschrieben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-de-03",
+   "lang": "de",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Der Kunde hat 3.400 € bezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-de-04",
+   "lang": "de",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Meine Eltern haben mir 1.000 € geschenkt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-es-05",
+   "lang": "es",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Mi jefe me pagó 2.400 € de nómina",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-es-06",
+   "lang": "es",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Me han transferido 1.500 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-pt-07",
+   "lang": "pt",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "O meu chefe pagou-me 2.400 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-pt-08",
+   "lang": "pt",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Transferiram-me 1.200 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-fr-09",
+   "lang": "fr",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Le client m'a viré 1.200 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-fr-10",
+   "lang": "fr",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Mon employeur m'a versé 2.400,50 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-en-11",
+   "lang": "en",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "received £1,200.50 from the client",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-en-12",
+   "lang": "en",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "My boss gave me a £200 bonus",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-en-13",
+   "lang": "en",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Rent from my tenant came in, £850",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-en-14",
+   "lang": "en",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "My tenant's rent of £850 arrived",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-zh-16",
+   "lang": "zh",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "老板给了 500 奖金",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-zh-17",
+   "lang": "zh",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "公司发了 3000 年终奖",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-zh-18",
+   "lang": "zh",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "客户刚转了 1,200 块尾款",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-de-19",
+   "lang": "de",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Ich habe dem Kunden 1.200 € überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-en-20",
+   "lang": "en",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "the waiter gave me a £30 receipt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-zh-21",
+   "lang": "zh",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "给老板发了 500 红包",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-de-22",
+   "lang": "de",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Mein Chef hat mir die Rechnung über 1.200 € geschickt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-es-23",
+   "lang": "es",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "Pagué 1.200 € al casero",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-inc-fr-24",
+   "lang": "fr",
+   "kind": "income-r3",
+   "split": "dev",
+   "text": "J'ai viré 1.200 € à mon propriétaire",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-r3"
+   },
+   "note": "B097 ① 第三轮审查修补（2026-10-20）：数里的千分位 / 小数点不再切断「同一小句」的窗口（德语 1.200 € 一族）；「gave me a £200 bonus」「老板给了 500 奖金」「rent from my tenant came in」⇒ 收入拒绝；往外付 / 收据账单 ⇒ 照旧一笔支出。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

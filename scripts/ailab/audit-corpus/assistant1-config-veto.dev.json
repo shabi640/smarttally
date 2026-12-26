@@ -1,0 +1,470 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：⑧ 配置域否决（六语）",
+ "today": "2026-10-19",
+ "cases": [
+  {
+   "id": "a1-cv-zh-01",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "千万别把预算取消了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-zh-02",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "存钱目标先别关",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-zh-03",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "不要删掉餐饮这个分类",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-zh-04",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "别关闭 App 锁",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-zh-05",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "别把模糊关掉",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-zh-06",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "回执别关",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-zh-07",
+   "lang": "zh",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "不要删 Tesco 那条规则",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-en-08",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "don't turn off my budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-en-09",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "do not delete the Dining category",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-en-10",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "don't disable the receipts",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-en-11",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "please don't remove my Tesco rule",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-en-12",
+   "lang": "en",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "don't switch off blur",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-fr-13",
+   "lang": "fr",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "ne supprime pas mon budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-fr-14",
+   "lang": "fr",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "ne désactive pas le flou",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-de-15",
+   "lang": "de",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "lösch mein Budget nicht",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-de-16",
+   "lang": "de",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "schalte die Unschärfe nicht aus",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-es-17",
+   "lang": "es",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "no quites mi presupuesto",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-es-18",
+   "lang": "es",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "no desactives el desenfoque",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-pt-19",
+   "lang": "pt",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "não tires o meu orçamento",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-pt-20",
+   "lang": "pt",
+   "kind": "config-veto",
+   "split": "dev",
+   "text": "não desatives o desfoque",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto"
+   },
+   "note": "B097 ⑧：否定形的配置指令（否定 + 指令动词，没有别的没被否定的指令）⇒ 第一跳 chips（问一句），⛔ 不落成正向命令。"
+  },
+  {
+   "id": "a1-cv-neg-zh-01",
+   "lang": "zh",
+   "kind": "config-veto-neg",
+   "split": "dev",
+   "text": "别关掉预算，改成 3000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "config-veto-neg"
+   },
+   "note": "B097 ⑧ 反例：句里另有一个没被否定的指令 / 方向标记本身带着否定 ⇒ 照旧配动词。"
+  },
+  {
+   "id": "a1-cv-neg-zh-02",
+   "lang": "zh",
+   "kind": "config-veto-neg",
+   "split": "dev",
+   "text": "以后金额不模糊了",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "config-veto-neg"
+   },
+   "note": "B097 ⑧ 反例：句里另有一个没被否定的指令 / 方向标记本身带着否定 ⇒ 照旧配动词。"
+  },
+  {
+   "id": "a1-cv-neg-zh-03",
+   "lang": "zh",
+   "kind": "config-veto-neg",
+   "split": "dev",
+   "text": "不设预算了",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "config-veto-neg"
+   },
+   "note": "B097 ⑧ 反例：句里另有一个没被否定的指令 / 方向标记本身带着否定 ⇒ 照旧配动词。"
+  },
+  {
+   "id": "a1-cv-neg-en-04",
+   "lang": "en",
+   "kind": "config-veto-neg",
+   "split": "dev",
+   "text": "turn off the budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "config-veto-neg"
+   },
+   "note": "B097 ⑧ 反例：句里另有一个没被否定的指令 / 方向标记本身带着否定 ⇒ 照旧配动词。"
+  },
+  {
+   "id": "a1-cv-neg-zh-05",
+   "lang": "zh",
+   "kind": "config-veto-neg",
+   "split": "dev",
+   "text": "以后星巴克都算餐饮，之前的也不用改",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "split": "dev",
+    "kind": "config-veto-neg"
+   },
+   "note": "B097 ⑧ 反例：句里另有一个没被否定的指令 / 方向标记本身带着否定 ⇒ 照旧配动词。"
+  },
+  {
+   "id": "a1-cv-nf2-zh-01",
+   "lang": "zh",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "别删掉上个月星巴克的账",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-zh-02",
+   "lang": "zh",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "不要把上周 Tesco 的账都删了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-zh-03",
+   "lang": "zh",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "千万别把这个月的餐饮都改成日用",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-en-04",
+   "lang": "en",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "don't delete my Tesco entries from last month",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-en-05",
+   "lang": "en",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "please don't remove last week's Uber entries",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-fr-06",
+   "lang": "fr",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "ne supprime pas les dépenses Tesco du mois dernier",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-de-07",
+   "lang": "de",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "lösch die Tesco-Buchungen vom letzten Monat nicht",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-es-08",
+   "lang": "es",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "no borres los gastos de Tesco del mes pasado",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-pt-09",
+   "lang": "pt",
+   "kind": "config-veto-nf2",
+   "split": "dev",
+   "text": "não apagues as despesas do Tesco do mês passado",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "config-veto-nf2"
+   },
+   "note": "B097 new-findings NF-2：改动词被否定（否定 + 删 / 改 / delete / remove …，没有别的没被否定的指令）⇒ 第一跳 chips，⛔ 不起批量卡。"
+  },
+  {
+   "id": "a1-cv-nf2-neg-zh-01",
+   "lang": "zh",
+   "kind": "config-veto-nf2-neg",
+   "split": "dev",
+   "text": "上周星巴克那几笔不用改分类，直接删掉",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastWeek"
+    },
+    "split": "dev",
+    "kind": "config-veto-nf2-neg"
+   },
+   "note": "B097 new-findings NF-2 反例：句里另有一个没被否定的指令（直接删掉）⇒ 照旧改动词。"
+  }
+ ]
+}

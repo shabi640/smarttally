@@ -1,0 +1,118 @@
+@ shops.manage | shops | shops | shops
+refs: shops-manage, shops.seed_defaults, shops.list_open_closed, shop-page, storage.seed_default_shops, shops.reorder, shops.resolve_and_display_name, shops.implicit_create_1_0, shops.rename_delete_category_1_0
+related: shops.create, shops.rename, shops.merge, shops.close
+t: 店是什么，怎么管理 || What shops are and how to manage them
+kz: 店是什么; 分类; 店的管理; 默认有哪些店; 九家店; 店和分类; 怎么管理店; 排序店; 店的顺序; 哪里改分类; 能删除店吗; 店页在哪
+ke: what is a shop; categories; manage shops; default shops; nine shops; shop vs category; reorder shops; where to change categories; can i delete a shop; shop page
+p: short
+z: 店就是分类：每张小票都归一家店。第一次打开会种下九家默认的店（咖啡、吃饭、日用、出行、买买、玩乐、房子、订阅、其他）。店在设置里的「店」管理：开新店、改名、合并、关店、排顺序。
+e: Shops are your categories: every receipt belongs to a shop. The first time you open the app nine default shops are created (Coffee, Food, Grocery, Travel, Shopping, Fun, Home, Subs and Other). Manage them under Settings · Shops: open, rename, merge, close and reorder.
+p: follows
+z: 店不能删，只能关掉或并进别的店，关店不删小票。默认店关掉或合并后不会再自动补回来。钱庄不是一家店，它固定在街尾。店页（改额度、看这家店的小票）可以从店的管理、月结单里按店的那一行，或设置里的「按店定额度」进。
+e: A shop can't be deleted, only closed or merged into another, and closing never deletes receipts. Default shops aren't brought back once closed or merged. The Bank isn't a shop; it stays at the end of the street. A shop's page (limit, its receipts) opens from the shop manager, from a shop's line in a statement, or from Limits by shop in Settings.
+p: change
+z: 排顺序：在店的管理里可以调整店的顺序，街上就按这个顺序排，关掉的店排在后面。
+e: To reorder: you can change the order of shops in the shop manager; the street follows it, and closed shops go after the open ones.
+p: why
+z: 街上突然多出一家你没开过的店，多半是快捷指令（截图记账、一句话记账）带来了一个新的店名，系统顺手开了一家。不想要，就在店的管理里关掉或合并进别的店。
+e: If a shop you never opened suddenly appears on the street, a Shortcut (Scan & Log or Log by Sentence) most likely brought in a new shop name and the app opened one for it. If you don't want it, close it or merge it into another shop in the shop manager.
+
+@ shops.create | shops | shops | new_shop
+refs: shops.create, shop-new
+related: shops.manage, rules.set, shop_limit.set
+t: 开一家新店 || Opening a new shop
+kz: 开新店; 新建分类; 加一个分类; 怎么新增店; 新店名字; 开宠物店; 添加分类; 创建店
+ke: open a new shop; create a category; add a category; how to add a shop; new shop name; add a pet shop
+p: short
+z: 设置 · 店里点开新店，起个名字就行，也可以顺手定每月额度、填几个商家名（会变成你定的规则）。页上「放在…旁边」可以选它排在哪家后面，开张后还能在设置 · 店里拖着排。
+e: Under Settings · Shops tap New shop and give it a name; you can also set a monthly limit and enter a few merchant names, which become rules you've set. Next to … on that page picks which shop it goes after, and you can drag it later in Settings · Shops.
+p: follows
+z: 名字不能叫「钱庄」或 Bank，也不能和任何一家店重名，关掉的店和默认店的中文名也算；额度要大于 0。开了店不能再换图标。
+e: The name can't be Bank or the Bank's name, and can't match any other shop, closed ones and the default shops' Chinese names included; a limit must be above zero. Once a shop is created its icon can't be changed.
+
+@ shops.rename | shops | shops | shops
+refs: shops.rename, shop-rename, rules.redirect_on_shop_ops, num.rename_follow_counts
+related: shops.manage, shops.merge
+t: 给店改名 || Renaming a shop
+kz: 店改名; 改分类名字; 重命名分类; 改店名; 把咖啡铺改名; 改名会影响旧小票吗; 默认店改名
+ke: rename a shop; change a category name; rename category; change shop name; rename coffee; does renaming affect old receipts
+p: short
+z: 在设置 · 店里点那家店的「改名」。小票、规则、固定账单、月结单里的那一行和保修件会一起换成新名字（进账的行除外）。
+e: Tap Rename on a shop under Settings · Shops. Receipts, rules, fixed bills, the shop's line in statements and warranty items all switch to the new name (income rows aside).
+p: follows
+z: 默认店改名后，中英文两种语言下都显示你起的新名字；改回它原来的默认名（中文英文都行），又会跟着语言变。改名在回执里能撤销，撤销会连改名后新记的小票一起改回去。
+e: After a default shop is renamed, your new name shows in both Chinese and English; rename it back to its default name, in either language, and it follows the language again. A rename can be undone from History, and undoing it also renames receipts logged since back.
+
+@ shops.merge | shops | shops | shops
+refs: shops.merge, shop-merge, shops.suggested_target, num.merge_preview
+related: shops.close, shops.rename, rules.what
+t: 合并两家店 || Merging two shops
+kz: 合并店; 合并分类; 把两家店并成一家; 合并会怎样; 店合并后小票; 合并预览; 并进别家店
+ke: merge shops; merge categories; combine two shops; what happens when i merge; merge preview
+p: short
+z: 在设置 · 店里选一家店「合并」到另一家：它所有的小票（不分时段和币种）都搬进目标店，规则、固定账单、保修件改指向目标店，这家店随即关掉。点确认前会先列出搬几张、额度和规则怎么变。
+e: Under Settings · Shops choose a shop and merge it into another: all its receipts (any period or currency) move to the target shop, rules, fixed bills and warranty items point to the target, and the shop is closed. Before you confirm it lists how many receipts move and what happens to the limit and rules.
+p: follows
+z: 被合并那家店的额度作废。已经打出的月结单和已得的章不动。目标店不能是关掉的。可以在回执里撤销。系统会推荐一家：优先是和这家店共有商家最多的店。
+e: The merged shop's limit is dropped. Statements already printed and stamps already earned don't change. The target can't be a closed shop. It can be undone from History. The app suggests one: preferably the shop sharing the most merchants with this one.
+
+@ shops.close | shops | shops | shops
+refs: shops.close, shops.reopen, shop-close-reopen
+related: shops.merge, shop_limit.set
+t: 关店和再开 || Closing and reopening a shop
+kz: 关店; 关掉一家店; 停用分类; 再开一家店; 关店会删除小票吗; 关掉的店; 重新开店; 不想要某个分类
+ke: close a shop; deactivate a category; reopen a shop; does closing delete receipts; closed shop; reopen
+p: short
+z: 在设置 · 店里选一家店「关店」：招牌收起，小票全部留着、照样搜得到。指向它的规则会改指向系统推荐的另一家店，它的额度作废，这一整件事是一条回执，能一次撤回。
+e: Choose Close under Settings · Shops: the sign is taken down, all its receipts stay and remain searchable. Rules pointing at it are redirected to another shop the app suggests, its limit is dropped, and the whole thing is one History entry you can undo in one go.
+p: follows
+z: 以后想再开：在店的管理里把它翻回开张，会回到原来的位置；但关店时作废的额度和改了指向的规则不会自己回来，想要它们回来要撤销那次关店。
+e: To bring it back, reopen it in the shop manager and it returns to its old place, but the limit that was dropped and the rules that were redirected don't come back on their own; undo the closing to get them back.
+
+@ rules.what | rules | shops | rules
+refs: keeper-rules, rules.list_and_search, rules.match_algorithm, rules.guess_shop, num.rule_group_counts, num.rule_hit_count, rules.conflict_and_dedupe_1_0
+related: rules.set, rules.learn, receipt.edit_shop
+t: 掌柜的规则：商家 → 店 || Keeper's rules: merchant → shop
+kz: 规则是什么; 掌柜的规则; 自动分类; 商家归哪家店; 规则在哪; 掌柜学的和我定的; 规则怎么匹配; 为什么星巴克进了咖啡; 用过几次; 规则列表
+ke: what are rules; keeper's rules; automatic categories; which shop does a merchant go to; where are rules; learned vs set by me; how are rules matched; why did Starbucks go to coffee; times used
+p: short
+z: 规则决定一个商家记到哪家店，比如「楼下面馆 → 吃饭」。在设置里的「掌柜的规则」按店分组列着，每条标着是掌柜学的还是你定的，能按商家搜。
+e: A rule decides which shop a merchant is logged to, such as Noodle bar → Food. Settings · Keeper's rules lists them grouped by shop, each marked as learned by the Keeper or set by you, and you can search by merchant.
+p: follows
+z: 匹配先看商家名是否一样，再看去掉大小写、撇号、门店号和标点后是否一样，最后看是否互相包含（取最长的那条，较短的一边至少 3 个字）。没有规则时，掌柜按你以前在这个商家最常去的店猜，再不行就看商家名是不是某家店的名字，猜不出落「其他」。关掉的店不会被猜。
+e: Matching first looks for the same merchant name, then the same after ignoring case, apostrophes, branch numbers and punctuation, then for one containing the other (the longest rule wins, and the shorter side needs at least 3 characters). With no rule the Keeper guesses the shop you most often used for that merchant, then whether the name is a shop's name, and otherwise falls back to Other. Closed shops are never guessed.
+p: why
+z: 规则用在掌柜带路记账，以及快捷指令和 Apple Pay 的自动记账；你自己点店招进店付款时，店是你选的，不查规则。规则页上的「用过 N 次」目前不会增长，别当真。
+e: Rules are used when the Keeper leads you into logging and for automatic logging from Shortcuts and Apple Pay; when you tap a shop sign and pay yourself you choose the shop and no rule is consulted. The "used N times" figure on the rules page doesn't currently go up, so don't rely on it.
+
+@ rules.set | rules | shops | rules
+refs: rules.set, keeper-rule-edit, rules.move_history, rules.delete, num.rule_history_preview, receipts.recategorize_merchant_history_1_0, rules.upsert_1_0, rules.conflict_and_dedupe_1_0
+related: rules.what, receipt.edit_shop, shops.merge
+t: 加一条规则、改规则、删规则 || Adding, editing and deleting a rule
+kz: 加规则; 新增规则; 删除规则; 规则搬历史; 以前的小票也要改; 规则冲突; 掌柜学的能覆盖我定的吗; 改规则; 定一条规则; 自动归到; 自动归类; 怎么设自动分类; PureGym 归到健身
+ke: add a rule; new rule; delete a rule; rule moves history; apply to old receipts; conflicting rule; can the keeper override my rule; edit a rule; set a rule; always put; auto-assign a merchant; how to set automatic category; put Uber in Travel
+p: short
+z: 在设置 · 掌柜的规则里点一条或加一条，填商家和要记到的店。也可以跟掌柜说「以后楼下面馆都记到吃饭」，确认后生效。同一个商家只留一条规则。
+e: Open a rule or add one under Settings · Keeper's rules, filling in the merchant and the shop. You can also tell the Keeper "always put Noodle bar in Food" and confirm. Only one rule is kept per merchant.
+p: follows
+z: 加规则时可以选「把以前的也搬过去」：把规则会管到、却不在目标店里的普通小票和报销小票都搬过去（不分时间和币种），撤销会按原来的店分组搬回。不选的话，规则只管以后。你定的规则不会被掌柜学的覆盖。
+e: When adding a rule you can choose to move earlier receipts too: ordinary and claim receipts the rule governs that aren't in the target shop move over (any time or currency), and undo moves them back to their original shops. Without it the rule only applies from then on, and a rule you set is never overridden by one the Keeper learned.
+p: change
+z: 删掉规则不动已有的小票，以后这个商家由掌柜重新猜；删规则能在回执里撤销。
+e: Deleting a rule leaves existing receipts alone and the Keeper goes back to guessing that merchant; deleting a rule can be undone from History.
+p: why
+z: 「楼下超市」和「楼下超市二店」是两个不同的商家名，各有各的规则；一个商家同时能匹配几条时，取更长的那条。同一个商家名只留一条规则，所以不会有两条一模一样的。
+e: "Corner Market" and "Corner Market Two" are two different merchant names with a rule each, and when a merchant matches several, the longest one wins. Only one rule is kept per merchant name, so there are never two identical ones.
+
+@ rules.learn | rules | shops | rules
+refs: rules.learn_on_payment, rules.learn_if_absent_1_0
+related: rules.what, entry.keeper_led
+t: 掌柜是怎么学规则的 || How the Keeper learns rules
+kz: 掌柜学规则; 掌柜怎么学会的; 以后都记到咖啡铺; LEARN 开关; 自动学规则; 怎么让掌柜记住; 为什么掌柜学错了
+ke: how the keeper learns rules; always log to coffee; learn switch; automatic rules; make the keeper remember; why did the keeper learn wrong
+p: short
+z: 用掌柜带路记账时，付款页上有一个「以后『商家』都记到某店」的开关，默认开着。付款后，掌柜就为这个商家记一条「掌柜学的」规则。
+e: When you log with the Keeper, the pay page has a switch, "always log this merchant to this shop", on by default. After you pay, the Keeper adds a Keeper-learned rule for that merchant.
+p: follows
+z: 只有掌柜草稿里的普通消费才学，AA、进账、借还不学，商家为空也不学；学不成不会报错。学错了：到规则页改或删，或在付款后马上撤销（连规则一起退）。
+e: Only ordinary spending in a Keeper draft is learned; AA, income and IOUs aren't, nor is an empty merchant, and a failed attempt is silent. If it learned wrongly, edit or delete the rule on the rules page, or undo right after paying, which takes the rule back with it.

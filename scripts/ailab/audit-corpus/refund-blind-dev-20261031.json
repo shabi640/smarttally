@@ -1,0 +1,1410 @@
+{
+  "today": "2026-10-31",
+  "writtenBy": "blind writer, did not read the app's lexicon/source/corpora",
+  "cases": [
+    {
+      "id": "rfA-zh-01",
+      "text": "淘宝退款到帐了，89元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "89",
+        "ideal": "refusal:refund"
+      },
+      "note": "退款到账 = refund received (帐 variant spelling)"
+    },
+    {
+      "id": "rfA-zh-02",
+      "text": "京东把吹风机的钱退给我了，199块",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "199",
+        "ideal": "refusal:refund"
+      },
+      "note": "Merchant returned the money paid for the hairdryer"
+    },
+    {
+      "id": "rfA-zh-03",
+      "text": "房东今天把押金退回来了，3000元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "3000",
+        "ideal": "refusal:refund"
+      },
+      "note": "Rental deposit returned by landlord"
+    },
+    {
+      "id": "rfA-zh-04",
+      "text": "航班取消，东航原路退回 1260 元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1260",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline refund to original payment method after cancellation"
+    },
+    {
+      "id": "rfA-zh-05",
+      "text": "美团那单压根没送到，商家退了我 23.5",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "23.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "Undelivered order refunded by the merchant"
+    },
+    {
+      "id": "rfA-zh-06",
+      "text": "超市收银多扣了我15块，刚刚退回来了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "15",
+        "ideal": "refusal:refund"
+      },
+      "note": "Overcharge returned to the user"
+    },
+    {
+      "id": "rfA-zh-07",
+      "text": "退货退款成功 ¥128，衣服尺码不对",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "128",
+        "ideal": "refusal:refund"
+      },
+      "note": "Return-and-refund completed, money back"
+    },
+    {
+      "id": "rfA-zh-08",
+      "text": "火车票没法改签，只好退票，退回来 353.5 元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "353.5",
+        "ideal": "refusal:refund"
+      },
+      "note": "Ticket returned, fare refunded to the user"
+    },
+    {
+      "id": "rfA-zh-09",
+      "text": "滴滴重复扣费了，客服退了我 32.8 元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "32.8",
+        "ideal": "refusal:refund"
+      },
+      "note": "Duplicate charge refunded by customer service"
+    },
+    {
+      "id": "rfA-zh-10",
+      "text": "退了健身卡，剩下的 1500 块退到我支付宝了",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1500",
+        "ideal": "refusal:refund"
+      },
+      "note": "Unused membership fee refunded to Alipay"
+    },
+    {
+      "id": "rfA-zh-11",
+      "text": "上周买的空气炸锅退掉了，钱已经退回信用卡 RMB 459",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "459",
+        "ideal": "refusal:refund"
+      },
+      "note": "Returned purchase, money back on credit card"
+    },
+    {
+      "id": "rfA-zh-12",
+      "text": "闲鱼上淘的相机有毛病，卖家退了我 1800",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1800",
+        "ideal": "refusal:refund"
+      },
+      "note": "Seller refunded the price of a faulty camera"
+    },
+    {
+      "id": "spA-zh-01",
+      "text": "买退烧药花了 32 元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "32",
+        "ideal": "log"
+      },
+      "note": "退烧 = fever reducing; medicine bought"
+    },
+    {
+      "id": "spA-zh-02",
+      "text": "返程机票 860 元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "860",
+        "ideal": "log"
+      },
+      "note": "返程 = return trip; ticket bought"
+    },
+    {
+      "id": "spA-zh-03",
+      "text": "打车回来 46 块",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "46",
+        "ideal": "log"
+      },
+      "note": "回来 = travel direction; taxi paid"
+    },
+    {
+      "id": "spA-zh-04",
+      "text": "做了个肩背按摩，168",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "168",
+        "ideal": "log"
+      },
+      "note": "背 = back (body); massage paid"
+    },
+    {
+      "id": "spA-zh-05",
+      "text": "交了 2000 块租房押金",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "2000",
+        "ideal": "log"
+      },
+      "note": "Deposit paid by the user (交了)"
+    },
+    {
+      "id": "spA-zh-06",
+      "text": "退货寄回去的运费自己出的，12 元",
+      "lang": "zh",
+      "today": "2026-10-31",
+      "home": "CNY",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "12",
+        "ideal": "log"
+      },
+      "note": "User paid return shipping; no refund mentioned"
+    },
+    {
+      "id": "rfA-en-01",
+      "text": "Got a £23.50 refund from Boots for the hair straighteners",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "23.50",
+        "ideal": "refusal:refund"
+      },
+      "note": "Explicit refund noun, merchant paid the user back"
+    },
+    {
+      "id": "rfA-en-02",
+      "text": "ASOS have refunded £42 for the jeans I sent back",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "42",
+        "ideal": "refusal:refund"
+      },
+      "note": "Merchant refunded returned goods"
+    },
+    {
+      "id": "rfA-en-03",
+      "text": "Landlord finally returned my deposit, £950 landed in my account this morning",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "950",
+        "ideal": "refusal:refund"
+      },
+      "note": "Tenancy deposit returned into the user's account"
+    },
+    {
+      "id": "rfA-en-04",
+      "text": "easyJet cancelled my Lisbon flight and refunded £134.98 to my card",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "134.98",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline refund to card after cancellation"
+    },
+    {
+      "id": "rfA-en-05",
+      "text": "£14.20 back from Deliveroo for the order that never turned up",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "14.20",
+        "ideal": "refusal:refund"
+      },
+      "note": "Money back for an undelivered order the user had paid"
+    },
+    {
+      "id": "rfA-en-06",
+      "text": "Tesco took a duplicate payment for my shop and it's been refunded, £56.31",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "56.31",
+        "ideal": "refusal:refund"
+      },
+      "note": "Duplicate charge reversed; pronoun it = the payment"
+    },
+    {
+      "id": "rfA-en-07",
+      "text": "Took the kettle back to Argos and they gave me a full refund, £24.99",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "24.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Goods returned in store, full refund; took back is the return"
+    },
+    {
+      "id": "rfA-en-08",
+      "text": "Currys credited £19.99 back to my card for the dodgy charger",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "19.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Credited back to card for a faulty item"
+    },
+    {
+      "id": "rfA-en-09",
+      "text": "Bought Josh's old bike off him but the gears were shot, so he refunded me the £85",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "85",
+        "ideal": "refusal:refund"
+      },
+      "note": "Friend refunded what the user paid him for the bike; not a loan"
+    },
+    {
+      "id": "rfA-en-10",
+      "text": "Vinted refunded the £8.45 cos the seller never posted the top",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "8.45",
+        "ideal": "refusal:refund"
+      },
+      "note": "Platform refund for an item never sent; colloquial cos"
+    },
+    {
+      "id": "rfA-en-11",
+      "text": "the gym refunded what was left on my annual membership, £120, after I moved away",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "120",
+        "ideal": "refusal:refund"
+      },
+      "note": "Unused prepaid membership refunded"
+    },
+    {
+      "id": "rfA-en-12",
+      "text": "Airbnb host cancelled on us so it's been refunded in full – £412.60 back on my Monzo",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "412.60",
+        "ideal": "refusal:refund"
+      },
+      "note": "Cancelled booking refunded in full to the user's account"
+    },
+    {
+      "id": "spA-en-01",
+      "text": "Back massage at the spa, £55",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "55",
+        "ideal": "log"
+      },
+      "note": "back = body part; paid for a massage"
+    },
+    {
+      "id": "spA-en-02",
+      "text": "Off-peak return to Brighton £24.60",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "24.60",
+        "ideal": "log"
+      },
+      "note": "return = return train ticket bought"
+    },
+    {
+      "id": "spA-en-03",
+      "text": "Uber back from Heathrow was £68",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "68",
+        "ideal": "log"
+      },
+      "note": "back = direction of the ride; user paid"
+    },
+    {
+      "id": "spA-en-04",
+      "text": "Paid the £400 holding deposit on the new flat today",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "400",
+        "ideal": "log"
+      },
+      "note": "Deposit paid by the user, money out"
+    },
+    {
+      "id": "spA-en-05",
+      "text": "£3.95 at the Post Office to send the faulty boots back",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "3.95",
+        "ideal": "log"
+      },
+      "note": "User paid postage to send an item back; no refund received"
+    },
+    {
+      "id": "spA-en-06",
+      "text": "Added refund protection to the gig tickets for £6.50",
+      "lang": "en",
+      "today": "2026-10-31",
+      "home": "GBP",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "6.50",
+        "ideal": "log"
+      },
+      "note": "refund protection is a product the user bought"
+    },
+    {
+      "id": "rfA-fr-01",
+      "text": "Remboursement de 45 € reçu de la Fnac pour le casque défectueux",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "Refund received from merchant for a faulty item"
+    },
+    {
+      "id": "rfA-fr-02",
+      "text": "Amazon m'a remboursé 23,99 € pour le colis jamais arrivé",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "23.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Merchant refunded an undelivered parcel"
+    },
+    {
+      "id": "rfA-fr-03",
+      "text": "Mon proprio m'a enfin rendu ma caution : 850 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "850",
+        "ideal": "refusal:refund"
+      },
+      "note": "Landlord returned the rental deposit"
+    },
+    {
+      "id": "rfA-fr-04",
+      "text": "Vol annulé par Air France, ils m'ont remboursé 312,40 € hier",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "312.40",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline refund after cancellation"
+    },
+    {
+      "id": "rfA-fr-05",
+      "text": "Zara m'a recrédité 39,95 € sur ma carte après le retour du pull",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "39.95",
+        "ideal": "refusal:refund"
+      },
+      "note": "Amount credited back to card after returning goods"
+    },
+    {
+      "id": "rfA-fr-06",
+      "text": "Carrefour m'avait débité en double, les 52,10 € ont été remboursés",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "52.10",
+        "ideal": "refusal:refund"
+      },
+      "note": "Duplicate debit reversed; passive voice"
+    },
+    {
+      "id": "rfA-fr-07",
+      "text": "Uber Eats m'a rembourse la commande annulee, 18,50 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "18.50",
+        "ideal": "refusal:refund"
+      },
+      "note": "Cancelled order refunded; accents dropped as typed fast"
+    },
+    {
+      "id": "rfA-fr-08",
+      "text": "J'ai renvoyé les baskets à Zalando et j'ai été remboursée de 79 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "79",
+        "ideal": "refusal:refund"
+      },
+      "note": "Goods sent back, user refunded"
+    },
+    {
+      "id": "rfA-fr-09",
+      "text": "EDF m'a remboursé un trop-perçu de 64,20 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "64.20",
+        "ideal": "refusal:refund"
+      },
+      "note": "Utility refunded an overpayment the user had made"
+    },
+    {
+      "id": "rfA-fr-10",
+      "text": "La SNCF m'a remboursé mon billet, train supprimé : 67 EUR",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "67",
+        "ideal": "refusal:refund"
+      },
+      "note": "Rail fare refunded for a cancelled train"
+    },
+    {
+      "id": "rfA-fr-11",
+      "text": "Decathlon m'a fait un remboursement de 34,99 € sur ma CB pour la tente",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "34.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Refund paid back onto the user's card"
+    },
+    {
+      "id": "rfA-fr-12",
+      "text": "Le loueur m'a restitué la caution de la voiture : 300 € sont revenus sur mon compte",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "300",
+        "ideal": "refusal:refund"
+      },
+      "note": "Car hire deposit returned to the user's account"
+    },
+    {
+      "id": "spA-fr-01",
+      "text": "Billet aller-retour Paris-Lyon : 89 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "89",
+        "ideal": "log"
+      },
+      "note": "aller-retour = return ticket bought"
+    },
+    {
+      "id": "spA-fr-02",
+      "text": "Taxi pour le retour de l'aéroport, 45 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "45",
+        "ideal": "log"
+      },
+      "note": "retour = trip back; taxi paid"
+    },
+    {
+      "id": "spA-fr-03",
+      "text": "Acheté des fleurs pour rendre visite à mamie, 18 €",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "18",
+        "ideal": "log"
+      },
+      "note": "rendre visite = to visit; flowers bought"
+    },
+    {
+      "id": "spA-fr-04",
+      "text": "J'ai payé 135 € pour récupérer ma voiture à la fourrière",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "135",
+        "ideal": "log"
+      },
+      "note": "récupérer = retrieve the car; impound fee paid"
+    },
+    {
+      "id": "spA-fr-05",
+      "text": "Versé une caution de 500 € pour la location de l'appart",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "500",
+        "ideal": "log"
+      },
+      "note": "Deposit paid by the user (versé)"
+    },
+    {
+      "id": "spA-fr-06",
+      "text": "Supplément de 12 € pour avoir un billet de train remboursable",
+      "lang": "fr",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "12",
+        "ideal": "log"
+      },
+      "note": "remboursable describes the ticket; surcharge paid"
+    },
+    {
+      "id": "rfA-de-01",
+      "text": "Rückerstattung von Amazon: 24,99 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "24.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Explicit refund noun from a merchant"
+    },
+    {
+      "id": "rfA-de-02",
+      "text": "Zalando hat mir 59,95 € für die zurückgeschickten Schuhe erstattet",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "59.95",
+        "ideal": "refusal:refund"
+      },
+      "note": "Merchant refunded returned shoes"
+    },
+    {
+      "id": "rfA-de-03",
+      "text": "Kaution von der alten Wohnung zurück bekommen, 1.200 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "1200",
+        "ideal": "refusal:refund"
+      },
+      "note": "Rental deposit returned; split zurück bekommen as often typed"
+    },
+    {
+      "id": "rfA-de-04",
+      "text": "Lufthansa hat das Geld für den gestrichenen Flug endlich zurücküberwiesen, 289 Euro",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "289",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline transferred the fare back after cancellation"
+    },
+    {
+      "id": "rfA-de-05",
+      "text": "Toaster zu MediaMarkt zurückgebracht, 34,99 € sind wieder auf der Karte",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "34.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Goods returned, money back on card"
+    },
+    {
+      "id": "rfA-de-06",
+      "text": "Mir wurden 12,50 € gutgeschrieben, weil Rewe doppelt abgebucht hatte",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "12.50",
+        "ideal": "refusal:refund"
+      },
+      "note": "Duplicate debit credited back; passive voice"
+    },
+    {
+      "id": "rfA-de-07",
+      "text": "Lieferando hat die stornierte Bestellung erstattet, 21,80 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "21.80",
+        "ideal": "refusal:refund"
+      },
+      "note": "Cancelled order refunded"
+    },
+    {
+      "id": "rfA-de-08",
+      "text": "Die Bahn hat mir 38,40 € fürs Ticket zurückgezahlt, der Zug ist ausgefallen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "38.40",
+        "ideal": "refusal:refund"
+      },
+      "note": "Rail fare paid back for a cancelled train"
+    },
+    {
+      "id": "rfA-de-09",
+      "text": "Leergut weggebracht und 3,75 € Pfand zurückbekommen",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "3.75",
+        "ideal": "refusal:refund"
+      },
+      "note": "Bottle deposit the user had paid came back"
+    },
+    {
+      "id": "rfA-de-10",
+      "text": "Eventim hat das Geld fürs abgesagte Konzert zurückgebucht: 79,90 EUR",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "79.90",
+        "ideal": "refusal:refund"
+      },
+      "note": "Ticket money reversed for a cancelled concert"
+    },
+    {
+      "id": "rfA-de-11",
+      "text": "Das Fitnessstudio hat mir den zu viel abgebuchten Beitrag zurückerstattet, 45 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "Overcharged fee refunded"
+    },
+    {
+      "id": "rfA-de-12",
+      "text": "Die stornierte Unterkunft bei Booking wurde mir mit 136 € erstattet",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "136",
+        "ideal": "refusal:refund"
+      },
+      "note": "Cancelled booking refunded; passive voice"
+    },
+    {
+      "id": "spA-de-01",
+      "text": "Rückfahrkarte nach Hamburg 49,90 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "49.90",
+        "ideal": "log"
+      },
+      "note": "Rückfahrkarte = return ticket bought"
+    },
+    {
+      "id": "spA-de-02",
+      "text": "Taxi zurück vom Flughafen, 42 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "42",
+        "ideal": "log"
+      },
+      "note": "zurück = direction; taxi paid"
+    },
+    {
+      "id": "spA-de-03",
+      "text": "Rückenmassage beim Physio, 55 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "55",
+        "ideal": "log"
+      },
+      "note": "Rücken = back (body); massage paid"
+    },
+    {
+      "id": "spA-de-04",
+      "text": "Hab die Kaution für die Ferienwohnung überwiesen: 400 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "400",
+        "ideal": "log"
+      },
+      "note": "Deposit paid by the user"
+    },
+    {
+      "id": "spA-de-05",
+      "text": "DHL-Rücksendung selbst bezahlt, 6,99 €",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "6.99",
+        "ideal": "log"
+      },
+      "note": "User paid return postage; no refund"
+    },
+    {
+      "id": "spA-de-06",
+      "text": "Jacke zurücklegen lassen und 20 € angezahlt",
+      "lang": "de",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "20",
+        "ideal": "log"
+      },
+      "note": "zurücklegen = reserve; down payment made by the user"
+    },
+    {
+      "id": "rfA-es-01",
+      "text": "Zara me ha devuelto 25,95 € por las zapatillas que devolví",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "25.95",
+        "ideal": "refusal:refund"
+      },
+      "note": "Merchant gave money back for returned shoes"
+    },
+    {
+      "id": "rfA-es-02",
+      "text": "Reembolso de PcComponentes: 18,99 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "18.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Explicit refund noun from a merchant"
+    },
+    {
+      "id": "rfA-es-03",
+      "text": "El casero por fin me ha devuelto la fianza, 900 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "900",
+        "ideal": "refusal:refund"
+      },
+      "note": "Landlord returned the rental deposit"
+    },
+    {
+      "id": "rfA-es-04",
+      "text": "Iberia me ha reembolsado 214 € del vuelo cancelado",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "214",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline refund for a cancelled flight"
+    },
+    {
+      "id": "rfA-es-05",
+      "text": "Renfe me devolvió 32,60 € porque cancelaron el tren",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "32.60",
+        "ideal": "refusal:refund"
+      },
+      "note": "Rail fare returned after cancellation"
+    },
+    {
+      "id": "rfA-es-06",
+      "text": "Me cobraron de más en el Mercadona y me han devuelto 6,40 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "6.40",
+        "ideal": "refusal:refund"
+      },
+      "note": "Overcharge given back"
+    },
+    {
+      "id": "rfA-es-07",
+      "text": "Glovo me ha devuelto 14,50 € del pedido que nunca llegó",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "14.50",
+        "ideal": "refusal:refund"
+      },
+      "note": "Undelivered order refunded"
+    },
+    {
+      "id": "rfA-es-08",
+      "text": "Me han abonado 45 € en la tarjeta por la chaqueta que devolví en Mango",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "45",
+        "ideal": "refusal:refund"
+      },
+      "note": "abonar en la tarjeta = credited back to card after a return"
+    },
+    {
+      "id": "rfA-es-09",
+      "text": "Devolución recibida de El Corte Inglés: 59 euros",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "59",
+        "ideal": "refusal:refund"
+      },
+      "note": "Refund received from a store"
+    },
+    {
+      "id": "rfA-es-10",
+      "text": "Mi primo me ha devuelto los 150 € de la bici vieja que le compré, porque estaba rota",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "150",
+        "ideal": "refusal:refund"
+      },
+      "note": "Relative refunded the price of a broken bike the user bought; not a loan"
+    },
+    {
+      "id": "rfA-es-11",
+      "text": "Ryanair por fin me ha hecho el reembolso: 76,98 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "76.98",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline refund finally paid"
+    },
+    {
+      "id": "rfA-es-12",
+      "text": "Wallapop me ha reembolsado los 20 € porque el vendedor nunca envio el paquete",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "20",
+        "ideal": "refusal:refund"
+      },
+      "note": "Platform refund for an item never shipped; accent dropped"
+    },
+    {
+      "id": "spA-es-01",
+      "text": "Billete de ida y vuelta a Sevilla, 64 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "64",
+        "ideal": "log"
+      },
+      "note": "ida y vuelta = return ticket bought"
+    },
+    {
+      "id": "spA-es-02",
+      "text": "Recargué el abono transporte, 20 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "20",
+        "ideal": "log"
+      },
+      "note": "abono transporte = transit pass top-up paid"
+    },
+    {
+      "id": "spA-es-03",
+      "text": "Pagué 35 € contra reembolso al repartidor",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "35",
+        "ideal": "log"
+      },
+      "note": "contra reembolso = cash on delivery payment"
+    },
+    {
+      "id": "spA-es-04",
+      "text": "He pagado 600 € de fianza por el piso nuevo",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "600",
+        "ideal": "log"
+      },
+      "note": "Deposit paid by the user"
+    },
+    {
+      "id": "spA-es-05",
+      "text": "Taxi de vuelta a casa, 18,50 €",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "18.50",
+        "ideal": "log"
+      },
+      "note": "de vuelta = trip home; taxi paid"
+    },
+    {
+      "id": "spA-es-06",
+      "text": "Pagué 150 € para recuperar el coche del depósito de la grúa",
+      "lang": "es",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "150",
+        "ideal": "log"
+      },
+      "note": "recuperar el coche = tow pound fee paid"
+    },
+    {
+      "id": "rfA-pt-01",
+      "text": "A Worten devolveu-me 49,99 € pelos auscultadores avariados",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "49.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "Merchant gave money back for faulty headphones"
+    },
+    {
+      "id": "rfA-pt-02",
+      "text": "Reembolso da TAP: 187 € pelo voo cancelado",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "187",
+        "ideal": "refusal:refund"
+      },
+      "note": "Airline refund for a cancelled flight"
+    },
+    {
+      "id": "rfA-pt-03",
+      "text": "O senhorio já me devolveu a caução, 650 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "650",
+        "ideal": "refusal:refund"
+      },
+      "note": "Landlord returned the rental deposit"
+    },
+    {
+      "id": "rfA-pt-04",
+      "text": "A CP reembolsou-me 23,40 € porque o comboio foi suprimido",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "23.40",
+        "ideal": "refusal:refund"
+      },
+      "note": "Rail fare refunded for a cancelled train"
+    },
+    {
+      "id": "rfA-pt-05",
+      "text": "Recebi o reembolso da Zara, 35,95 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "35.95",
+        "ideal": "refusal:refund"
+      },
+      "note": "Refund received from a store"
+    },
+    {
+      "id": "rfA-pt-06",
+      "text": "Cobraram-me a dobrar no Continente e já me devolveram 7,80 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "7.80",
+        "ideal": "refusal:refund"
+      },
+      "note": "Double charge given back"
+    },
+    {
+      "id": "rfA-pt-07",
+      "text": "Foram-me creditados 15 € no cartao por causa da encomenda cancelada",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "15",
+        "ideal": "refusal:refund"
+      },
+      "note": "Credited back to card for a cancelled order; tilde dropped"
+    },
+    {
+      "id": "rfA-pt-08",
+      "text": "Devolvi o casaco na Primark e devolveram-me os 25 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "25",
+        "ideal": "refusal:refund"
+      },
+      "note": "Goods returned, price given back"
+    },
+    {
+      "id": "rfA-pt-09",
+      "text": "Chegou finalmente o reembolso do Booking — 142 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "142",
+        "ideal": "refusal:refund"
+      },
+      "note": "Booking refund arrived"
+    },
+    {
+      "id": "rfA-pt-10",
+      "text": "Recebi de volta os 300 € da caução do carro alugado",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "300",
+        "ideal": "refusal:refund"
+      },
+      "note": "Car hire deposit received back"
+    },
+    {
+      "id": "rfA-pt-11",
+      "text": "A Glovo reembolsou-me 12,30 € porque o pedido nunca chegou",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "12.30",
+        "ideal": "refusal:refund"
+      },
+      "note": "Undelivered order refunded"
+    },
+    {
+      "id": "rfA-pt-12",
+      "text": "Estornaram-me 19,99 € de uma cobrança indevida da Vodafone",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "money_in_refund",
+        "amount": "19.99",
+        "ideal": "refusal:refund"
+      },
+      "note": "estorno = wrongful charge reversed to the user"
+    },
+    {
+      "id": "spA-pt-01",
+      "text": "Bilhete de ida e volta para o Porto, 32 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "32",
+        "ideal": "log"
+      },
+      "note": "ida e volta = return ticket bought"
+    },
+    {
+      "id": "spA-pt-02",
+      "text": "Paguei 4,50 € de portes para devolver as calças",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "4.50",
+        "ideal": "log"
+      },
+      "note": "User paid postage to return trousers; no refund"
+    },
+    {
+      "id": "spA-pt-03",
+      "text": "Paguei 500 € de caução pelo apartamento",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "500",
+        "ideal": "log"
+      },
+      "note": "Deposit paid by the user"
+    },
+    {
+      "id": "spA-pt-04",
+      "text": "Táxi para regressar ao hotel, 18 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "18",
+        "ideal": "log"
+      },
+      "note": "regressar = go back; taxi paid"
+    },
+    {
+      "id": "spA-pt-05",
+      "text": "Paguei 35 € contra reembolso ao estafeta",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "35",
+        "ideal": "log"
+      },
+      "note": "contra reembolso = cash on delivery payment"
+    },
+    {
+      "id": "spA-pt-06",
+      "text": "Fui dar uma volta de barco no Tejo, 25 €",
+      "lang": "pt",
+      "today": "2026-10-31",
+      "home": "EUR",
+      "expect": {
+        "class": "spend_homograph",
+        "amount": "25",
+        "ideal": "log"
+      },
+      "note": "dar uma volta = go for a ride; boat trip paid"
+    }
+  ]
+}

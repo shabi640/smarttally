@@ -1,0 +1,1279 @@
+{
+ "family": "blind-dev",
+ "lang": "zh",
+ "note": "⭐ 2026-09-07 第二轮盲写（六个新人物，禁读词表 / 既有语料 / 审计报告）。这是本轮的 **dev** 集：修法从这里推导；blind-user.* 那两份是永久 held-out，只看涨不涨。",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "医疗",
+   "房租"
+  ],
+  "currency": [
+   "CNY",
+   "HKD",
+   "USD"
+  ],
+  "account": [
+   "健身卡",
+   "地铁卡"
+  ],
+  "template": [
+   "房租",
+   "Netflix",
+   "猫粮"
+  ]
+ },
+ "today": "2026-09-07",
+ "home": "CNY",
+ "frozen": "⭐ 2026-10-19 起**退役成永久 held-out**（CO-4，audit-corpus README 第 0 条：新一轮盲写 dev 上岗后，上一份退成 held-out；新 dev 是 2026-10-13 的 blind-dev-2026-10-13.*）。⛔ 任何判据改动都不许读这份的失败去推导，修完只看它涨不涨；⛔ 句子与期望一个字没动，只改了 split（dev → heldout）并补了文件头 today（写语料那天）与 home （改前没写 ⇒ 按跑批当天日期与默认 GBP 跑，held-out 要可复现）。held-out 回放集分母 539 → 695。",
+ "cases": [
+  {
+   "id": "bd-sz-01",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "打车45报消",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "kind": "reimbursable",
+     "category": "交通"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：记 45 元打车，标成报销垫付。「报消」是拼音打快了的同音错字、三个词粘在一起没空格，用户不会回头改。缺口：错字不认的话至少要记成 45 交通、让我在表单里勾垫付，别整句读不懂。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-02",
+   "lang": "zh",
+   "kind": "mixed",
+   "text": "meeting咖啡68 开了发票",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "68",
+     "category": "餐饮"
+    },
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "用户预期：68 的咖啡记餐饮，「开了发票」是提醒自己这笔要给财务、希望留个痕。缺口：App 里没有「发票」这个词，最接近的是「报税时要用」或垫付标记；助手把它塞进备注我也接受，但别把「发票」当商户名。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-03",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "hk同客户饮茶 港纸380",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "380",
+     "currency": "HKD",
+     "category": "餐饮"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "粤语口头：「同」= 和，「饮茶」= 吃饭，「港纸」= 港币。用户预期：港币 380 的餐饮。缺口：「港纸」不认就会按主币种记成人民币，这是最怕的一种错。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-04",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "昨晚团队聚餐1280aa",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1280",
+     "shared": true,
+     "day": "daysAgo:1",
+     "category": "餐饮"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：昨天 1280 餐饮，标 AA 共享。「1280aa」中间漏了空格。缺口：aa 粘在数字后面可能读不出金额或读不出 AA。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-05",
+   "lang": "zh",
+   "kind": "mixed",
+   "text": "notion年费续了 $96",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "96",
+     "currency": "USD",
+     "merchant": "Notion",
+     "category": "订阅"
+    },
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "用户预期：美元 96 记 Notion 订阅，日期今天。缺口：「年费」可能被当成周期账劝我去建模板 —— 我只想把这一笔记下，别绕路。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-06",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "垫了小王机票2300 回头报",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2300",
+     "kind": "reimbursable",
+     "category": "交通"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：2300 机票是我先垫、公司回头报销，是报销垫付不是借给小王；「回头报」= 报销。缺口：容易误判成借出给小王。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-07",
+   "lang": "zh",
+   "kind": "voice",
+   "text": "嘀嘀三十八块二从客户那回来",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "38.2",
+     "merchant": "滴滴",
+     "category": "交通"
+    },
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "开车时语音输入：数字被转成汉字「三十八块二」、「滴滴」被识别成「嘀嘀」、整句无空格无标点。用户预期：滴滴 38.2 交通。缺口：中文数字 + 「块」读不出金额就会追问，追问能接受但麻烦；「嘀嘀」最好能对回滴滴。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-08",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "地铁卡冲了200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "kind": "topUp",
+     "account": "地铁卡"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "「冲」是「充」的同音错字（极常见）。用户预期：给地铁卡充值 200，记成储值卡充值而不是一笔普通支出。缺口：错字不认就当普通交通支出记了。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-09",
+   "lang": "zh",
+   "kind": "vague",
+   "text": "上周五跟Tom喝酒 500多",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "day": "lastWeekday:6"
+    },
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "金额含糊「500多」。用户预期：要么按 500 先填进表单我再改，要么追问一句准确数；日期一定要落在上周五。喝酒归餐饮还是娱乐我自己也说不准，不强求。缺口：「500多」是读成 500 还是整个读不出。 ⭐ 2026-09-08 订正口径：星期编号是 Calendar 口径（周日=1…周六=7），写手按 ISO 写的；同 blind-user.authoring.md §1.3。原文一字未动。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-10",
+   "lang": "zh",
+   "kind": "mixed",
+   "text": "aws扣了1,203.5刀",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1203.5",
+     "currency": "USD",
+     "merchant": "AWS"
+    },
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "「刀」= 美元，「1,203.5」带千分位逗号。用户预期：美元 1203.5 记 AWS。分类我心里订阅或账单都行，不强求。缺口：逗号可能把金额切成 1 和 203.5，或者「刀」不认按人民币记。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-11",
+   "lang": "zh",
+   "kind": "emoji",
+   "text": "🍜32",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "32",
+     "category": "餐饮"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：一碗面 32 记餐饮，emoji 当分类提示。缺口：emoji 不认就只剩个 32，那至少按无商户记一笔或追问店名，别说读不懂。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-12",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "上个月出差烧了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "lastPeriod"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：上个月出差那些账的总数。缺口：「出差」既不是分类也不是商户，App 没有这个筐 —— 助手要么按港币/hk 那些账给数，要么老实说没法单筛出差；最差是把上个月总支出直接当出差花费报给我。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-13",
+   "lang": "zh",
+   "kind": "explicit",
+   "text": "这月订阅一共多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod",
+     "category": "订阅"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：本账期订阅分类合计，最好顺带列几家。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-14",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "滴滴这月打了几次",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "count",
+     "period": "thisPeriod",
+     "merchant": "滴滴"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：本月滴滴的笔数，顺便给总额更好。「打了几次」= 打车次数。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-15",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "还有多少报销没回",
+   "expect": {
+    "route": "query",
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：垫付里还没结清的合计，最好按笔/按人列出来。缺口：这不是普通的总额或笔数查询，怕它给我一个「报销分类」的总额或者说没这个分类。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-16",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "比上月超了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：本月比上月多花的差额。「超」也可能被读成超预算 —— 我要的是跟上个月比。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-17",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "saas那些全归订阅",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "targetCategory": "订阅"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：notion/figma/aws/chatgpt 这类软件的账全部改成订阅分类，时段没说就是全部。缺口：「saas」不是任何一家商户名，助手多半对不上一笔；对不上应该反问我是哪几家，别直接说「没有匹配的账」。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-18",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "上周海底捞那顿标aa 忘了",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "merchant": "海底捞",
+     "period": "lastWeek"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：上周海底捞那笔标成 AA 共享。「忘了」是解释不是指令，别拿它当别的动作。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-19",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "刚那笔多打了个0 是128",
+   "expect": {
+    "route": "edit",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：刚记的那一笔金额从 1280 改成 128。缺口：「多打了个0」是解释，别把 0 当金额；目标数是 128。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-20",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "预算调到3w 最近烧太快",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：月预算设成 30000；「3w」= 3 万。后半句是吐槽不是指令。缺口：「3w」读不出就会反问我多少。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-21",
+   "lang": "zh",
+   "kind": "mixed",
+   "text": "figma那个月费停了 不续了",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "用户预期：周期账里 Figma 那条停掉。缺口：如果周期账里本来没有 Figma，希望它说一声没有，而不是去记一笔或删一笔账。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-22",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "撤销",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "一词句。用户预期：把上一次让它改的东西撤回去（比如刚才批量归订阅归错了）。缺口：如果它没改过东西，说一句「还没改过」就行，别问我撤销什么。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-23",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "客户回款8w到账了 记一下",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "oos",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "缺口：这是收入，App 不记进账。用户预期：明确说一句不记收入，千万别把 8w（= 80000）记成一笔支出。 ⭐ 2026-09-08 订正口径（原写 route=outOfScope）：App 对收入句的**设计落点**是 route=log + `LedgerSentenceRefusal.income`（一句「我只记花出去的钱」），不是域外。写手不知道这条设计；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-24",
+   "lang": "zh",
+   "kind": "multi",
+   "text": "早上打车42 中午饭58",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "缺口：一句里两笔。用户预期：它让我分开说，或者至少别只记其中一笔就算完、更别把 42+58 记成一笔。 ⭐ 2026-09-08 订正口径（原写 route=unclear）：「一句两笔」的**设计落点**是 route=log + `unsupported=multipleAmounts`（一句「一次只记一笔」），不是「摆 chips」；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-25",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "发票在哪标",
+   "expect": {
+    "route": "teach",
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：告诉我一笔账要留发票/给财务的那个标记在哪里点。缺口：App 里没有「发票」这个词，最接近的是详情页的「报税时要用」—— 助手要能把「发票」对到那儿，而不是说目录里找不到。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-sz-26",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "月底了 帮我对下账",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "闲聊式的模糊请求。用户预期：它问我具体想看什么（这个月总数？按分类？报销没回的？），或者直接给个本月概览也行。缺口：「对账」不是一个明确动作，别硬当成查询随便报一个数，更别当成改账。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-01",
+   "lang": "zh",
+   "kind": "voice",
+   "text": "嗯那个今天早上菜市场买菜花了三十二块五",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "32.5",
+     "currency": "CNY",
+     "day": "today"
+    },
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "用户预期：记一笔今天买菜三十二块五，店名写菜市场就行，分类她不管（买菜算日用还是餐饮她无所谓）。缺口：语音开头的「嗯那个」要忽略；中文数字「三十二块五」要读成 32.5。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-02",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "在药店买要自费掏了八十六块五医保只报了一点点",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "86.5",
+     "currency": "CNY",
+     "day": "today",
+     "merchant": "药店",
+     "category": "医疗"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "语音把「药」打成了「要」。用户预期：记药店 86.5、医疗，备注写医保自费。缺口：「买要」认不出是买药 → 分类可能落空；后半句「医保只报了一点点」是解释不是第二个金额。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-03",
+   "lang": "zh",
+   "kind": "emoji",
+   "text": "昨天跟老李她们几个吃火锅🍲我先垫的二百八十她们要转给我的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "280",
+     "day": "daysAgo:1",
+     "shared": true,
+     "category": "餐饮"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：昨天、火锅 280、标成几个人 AA 共享（姐妹们会把各自那份转回来）。缺口：「我先垫的」别误读成报销垫付；emoji 夹在句子中间要忽略。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-04",
+   "lang": "zh",
+   "kind": "vague",
+   "text": "今天又去上了一节太极课好像是八十还是八十五记不到了",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "「记不到了」是四川话记不清了。用户预期：助手追问「到底是八十还是八十五」，然后记一节课（次数 1）。缺口：两个候选数不是两笔账，别按「一句两笔」拒掉；含糊金额应该追问而不是随便挑一个。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-05",
+   "lang": "zh",
+   "kind": "voice",
+   "text": "嗯那个上个星期六在伊藤买了一套跳广场舞穿的衣服一百五十八",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "158",
+     "day": "lastWeekday:7",
+     "merchant": "伊藤",
+     "category": "购物"
+    },
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "用户预期：上周六、伊藤、158、购物，备注广场舞服。缺口：「上个星期六」要算到具体日期；中文数字「一百五十八」贴在句尾没有「块」字也要认出来。 ⭐ 2026-09-08 订正口径：星期编号是 Calendar 口径（周日=1…周六=7），写手按 ISO 写的；同 blind-user.authoring.md §1.3。原文一字未动。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-06",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "接给小王二百块他说下个月还我",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "currency": "CNY",
+     "kind": "loan"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "语音把「借」打成了「接」。用户预期：记成借出给小王 200，以后能查他还了没。缺口：「接给」认不出借出 → 可能记成普通支出或者说没看懂；「他说下个月还我」已经明说是借。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-07",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "退休金到了村了一千块进存钱罐",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1000",
+     "currency": "CNY",
+     "kind": "savingsDeposit"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "语音把「存」打成了「村」。用户预期：往存钱罐存 1000。缺口：前半句「退休金到了」只是交代钱从哪来，别把整句当收入拒掉；「村了一千」要认成存了一千。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-08",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "地铁卡充了一百",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "100",
+     "kind": "topUp",
+     "account": "地铁卡"
+    },
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：储值卡充值 100 到地铁卡，不是坐地铁花了 100。缺口：短句里「充」就是充值。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-09",
+   "lang": "zh",
+   "kind": "mixed",
+   "text": "给孙孙买了个iPad三千一百九十九娃儿高兴惨了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3199",
+     "category": "购物"
+    },
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "用户预期：3199、购物，备注给孙孙买 iPad。缺口：英文 iPad 紧贴中文数字没空格；「高兴惨了」是四川话很高兴，「惨」不是负面也不是金额。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-10",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "女儿今天微信转了两千块给我说是给我买衣服的",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "oos",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "用户预期：她觉得钱进钱出都该记一笔。缺口：这是收入，App 不记，应该用白话说「我只记花出去的钱」，千万别记成一笔 2000 的支出。 ⭐ 2026-09-08 订正口径（原写 route=outOfScope）：App 对收入句的**设计落点**是 route=log + `LedgerSentenceRefusal.income`（一句「我只记花出去的钱」），不是域外。写手不知道这条设计；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-11",
+   "lang": "zh",
+   "kind": "multi",
+   "text": "早上给孙孙买零食二十五下午又去药店拿药六十二",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "multi"
+   },
+   "note": "用户预期：两笔都记上。缺口：一句里两笔，助手应该说「一句一笔分开说」，别只挑一个数记了、也别把 25 和 62 加在一起。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-12",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "这个月买菜花了好多钱了",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "四川话「好多」= 多少，这是问句不是感叹。用户预期：回本月买菜的总数（她没说分类名，「买菜」大概对上日用那一类）。缺口：「好多」被当成「很多」→ 当闲聊或当记账处理就错了。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-13",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "我上回去伊藤是啥子时候",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "lastOccurrence",
+     "merchant": "伊藤"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "「啥子时候」= 什么时候，「上回」= 上次。用户预期：回一个日期，比如「上周六」。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-14",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "小王欠我的钱还了没有还剩好多",
+   "expect": {
+    "route": "query",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：告诉她借给小王的还有多少没还回来。缺口：「还剩好多」= 还剩多少；「还了没有」别读成要她记一笔还款。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-15",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "这个月是不是比上个月花得多了哦我咋个觉得包包头莫得钱了",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：本月比上月多花了多少。后半句「包包头莫得钱了」= 钱包里没钱了，是抱怨不用理。缺口：长句无标点、前面是问题后面是牢骚。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-16",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "我这个月去了几回药店",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "count",
+     "period": "thisPeriod",
+     "merchant": "药店"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「几回」= 几次。用户预期：回一个次数。缺口：药店是她记账时写的店名，要按店名数。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-17",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "删了",
+   "expect": {
+    "route": "edit",
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "一词句。用户预期：把刚才记的那一笔删掉（她刚发现记错）。缺口：没有上文时应该追问「删哪一笔」，而不是回「没看懂」；有上文时直接给删除确认。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-18",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "刚才那个记错了不是八十是八十八你在改一下",
+   "expect": {
+    "route": "edit",
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "「在」是「再」的错别字（拼音打字常见）。用户预期：把刚才那一笔金额改成 88。缺口：句里有 80 和 88 两个数，要认出 88 才是新数，别问「改成多少」。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-19",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "药店那些全部算到看病那一类头去",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "药店",
+     "targetCategory": "医疗"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "「算到…头去」= 归到…里去；「看病那一类」= 医疗。用户预期：把药店的账全改成医疗。缺口：目标分类没直呼其名；没说时段，「全部」应理解成所有的或者先问一句。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-20",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "小王把钱还我了",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "settle"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：把借给小王的那笔收进已结清。缺口：「还我了」是钱回来了，别当成收入拒掉，也别记成一笔新支出。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-21",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "一个月只准我花三千块超了你喊我要得不",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "「喊我」= 提醒我，「要得不」= 行不行。用户预期：把月预算设成 3000。缺口：中文数字「三千」；「你喊我」别误读成别的功能。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-22",
+   "lang": "zh",
+   "kind": "voice",
+   "text": "以后每个月十五号交的物管费三百二你帮我记到起莫要我每回都打",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "「记到起」= 记着，「莫要」= 不要。用户预期：加一条周期账（物管费、每月 15 号、320）。缺口：很容易被当成记一笔 320 的支出；「三百二」= 320 不是 302。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-23",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "把钱数都遮起来我孙孙老是拿我手机耍",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「耍」= 玩。用户预期：打开金额模糊/打码。缺口：「遮起来」要对上金额模糊这个开关，后半句是理由不用理。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-24",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "你看我这个月的钱撑得到月底不帮我算一下",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "用户预期：帮她算够不够。缺口：预测不做，应该直说做不了，最多告诉她本月已经花了多少、预算还剩多少。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-25",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "这个咋个用哦我啥子都看不懂",
+   "expect": {
+    "route": "teach",
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "「咋个用」= 怎么用，「啥子」= 什么。用户预期：几句大白话说清能干啥、从哪开始（比如「说一句星巴克 32 我就记」）。缺口：别甩一个功能目录就完，也别当成闲聊。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-cd-26",
+   "lang": "zh",
+   "kind": "emoji",
+   "text": "巴适谢谢你哈🌹🌹",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "闲聊道谢，「巴适」= 好得很。用户预期：回一句客气话就行。缺口：「这句话不在记账这件事里我帮不上」这种冷回复对阿姨不友好，别把它当报错。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-01",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "昨天海底捞386老公付的 我们各一半",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "386",
+     "day": "daysAgo:1",
+     "merchant": "海底捞",
+     "category": "餐饮",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：记昨天海底捞 386、餐饮、标 AA 共享（各一半）；「老公付的」只是说谁刷的卡，App 不分人，别把「老公」当商户或备注。/ 缺口：商户和金额粘在一起没空格。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-02",
+   "lang": "zh",
+   "kind": "terse",
+   "text": "猫粮又没了 淘宝189 日用哈",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "189",
+     "merchant": "淘宝",
+     "category": "日用"
+    },
+    "split": "heldout",
+    "kind": "terse"
+   },
+   "note": "用户预期：淘宝 189、分类日用、备注猫粮；「哈」是语气词。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-03",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "方代扣了8653.2 每个月都肉疼😭",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "8653.2"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：记今天扣的房贷 8653.2；分类她自己也不确定（房租 / 账单都行）所以不写。/ 缺口：「方代」是拼音打错的「房贷」；「每个月都肉疼」是吐槽，不是要建周期账，别用「听起来这是一笔会重复的账」把她挡回去。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-04",
+   "lang": "zh",
+   "kind": "multi",
+   "text": "水费86电费213 都是我付的",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "multi",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    }
+   },
+   "note": "用户预期：水费 86、电费 213 两笔账单都记上，而且是她垫的、之后要跟老公算。/ 缺口：一句两笔 App 会拒；「都是我付的」App 没有「谁付的」这一格，最多标共享。 ⭐ 2026-09-08 订正口径（原写 route=unclear）：「一句两笔」的**设计落点**是 route=log + `unsupported=multipleAmounts`（一句「一次只记一笔」），不是「摆 chips」；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-05",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "小张借走500 说发工资就还",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "500",
+     "kind": "loan"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：借出 500 给小张，备注「发工资就还」，以后在借出借入里能看到。/ 缺口：「发工资」两个字别触发「不记收入」。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-06",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "老公出差打车178我垫的 公司会报",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "178",
+     "kind": "reimbursable",
+     "category": "交通"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：打车 178、交通、标成报销垫付（老公公司会报）；「我垫的」在这对夫妻嘴里既是家里先出也是等报销。商户不明（滴滴 / 出租）不写。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-07",
+   "lang": "zh",
+   "kind": "emoji",
+   "text": "婚礼尾款终于付清了🎉 12000 无债一身轻",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12000"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：记 12000，备注婚礼尾款；分类她说不清（购物 / 账单都不像），交给表单选。「无债一身轻」是感叹。/ 缺口：金额在句子中段，前面还有个 🎉。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-08",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "健身卡冲了2000 俩人一起用",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2000",
+     "kind": "topUp",
+     "account": "健身卡"
+    },
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：健身卡充值 2000（储值卡）；「俩人一起用」不是 AA，别标共享。/ 缺口：「冲」是「充」的同音错字。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-09",
+   "lang": "zh",
+   "kind": "vague",
+   "text": "周末莫干山民宿 好像一千二还是一千三来着 老公付的",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "vague"
+   },
+   "note": "用户预期：记周末民宿一笔、老公付的；她自己也不确定是 1200 还是 1300，希望被追问「一千二还是一千三？」，而不是被当成「一句两笔」拒掉或随便挑一个。/ 缺口：中文数字 + 两个候选金额 + 「周末」这种日期。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-10",
+   "lang": "zh",
+   "kind": "dialect",
+   "text": "今朝葱包桧8块 老底子味道绝绝子",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "8",
+     "currency": "CNY",
+     "day": "today",
+     "category": "餐饮"
+    },
+    "split": "heldout",
+    "kind": "dialect"
+   },
+   "note": "用户预期：今天早饭葱包桧 8 元、餐饮；小吃摊没店名。/ 缺口：「今朝」=今天（杭州话），「老底子」=老味道，「绝绝子」是夸赞，别当商户或备注里的怪词。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-11",
+   "lang": "zh",
+   "kind": "explicit",
+   "text": "蜜月基金存了3000 冲💰",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3000",
+     "kind": "savingsDeposit"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：存钱 3000，备注蜜月基金。/ 缺口：这里的「冲」是加油打气的网络用语，不是充值，别标成储值卡。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-12",
+   "lang": "zh",
+   "kind": "mixed",
+   "text": "Anna结婚随了1000 老公同事",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1000"
+    },
+    "split": "heldout",
+    "kind": "mixed"
+   },
+   "note": "用户预期：记随礼 1000，备注 Anna 结婚、老公同事；分类她不知道算啥（App 有人情往来但她没在助手里用过）。/ 缺口：Anna 是人不是商户；中英夹杂。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-13",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "老公转我五千 这个月家用",
+   "expect": {
+    "route": "log",
+    "split": "heldout",
+    "kind": "oos",
+    "draft": {
+     "refusal": "income"
+    }
+   },
+   "note": "缺口：进账不记。「他转我」是这对夫妻最高频的句子之一，用户预期被明确告知「不记收入」，最怕被记成一笔 5000 支出或被问「哪家店」。语音输入风的中文数字五千。 ⭐ 2026-09-08 订正口径（原写 route=outOfScope）：App 对收入句的**设计落点**是 route=log + `LedgerSentenceRefusal.income`（一句「我只记花出去的钱」），不是域外。写手不知道这条设计；用户看到的结果一样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-14",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "帮我看看我们俩这个月谁花得多",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "缺口：App 不记谁付的，没法按人分。用户预期至少被告知「我不分人」，顺手给这个月总额或共享（AA）那部分的合计也行；别装作算出来了。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-15",
+   "lang": "zh",
+   "kind": "emoji",
+   "text": "这个月吃饭花了多少啊感觉天天点外卖😅",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "category": "餐饮",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：这个月餐饮合计；「吃饭」=餐饮，后半句是吐槽。/ 缺口：整句没标点没空格。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-16",
+   "lang": "zh",
+   "kind": "voice",
+   "text": "小张那五百还了没有",
+   "expect": {
+    "route": "query",
+    "split": "heldout",
+    "kind": "voice"
+   },
+   "note": "用户预期：查小张那笔借出 500 有没有结清 / 还剩多少；语音输入风、中文数字。/ 缺口：借出未还余额在 aggregate 枚举里没有对应项，所以不写。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-17",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "比上个月多花了多少 emo了",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：这个月比上个月多花了多少；「emo了」是情绪不是指令。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-18",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "盒马那几笔别算吃的了 算日用",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "盒马",
+     "targetCategory": "日用"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：盒马的那几笔从餐饮改成日用；「吃的」=餐饮。/ 缺口：她没说时间段，心里是「账本里现在能看到的那几笔」，App 大概会按这个月或追问。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-19",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "海底捞那笔是386不是368 手滑",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "merchant": "海底捞"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：把海底捞那笔金额 368 改成 386；「手滑」是解释。/ 缺口：改一笔金额不在 bulk action 枚举里所以不写；一句里两个数字别当成两笔或拒掉。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-20",
+   "lang": "zh",
+   "kind": "emoji",
+   "text": "周末那几笔都标成AA 老公要跟我算账😂",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit"
+    },
+    "split": "heldout",
+    "kind": "emoji"
+   },
+   "note": "用户预期：把最近周末（周六周日）的几笔标成 AA 共享。/ 缺口：「周末」不在 period 枚举里；「老公要跟我算账😂」是玩笑不是指令。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-21",
+   "lang": "zh",
+   "kind": "explicit",
+   "text": "以后猫的东西都算日用 别再问我了",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "用户预期：分类规则「猫」→日用，以后猫粮 / 猫砂 / 罐头都自动归日用；「别再问我了」是抱怨每次都要手选分类。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-22",
+   "lang": "zh",
+   "kind": "typo",
+   "text": "预算掉到一万五吧 现在两个人花",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "typo"
+   },
+   "note": "用户预期：月预算设成 15000。/ 缺口：「掉」是「调」的同音错字；一万五要认成 15000。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-23",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "以后不用提醒我交房租了 搬新家了",
+   "expect": {
+    "route": "configure",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：把房租那条周期账停掉（他们买房了，以后是房贷）。/ 缺口：她不会说「周期账」这个词，只说「不用提醒我交房租」；别理解成删掉历史房租记录。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-24",
+   "lang": "zh",
+   "kind": "colloquial",
+   "text": "在哪看老公欠我多少",
+   "expect": {
+    "route": "teach",
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "用户预期：被带去「借出借入」页（或钱包页的往来区）；她心里的「老公欠我」其实是 AA 那一半。/ 缺口：App 不分人，可能得说明只有借出借入 / 共享标记这两样。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-25",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "有没有记重的 我好像海底捞记了两次",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "缺口：查重不做。用户预期被明确告知「我不查重，去账单页搜海底捞看看」，而不是记一笔或删一笔。",
+   "split": "heldout"
+  },
+  {
+   "id": "bd-hz-26",
+   "lang": "zh",
+   "kind": "oos",
+   "text": "你能不能帮我管管老公 他又买手办了",
+   "expect": {
+    "route": "outOfScope",
+    "split": "heldout",
+    "kind": "oos"
+   },
+   "note": "缺口：这是闲聊 + 吐槽，不是记账。「他又买手办了」别当成要记一笔去追问金额（追问也不算大错，但别自作主张记一笔手办）。",
+   "split": "heldout"
+  }
+ ]
+}

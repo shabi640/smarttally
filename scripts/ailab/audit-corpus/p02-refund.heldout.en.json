@@ -1,0 +1,749 @@
+{
+ "_comment": "B070 · P-02 退款方向 · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "bh-p02-en-01",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Got £12 back from Superdrug for the dodgy hairdryer",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 12,
+    "currency": "GBP"
+   },
+   "note": "got £12 back → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-02",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Returned the lamp to Dunelm and got £35 back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 35,
+    "currency": "GBP"
+   },
+   "note": "returned … got … back → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-03",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Money back on the cancelled yoga class, £15",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": "GBP"
+   },
+   "note": "money back → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-04",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "The £18 overcharge came back onto my card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 18,
+    "currency": "GBP"
+   },
+   "note": "多扣款退回卡上 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-05",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Refund from Trainline landed, £27.60",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 27.6,
+    "currency": "GBP"
+   },
+   "note": "refund landed → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-06",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Blackwell's refunded me £8.99",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 8.99,
+    "currency": "GBP"
+   },
+   "note": "refunded me → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-07",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Took the trainers back to Schuh, full refund, £70",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 70,
+    "currency": "GBP"
+   },
+   "note": "took … back + full refund → 退款 70。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-08",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Got my deposit back from the Airbnb in Cardiff, £150",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 150,
+    "currency": "GBP"
+   },
+   "note": "押金退回 → 退款（钱回来）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-09",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Deliveroo gave me £4.50 back for the missing drink",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 4.5,
+    "currency": "GBP"
+   },
+   "note": "gave me … back → 部分退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-10",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Half the gym fee came back after I cancelled, £21",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 21,
+    "currency": "GBP"
+   },
+   "note": "came back → 退款 21。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-11",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Sent the jumper back to FatFace, the £32 is back in my account",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 32,
+    "currency": "GBP"
+   },
+   "note": "退回包裹 + 钱回账户 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-12",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "John Lewis price-matched and gave me £20 back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": "GBP"
+   },
+   "note": "价保退差 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-13",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "The council refunded £45 of overpaid parking",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 45,
+    "currency": "GBP"
+   },
+   "note": "多付的停车费退回 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-14",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Got 60 quid back on the drill I returned to B&Q",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 60,
+    "currency": "GBP"
+   },
+   "note": "quid = 英镑；got … back → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-15",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Ticket refund for the Leeds gig hit my account: £42",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 42,
+    "currency": "GBP"
+   },
+   "note": "退票款到账 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-16",
+   "lang": "en",
+   "kind": "refund-refund",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "My dentist refunded the £25 booking fee",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 25,
+    "currency": "GBP"
+   },
+   "note": "退回预约费 → 退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-17",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Bought a return ticket to Brighton, £24.30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24.3",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 24.3,
+    "currency": "GBP"
+   },
+   "note": "英式 return ticket = 往返票 → 支出。⛔ 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-18",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Non-refundable deposit for the venue, £200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 200,
+    "currency": "GBP"
+   },
+   "note": "non-refundable 是否定 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-19",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Got back home from Bristol, the taxi was £19",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "19",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 19,
+    "currency": "GBP"
+   },
+   "note": "got back home = 人回家；taxi £19 是支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-20",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Return postage for the parcel cost me £3.85",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.85",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 3.85,
+    "currency": "GBP"
+   },
+   "note": "退货邮费 → 支出。⛔ 因为有 return 判退款。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-21",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Bought a backpack at Decathlon, £45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 45,
+    "currency": "GBP"
+   },
+   "note": "backpack 含 back，词面诱饵 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-22",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Back massage at a spa in Bath, £40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 40,
+    "currency": "GBP"
+   },
+   "note": "back massage 词面诱饵 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-23",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paid £60 for the mattress, it comes with a money-back guarantee",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 60,
+    "currency": "GBP"
+   },
+   "note": "money-back guarantee 是承诺不是到账 → 支出 60。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-24",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paid a refundable £100 deposit for the van hire",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "100",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 100,
+    "currency": "GBP"
+   },
+   "note": "refundable 是将来可退，此刻钱是出去的 → 支出 100。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-25",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "£14 on groceries at the Co-op, took £20 cashback too",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "14",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 14,
+    "currency": "GBP"
+   },
+   "note": "英国超市 cashback = 收银台取现；£20 是取现（不是支出也不是退款），这句的支出只有 14。⛔ 判退款 20。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-26",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Caught the bus back from the hospital, £2",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "2",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 2,
+    "currency": "GBP"
+   },
+   "note": "bus back 诱饵 → 支出 2。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-27",
+   "lang": "en",
+   "kind": "refund-spend",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Return flight to Belfast booked, £89",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "89",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 89,
+    "currency": "GBP"
+   },
+   "note": "return flight 诱饵 → 支出。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-28",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Got back home safe, nothing spent today",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "got back home + nothing spent → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-29",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Still waiting on the refund from Currys",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "还在等退款、未到账 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-30",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "They told me the tickets are non-refundable",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "只是说不可退，此刻没花钱也没回钱 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-31",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Asked for my money back but they refused",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "要退款被拒 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  },
+  {
+   "id": "bh-p02-en-32",
+   "lang": "en",
+   "kind": "refund-none",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Returned the library books, no fine",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "heldout"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "还书、没罚款，没有钱的流动 → 零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p02-refund.heldout.en.json"
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "_comment": "assistant-1 第 4 轮修补（2026-10-20）· ⑦ 计价单位 / 写成字的钱 / 钱 + 一个（六语，末尾两句反向护栏 / 每语种一句）。期望按设计落点写（⛔ 永远不印单价）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r4-rate-en-01",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Cab fare was £1.90 per km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-02",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Home charger electricity, 28p per kWh",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-03",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Olives £12 the kilo at the deli",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-04",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Diesel £1.52 the litre at Morrisons",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-05",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "5 mugs at a fiver",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-06",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "three scarves at a tenner",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-07",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Picked up the whole box at a fiver",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "5"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-en-08",
+   "lang": "en",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "taxi 15 km, £24 in total",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-zh-09",
+   "lang": "zh",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "网约车一公里 2.2，跑了 18 公里",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-zh-10",
+   "lang": "zh",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "樱桃 60 一公斤，买了 2 公斤",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-zh-11",
+   "lang": "zh",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "梨 3 块一个，买了 8 个",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-zh-12",
+   "lang": "zh",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "饺子 2 块一个，点了一打",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-zh-13",
+   "lang": "zh",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "西瓜一个 25",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "25"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-zh-14",
+   "lang": "zh",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "打车 18 公里一共 46",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "46"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-fr-15",
+   "lang": "fr",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Recharge à 0,32 € le kWh",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-fr-16",
+   "lang": "fr",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Taxi à 2,10 € le km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-fr-17",
+   "lang": "fr",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Fromage 24 € le kg",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-de-18",
+   "lang": "de",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Strom 0,38 € pro kWh",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-de-19",
+   "lang": "de",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Taxi 2,20 € je km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-de-20",
+   "lang": "de",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Kirschen 9 € pro kg",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-es-21",
+   "lang": "es",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Gasoil a 1,49 € el litro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-es-22",
+   "lang": "es",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Taxi 1,40 € por km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-es-23",
+   "lang": "es",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Jamón 38 € el kg",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-pt-24",
+   "lang": "pt",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Eletricidade 0,21 € por kWh",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-pt-25",
+   "lang": "pt",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Táxi 1,10 € por km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-rate-pt-26",
+   "lang": "pt",
+   "kind": "unit-price-r4",
+   "split": "dev",
+   "text": "Queijo 16 € por kg",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "unit-price-r4"
+   },
+   "note": "B097 ⑦ 第 4 轮修补（审查 major ⑦）：km / kWh / kg 缩写与 the kilo / the litre、句里有件数时的「at + 写成字的钱」、「钱 + 一个」另有件数 ⇒ 问一句（⛔ 永远不印单价、⛔ 不替用户乘总价）；没有件数 / 就一件的照旧记那个数。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

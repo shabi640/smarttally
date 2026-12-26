@@ -1,0 +1,370 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ④ 方向先验整句白名单的 dev 族（六语）。期望按设计落点写（用户要的方向；白名单外的交模型量）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "cases": [
+  {
+   "id": "a1r3-dir-zh-01",
+   "lang": "zh",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "隐藏金额是我不小心打开的",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-zh-02",
+   "lang": "zh",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "金额糊掉了，手滑点的，关掉吧",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-zh-03",
+   "lang": "zh",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "把金额模糊关了",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-zh-04",
+   "lang": "zh",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "把预算关掉",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-zh-06",
+   "lang": "zh",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "把金额都遮住",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-en-07",
+   "lang": "en",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Blur amounts got switched on by accident, turn it off",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-en-08",
+   "lang": "en",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "I hate the blurred amounts, switch that off",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-en-09",
+   "lang": "en",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "turn off my monthly budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-en-10",
+   "lang": "en",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "set my monthly budget to 1500",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-en-11",
+   "lang": "en",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "hide my numbers please",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-en-12",
+   "lang": "en",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "turn off the budget please",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-fr-13",
+   "lang": "fr",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Le floutage des montants a été activé par erreur, désactive-le",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-fr-14",
+   "lang": "fr",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "supprime mon budget mensuel",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-fr-15",
+   "lang": "fr",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "masque mes montants",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-fr-16",
+   "lang": "fr",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "mets mon budget à 2 000 €",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-de-17",
+   "lang": "de",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Die Beträge wurden aus Versehen unscharf geschaltet, mach das wieder aus",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-de-18",
+   "lang": "de",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Lösche mein Budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-de-19",
+   "lang": "de",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Stell mein Budget auf 800 €",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-de-20",
+   "lang": "de",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Verstecke meine Beträge",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-es-21",
+   "lang": "es",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "Se activó el difuminado por error, quítalo",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-es-22",
+   "lang": "es",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "borra mi presupuesto",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-es-23",
+   "lang": "es",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "pon mi presupuesto en 900 €",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-es-24",
+   "lang": "es",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "esconde mis importes",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-pt-25",
+   "lang": "pt",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "O desfoque foi ligado sem querer, desliga isso",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-pt-26",
+   "lang": "pt",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "remove o meu orçamento",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-dir-pt-28",
+   "lang": "pt",
+   "kind": "direction-r3",
+   "split": "dev",
+   "text": "oculta os meus valores",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "direction-r3"
+   },
+   "note": "B097 ④ 第三轮审查修补（2026-10-20）：方向先验只在整句白名单命中时零模型定案；抱怨 / 手滑 / 改主意 / 带一句陈述的句子交模型（期望写用户要的那一个方向）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

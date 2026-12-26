@@ -1,0 +1,371 @@
+{
+ "_comment": "assistant-1 第 4 轮修补（2026-10-20）· ⑧ 撤回 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法与反向护栏（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r4-ret-en-01",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Switch my currency to euros. Actually, no.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-02",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Delete the Tesco rule. No, don't.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-03",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Turn on app lock — kidding",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-04",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Blur everything jk",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-05",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Reset my month start, let me think about it",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-06",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Rename Groceries to Food? Nah, not a chance.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-07",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Hiding the amounts is off the table",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-08",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Switch the language to Italian, not the currency",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-09",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Set the budget to 900, not 800",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-en-10",
+   "lang": "en",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Turn on the blur, people keep looking at my screen",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-zh-11",
+   "lang": "zh",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "把主币种改成日元，不改了",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-zh-12",
+   "lang": "zh",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "开启应用锁，骗你的",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-zh-13",
+   "lang": "zh",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "把规则删了，不对，还是留着",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-zh-14",
+   "lang": "zh",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "取消存钱目标，再想想吧",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-zh-15",
+   "lang": "zh",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "把语言改成法语，预算别动",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-fr-16",
+   "lang": "fr",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Mets la langue en italien… enfin non",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-fr-17",
+   "lang": "fr",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Supprime la règle Monoprix, je rigole",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-de-18",
+   "lang": "de",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Stell die Währung auf Dollar – ach, doch nicht",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-de-19",
+   "lang": "de",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Lösch die Regel für Rewe, war nur Spaß",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-es-20",
+   "lang": "es",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Cambia la moneda a libras, que no",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-es-21",
+   "lang": "es",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Borra la regla de Mercadona, es broma",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-pt-22",
+   "lang": "pt",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Muda a moeda para libras… não",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-pt-23",
+   "lang": "pt",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Apaga a regra do Continente, estou a brincar",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-pt-24",
+   "lang": "pt",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Muda o idioma para francês, a moeda não",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r4-ret-fr-25",
+   "lang": "fr",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Supprime l'objectif d'épargne, je vais y réfléchir",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。 收尾自查补（四语「暂缓」一族原来没有 dev 句；德语那一条正则 mir 后面硬要空格，「ich überlege es mir」认不出 —— 已订正）。"
+  },
+  {
+   "id": "a1r4-ret-de-26",
+   "lang": "de",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Lösch die Regel für Lidl, ich überlege es mir noch",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。 收尾自查补（四语「暂缓」一族原来没有 dev 句；德语那一条正则 mir 后面硬要空格，「ich überlege es mir」认不出 —— 已订正）。"
+  },
+  {
+   "id": "a1r4-ret-es-27",
+   "lang": "es",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Cambia el idioma a alemán… déjame pensarlo",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。 收尾自查补（四语「暂缓」一族原来没有 dev 句；德语那一条正则 mir 后面硬要空格，「ich überlege es mir」认不出 —— 已订正）。"
+  },
+  {
+   "id": "a1r4-ret-pt-28",
+   "lang": "pt",
+   "kind": "retract-r4",
+   "split": "dev",
+   "text": "Desativa o bloqueio da app, vou pensar nisso",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r4"
+   },
+   "note": "B097 ⑧ 第 4 轮修补（审查 major ⑧）：指令之后只含否定 / 开玩笑 / 暂缓 / 反问拒绝 / 新的禁止说法 ⇒ 整句被否决（第一跳 chips，⛔ 不落正向命令卡、⛔ 单候选也不直接过模型）；改口 / 半句禁止 / 纠正一个值 / 说理由 ⇒ 照旧配置。 ⚠️ dev：写的人读过词表（第 4 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。 收尾自查补（四语「暂缓」一族原来没有 dev 句；德语那一条正则 mir 后面硬要空格，「ich überlege es mir」认不出 —— 已订正）。"
+  }
+ ]
+}

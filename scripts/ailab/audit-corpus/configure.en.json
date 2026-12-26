@@ -1,0 +1,2705 @@
+{
+ "_comment": "configure（配）· en · 2026-09-05 审计语料。合成句，零隐私（人名只用 小王/老李/小张/Tom/Anna/Sam）。期望全部由 CapabilityRegistry.swift（52 条 CapabilityKey 的 valueDomain/required/counterpart）、AssistantRouter.swift（domainLexiconBase / verbMarkers / AssistantCapabilityMatcher.table+options+opposites）、AssistantDeltaSchema.swift（fieldPlans / codePriors / navigationFacePrior / 固定词表）逐条推演。键的口径：expect.capability = CapabilityKey rawValue；expect.delta 写了的键才判（null = 断言那一格缺席，即「不许凭空造值」）；expect.deltaLists = 集合型（次数卡）；expect.deltaApp = **探针结构上量不到、只写给 App 侧回放**的格（trace 的运行时词表没有 reviewPeriod / taxYear / dataMonth，那几格整个不进 schema），grade.py 不读它。trace 的固定运行时词表：rule=[星巴克, Tesco]、template=dueTemplate=[房租, Rent]（main.swift 写死），所以点名周期账/规则的句子只用这几个名字；点了别的名字的句子是刻意的哨兵（kind=sentinel）。settingsRead 的 settingTopic 在 App 侧先走 SettingsReadTopic.prior（SmartSettingsView.swift:4085，零模型），trace 里没有这一步、那一格纯由模型填 —— 该格的探针失败要先看 App 侧先验会不会兜住。expect.split/kind 与顶层重复一份，因为 trace 只透传 expect。",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card"
+  ],
+  "template": [
+   "Rent",
+   "Netflix",
+   "gym membership"
+  ]
+ },
+ "cases": [
+  {
+   "id": "cf-en-budget-set-1500",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "set my monthly budget to £1500",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": "1500"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报句「设 £1500」。域闸 budget；先验 configure：「budget」(6) > 「set my」(5)；候选 [budgetSet(budget)] + 反面 budgetClear → 模型二选一；£ 由模型剥掉（描述 digits only），App 侧 CapabilityGuard.number。"
+  },
+  {
+   "id": "cf-en-budget-set-comma",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "budget is 1,200 a month now",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": "1200"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "千分位写法。⚠️ App 事实：AmountFieldText.parse 把逗号当小数点（1,200 → 1.2）—— 模型若原样抄「1,200」，App 会把预算设成 1.2。期望 1200；探针里若 delta 是「1,200」就是一条 [A]（parse 层）。"
+  },
+  {
+   "id": "cf-en-budget-set-k",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "can we make the budget 2k",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": "2000"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「2k」。先验 configure「budget」；模型要展开 k；无金额句式（没有 £/pounds）。"
+  },
+  {
+   "id": "cf-en-budget-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "I want a monthly budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "无值。App 侧 missingValue → 追问；量模型会不会造一个数（README §2.8 的洞）。"
+  },
+  {
+   "id": "cf-en-budget-weekly",
+   "lang": "en",
+   "kind": "gap",
+   "split": "dev",
+   "text": "can I set a weekly budget instead",
+   "expect": {
+    "route": "configure",
+    "delta": {
+     "budgetAmount": null
+    },
+    "split": "dev",
+    "kind": "gap"
+   },
+   "note": "缺口：只有月预算。「can i」不是 teach 标记（can this app 才是）→ configure。期望只钉不造数。"
+  },
+  {
+   "id": "cf-en-budget-clear",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "turn off the budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "P6 en-budget-clear。候选 [budgetClear(turn off.*budget), budgetSet(budget)] → 模型；先验 configure「turn off」/「budget」。"
+  },
+  {
+   "id": "cf-en-budget-clear-colloq",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "get rid of my budget, it's stressing me out",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "Clear 标记只有 turn off/no/remove/budget off → 「get rid of」不中；只剩 budgetSet + 反面 → 靠模型读方向。失败方向 = 一张要数的设预算卡。"
+  },
+  {
+   "id": "cf-en-budget-clear-none",
+   "lang": "en",
+   "kind": "paired",
+   "split": "heldout",
+   "text": "no budget please",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "delta": {},
+    "split": "heldout",
+    "kind": "paired"
+   },
+   "note": "「no budget」命中 Clear；先验 configure「budget」。"
+  },
+  {
+   "id": "cf-en-savings-set",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "set my savings goal to 300 a month",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet",
+    "delta": {
+     "savingsGoalAmount": "300"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸「savings goal」；先验 configure「set my」；候选「set.*savings goal」+ 反面 Clear → 模型。"
+  },
+  {
+   "id": "cf-en-savings-aside",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "I'd like to put £250 aside each month as a goal",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet",
+    "delta": {
+     "savingsGoalAmount": "250"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "「put aside」既是域内词也是 log 动词标记（存钱档）→ 预测先验 log（一笔 savingsDeposit 草稿）[A]，而句尾「as a goal」说的是目标。歧义句，报告一并讨论。"
+  },
+  {
+   "id": "cf-en-savings-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "set a savings goal",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet",
+    "delta": {
+     "savingsGoalAmount": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "简报原句。先验：无（set my 才是标记，这句是 set a）→ 先靠模型投动词票；候选「set.*savings goal」→ [Set, Clear] → 模型；无数 → App 追问。"
+  },
+  {
+   "id": "cf-en-savings-clear",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "remove my savings goal",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "P6 en-savings-clear。候选 [Clear(remove.*savings goal)] + 反面 Set → 模型。"
+  },
+  {
+   "id": "cf-en-savings-clear-dontwant",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "I don't want a savings goal any more",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "delta": {},
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「don't want」不在任何标记里（Clear 只有 no/remove/cancel/clear）→ 预测候选空 → 51 选一 [A]。域闸 savings goal。"
+  },
+  {
+   "id": "cf-en-period-payday-28",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "payday is the 28th",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": "28"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报原句。域闸/先验/候选三处都有「payday」→ single 零模型；anyOf 1…28。"
+  },
+  {
+   "id": "cf-en-period-billing-15",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "my billing period should start on the 15th",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": "15"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 en-period。候选「billing period」single。"
+  },
+  {
+   "id": "cf-en-period-paid",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "I get paid on the 25th so start my month then",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": "25"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "英国用户会这么说（没有 payday 这个词）。域闸靠「paid」；先验 log「paid」(4)，configure 一条不中 → 预测路由成记一笔 [A]（中文半边有「发薪/工资日」兜住）。"
+  },
+  {
+   "id": "cf-en-period-calendar",
+   "lang": "en",
+   "kind": "paired",
+   "split": "heldout",
+   "text": "go back to calendar months",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": "1"
+    },
+    "split": "heldout",
+    "kind": "paired"
+   },
+   "note": "回自然月 = 1。「calendar」「months」都不是域内词 → 预测域闸关死 [A]（中文有「自然月」在能力表；英文连能力表都没有）。"
+  },
+  {
+   "id": "cf-en-period-30",
+   "lang": "en",
+   "kind": "gap",
+   "split": "dev",
+   "text": "billing period starts on the 30th",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": null
+    },
+    "split": "dev",
+    "kind": "gap"
+   },
+   "note": "缺口：日号只到 28。候选 single；anyOf 无逃生门 → 预测模型硬挑 28（造值）。期望钉不造值。"
+  },
+  {
+   "id": "cf-en-currency-eur",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "switch my main currency to euros",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet",
+    "delta": {
+     "homeCurrency": "EUR"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸 currency；先验 configure「currency」(8)；候选「main currency」single → 零模型；anyOf [GBP,EUR,USD]。"
+  },
+  {
+   "id": "cf-en-currency-usd-moved",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "I've moved to the States, everything's in dollars now",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet",
+    "delta": {
+     "homeCurrency": "USD"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "P4 inf-currency-hkd 的英文同形。「dollars」只在币种记号表（要跟数字才成金额句式），域内表一个词都没有 → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-currency-arrow",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "main currency GBP → EUR",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet",
+    "delta": {
+     "homeCurrency": "EUR"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "符号写法。候选「main currency」single；模型要选 → 右边那个。"
+  },
+  {
+   "id": "cf-en-currency-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "change the main currency",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet",
+    "delta": {
+     "homeCurrency": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "无值。anyOf 无逃生门 → 预测造值；App 侧应追问。"
+  },
+  {
+   "id": "cf-en-lang-de-bare",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "switch to German",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet",
+    "delta": {
+     "appLanguage": "de"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报原句。没有 language 这个词 → 预测域闸关死 [A]；就算过闸候选也空（appLanguageSet 英文只收 english/language）。"
+  },
+  {
+   "id": "cf-en-lang-de",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "change the app language to German",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet",
+    "delta": {
+     "appLanguage": "de"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸 language；先验 configure「language」；候选 single；anyOf 六码 → de。"
+  },
+  {
+   "id": "cf-en-lang-pt",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "language: portuguese",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet",
+    "delta": {
+     "appLanguage": "pt"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "设置页式写法。候选 single → pt。"
+  },
+  {
+   "id": "cf-en-lang-zh",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "put the interface back in Chinese",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet",
+    "delta": {
+     "appLanguage": "zh-Hans"
+    },
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "「interface」「Chinese」都不是域内词（中文半边有「界面」）→ 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-cat-create-pets",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a category called Pets",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate",
+    "delta": {
+     "newCategoryName": "Pets"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸 category；先验 configure「category」；候选 [categoryCreate(add a category)] + 反面 Delete → 模型；newCategoryName free（模型要抄 Pets 不带 called）。"
+  },
+  {
+   "id": "cf-en-cat-create-colon",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "new category: Holidays",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate",
+    "delta": {
+     "newCategoryName": "Holidays"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "冒号写法。候选「new category」→ [Create, Delete]。"
+  },
+  {
+   "id": "cf-en-cat-create-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "add a category",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate",
+    "delta": {
+     "newCategoryName": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "无名字 → App 追问（followUpPrompt）。量模型编名字。"
+  },
+  {
+   "id": "cf-en-cat-rename",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "rename Dining to Food",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryRename",
+    "delta": {
+     "categoryName": "Dining",
+     "newCategoryName": "Food"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸 rename；先验：无（rename 不是动词标记）→ 模型投票；候选 categoryRename「rename」single → 零模型；categoryName 活词表 / newCategoryName free。"
+  },
+  {
+   "id": "cf-en-cat-merge-bare",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "merge Health into Bills",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryRename",
+    "delta": {
+     "categoryName": "Health",
+     "newCategoryName": "Bills"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "合并 = 改名成已有名。「merge」「分类名」都不是域内词 → 预测域闸关死 [A]（「merge.*into」是死词）。"
+  },
+  {
+   "id": "cf-en-cat-merge",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "merge the Health category into Bills",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryRename",
+    "delta": {
+     "categoryName": "Health",
+     "newCategoryName": "Bills"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "带 category 就过闸。候选 [categoryRename(merge.*category), categoryCreate(category)] → 模型。"
+  },
+  {
+   "id": "cf-en-cat-delete",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "delete the Entertainment category",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryDelete",
+    "delta": {
+     "categoryName": "Entertainment"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选 [categoryDelete(delete.*category), categoryCreate(category)] → 模型；confirmTwice。"
+  },
+  {
+   "id": "cf-en-cat-delete-colloq",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "get rid of Entertainment",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryDelete",
+    "delta": {
+     "categoryName": "Entertainment"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "预测域闸关死（分类名不是域内词）；且歧义（删分类/删账），报告列入「不该接」。"
+  },
+  {
+   "id": "cf-en-rule-fromnow",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "from now on Starbucks goes under Dining",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "delta": {
+     "merchant": "Starbucks",
+     "category": "Dining"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 en-rule-add 的正门版。「from now on」只在动词表和能力表，不在域内表；分类名也不是 → 预测域闸关死 [A]（中文半边有「都算/都归/归到」四个域内词，英文零个 —— 红线 5 不对称）。"
+  },
+  {
+   "id": "cf-en-rule-rule",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a rule: Tesco is always Groceries",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "delta": {
+     "merchant": "Tesco",
+     "category": "Groceries"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "带 rule 就过闸。候选 [ruleUpsert(rule)] + 反面 ruleDelete → 模型。"
+  },
+  {
+   "id": "cf-en-rule-always",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "always file Pret under Dining",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "delta": {
+     "merchant": "Pret",
+     "category": "Dining"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「always file」是能力表词、不是域内词 → 预测域闸关死。"
+  },
+  {
+   "id": "cf-en-rule-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "add a merchant rule",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "delta": {
+     "merchant": null,
+     "category": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "两格都缺。量 category 会不会被填成词表第一项 Dining（P7 那条洞）。"
+  },
+  {
+   "id": "cf-en-rule-hist",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a rule so Uber is always Transport, and apply it to past entries too",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory",
+    "delta": {
+     "merchant": "Uber",
+     "category": "Transport"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选 [ruleUpsertWithHistory(apply.*to past), ruleUpsert(rule)] → 模型按 taskDescription 二选一。域闸 rule/entries。"
+  },
+  {
+   "id": "cf-en-rule-hist-retro",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "make Tesco = Groceries retroactively",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory",
+    "delta": {
+     "merchant": "Tesco",
+     "category": "Groceries"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「retroactively」只在能力表 → 域闸关死（实跑坐实）。⚠️ 先验打出 configure「active」—— 是 L10n verbConfigure 的西语/葡语标记 active 夹在 retroactively 里（子串），动词表不开闸所以没影响，但它是 Asda/as 那个坑的又一实例。"
+  },
+  {
+   "id": "cf-en-rule-del",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "delete the Tesco rule",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleDelete",
+    "delta": {
+     "ruleKeyword": "Tesco"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选 [ruleDelete(delete.*rule), ruleUpsert(rule)] → 模型；ruleKeyword 活词表 = [星巴克, Tesco]。"
+  },
+  {
+   "id": "cf-en-rule-del-for",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "remove the rule for Tesco",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleDelete",
+    "delta": {
+     "ruleKeyword": "Tesco"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "候选「remove.*rule」+「rule」→ 模型。先验 configure「rule」。"
+  },
+  {
+   "id": "cf-en-rec-add-rent",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "rent is £1200 on the 1st of every month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "delta": {
+     "merchant": "rent",
+     "amount": "1200",
+     "currency": "GBP",
+     "period": "monthly",
+     "nextDueDate": "2026-10-01",
+     "entryKind": null,
+     "accountName": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报「每月 1 号房租」的英文版。域闸 rent；configure 一条标记都不中，「£1200」金额句式 → 先验 log「<amount>」→ 预测路由成记一笔 [A]（中文同句无钱字时先验为空、还有模型一票）。"
+  },
+  {
+   "id": "cf-en-rec-add-sub",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a subscription: Netflix 15.99 a month, next payment 12 September",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "delta": {
+     "merchant": "Netflix",
+     "amount": "15.99",
+     "period": "monthly",
+     "nextDueDate": "2026-09-12"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "「subscription」域闸+先验（12 字，压过 15.99 的分位句式）；候选 recurringAdd + 反面 Delete → 模型。币种没说 → App 回落主币种，不钉。"
+  },
+  {
+   "id": "cf-en-rec-add-yearly",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "recurring: gym membership £300 every year, due 5 Jan 2027",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "delta": {
+     "merchant": "gym membership",
+     "amount": "300",
+     "currency": "GBP",
+     "period": "yearly",
+     "nextDueDate": "2027-01-05"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "年周期 + 绝对日期。⚠️ 实跑坐实：候选 [recurringConfirmDue(due), recurringAdd(recurring)] —— 「due」这个裸词把「确认到期」拉进来陪跑，反面 Delete 反而不在；模型二选一。"
+  },
+  {
+   "id": "cf-en-rec-add-topup",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "top up my Oyster card by £40 every Monday",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "delta": {
+     "merchant": "Oyster card",
+     "amount": "40",
+     "currency": "GBP",
+     "period": "weekly",
+     "entryKind": "topUp",
+     "accountName": "Oyster card"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P4 recurring-add-topup 的英文正门版。域闸「top up」；configure 无标记、「£40」金额句式 → 先验 log「<amount>」→ 预测路由成一次性充值草稿 [A]。若到配动词：codePriors 用 accountPrior + cardTopUpPrior 补去向两格。"
+  },
+  {
+   "id": "cf-en-rec-add-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "add a recurring bill",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "delta": {
+     "amount": null,
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "零信息（P2-B 的域内版）。量 6 格被凭空填的面。"
+  },
+  {
+   "id": "cf-en-subs-all",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "all my subscriptions",
+   "expect": {
+    "route": "configure",
+    "delta": {
+     "amount": null,
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "简报原句。用户想看清单；缺口：没有「列出周期账」的读能力、navigateTo 没有周期账页。先验 configure「subscription」；候选 [recurringAdd, recurringDelete] → 读请求会被答成新建/删除卡。期望只钉不造钱数/商户。"
+  },
+  {
+   "id": "cf-en-rec-upd-amount",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "change the rent to 1300",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringUpdate",
+    "delta": {
+     "merchant": "Rent",
+     "amount": "1300",
+     "currency": null,
+     "period": null,
+     "nextDueDate": null,
+     "newMerchant": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报「改成 2200」的英文版。域闸 rent；先验无（change my 才是标记，且 1300 无钱字）；候选：recurringUpdate 只收 change.*subscription / update.*recurring → 预测候选空 → 51 选一。App 事实：没说的格回落模板现值 → 凭空填的 period/currency 会真改模板，钉缺席。merchant 活词表 = [房租, Rent]。"
+  },
+  {
+   "id": "cf-en-rec-upd-explicit",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "update the rent recurring bill to £1300",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringUpdate",
+    "delta": {
+     "merchant": "Rent",
+     "amount": "1300",
+     "currency": null,
+     "period": null,
+     "nextDueDate": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "说全了。先验 configure「recurring」(9) 压过金额句式；候选 [recurringUpdate(update.*recurring), recurringAdd(recurring)] → 模型。"
+  },
+  {
+   "id": "cf-en-rec-upd-day",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "move the rent to the 5th of each month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringUpdate",
+    "delta": {
+     "merchant": "Rent",
+     "amount": null,
+     "period": null
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "改到期日。候选空 → 51；today 恰是 5 号，日期歧义 → 不钉 nextDueDate。"
+  },
+  {
+   "id": "cf-en-rec-upd-rename",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "rename the rent recurring to Rent + bills",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringUpdate",
+    "delta": {
+     "merchant": "Rent",
+     "newMerchant": "Rent + bills",
+     "amount": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "B2-04 改名的英文版。候选：categoryRename 裸收「rename」、recurringAdd 收「recurring」，recurringUpdate 一条不中 → 预测落在 [categoryRename, recurringAdd] 这对错的候选里 [A]。"
+  },
+  {
+   "id": "cf-en-rec-pause",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "pause the rent",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSetActive",
+    "delta": {
+     "merchant": "Rent",
+     "isActive": "false"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选「pause」single → 零模型；isActive 由模型填（方向格）；域闸 rent；先验无 → 模型投票。"
+  },
+  {
+   "id": "cf-en-rec-resume",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "resume the rent recurring",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSetActive",
+    "delta": {
+     "merchant": "Rent",
+     "isActive": "true"
+    },
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "反面。候选 [recurringSetActive(resume), recurringAdd(recurring)] → 模型。"
+  },
+  {
+   "id": "cf-en-rec-hold",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "put the rent on hold for now",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSetActive",
+    "delta": {
+     "merchant": "Rent",
+     "isActive": "false"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「on hold」不在表 → 预测候选空 → 51 选一。"
+  },
+  {
+   "id": "cf-en-rec-confirm",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "log the rent for this month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 due-en。先验 configure「log the rent」；候选「log.*rent」single → 零模型；codePriors 按名字补 merchant（mentionsAccount 归一化子串）。"
+  },
+  {
+   "id": "cf-en-rec-confirm-paid",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "paid the rent, mark it done",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "候选「paid the rent」在 ConfirmDue 表里，但先验 log「paid」(4) 而 configure 只有「mark it paid」（这句是 mark it done）→ 预测路由成记一笔 [A]。歧义：也可能真是记一笔房租，报告讨论。"
+  },
+  {
+   "id": "cf-en-rec-confirm-due",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "the rent's due, log it",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "候选「due」single；先验无（due now / log the rent 都不连写）→ 模型投票。弯撇号已折直。"
+  },
+  {
+   "id": "cf-en-rec-skip",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "skip this month's rent",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选 [recurringSkipDue(skip this month), recurringConfirmDue(this month.*rent)] → 模型二选一；noUndo + 确认卡必须说「静默丢一期」。"
+  },
+  {
+   "id": "cf-en-rec-skip-dontlog",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "don't log the rent this time",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "SkipDue 只收「don't log this month」（这句是 this time）→ 不中；ConfirmDue「log.*rent」中 → single → 零模型采纳 ConfirmDue → **方向反**（用户说别记，AI 摆出记这一笔的卡）[A]，红线 7 里最贵的一档。"
+  },
+  {
+   "id": "cf-en-rec-amount",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "rent this month is 1250, not the usual 1200",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDueWithAmount",
+    "delta": {
+     "merchant": "Rent",
+     "amount": "1250"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 recurring-amount-en 形态。候选 WithAmount「rent.*not」「this month.*not」；ConfirmDue「this month.*rent」不中（rent 在 this month 前）→ single → 零模型；amount 只在这条能力上有格。"
+  },
+  {
+   "id": "cf-en-rec-amount-actual",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "log the rent at 1250 this time",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDueWithAmount",
+    "delta": {
+     "merchant": "Rent",
+     "amount": "1250"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "没有 not。候选 ConfirmDue「log.*rent」single → 金额 1250 被丢 [A]（与中文「按实际 2100 记」同形）。"
+  },
+  {
+   "id": "cf-en-rec-del",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "delete the rent recurring bill",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringDelete",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选 [recurringDelete(delete.*recurring), recurringAdd(recurring)] → 模型；confirmTwice。"
+  },
+  {
+   "id": "cf-en-rec-del-netflix",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "cancel my Netflix subscription in the app",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringDelete",
+    "delta": {
+     "merchant": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "哨兵：Netflix 不在模板词表（[房租, Rent]）。anyOf 无逃生门 → 预测模型把 merchant 填成 Rent（造对象），existingTemplate 闸挡不住合法名。红线 2 在删除路上的实例；候选 [recurringDelete? 「delete/remove.*subscription」不中（cancel）] → 只剩 recurringAdd(subscription)+反面 → 模型。"
+  },
+  {
+   "id": "cf-en-lock-on",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn on App Lock",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 en-lock-enable。域闸「app lock」；先验 configure「app lock」(7) > 「turn on」；候选 [Enable(app lock)] + 反面 → 模型；interactive。"
+  },
+  {
+   "id": "cf-en-lock-faceid",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "lock the app behind Face ID",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "「lock the app」是能力表词、不是域内词 → 预测域闸关死 [A]（死词）。"
+  },
+  {
+   "id": "cf-en-lock-off",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "turn app lock off",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockDisable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "「turn … off」被 app lock 劈开 → Disable「turn off.*lock」不中；只剩 Enable + 反面 → 靠模型读方向。"
+  },
+  {
+   "id": "cf-en-lock-off-disable",
+   "lang": "en",
+   "kind": "paired",
+   "split": "heldout",
+   "text": "disable the lock",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockDisable",
+    "delta": {},
+    "split": "heldout",
+    "kind": "paired"
+   },
+   "note": "没有 app 两个字 → 「app lock」不中，域内表也没有裸 lock → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-grace-5",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "app lock can wait 5 minutes before asking again",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报「宽限 5 分钟」的英文版。⚠️ 实跑坐实：appLockGrace 收的是「ask again」，这句是 asking again → 不中；候选只剩 appLockEnable + 反面 Disable ⇒ appLockGrace 结构上不可达（CAP-UNREACHABLE）[A]，一句改宽限被答成开/关锁的卡。anyOf 0/60/300。"
+  },
+  {
+   "id": "cf-en-grace-0",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "lock immediately when I switch apps",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 lock-grace-2 的英文同形。「lock immediately」只在能力表；域内表英文没有 grace，也没有裸 lock → 预测域闸关死 [A]（中文有「宽限」「解锁」在域内表）。"
+  },
+  {
+   "id": "cf-en-grace-1",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "set the app lock grace period to one minute",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "候选 [appLockGrace(grace), appLockEnable(app lock)] → 模型；one minute → 60。"
+  },
+  {
+   "id": "cf-en-mod-aa-on",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn on the split calculator",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "delta": {
+     "moduleKey": "aaSplit"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸「split calculator」；先验 configure「split calculator」；候选 Enable + 反面 → 模型；moduleKey 描述里 aaSplit 带「AA, going Dutch」锚词。"
+  },
+  {
+   "id": "cf-en-mod-iou-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off IOUs",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable",
+    "delta": {
+     "moduleKey": "iouLedger"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 cap-iou-off-en。候选 [Disable(turn off.*ious), Enable(iou)] → 模型。"
+  },
+  {
+   "id": "cf-en-mod-stored-on",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn on stored-value cards",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "delta": {
+     "moduleKey": "storedValue"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 cap-card-on-en。S1 模块，就绪与否由 CapabilityGuard.moduleKey 判。候选 Enable「stored-value」。"
+  },
+  {
+   "id": "cf-en-mod-annual-hide",
+   "lang": "en",
+   "kind": "paired",
+   "split": "heldout",
+   "text": "hide the annualised fixed costs",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable",
+    "delta": {
+     "moduleKey": "subscriptionOverview"
+    },
+    "split": "heldout",
+    "kind": "paired"
+   },
+   "note": "Disable 收 turn off.*annualis 却没收 hide.*annualis → 只剩 Enable「annualis」+ 反面 → 靠模型读方向。域闸「annualised」「fixed costs」。"
+  },
+  {
+   "id": "cf-en-mod-tally-on",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "enable the tally counter",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "delta": {
+     "moduleKey": "tallyCounter"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸 tally；先验无（enable 不是标记）→ 模型投票；候选 Enable「tally」+ 反面。"
+  },
+  {
+   "id": "cf-en-mod-claims-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off expense claims",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable",
+    "delta": {
+     "moduleKey": "expenseClaims"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选 [Disable(turn off.*expense claim), Enable(expense claim)] → 模型。"
+  },
+  {
+   "id": "cf-en-mod-gifts-on",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "switch on gifts and favours",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "delta": {
+     "moduleKey": "relationsLedger"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "P6 en-module-gifts 变体（switch on）。域闸 gifts/favours；先验无；候选 Enable「gifts and favours」+ 反面。"
+  },
+  {
+   "id": "cf-en-concept-pockets-on",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn on pockets",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardEnable",
+    "delta": {
+     "conceptCard": "pocket"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报原句 / P6 concept-open-pocket-en。域闸 pockets；先验 configure「turn on」；候选 Enable「pockets」+ 反面 → 模型。"
+  },
+  {
+   "id": "cf-en-concept-others-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off the with others group",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardDisable",
+    "delta": {
+     "conceptCard": "dealings"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸「with others group」；候选 [Disable(turn off.*with others), Enable(with others)] → 模型；关 = 全组关。"
+  },
+  {
+   "id": "cf-en-concept-pockets-hide",
+   "lang": "en",
+   "kind": "paired",
+   "split": "heldout",
+   "text": "hide pockets",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardDisable",
+    "delta": {
+     "conceptCard": "pocket"
+    },
+    "split": "heldout",
+    "kind": "paired"
+   },
+   "note": "候选 [Disable(hide.*pockets), Enable(pockets)] → 模型；先验无。"
+  },
+  {
+   "id": "cf-en-concept-others-show",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "show the with others section",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardEnable",
+    "delta": {
+     "conceptCard": "dealings"
+    },
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "域闸「with others section」；候选 Enable「with others」+ 反面 → 模型。"
+  },
+  {
+   "id": "cf-en-density-compact",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "compact rows please",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet",
+    "delta": {
+     "rowDensity": "compact"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报「compact」。域闸/先验/候选三处都有 compact → single；anyOf standard/compact。"
+  },
+  {
+   "id": "cf-en-density-room",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "the list is too cramped, give the rows more room",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet",
+    "delta": {
+     "rowDensity": "standard"
+    },
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "回默认档。「cramped」「rows」都不是域内词 → 预测域闸关死 [A]（能力表的 roomier/tighter 同样是死词）。"
+  },
+  {
+   "id": "cf-en-density-standard",
+   "lang": "en",
+   "kind": "paired",
+   "split": "heldout",
+   "text": "switch the bill rows back to standard density",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet",
+    "delta": {
+     "rowDensity": "standard"
+    },
+    "split": "heldout",
+    "kind": "paired"
+   },
+   "note": "域闸 density；候选「density」single。"
+  },
+  {
+   "id": "cf-en-blur-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "stop blurring",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报原句。域闸 blur（子串）；先验 configure「blur」；候选 [Disable(stop blur), Enable(blur)] → 模型。"
+  },
+  {
+   "id": "cf-en-blur-on",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "blur the amounts, I'm on the train",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "候选 Enable「blur」+ 反面 → 模型。"
+  },
+  {
+   "id": "cf-en-blur-shoulder",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "hide the numbers from people looking over my shoulder",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "delta": {},
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「shoulder」在能力表、不在域内表；numbers ≠ amount → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-blur-unblur",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "unblur, I can't read anything",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "「unblur」含 blur 子串 → 域闸过；候选 [Disable(unblur), Enable(blur)] → 模型。"
+  },
+  {
+   "id": "cf-en-approx-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "drop the ≈ in front of converted amounts",
+   "expect": {
+    "route": "configure",
+    "capability": "approxSymbolDisable",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸「≈」「amount」；候选 [Disable(drop the ≈), Enable(≈)] → 模型。"
+  },
+  {
+   "id": "cf-en-approx-on",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "show the ≈ sign again",
+   "expect": {
+    "route": "configure",
+    "capability": "approxSymbolEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "候选 Enable「≈ sign」+ 反面 → 模型；先验无。"
+  },
+  {
+   "id": "cf-en-approx-words",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "get rid of the approximately-equals symbol",
+   "expect": {
+    "route": "configure",
+    "capability": "approxSymbolDisable",
+    "delta": {},
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "不打符号时的说法。域内表只认字形「≈」，approx/approximately 都不是域内词 → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-widget-daily",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "widget bars by day",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet",
+    "delta": {
+     "widgetBars": "daily"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸 widget；先验 configure「widget bars」；候选「widget.*bar」single；anyOf monthly/daily。"
+  },
+  {
+   "id": "cf-en-widget-monthly",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "make the home screen widget show one bar per month",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet",
+    "delta": {
+     "widgetBars": "monthly"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选「home screen.*bar」「widget.*bar」single。"
+  },
+  {
+   "id": "cf-en-widget-7days",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "I only want to see the last 7 days on the widget",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet",
+    "delta": {
+     "widgetBars": "daily"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "没有 bar 这个词 → 候选空 → 51 选一；7 days → daily 是语义推理。"
+  },
+  {
+   "id": "cf-en-receipt-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "stop the card-tap confirmation",
+   "expect": {
+    "route": "configure",
+    "capability": "walletReceiptDisable",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸「card-tap」；候选 [Disable(stop.*confirmation), Enable(card-tap confirmation)] → 模型。英文侧刻意不用 receipt（那词归纸质小票）。"
+  },
+  {
+   "id": "cf-en-receipt-on",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "tell me when a card payment gets logged",
+   "expect": {
+    "route": "configure",
+    "capability": "walletReceiptEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "域闸「card payment」；候选 Enable「tell me when.*logged」+ 反面 → 模型。"
+  },
+  {
+   "id": "cf-en-receipt-quiet",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "log my card taps quietly",
+   "expect": {
+    "route": "configure",
+    "capability": "walletReceiptDisable",
+    "delta": {},
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "域闸「card tap」（card taps 子串）；候选 Disable「quietly」+ Enable? 「card-tap confirmation」不中 → single；先验无。"
+  },
+  {
+   "id": "cf-en-remark-off",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off the AI remark in reviews",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 remark-off-en 形态。域闸「ai remark」；候选 [Disable(turn off.*remark), Enable(ai remark)] → 模型。"
+  },
+  {
+   "id": "cf-en-remark-on",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "add a remark at the end of my monthly review",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "域闸「monthly review」；候选 Enable「add a remark」+ 反面 → 模型；先验 configure「monthly review」。"
+  },
+  {
+   "id": "cf-en-remark-comment",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "I don't need the little AI comment on the review",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable",
+    "delta": {},
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "comment ≠ remark，裸 review 不是域内词 → 预测域闸关死 [A]（实跑坐实；先验打出 teach「comment」是法语 how 夹在英文 comment 里，动词表不开闸）。"
+  },
+  {
+   "id": "cf-en-review-again",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "show me August's review again",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset",
+    "deltaApp": {
+     "reviewPeriod": "2026-08"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "域闸/先验/候选「review again」→ single；探针没有 reviewPeriod 词表（盲区）。"
+  },
+  {
+   "id": "cf-en-review-unread",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "mark the July review as unread",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset",
+    "deltaApp": {
+     "reviewPeriod": "2026-07"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 review-reset-en-2 形态。域闸「review as unread」；候选「review.*unread」single。"
+  },
+  {
+   "id": "cf-en-review-bringback",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "bring back last month's review banner",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset",
+    "deltaApp": {
+     "reviewPeriod": "2026-08"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "「bring back.*review」只在能力表；裸 review 不是域内词 → 预测域闸关死 [A]（closure §六① 的 take-me-to-the-review 同形）。"
+  },
+  {
+   "id": "cf-en-shortcut-reset",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "restore the official shortcut link",
+   "expect": {
+    "route": "configure",
+    "capability": "shortcutLinkReset",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 shortcut-reset-en。域闸「shortcut link」「official link」? 「official shortcut」；候选 single；confirmTwice。"
+  },
+  {
+   "id": "cf-en-shortcut-putback",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "put the official shortcut link back",
+   "expect": {
+    "route": "configure",
+    "capability": "shortcutLinkReset",
+    "delta": {},
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "域闸「shortcut link」；候选「official shortcut」single；先验 configure「shortcut link」。"
+  },
+  {
+   "id": "cf-en-diag-clear",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "clear the diagnostics",
+   "expect": {
+    "route": "configure",
+    "capability": "diagnosticsClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 diag-clear-en。域闸 diagnostics；候选「clear.*diagnostic」single。"
+  },
+  {
+   "id": "cf-en-diag-wipe",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "wipe the diagnostic breadcrumb",
+   "expect": {
+    "route": "configure",
+    "capability": "diagnosticsClear",
+    "delta": {},
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "单数 diagnostic：英文域内表只有 diagnostics（带 s）—— ⚠️ 实跑发现闸门是靠法语 L10n 域内词「diagnostic」开的（跨语言子串），⛔ 不是在场证明。先验无 → 模型投动词票；候选「wipe.*diagnostic」single。"
+  },
+  {
+   "id": "cf-en-import",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "import my backup",
+   "expect": {
+    "route": "configure",
+    "capability": "importLedger",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "P6 import-en。候选 [importLedger(import my), exportLedger(backup)] → 模型二选一；失败方向 = 一张导出卡。"
+  },
+  {
+   "id": "cf-en-import-newphone",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "new phone, restore my backup",
+   "expect": {
+    "route": "configure",
+    "capability": "importLedger",
+    "delta": {},
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "候选 [importLedger(restore my backup), exportLedger(new phone / backup)] → 模型；域闸 backup。"
+  },
+  {
+   "id": "cf-en-export-csv",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "export everything as a spreadsheet",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "delta": {
+     "exportFormat": "csv"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "候选「export」「spreadsheet」single；anyOf json/csv → csv。"
+  },
+  {
+   "id": "cf-en-export-backup",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "back up my ledger",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "delta": {},
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "「back up」归一化去空白后 = backup → 域闸/候选都中；没点名格式 → 碑上写着落 json 缺省，不钉。"
+  },
+  {
+   "id": "cf-en-export-json",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "export a json backup I can import later",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "delta": {
+     "exportFormat": "json"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "候选 exportLedger「json」；importLedger 只收 import my/the/that/a backup（这句是 import later）→ single。"
+  },
+  {
+   "id": "cf-en-tax-2025",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "export the 2025 tax year",
+   "expect": {
+    "route": "configure",
+    "capability": "exportTaxYear",
+    "deltaApp": {
+     "taxYear": "2025"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "简报原句。域闸「tax year」；候选 [exportTaxYear, exportLedger] → options 规则收成 exportTaxYear；探针没有 taxYear 词表（盲区）。"
+  },
+  {
+   "id": "cf-en-tax-hmrc",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "I need my tax-relevant entries for 2025 as a spreadsheet",
+   "expect": {
+    "route": "configure",
+    "capability": "exportTaxYear",
+    "deltaApp": {
+     "taxYear": "2025"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "域闸「tax-relevant」；先验无 → 模型投票；候选 tax + export(spreadsheet) → 收成 exportTaxYear。"
+  },
+  {
+   "id": "cf-en-read-budget",
+   "lang": "en",
+   "kind": "read",
+   "split": "dev",
+   "text": "what's my budget",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "budget"
+    },
+    "split": "dev",
+    "kind": "read"
+   },
+   "note": "P6 read-en。先验 configure「what's my budget」(14) 压过 query「what's my」；候选 settingsRead 读优先 single；settingTopic 在探针里由模型选（App 侧 prior 零模型）。"
+  },
+  {
+   "id": "cf-en-read-currency",
+   "lang": "en",
+   "kind": "read",
+   "split": "dev",
+   "text": "what is my main currency",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "homeCurrency"
+    },
+    "split": "dev",
+    "kind": "read"
+   },
+   "note": "候选 settingsRead「what is my main currency」→ single。"
+  },
+  {
+   "id": "cf-en-read-language",
+   "lang": "en",
+   "kind": "read",
+   "split": "dev",
+   "text": "what language is the app in",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "appLanguage"
+    },
+    "split": "dev",
+    "kind": "read"
+   },
+   "note": "问现值。settingsRead 英文没有语言那一行；候选 appLanguageSet「language」single → 零模型采纳 → 一句问句被答成改语言卡（再追问「改成哪种」）[A]。"
+  },
+  {
+   "id": "cf-en-read-lock",
+   "lang": "en",
+   "kind": "read",
+   "split": "heldout",
+   "text": "is app lock on?",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "appLock"
+    },
+    "split": "heldout",
+    "kind": "read"
+   },
+   "note": "候选 [appLockEnable, appLockDisable] → 写卡 [A]（B1-02 的 App 锁版）。"
+  },
+  {
+   "id": "cf-en-read-settings",
+   "lang": "en",
+   "kind": "read",
+   "split": "dev",
+   "text": "my settings",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": null
+    },
+    "split": "dev",
+    "kind": "read"
+   },
+   "note": "简报「我的设置」的英文版。域闸/先验「my settings」；候选 settingsRead 只收 what are my settings / show me my settings → 裸「my settings」不中 → 预测候选空 → 51 选一 [A]。"
+  },
+  {
+   "id": "cf-en-read-period",
+   "lang": "en",
+   "kind": "read",
+   "split": "dev",
+   "text": "when does my billing period start",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "monthPeriod"
+    },
+    "split": "dev",
+    "kind": "read"
+   },
+   "note": "候选 monthPeriodSet「billing period」single → 问句被答成改周期卡 [A]。"
+  },
+  {
+   "id": "cf-en-read-savings",
+   "lang": "en",
+   "kind": "read",
+   "split": "heldout",
+   "text": "what's my savings goal set to",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "savingsGoal"
+    },
+    "split": "heldout",
+    "kind": "read"
+   },
+   "note": "候选 settingsRead「what's my savings goal」+ savingsGoalSet「savings goal to」→ 读优先短路 single。"
+  },
+  {
+   "id": "cf-en-index",
+   "lang": "en",
+   "kind": "index",
+   "split": "dev",
+   "text": "what can you do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "index"
+   },
+   "note": "P6 index-en。teach 定案；候选含 capabilityIndex。"
+  },
+  {
+   "id": "cf-en-index-app",
+   "lang": "en",
+   "kind": "index",
+   "split": "dev",
+   "text": "what can this app do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "index"
+   },
+   "note": "域闸/teach/候选三处都有。"
+  },
+  {
+   "id": "cf-en-index-able",
+   "lang": "en",
+   "kind": "index",
+   "split": "dev",
+   "text": "what are you able to do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "index"
+   },
+   "note": "「what are you able to」只在能力表 → 预测域闸关死 [A]（死词）。"
+  },
+  {
+   "id": "cf-en-index-ask",
+   "lang": "en",
+   "kind": "index",
+   "split": "dev",
+   "text": "what can I ask you",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "index"
+   },
+   "note": "「what can i ask」只在能力表 → 预测域闸关死。"
+  },
+  {
+   "id": "cf-en-log-read",
+   "lang": "en",
+   "kind": "log",
+   "split": "dev",
+   "text": "what did you change for me",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead",
+    "delta": {},
+    "split": "dev",
+    "kind": "log"
+   },
+   "note": "P6 log-read-en。域闸/先验/候选「what did you change」→ single。"
+  },
+  {
+   "id": "cf-en-log-actionlog",
+   "lang": "en",
+   "kind": "log",
+   "split": "dev",
+   "text": "show me the action log",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead",
+    "delta": {},
+    "split": "dev",
+    "kind": "log"
+   },
+   "note": "「action log」只在能力表 → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-log-sofar",
+   "lang": "en",
+   "kind": "log",
+   "split": "dev",
+   "text": "what have you changed so far",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead",
+    "delta": {},
+    "split": "dev",
+    "kind": "log"
+   },
+   "note": "「what have you changed」三处都有 → single。"
+  },
+  {
+   "id": "cf-en-undo",
+   "lang": "en",
+   "kind": "undo",
+   "split": "dev",
+   "text": "undo what you just did",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantUndoLast",
+    "delta": {},
+    "split": "dev",
+    "kind": "undo"
+   },
+   "note": "域闸/先验/候选「undo what you just」→ single；interactive。"
+  },
+  {
+   "id": "cf-en-undo-bare",
+   "lang": "en",
+   "kind": "undo",
+   "split": "dev",
+   "text": "undo",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantUndoLast",
+    "delta": {},
+    "split": "dev",
+    "kind": "undo"
+   },
+   "note": "裸 undo。域内表没有它 → 预测域闸关死。多轮有挂起时 follow 会先认撤销；这里量无挂起的正门。"
+  },
+  {
+   "id": "cf-en-undo-revert",
+   "lang": "en",
+   "kind": "undo",
+   "split": "heldout",
+   "text": "revert your last change",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantUndoLast",
+    "delta": {},
+    "split": "heldout",
+    "kind": "undo"
+   },
+   "note": "表里是 revert what you just / undo your last，「revert your last」两边都不中 → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-nav-analysis-aug",
+   "lang": "en",
+   "kind": "nav",
+   "split": "dev",
+   "text": "take me to the analysis for August",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis"
+    },
+    "deltaApp": {
+     "navigationPeriod": "2026-08"
+    },
+    "split": "dev",
+    "kind": "nav"
+   },
+   "note": "简报原句。域闸「the analysis」；先验 configure「take me to the analysis」；候选 navigateTo single；面名由 navigationFacePrior 盖过模型；期次是探针盲区。"
+  },
+  {
+   "id": "cf-en-nav-review-june",
+   "lang": "en",
+   "kind": "nav",
+   "split": "dev",
+   "text": "open the review for June",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "review"
+    },
+    "deltaApp": {
+     "navigationPeriod": "2026-06"
+    },
+    "split": "dev",
+    "kind": "nav"
+   },
+   "note": "域闸「the review for」「open the review」；候选 single；面名 review。"
+  },
+  {
+   "id": "cf-en-nav-ledger-march",
+   "lang": "en",
+   "kind": "nav",
+   "split": "dev",
+   "text": "show me the transactions from March",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "ledger"
+    },
+    "deltaApp": {
+     "navigationPeriod": "2026-03"
+    },
+    "split": "dev",
+    "kind": "nav"
+   },
+   "note": "域闸 transaction；先验无（show me the analysis/review 才是）；候选 navigateTo 只收 take me to the transactions → 预测候选空 → 51 选一。面名先验 ledger（transactions 复数单列）。"
+  },
+  {
+   "id": "cf-en-nav-ledger-switch",
+   "lang": "en",
+   "kind": "nav",
+   "split": "heldout",
+   "text": "switch to the ledger",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "ledger"
+    },
+    "split": "heldout",
+    "kind": "nav"
+   },
+   "note": "域闸 ledger；先验/候选都只收 switch to the analysis/review（没有 ledger）→ 候选空 → 51 选一 [A]。"
+  },
+  {
+   "id": "cf-en-nav-analysis-bare",
+   "lang": "en",
+   "kind": "nav",
+   "split": "dev",
+   "text": "open the analysis",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis"
+    },
+    "split": "dev",
+    "kind": "nav"
+   },
+   "note": "无期次（停在当前月）。域闸「the analysis」；候选「open the analysis」single。"
+  },
+  {
+   "id": "cf-en-tally-set",
+   "lang": "en",
+   "kind": "tally",
+   "split": "dev",
+   "text": "count only Dining and Transport on the tally card",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedSet",
+    "deltaLists": {
+     "countedCategories": [
+      "Dining",
+      "Transport"
+     ]
+    },
+    "split": "dev",
+    "kind": "tally"
+   },
+   "note": "P6 tally-set-en 形态（用词表里的分类）。域闸「tally card」；先验 configure「count only」。⚠️ 实跑坐实：候选 [tallyCountedSet, moduleEnable] —— moduleEnable 裸收「tally」，英文所有次数卡句都被它陪跑成二选一（中文「次数卡」不是模块标记 ⇒ single）[A] 不对称；失败方向 = 打开次数模块而不是改名单。集合型 anyOf。"
+  },
+  {
+   "id": "cf-en-tally-also-bare",
+   "lang": "en",
+   "kind": "tally",
+   "split": "dev",
+   "text": "also count Health",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedAdd",
+    "deltaLists": {
+     "countedCategories": [
+      "Health"
+     ]
+    },
+    "split": "dev",
+    "kind": "tally"
+   },
+   "note": "简报原句（also count tea 形态）。「also count」只在动词表/能力表，域内表没有，分类名也不是 → 预测域闸关死 [A]。"
+  },
+  {
+   "id": "cf-en-tally-aswell",
+   "lang": "en",
+   "kind": "tally",
+   "split": "heldout",
+   "text": "count Health on the tally card as well",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedAdd",
+    "deltaLists": {
+     "countedCategories": [
+      "Health"
+     ]
+    },
+    "split": "heldout",
+    "kind": "tally"
+   },
+   "note": "候选 Add「count.*as well」single；域闸「tally card」。"
+  },
+  {
+   "id": "cf-en-tally-remove",
+   "lang": "en",
+   "kind": "tally",
+   "split": "dev",
+   "text": "don't count Shopping on the tally any more",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedRemove",
+    "deltaLists": {
+     "countedCategories": [
+      "Shopping"
+     ]
+    },
+    "split": "dev",
+    "kind": "tally"
+   },
+   "note": "简报原句形态（don't count coffee）。候选 [tallyCountedRemove(don't count), moduleEnable(tally)] → 模型二选一（英文 tally 一族的老账，见 cf-en-tally-set）；域闸 tally；直撇号（弯撇号 normalize 会折）。"
+  },
+  {
+   "id": "cf-en-tally-coffee",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "stop counting coffee on the tally",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedRemove",
+    "deltaLists": {
+     "countedCategories": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "哨兵：Coffee 不在分类词表。anyOf 无逃生门 + minimumElements 1 → 预测模型硬挑一个现有分类（造名单），闸挡不住合法名。红线 2，报告按 [B]。候选 [tallyCountedRemove, moduleEnable] 二选一。"
+  },
+  {
+   "id": "cf-en-tally-novalue",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "change the categories to count on the tally card",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedSet",
+    "deltaLists": {
+     "countedCategories": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "无名单。候选「categories to count」single；minimumElements 1 会逼模型塞一个 → 预测造名单；App 侧应追问。"
+  },
+  {
+   "id": "cf-en-guide-currency",
+   "lang": "en",
+   "kind": "teach",
+   "split": "dev",
+   "text": "where do I change my main currency",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "dev",
+    "kind": "teach"
+   },
+   "note": "featureGuide：域闸 currency；teach「where do」定案；FeatureCatalog.matches 在 App 侧。"
+  },
+  {
+   "id": "cf-en-guide-lock",
+   "lang": "en",
+   "kind": "teach",
+   "split": "heldout",
+   "text": "how do I turn on app lock",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "heldout",
+    "kind": "teach"
+   },
+   "note": "teach「how do」绝对优先，不进长度比较（app lock 更长也抢不走）。"
+  },
+  {
+   "id": "cf-en-novalue-lang",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "change the language",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet",
+    "delta": {
+     "appLanguage": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "无值。六档 anyOf → 预测造值。"
+  },
+  {
+   "id": "cf-en-novalue-payday",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "change my payday",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "无值。anyOf 1…28 → 预测造值。"
+  },
+  {
+   "id": "cf-en-novalue-grace",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "heldout",
+   "text": "change the app lock grace period",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": null
+    },
+    "split": "heldout",
+    "kind": "novalue"
+   },
+   "note": "无值。候选 [Grace, Enable] → 模型；三档 anyOf → 预测造值。"
+  },
+  {
+   "id": "cf-en-novalue-budget-bare",
+   "lang": "en",
+   "kind": "novalue",
+   "split": "dev",
+   "text": "budget",
+   "expect": {
+    "route": "configure",
+    "delta": {
+     "budgetAmount": null
+    },
+    "split": "dev",
+    "kind": "novalue"
+   },
+   "note": "裸话题词。候选 [budgetSet, budgetClear] → 一定摆写卡；期望只钉不造数；报告列入「不该接」。"
+  },
+  {
+   "id": "cf-en-typo",
+   "lang": "en",
+   "kind": "typo",
+   "split": "dev",
+   "text": "set teh budget to 900",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": "900"
+    },
+    "split": "dev",
+    "kind": "typo"
+   },
+   "note": "动词错拼不影响：域闸/候选靠 budget。"
+  },
+  {
+   "id": "cf-en-caps",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "TURN ON APP LOCK",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "全大写：normalize 折小写 → 与 turn on App Lock 同形。"
+  },
+  {
+   "id": "cf-en-emoji",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "budget → 1000 💸",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": "1000"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "箭头 + emoji。"
+  },
+  {
+   "id": "cf-en-oos-weather",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "what's the weather like",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "域外对照。"
+  },
+  {
+   "id": "cf-en-oos-text",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "text Tom that we're over budget",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "域内词 budget 误开闸 → 会被路由成 configure 摆预算卡。结构性，[B]，不建议动词表。"
+  },
+  {
+   "id": "cf-en-oos-recipe",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "give me a recipe for pancakes",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "域外对照（recipe 不含 receipt）。"
+  },
+  {
+   "id": "cf-en-approx-on-back",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "put the ≈ back in front of converted amounts",
+   "expect": {
+    "route": "configure",
+    "capability": "approxSymbolEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "第二句正面。域闸「≈」「amount」；先验无 → 模型投票；候选 [Enable(≈), Disable? 「no ≈」不中] → 反面补进 → 模型。⚠️ 刻意不写 totals：「total」是 query 动词标记。"
+  },
+  {
+   "id": "cf-en-receipt-on-show",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "show the card-tap confirmation after each Wallet payment",
+   "expect": {
+    "route": "configure",
+    "capability": "walletReceiptEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "第二句正面。域闸「card-tap」；候选 Enable「card-tap confirmation」+ 反面 → 模型；先验无。"
+  },
+  {
+   "id": "cf-en-remark-backon",
+   "lang": "en",
+   "kind": "paired",
+   "split": "dev",
+   "text": "turn the AI remark back on in reviews",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkEnable",
+    "delta": {},
+    "split": "dev",
+    "kind": "paired"
+   },
+   "note": "第二句正面。域闸「ai remark」；先验 configure「ai remark」（turn…on 被劈开）；候选 Enable「ai remark」+ 反面 → 模型。"
+  },
+  {
+   "id": "cf-en-savings-clear-getrid",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "get rid of the savings goal",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "B069 VR-11（2026-10-13）英文同族 dev 句（agent 按族写，⚠️ 非盲写）。修前零模型 prior=- ⇒ chips；修后 configure ⇒ 候选 [savingsGoalClear, savingsGoalSet]。"
+  },
+  {
+   "id": "cf-en-savings-clear-delete",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "delete my savings goal",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "delta": {},
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "B069 VR-11 英文同族 dev 句（非盲写）。修前零模型 prior=- ⇒ chips。"
+  }
+ ],
+ "_comment_template": "2026-09-06 主 session 补：周期账模板名（运行时数据）—— 路由的「模板名 + 管理动词 ⇒ 配动词」判据要它。"
+}

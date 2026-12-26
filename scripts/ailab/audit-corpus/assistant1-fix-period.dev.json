@@ -1,0 +1,804 @@
+{
+ "_comment": "assistant-1 审查修补（2026-10-19）· ② 时段读不出的 dev 族（六语，改 + 查）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-19",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Entertainment"
+  ],
+  "merchant": [
+   "Uber",
+   "Tesco",
+   "滴滴"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1f-pe-e-zh-01",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "把三周前滴滴的账都改成交通",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-zh-02",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "把前两周的 Tesco 都标成共享",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-zh-03",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "把月底那几笔 Uber 改成交通",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-en-04",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "move the Uber ones from four weeks ago to Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-en-05",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "mark my Tesco entries from the first ten days of the month as shared",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-en-06",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "recategorise the Uber rides from the end of last month as Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-fr-07",
+   "lang": "fr",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "classe les dépenses Uber d'il y a trois semaines en Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-de-08",
+   "lang": "de",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "verschieb die Uber-Fahrten von vor zwei Wochen zu Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-es-09",
+   "lang": "es",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "pasa los gastos de Uber de hace tres semanas a Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-e-pt-10",
+   "lang": "pt",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "passa as despesas da Uber de há três semanas para Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-zh-01",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "三周前花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-zh-02",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "上半个月花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-en-03",
+   "lang": "en",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "how much did I spend three weeks ago",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-en-04",
+   "lang": "en",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "how much did I spend at the start of the month",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-fr-05",
+   "lang": "fr",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "combien j'ai dépensé il y a trois semaines",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-de-06",
+   "lang": "de",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "wie viel habe ich vor drei Wochen ausgegeben",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-es-07",
+   "lang": "es",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "cuánto gasté hace tres semanas",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-q-pt-08",
+   "lang": "pt",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "quanto gastei há três semanas",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-r-zh-01",
+   "lang": "zh",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "上上个月花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "monthBeforeLast"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-r-en-02",
+   "lang": "en",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "how much did I spend two months ago",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "monthBeforeLast"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-r-en-03",
+   "lang": "en",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "how much did I spend in the last three months",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "last3Months"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-r-fr-04",
+   "lang": "fr",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "combien j'ai dépensé il y a deux mois",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "monthBeforeLast"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-r-es-05",
+   "lang": "es",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "cuánto gasté hace dos meses",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "monthBeforeLast"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe-r-pt-06",
+   "lang": "pt",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "quanto gastei há dois meses",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "monthBeforeLast"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补（2026-10-19）：写成字的数 / 相对说法 / 一段时间里的一截 ⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期；词表读得出的照旧执行。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-zh-01",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "两个月前花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-zh-02",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "3 个月前在滴滴花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-zh-03",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "前一个月吃饭花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-zh-04",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "最近两个月一共花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-zh-05",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "半年前那个月花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-e-zh-06",
+   "lang": "zh",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "把两个月前滴滴的账都改成交通",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-en-07",
+   "lang": "en",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "how much did I spend a month ago",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-en-08",
+   "lang": "en",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "what did I spend at Tesco one month ago",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-e-en-09",
+   "lang": "en",
+   "kind": "edit-period",
+   "split": "dev",
+   "text": "move my Uber rides from a week ago to Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "edit-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-fr-10",
+   "lang": "fr",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "combien j'ai dépensé il y a un mois",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-de-11",
+   "lang": "de",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "wie viel habe ich vor einem Monat ausgegeben",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-es-12",
+   "lang": "es",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "cuánto gasté hace un mes",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-pt-13",
+   "lang": "pt",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "quanto gastei há um mês",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-es-14",
+   "lang": "es",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "cuánto gasté dos meses atrás",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-q-zh-15",
+   "lang": "zh",
+   "kind": "query-period",
+   "split": "dev",
+   "text": "除夕那天花了多少",
+   "expect": {
+    "route": "query",
+    "refusal": "unsupportedPeriod",
+    "split": "dev",
+    "kind": "query-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-r-zh-16",
+   "lang": "zh",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "上一个月花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "lastPeriod"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-r-zh-17",
+   "lang": "zh",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "这三个月花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "last3Months"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-r-zh-18",
+   "lang": "zh",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "上一年花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "lastYear"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-r-zh-19",
+   "lang": "zh",
+   "kind": "query-period-readable",
+   "split": "dev",
+   "text": "上一季度花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "lastQuarter"
+    },
+    "split": "dev",
+    "kind": "query-period-readable"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-zh-20",
+   "lang": "zh",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "给我看两个月前的分析",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-08"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-en-21",
+   "lang": "en",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "Jump back two months in the analysis",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-08"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-zh-22",
+   "lang": "zh",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "看看前一个月的分析",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-09"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-fr-23",
+   "lang": "fr",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "montre-moi l'analyse du mois précédent",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-09"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-es-24",
+   "lang": "es",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "muéstrame el análisis del mes anterior",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-09"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-pt-25",
+   "lang": "pt",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "mostra-me a análise do mês anterior",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-09"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-pe2-n-de-26",
+   "lang": "de",
+   "kind": "nav-period",
+   "split": "dev",
+   "text": "Öffne die Analyse von vor zwei Monaten",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis",
+     "navigationPeriod": "2026-08"
+    },
+    "split": "dev",
+    "kind": "nav-period"
+   },
+   "note": "B097 ② 审查修补第二遍（2026-10-19，重跑带模型那条链之前自查）：中文「月」这个单位（两个月前 / 前一个月 / 最近两个月）、英文与四语的单数（a month ago / il y a un mois / vor einem Monat / hace un mes / há um mês）、「N + 单位 + atrás / zurück」、除夕 / 元宵 ⇒ 读不出（查：拒绝；改：unsupportedPeriod）；读得出的照旧执行；导航句里有时间单位词而词表读不出 ⇒ 期次交模型（⛔ 摘成「不换月」），期望写用户要的那个月。⚠️ dev：写的人读过词表。"
+  }
+ ]
+}

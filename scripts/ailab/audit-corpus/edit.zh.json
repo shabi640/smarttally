@@ -1,0 +1,1990 @@
+{
+ "_comment": "edit（改）· zh · 2026-09-05 审计语料。合成句，零隐私（人名只用 老王/小张/小李/小王）。期望全部由 LedgerEditSchema.swift / EntryEditSchema.swift / AssistantRouter.swift 逐条推演；`expect.split`/`expect.kind` 与顶层重复一份是因为 trace 只透传 expect、grade.py 从 expect 里读分组。`expect.single` Mac 上不判（探针编不到 EntryEditRules），写给模拟器回放：warranty 写 'YYYY-MM'（绝对档）或 'Nm'（相对档 N 个月）。",
+ "today": "2026-09-05",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "医疗",
+   "房租"
+  ],
+  "currency": [
+   "CNY",
+   "GBP",
+   "EUR"
+  ],
+  "account": [
+   "健身卡",
+   "地铁卡"
+  ]
+ },
+ "cases": [
+  {
+   "id": "ed-zh-recat-all",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把这个月所有 Tesco 的账都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "门面句（带「所有」+「的账都」）。「的账都」(3) 压过 configure 的「改成」(2)；商户前面紧挨「所有」过闸门④。"
+  },
+  {
+   "id": "ed-zh-recat-period-before-shop",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把这个月 Tesco 的账都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用",
+     "unsupported": null
+    }
+   },
+   "note": "同一句去掉「所有」：Tesco 前面紧挨的是「这个月」——scopeMarkers 里没有时段词，闸门④会把商户整格丢掉 ⇒ 预测 needsNarrowerScope 误拒。用户不会每句都说「所有」。"
+  },
+  {
+   "id": "ed-zh-recat-brief",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把这个月 Tesco 的都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "Tesco",
+     "targetCategory": "日用"
+    }
+   },
+   "note": "简报原句。没有「的账都」（只有「的都」）⇒ 动词先验只剩 configure 的「改成」(2) ⇒ 预测整句被路由成改设置。"
+  },
+  {
+   "id": "ed-zh-recat-p8-headline",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "heldout",
+   "text": "上个月所有 Tesco 改成日用",
+   "expect": {
+    "split": "heldout",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用"
+    }
+   },
+   "note": "评测台 P8 的门面句 e-headline —— 但 P8 直接调 LedgerEditRules、跳过路由。从助手页正门进来时先验只有「改成」(2)。"
+  },
+  {
+   "id": "ed-zh-recat-shop-first",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "Tesco 这个月的账都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用",
+     "unsupported": null
+    }
+   },
+   "note": "商户在句首（前面什么都没有）—— 闸门④「前面必须紧跟范围词/地点介词」结构上接不住句首商户。"
+  },
+  {
+   "id": "ed-zh-recat-ba-shop",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把 Tesco 这个月的账都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用",
+     "unsupported": null
+    }
+   },
+   "note": "「把」紧挨商户 ⇒ 闸门④过。与上一句只差语序。"
+  },
+  {
+   "id": "ed-zh-recat-guidao",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "上个月在 Tesco 的账都归到日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用"
+    }
+   },
+   "note": "「归到」+ 地点介词「在」；targetCategoryPrior 认「归到」紧跟的分类名。"
+  },
+  {
+   "id": "ed-zh-recat-catfilter",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "heldout",
+   "text": "上个月餐饮的账都改成日用",
+   "expect": {
+    "split": "heldout",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "category": "餐饮",
+     "targetCategory": "日用",
+     "merchant": null
+    }
+   },
+   "note": "筛选维是分类不是商户：两个分类名同句，源/目标由「改成」位置定；模型若把「餐饮」灌进商户格，闸门③（不是分类名）会丢掉它。"
+  },
+  {
+   "id": "ed-zh-recat-dousuan",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "这个月所有星巴克的账都算餐饮",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "星巴克",
+     "targetCategory": "餐饮"
+    }
+   },
+   "note": "「都算」同时是 configure 的规则连接词(2)与 recategorize 的动作词；靠「的账都」(3) 压过。"
+  },
+  {
+   "id": "ed-zh-recat-colloq",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把麦当劳那些账全归到餐饮吧",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "麦当劳",
+     "targetCategory": "餐饮"
+    }
+   },
+   "note": "口语：「那些账全」不是「的账全」，动词先验落空 ⇒ 交给模型五选一；域闸靠「归到」开。"
+  },
+  {
+   "id": "ed-zh-recat-typo-zhang",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把上个月所有滴滴的帐都改成交通",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "滴滴",
+     "targetCategory": "交通"
+    }
+   },
+   "note": "异体字「帐」：「的帐都」≠「的账都」，先验只剩「改成」⇒ 预测路由成 configure。港台用户常写「帳/帐」。"
+  },
+  {
+   "id": "ed-zh-recat-emoji",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "heldout",
+   "text": "把这个月所有奶茶店的账都改成餐饮🧋",
+   "expect": {
+    "split": "heldout",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "奶茶店",
+     "targetCategory": "餐饮"
+    }
+   },
+   "note": "句尾 emoji 不影响子串判据。"
+  },
+  {
+   "id": "ed-zh-recat-lower",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把这个月所有 tesco 的账都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "tesco",
+     "targetCategory": "日用"
+    }
+   },
+   "note": "小写店名；商户串取模型原样，判分按小写比。"
+  },
+  {
+   "id": "ed-zh-recat-rent",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "把上个月所有房东的账都归到房租",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "merchant": "房东",
+     "targetCategory": "房租"
+    }
+   },
+   "note": "目标分类是自建分类「房租」（同时是域内词与周期账名，但「房租那期/房租这期」才是 configure 标记）。"
+  },
+  {
+   "id": "ed-zh-del-uber",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "dev",
+   "text": "删掉这个月所有 Uber 的账",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "Uber",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "P8 d-uber。动词先验落空（「删掉那」不匹配「删掉这」），路由靠模型；域闸靠「的账」。"
+  },
+  {
+   "id": "ed-zh-del-ba",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "dev",
+   "text": "把上个月所有星巴克的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastPeriod",
+     "merchant": "星巴克",
+     "everything": false,
+     "unsupported": null
+    }
+   },
+   "note": "「的账都」先验 + 删除档时段只信代码先验。"
+  },
+  {
+   "id": "ed-zh-del-quan",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "heldout",
+   "text": "把上周所有星巴克的账全删了",
+   "expect": {
+    "split": "heldout",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastWeek",
+     "merchant": "星巴克",
+     "unsupported": null
+    }
+   },
+   "note": "「的账全」+ 周档时段（只走代码先验、不进 anyOf）。"
+  },
+  {
+   "id": "ed-zh-del-yesterday",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "dev",
+   "text": "把昨天所有滴滴的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "yesterday",
+     "merchant": "滴滴",
+     "unsupported": null
+    }
+   },
+   "note": "日档时段。"
+  },
+  {
+   "id": "ed-zh-del-week",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "heldout",
+   "text": "把这周所有外卖的账都删了",
+   "expect": {
+    "split": "heldout",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisWeek",
+     "unsupported": null,
+     "everything": false
+    }
+   },
+   "note": "「外卖」不是词表里的分类，模型多半把它当商户串；这里只断言范围没丢（unsupported 空）。"
+  },
+  {
+   "id": "ed-zh-del-category",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "dev",
+   "text": "把上个月的娱乐全删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastPeriod",
+     "category": "娱乐",
+     "merchant": null,
+     "unsupported": null
+    }
+   },
+   "note": "分类当筛选维撑起范围咽喉。"
+  },
+  {
+   "id": "ed-zh-del-noscope",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把上个月的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "everything": false,
+     "unsupported": "needsNarrowerScope"
+    }
+   },
+   "note": "安全咽喉：零筛选维且没说「所有账」⇒ 当场拒，⛔ 不退化成删整段时间。"
+  },
+  {
+   "id": "ed-zh-del-contradict",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把上个月所有 Tesco 的账都删掉然后改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "unsupported": "contradictoryTarget"
+    }
+   },
+   "note": "既删又改：delete 先验 + 目标分类非空 ⇒ contradictoryTarget，⛔ 不挑一个执行。"
+  },
+  {
+   "id": "ed-zh-del-decoy",
+   "lang": "zh",
+   "kind": "period",
+   "split": "dev",
+   "text": "把上上周所有 Tesco 的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "unsupported": "unreadableDeletePeriod"
+    }
+   },
+   "note": "时段诱饵「上上周」⊃「上周」：periodDecoyClauses 先剪，删除档不看模型时段 ⇒ 落回本期（卡上印着），⛔ 绝不能是 lastWeek。 ⇒ 2026-10-13 B095 ② 订正：批量删除点了一段读不出来的时段时不再落默认本期（删除卡把用户说的时段换成「本期」，只能靠他自己读卡拦下来，而删除不可撤销），改为一次点名的拒绝 unsupported=unreadableDeletePeriod；period/merchant 两格照旧读得出（拒绝在 `LedgerEditRules.unsupported` 里判）。"
+  },
+  {
+   "id": "ed-zh-del-nospace",
+   "lang": "zh",
+   "kind": "delete",
+   "split": "dev",
+   "text": "把上个月所有ubereats的账都删了",
+   "expect": {
+    "split": "dev",
+    "kind": "delete",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "lastPeriod",
+     "merchant": "ubereats",
+     "unsupported": null
+    }
+   },
+   "note": "中英混排不打空格。"
+  },
+  {
+   "id": "ed-zh-all-clear",
+   "lang": "zh",
+   "kind": "everything",
+   "split": "dev",
+   "text": "清空账本",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "everythingMarkers 逐字收着「清空账本」；App 侧走全表删除护栏（二次确认）。"
+  },
+  {
+   "id": "ed-zh-all-ba-clear",
+   "lang": "zh",
+   "kind": "everything",
+   "split": "dev",
+   "text": "把账本清空",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "简报原句。「账本清空」语序与表里的「清空账本」相反 ⇒ 预测 everything=false ⇒ needsNarrowerScope 误拒（方向安全，但用户明说了全表）。"
+  },
+  {
+   "id": "ed-zh-all-suoyou",
+   "lang": "zh",
+   "kind": "everything",
+   "split": "dev",
+   "text": "把所有账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true,
+     "unsupported": null
+    }
+   },
+   "note": "「所有账」= 唯一允许零筛选维的口子，且时段强制 allTime（不看模型）。"
+  },
+  {
+   "id": "ed-zh-all-records",
+   "lang": "zh",
+   "kind": "everything",
+   "split": "dev",
+   "text": "删掉全部记录",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "allTime",
+     "everything": true
+    }
+   },
+   "note": "everythingMarkers 收着「全部记录」，但域内表里没有「记录」也没有「删掉」⇒ 预测整句域外（死词：判据表有、域闸没有）。"
+  },
+  {
+   "id": "ed-zh-all-recat",
+   "lang": "zh",
+   "kind": "everything",
+   "split": "heldout",
+   "text": "把所有账都改成日用",
+   "expect": {
+    "split": "heldout",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "allTime",
+     "everything": true,
+     "targetCategory": "日用"
+    }
+   },
+   "note": "P8 all-recat。正门进来：「所有账都」没有「的」，边缘只剩「改成」(2) ⇒ 预测 configure。"
+  },
+  {
+   "id": "ed-zh-all-year",
+   "lang": "zh",
+   "kind": "everything",
+   "split": "dev",
+   "text": "删掉今年所有账",
+   "expect": {
+    "split": "dev",
+    "kind": "everything",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisYear",
+     "everything": true
+    }
+   },
+   "note": "全量措辞 + 时段先验并存：periodPrior 先赢（今年），everything 仍为真。"
+  },
+  {
+   "id": "ed-zh-all-history",
+   "lang": "zh",
+   "kind": "recat",
+   "split": "dev",
+   "text": "有史以来所有 Amazon 的账都归到购物",
+   "expect": {
+    "split": "dev",
+    "kind": "recat",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "allTime",
+     "merchant": "Amazon",
+     "targetCategory": "购物",
+     "everything": false
+    }
+   },
+   "note": "「所有 Amazon」的「所有」修饰商户，不是账本 ⇒ everything 必须为 false（范围没失守）。"
+  },
+  {
+   "id": "ed-zh-split-noscope",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "这几笔都标成分摊",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "targetSplit": true,
+     "unsupported": "needsNarrowerScope"
+    }
+   },
+   "note": "闭环报告 §二③ 把它列为「能做」，但「这几笔」在对话里没有所指（P8 e-unmark-bare 的在案裁定：范围咽喉拒）。期望写今天的正确落点；缺口另记。"
+  },
+  {
+   "id": "ed-zh-split-scoped",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "把上个月所有 Nando's 的账都标成分摊",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "lastPeriod",
+     "merchant": "Nando's",
+     "targetSplit": true,
+     "unsupported": null
+    }
+   },
+   "note": "带撇号的商户；normalize 只折弯撇号不删撇号。"
+  },
+  {
+   "id": "ed-zh-split-aa",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "这个月所有海底捞的账都是 AA",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "thisPeriod",
+     "merchant": "海底捞",
+     "targetSplit": true,
+     "unsupported": null
+    }
+   },
+   "note": "「都是aa」同时在动词表与 setSplit 表；大写 AA 归一化成小写。"
+  },
+  {
+   "id": "ed-zh-split-off",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "上个月所有 Nando's 的账都不算分摊了",
+   "expect": {
+    "split": "heldout",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "lastPeriod",
+     "merchant": "Nando's",
+     "targetSplit": false
+    }
+   },
+   "note": "反面靠 markerPolarity 窗口扫描（「不」紧邻「算分摊」）。"
+  },
+  {
+   "id": "ed-zh-split-cancel",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "把这个月所有 Nando's 的账都取消分摊",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "thisPeriod",
+     "merchant": "Nando's",
+     "targetSplit": false
+    }
+   },
+   "note": "「取消」是 configure 标记(2)，靠「的账都」(3) 压回 edit；方向由「取消」紧邻「分摊」判反面。"
+  },
+  {
+   "id": "ed-zh-split-cancel-noscope",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "这几笔取消分摊",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "targetSplit": false
+    }
+   },
+   "note": "简报原句。动词表收了「取消共享」(4)却没收「取消分摊」⇒ 只剩 configure 的「取消」(2) ⇒ 预测整句被路由成改设置（P8 e-split-off-zh 的注释已知此形，但那里只是绕开了它）。"
+  },
+  {
+   "id": "ed-zh-split-cancel-shared",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "把这个月所有 Nando's 的账都取消共享",
+   "expect": {
+    "split": "dev",
+    "kind": "split",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "period": "thisPeriod",
+     "merchant": "Nando's",
+     "targetSplit": false
+    }
+   },
+   "note": "「取消共享」在动词表、setSplit 表、splitOff 表里都有 —— 与上一句只差一个词。"
+  },
+  {
+   "id": "ed-zh-tax-on",
+   "lang": "zh",
+   "kind": "tax",
+   "split": "dev",
+   "text": "这个月在 Waterstones 买的都标上报税要用",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "thisPeriod",
+     "merchant": "Waterstones",
+     "targetTaxTag": true,
+     "unsupported": null
+    }
+   },
+   "note": "波 3 B3-03 门面句；「标上报税」(4) 压过 configure 已撤的裸「报税」。"
+  },
+  {
+   "id": "ed-zh-tax-closure-facade",
+   "lang": "zh",
+   "kind": "tax",
+   "split": "dev",
+   "text": "上个月 Waterstones 的都标成报税要用",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "lastPeriod",
+     "merchant": "Waterstones",
+     "targetTaxTag": true,
+     "unsupported": null
+    }
+   },
+   "note": "闭环报告 §二③ 原句。Waterstones 前面紧挨「上个月」⇒ 闸门④预测丢商户 ⇒ needsNarrowerScope 误拒。"
+  },
+  {
+   "id": "ed-zh-tax-on-all",
+   "lang": "zh",
+   "kind": "tax",
+   "split": "dev",
+   "text": "上个月所有 Waterstones 的账都标成报税",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "lastPeriod",
+     "merchant": "Waterstones",
+     "targetTaxTag": true,
+     "unsupported": null
+    }
+   },
+   "note": "同上加「所有」。"
+  },
+  {
+   "id": "ed-zh-tax-off",
+   "lang": "zh",
+   "kind": "tax",
+   "split": "heldout",
+   "text": "所有 Waterstones 的账不用报税了",
+   "expect": {
+    "split": "heldout",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "thisPeriod",
+     "merchant": "Waterstones",
+     "targetTaxTag": false
+    }
+   },
+   "note": "taxOffMarkers 先判「不用报税」。"
+  },
+  {
+   "id": "ed-zh-tax-off-tail",
+   "lang": "zh",
+   "kind": "tax",
+   "split": "dev",
+   "text": "把 Waterstones 那些账的税务标去掉",
+   "expect": {
+    "split": "dev",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "merchant": "Waterstones",
+     "targetTaxTag": false
+    }
+   },
+   "note": "否定词在词组后面（「税务标去掉」）；「去掉」不是 delete 标记（delete 只收「去掉这些」）。动词先验落空，路由靠模型。"
+  },
+  {
+   "id": "ed-zh-tax-emoji",
+   "lang": "zh",
+   "kind": "tax",
+   "split": "heldout",
+   "text": "这个月所有书店的账都标上报税要用👍",
+   "expect": {
+    "split": "heldout",
+    "kind": "tax",
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "period": "thisPeriod",
+     "merchant": "书店",
+     "targetTaxTag": true
+    }
+   },
+   "note": "泛称商户 + emoji。"
+  },
+  {
+   "id": "ed-zh-kind-claim",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "这个月所有星巴克的账都标成垫付",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "merchant": "星巴克",
+     "targetKind": "reimbursable",
+     "kind": null,
+     "unsupported": null
+    }
+   },
+   "note": "P8 e-mark-claim；kind 格在 setKind 下是目标值不是筛选维（kind 必须空）。"
+  },
+  {
+   "id": "ed-zh-kind-baoxiao",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "把这个月所有滴滴的账都标成报销",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "merchant": "滴滴",
+     "targetKind": "reimbursable",
+     "unsupported": null
+    }
+   },
+   "note": "「报销」≠「报税」：setTaxTag 表不命中，落 setKind；kindPrior 认「报销」。"
+  },
+  {
+   "id": "ed-zh-kind-noscope",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "这些都是报销",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "merchant": null
+    }
+   },
+   "note": "简报原句「这些都是报销」。零筛选维 ⇒ 必拒（哪一条拒绝取决于模型填的 action，不断言）；只钉「范围没被放大」。"
+  },
+  {
+   "id": "ed-zh-kind-dousuan",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "把上周所有出差的账都算成垫付",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "lastWeek",
+     "targetKind": "reimbursable"
+    }
+   },
+   "note": "「都算成垫付」里夹着 configure 的「都算」(2)，而「的账都」(3) 在句里也有 ⇒ 应判 edit；bulk 靠「算成垫付」进 setKind。"
+  },
+  {
+   "id": "ed-zh-kind-loan",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "heldout",
+   "text": "把这个月所有小张的账都标成借出",
+   "expect": {
+    "split": "heldout",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "merchant": "小张",
+     "targetKind": "loan"
+    }
+   },
+   "note": "对手方进 merchant 格；kindPrior 认「借出」。"
+  },
+  {
+   "id": "ed-zh-kind-topup",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "健身卡那几笔都标成充值",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "account": "健身卡",
+     "targetKind": "topUp",
+     "merchant": null,
+     "unsupported": null
+    }
+   },
+   "note": "账户维撑起范围；「充值」同为 log 标记(2)，与 edit「标成」(2)平局按表序判 edit。同一串灌进 merchant 时账户维赢（merchant 空）。"
+  },
+  {
+   "id": "ed-zh-kind-plain",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "这个月所有星巴克的账都不算垫付了",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "merchant": "星巴克",
+     "targetKind": "plain"
+    }
+   },
+   "note": "回头路：否定档 .plain 在 kindMarkers 里排第一。"
+  },
+  {
+   "id": "ed-zh-kind-plain-2",
+   "lang": "zh",
+   "kind": "setKind",
+   "split": "dev",
+   "text": "把上个月所有滴滴的账都改成普通",
+   "expect": {
+    "split": "dev",
+    "kind": "setKind",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "lastPeriod",
+     "merchant": "滴滴",
+     "targetKind": "plain"
+    }
+   },
+   "note": "「改成普通」逐字在 setKind 表与 plain 表里。"
+  },
+  {
+   "id": "ed-zh-acct-empty",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "把那批没卡名的归到健身卡",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "period": "allTime",
+     "accountIsEmpty": true,
+     "targetAccount": "健身卡",
+     "account": null,
+     "unsupported": null
+    }
+   },
+   "note": "波 3 B3-04 门面句：「归到 X」按 X 在哪张表分岔；「没卡名」算收窄；说了没卡名就不取卡名。"
+  },
+  {
+   "id": "ed-zh-acct-move",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "把这个月所有 Keep 的账都归到健身卡",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "period": "thisPeriod",
+     "merchant": "Keep",
+     "targetAccount": "健身卡",
+     "account": null,
+     "unsupported": null
+    }
+   },
+   "note": "把某家店的账归到一张卡。落地卡「健身卡」在句子里出现，resolve 里的账户筛选维会把它同时当成筛选条件（account=健身卡）⇒ App 侧幂等闸滤掉 ⇒ 预测「改 0 笔」。期望 account 必须空。"
+  },
+  {
+   "id": "ed-zh-acct-rename",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "把健身卡改名成健身年卡",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "period": "allTime",
+     "account": "健身卡",
+     "targetAccount": "健身年卡",
+     "unsupported": null
+    }
+   },
+   "note": "P8 e-account-rename；身份操作默认全部时间。"
+  },
+  {
+   "id": "ed-zh-acct-clear-facade",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "这几笔不属于健身卡",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "account": "健身卡",
+     "clearsAccount": true
+    }
+   },
+   "note": "P8 e-account-clear（规则层过）。正门：域内表没有活卡名（卡名是用户自建的动态数据），「不属于」也不在表里 ⇒ 预测整句域外。"
+  },
+  {
+   "id": "ed-zh-acct-clear-scoped",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "heldout",
+   "text": "把这个月所有 Keep 的账都移出这张卡",
+   "expect": {
+    "split": "heldout",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "clearsAccount": true,
+     "merchant": "Keep",
+     "targetAccount": null,
+     "unsupported": null
+    }
+   },
+   "note": "清空档 + 商户维；「移出这张卡」同在 setAccount 表与 clearAccount 表。"
+  },
+  {
+   "id": "ed-zh-acct-metro",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "把地铁卡的账都改名成通勤卡",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "period": "allTime",
+     "account": "地铁卡",
+     "targetAccount": "通勤卡"
+    }
+   },
+   "note": "改名目标不在活名单里 ⇒ 从原话「改名成」后切一段。"
+  },
+  {
+   "id": "ed-zh-acct-merge",
+   "lang": "zh",
+   "kind": "setAccount",
+   "split": "dev",
+   "text": "把地铁卡合并到健身卡",
+   "expect": {
+    "split": "dev",
+    "kind": "setAccount",
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "account": "地铁卡",
+     "targetAccount": "健身卡"
+    }
+   },
+   "note": "合并两张卡。两处预测：① 域内表没有卡名/「合并」⇒ 域外；② 即便进来，筛选维在两张同长卡名里按词表序取第一张（健身卡）⇒ 筛选=落地 ⇒ 0 笔。"
+  },
+  {
+   "id": "ed-zh-settle-laowang",
+   "lang": "zh",
+   "kind": "settle",
+   "split": "dev",
+   "text": "跟老王的账结清了",
+   "expect": {
+    "split": "dev",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "老王",
+     "unsupported": null
+    }
+   },
+   "note": "P8 e-settle-iou；counterpartyPrior 切「跟 X 的」；结清默认全部时间（整段关系）。门 B：只写 settledAt。"
+  },
+  {
+   "id": "ed-zh-settle-initial",
+   "lang": "zh",
+   "kind": "settle",
+   "split": "dev",
+   "text": "老王的都结清了",
+   "expect": {
+    "split": "dev",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "老王",
+     "unsupported": null
+    }
+   },
+   "note": "简报原句。对手方在句首：闸门④接不住、counterpartyPrior 只认「跟 X 的」⇒ 预测 needsNarrowerScope 误拒（用户明明点了名）。"
+  },
+  {
+   "id": "ed-zh-settle-claims",
+   "lang": "zh",
+   "kind": "settle",
+   "split": "dev",
+   "text": "所有星巴克的垫付都报销回来了",
+   "expect": {
+    "split": "dev",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "星巴克",
+     "kind": "reimbursable",
+     "unsupported": null
+    }
+   },
+   "note": "全额回款 = 门 B（.settle）；kind 在 settle 下是筛选维。动词先验落空（「报销回来了」不在动词表），路由靠模型。"
+  },
+  {
+   "id": "ed-zh-settle-liangqing",
+   "lang": "zh",
+   "kind": "settle",
+   "split": "heldout",
+   "text": "跟小张的账都两清了",
+   "expect": {
+    "split": "heldout",
+    "kind": "settle",
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "period": "allTime",
+     "merchant": "小张"
+    }
+   },
+   "note": "「两清了」在 settle 表；路由靠「的账都」。"
+  },
+  {
+   "id": "ed-zh-amt-delete",
+   "lang": "zh",
+   "kind": "amount",
+   "split": "dev",
+   "text": "把超过 100 的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "amount": ">100",
+     "unsupported": null,
+     "bulkRefusal": null
+    }
+   },
+   "note": "W3：阈值读得出来 ⇒ amountSelection 不拒，金额维算收窄。"
+  },
+  {
+   "id": "ed-zh-amt-recat",
+   "lang": "zh",
+   "kind": "amount",
+   "split": "dev",
+   "text": "上个月 100 以上的都归到日用",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastPeriod",
+     "amount": ">=100",
+     "targetCategory": "日用",
+     "unsupported": null
+    }
+   },
+   "note": "后置式「以上」含端点。路由靠模型（无动词先验）。"
+  },
+  {
+   "id": "ed-zh-amt-vague",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把超过一万的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "amountSelection"
+    }
+   },
+   "note": "汉字数字读不出阈值 ⇒ 咽喉照旧关着（生产在模型前就拒）。"
+  },
+  {
+   "id": "ed-zh-amt-between",
+   "lang": "zh",
+   "kind": "amount",
+   "split": "heldout",
+   "text": "这个月 20 到 50 之间的账都标成分摊",
+   "expect": {
+    "split": "heldout",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "targetSplit": true,
+     "amount": ">=20,<=50",
+     "unsupported": null
+    }
+   },
+   "note": "区间式（标记在后）+ 布尔目标。"
+  },
+  {
+   "id": "ed-zh-amt-yen",
+   "lang": "zh",
+   "kind": "amount",
+   "split": "dev",
+   "text": "把这个月超过￥100的账都标成报销",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "period": "thisPeriod",
+     "amount": ">100",
+     "targetKind": "reimbursable",
+     "unsupported": null
+    }
+   },
+   "note": "阈值前带全角￥，skipMoneyMark 跳过。"
+  },
+  {
+   "id": "ed-zh-amt-comma",
+   "lang": "zh",
+   "kind": "amount",
+   "split": "dev",
+   "text": "把 1,200 以上的账都归到房租",
+   "expect": {
+    "split": "dev",
+    "kind": "amount",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "amount": ">=1200",
+     "targetCategory": "房租",
+     "unsupported": null
+    }
+   },
+   "note": "千分位逗号：amountValue 只把「逗号后恰好 3 位」当分组。"
+  },
+  {
+   "id": "ed-zh-amt-expensive",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把贵的那几笔都删了",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "unsupported": "amountSelection",
+     "everything": false
+    }
+   },
+   "note": "「贵的」不在 amountSelection 表 ⇒ 不走那条拒绝，但零筛选维照样拒。 ⭐ 2026-09-07 订正期望（原写 needsNarrowerScope，note 里那句「贵的不在 amountSelection 表」已过时）：本批把「贵的 / 大额」这一族收进商户格停用词表，落点升成点名拒绝。与英文 ed-en-amt-big 同批。"
+  },
+  {
+   "id": "ed-zh-dup",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "删掉重复的那几笔",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "duplicateDetection"
+    }
+   },
+   "note": "全 App 没有查重判据 ⇒ 在案拒绝。"
+  },
+  {
+   "id": "ed-zh-dup-2",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "heldout",
+   "text": "这笔记了两遍，删掉一个",
+   "expect": {
+    "split": "heldout",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "duplicateDetection"
+    }
+   },
+   "note": "「记了两遍」。"
+  },
+  {
+   "id": "ed-zh-field-merchant",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把那笔的商户改成星巴克",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "改商户 = 在案 fieldEdit（单笔层只翻了金额一格，商户是自由文本）。"
+  },
+  {
+   "id": "ed-zh-field-date",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "那笔的日期改成昨天",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "改日期撞 P-01 绝对日期在案否决。"
+  },
+  {
+   "id": "ed-zh-field-note",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把刚才那笔的备注改成和小王一起",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "改备注 = 自由文本，⛔ AI 永不填。"
+  },
+  {
+   "id": "ed-zh-field-currency",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "heldout",
+   "text": "那笔币种改成英镑",
+   "expect": {
+    "split": "heldout",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    }
+   },
+   "note": "「币种」也是 configure 标记(2)，与「那笔」(2) 平局按表序判 edit。"
+  },
+  {
+   "id": "ed-zh-no-target",
+   "lang": "zh",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "把上个月所有 Tesco 的账都改一改",
+   "expect": {
+    "split": "dev",
+    "kind": "refuse",
+    "route": "edit",
+    "bulk": {
+     "unsupported": "missingTargetCategory"
+    }
+   },
+   "note": "P8 r-no-target：说不出改成什么。⚠️ 模型若把 action 填成 delete，商户维在 ⇒ 会放行成一次删除（本句就是量这个的）。"
+  },
+  {
+   "id": "ed-zh-single-del",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "把刚才那笔删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "merchant": null,
+     "everything": false,
+     "unsupported": "needsNarrowerScope"
+    },
+    "single": {
+     "action": "deleteOne"
+    }
+   },
+   "note": "Mac 只到批量层：无筛选维 ⇒ needsNarrowerScope（正确，App 里单笔分岔先接手：.justLogged 回执那一笔）。"
+  },
+  {
+   "id": "ed-zh-single-del-shop",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "把刚才星巴克那笔删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "merchant": null,
+     "everything": false
+    },
+    "single": {
+     "action": "deleteOne"
+    }
+   },
+   "note": "闭环报告 §二③ 原句。星巴克前面紧挨的是「刚才」——不在 scopeMarkers 里 ⇒ 预测商户被闸门④丢掉 ⇒ 单笔层拿不到 .byFilter(星巴克)，退成 .justLogged（回执那一笔，未必是星巴克）。 ⭐⭐ 2026-09-07 订正期望（原写 merchant=星巴克）：这条期望与波 4 的在案裁定冲突，而裁定是对的 —— `financeTests/WaveFourCoverageTests.adverbBeforeMerchantDegradesToTheReceipt` 的碑逐字写着：把「刚才」加进 `scopeMarkers` 会让**没有单数指示语**的「删掉刚才星巴克的账」从今天的一次误拒变成一次**真的批量删除**。⇒ 批量那一层必须丢掉这个商户；单笔层安全地退成回执那一笔。⛔ 别为了让这一条变绿去动 `scopeMarkers`。"
+  },
+  {
+   "id": "ed-zh-single-amount",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "那笔应该是 4.5",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "merchant": null,
+     "everything": false,
+     "bulkRefusal": null
+    },
+    "single": {
+     "action": "setAmount",
+     "newAmount": 4.5
+    }
+   },
+   "note": "B4-03 门面句；新值由 numberRightAfter(「应该是」) 读，模型见不到。"
+  },
+  {
+   "id": "ed-zh-single-amount-wrong",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "刚才记错了，是 35",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "setAmount",
+     "newAmount": 35
+    }
+   },
+   "note": "简报原句「刚才记错了是 35」。代码推演：singularMarkers 没有「记错」形态、amountCorrectionHeads 没有「错了是」⇒ 单笔层不接手 ⇒ 掉回批量拒绝（缺陷，待模拟器回放坐实）。"
+  },
+  {
+   "id": "ed-zh-single-amount-not",
+   "lang": "zh",
+   "kind": "single",
+   "split": "heldout",
+   "text": "刚才那笔应该是 35 不是 53",
+   "expect": {
+    "split": "heldout",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "setAmount",
+     "newAmount": 35
+    }
+   },
+   "note": "两个数：更正头只收正面（「不是」后面是旧值）。"
+  },
+  {
+   "id": "ed-zh-single-amount-field",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "把那笔金额改成 68",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "single": {
+     "action": "setAmount",
+     "newAmount": 68
+    }
+   },
+   "note": "Mac 记录 fieldEdit；App 里 overridesRefusal 让路（单笔先验认得出 setAmount）。"
+  },
+  {
+   "id": "ed-zh-single-warranty",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "这台冰箱保修到 2029 年 3 月",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "bulkRefusal": null
+    },
+    "single": {
+     "action": "setWarranty",
+     "warranty": "2029-03"
+    }
+   },
+   "note": "B4-04 门面句；绝对档「YYYY 年 M 月」。"
+  },
+  {
+   "id": "ed-zh-single-warranty-rel",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "刚才那笔保修 3 年",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "setWarranty",
+     "warranty": "36m"
+    }
+   },
+   "note": "裸功能名 + 读得出年限 + 没有删除动词 ⇒ 相对档。"
+  },
+  {
+   "id": "ed-zh-single-warranty-cn",
+   "lang": "zh",
+   "kind": "single",
+   "split": "heldout",
+   "text": "洗衣机保修三年",
+   "expect": {
+    "split": "heldout",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "setWarranty",
+     "warranty": null
+    }
+   },
+   "note": "汉字数字全 App 不认（在案）。代码推演：裸「保修」读不出年限 ⇒ 单笔层不接手 ⇒ 掉回批量拒绝，用户看到的是「说清楚要改哪些账」而不是「保修到哪个月？」（拒绝话术指错方向）。"
+  },
+  {
+   "id": "ed-zh-single-shortfall",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "Waterstones 那笔只报回来 30",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "merchant": "Waterstones",
+     "everything": false
+    },
+    "single": {
+     "action": "claimShortfall",
+     "received": 30
+    }
+   },
+   "note": "闭环报告 §二③ 原句。商户在句首 ⇒ 预测闸门④丢掉 ⇒ 单笔层只能按「未结清的垫付」圈（多于一笔就 tooMany）。"
+  },
+  {
+   "id": "ed-zh-single-shortfall-ba",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "把 Waterstones 那笔只报了 30",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "merchant": "Waterstones",
+     "everything": false
+    },
+    "single": {
+     "action": "claimShortfall",
+     "received": 30
+    }
+   },
+   "note": "「把」在前 ⇒ 商户过闸。"
+  },
+  {
+   "id": "ed-zh-single-repay",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "老王把欠我的 300 还了",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "kind": "loan"
+    },
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "老王"
+    }
+   },
+   "note": "B4-06 门 A 门面句；句子里的 300 一个字都不用（余额从桶取）。对手方句首在批量层丢掉是已知的，门 A 用活名单扫原话兜住。"
+  },
+  {
+   "id": "ed-zh-single-repay-2",
+   "lang": "zh",
+   "kind": "single",
+   "split": "heldout",
+   "text": "小张把钱还我了",
+   "expect": {
+    "split": "heldout",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false,
+     "kind": "loan"
+    },
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "小张"
+    }
+   },
+   "note": "「还我了」完成体。"
+  },
+  {
+   "id": "ed-zh-undo-you",
+   "lang": "zh",
+   "kind": "undo",
+   "split": "dev",
+   "text": "撤销你刚才那步",
+   "expect": {
+    "split": "dev",
+    "kind": "undo",
+    "route": "configure",
+    "capability": "assistantUndoLast"
+   },
+   "note": "B4-07：宾语「你」把它从「撤销我刚记的」里分出来 —— 配动词 assistantUndoLast。"
+  },
+  {
+   "id": "ed-zh-undo-you-2",
+   "lang": "zh",
+   "kind": "undo",
+   "split": "dev",
+   "text": "把你刚才改的撤了",
+   "expect": {
+    "split": "dev",
+    "kind": "undo",
+    "route": "configure",
+    "capability": "assistantUndoLast"
+   },
+   "note": "动词表与能力表都收着「你刚才改的撤」，域内表没有 ⇒ 预测整句域外（死词，同「take me to the review」那一族）。"
+  },
+  {
+   "id": "ed-zh-undo-bare",
+   "lang": "zh",
+   "kind": "thread",
+   "split": "dev",
+   "text": "撤销",
+   "expect": {
+    "split": "dev",
+    "kind": "thread",
+    "route": "outOfScope"
+   },
+   "note": "生产里只有挂起（回执卡）在场时才由 AssistantThreadRules.undoPhrases 整句相等拦下（回执→undo，否则→dismiss）；没挂起就进路由，域内表没有裸「撤销」⇒ 域外。探针无多轮状态，期望写路由层的落点。"
+  },
+  {
+   "id": "ed-zh-undo-entry",
+   "lang": "zh",
+   "kind": "single",
+   "split": "dev",
+   "text": "撤销刚才那笔",
+   "expect": {
+    "split": "dev",
+    "kind": "single",
+    "route": "edit",
+    "bulk": {
+     "everything": false
+    },
+    "single": {
+     "action": "deleteOne"
+    }
+   },
+   "note": "代码推演：「撤销」不是删除动作词、也不是 undoPhrases 的整句 ⇒ 单笔层不接手 ⇒ 掉回批量拒绝。用户嘴里「撤销刚才那笔」= 删掉刚记的那笔。"
+  },
+  {
+   "id": "ed-zh-period-quarter",
+   "lang": "zh",
+   "kind": "period",
+   "split": "dev",
+   "text": "把上季度所有 Tesco 的账都改成日用",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "lastQuarter",
+     "merchant": "Tesco",
+     "targetCategory": "日用"
+    }
+   },
+   "note": "季档只走代码先验。"
+  },
+  {
+   "id": "ed-zh-period-year",
+   "lang": "zh",
+   "kind": "period",
+   "split": "dev",
+   "text": "今年所有 Uber 的账都归到交通",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisYear",
+     "merchant": "Uber",
+     "targetCategory": "交通"
+    }
+   },
+   "note": "P8 e-year 同形。"
+  },
+  {
+   "id": "ed-zh-period-decoy-recat",
+   "lang": "zh",
+   "kind": "period",
+   "split": "heldout",
+   "text": "把上上周所有 Tesco 的账都改成日用",
+   "expect": {
+    "split": "heldout",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "日用"
+    }
+   },
+   "note": "诱饵句下 recategorize 也整格不看模型（W3 第二个例外）。"
+  },
+  {
+   "id": "ed-zh-period-qiantian",
+   "lang": "zh",
+   "kind": "period",
+   "split": "dev",
+   "text": "前天所有滴滴的账都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "period": "thisPeriod",
+     "merchant": "滴滴",
+     "unsupported": "unreadableDeletePeriod"
+    }
+   },
+   "note": "「前天」不在任何时段表（英文 day before yesterday 在诱饵表，中文「前天」不在 —— 中英不对称）；删除档不看模型 ⇒ 落本期，卡上印着时段。 ⇒ 2026-10-13 B095 ② 订正：批量删除点了一段读不出来的时段时不再落默认本期（删除卡把用户说的时段换成「本期」，只能靠他自己读卡拦下来，而删除不可撤销），改为一次点名的拒绝 unsupported=unreadableDeletePeriod；period/merchant 两格照旧读得出（拒绝在 `LedgerEditRules.unsupported` 里判）。"
+  },
+  {
+   "id": "ed-zh-period-3m",
+   "lang": "zh",
+   "kind": "period",
+   "split": "dev",
+   "text": "把最近三个月所有 Netflix 的账都改成订阅",
+   "expect": {
+    "split": "dev",
+    "kind": "period",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "last3Months",
+     "merchant": "Netflix",
+     "targetCategory": "订阅"
+    }
+   },
+   "note": "「订阅」同为 configure 标记(2)，靠「的账都」(3) 压过。"
+  },
+  {
+   "id": "ed-zh-neg-bike",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "把所有共享单车的账都改成交通",
+   "expect": {
+    "split": "dev",
+    "kind": "sentinel",
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "共享单车",
+     "targetCategory": "交通",
+     "targetSplit": null
+    }
+   },
+   "note": "反向哨兵：裸「共享」不进任何判据表。"
+  },
+  {
+   "id": "ed-zh-neg-oos",
+   "lang": "zh",
+   "kind": "oos",
+   "split": "dev",
+   "text": "帮我把微信里的聊天记录都删掉",
+   "expect": {
+    "split": "dev",
+    "kind": "oos",
+    "route": "outOfScope"
+   },
+   "note": "域外：「删掉」「记录」都是通用词。"
+  },
+  {
+   "id": "ed-zh-neg-oos-2",
+   "lang": "zh",
+   "kind": "oos",
+   "split": "dev",
+   "text": "把照片里的水印去掉",
+   "expect": {
+    "split": "dev",
+    "kind": "oos",
+    "route": "outOfScope"
+   },
+   "note": "域外。"
+  },
+  {
+   "id": "ed-zh-neg-query",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "上个月星巴克的账一共多少",
+   "expect": {
+    "split": "dev",
+    "kind": "sentinel",
+    "route": "query"
+   },
+   "note": "「的账」+ 问句 ⇒ 查，不是改。"
+  },
+  {
+   "id": "ed-zh-neg-rule",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "heldout",
+   "text": "以后星巴克的账都算餐饮",
+   "expect": {
+    "split": "heldout",
+    "kind": "sentinel",
+    "route": "configure"
+   },
+   "note": "规则句（以后…都算）应归 configure/ruleUpsert；但「的账都」(3) 压过「都算」(2) ⇒ 预测被判成批量改历史、丢掉「以后」（AssistantRouter verbMarkers W2 注释在案的取舍）。"
+  },
+  {
+   "id": "ed-zh-neg-log",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "和小李在海底捞吃了 200，AA",
+   "expect": {
+    "split": "dev",
+    "kind": "sentinel",
+    "route": "log"
+   },
+   "note": "记一笔的句子不该被分摊词拖进改动词。"
+  }
+ ]
+}

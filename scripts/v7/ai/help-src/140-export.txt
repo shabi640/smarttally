@@ -1,0 +1,73 @@
+@ export.csv | export | export | settings
+refs: export-backup, export.csv_all_receipts, num.export_receipt_count, export.keeper_cannot_export
+related: export.backup, tax.export, keeper.points_elsewhere
+t: 导出全部小票成 CSV 表格 || Exporting all receipts as a CSV spreadsheet
+kz: 导出 CSV; 怎么导出; 导出账本; 导出成表格; 导出 Excel; 导出所有小票; CSV 里有什么; 导出到哪; 能导出吗; 导出文件; 导出这个月的账; 按月份导出; 只导出一个月
+ke: export CSV; how to export; export my ledger; export to a spreadsheet; export to Excel; export all receipts; what's in the CSV; where does the export go; can I export; export file; export this month; export one month only; export a date range
+p: short
+z: 设置里点「导出 / 备份」，选「CSV 表格」再点分享：把全部小票导出成一张表，一张一行，新的在上，任何表格软件都能打开。文件由你自己分享出去（邮件、存到文件、AirDrop 等）。
+e: Open Settings · Export / backup, choose CSV spreadsheet and tap Share: every receipt is exported as a table, one per row, newest first, which any spreadsheet app can open. You share the file yourself (email, Files, AirDrop and so on).
+p: follows
+z: 导出的是全部流水，不能筛选，包括进账、借还、金库的行和退款，有 26 列，金额带正负号、小数点用点。文件不含小票的编号、位置坐标，也没有折算列。开头是 = + @ 或制表符的内容会补一个单引号，防止表格软件当成公式。
+e: It exports the whole ledger with no filtering, income, IOU, vault and refund rows included, in 26 columns, with amounts carrying their sign and a point as the decimal mark. It doesn't contain receipt ids or location coordinates, and there's no converted column. Text beginning with =, +, @ or a tab gets a leading apostrophe so spreadsheet apps don't treat it as a formula.
+p: change
+z: 只想导出报税的小票，用账本里鞋盒的导出；掌柜不能直接导出，它只会告诉你「导出在设置 · 导出 / 备份」。
+e: To export only the receipts for tax, use the Shoebox export in the Ledger; the Keeper can't export directly, it only says exports are under Settings · Export / backup.
+
+@ export.backup | export | export | settings
+refs: export.json_backup, backup_restore.import_v7_backup, import-backup, import.csv_or_other_apps, settings.backup_settings_restore
+related: export.csv, export.legacy_files, storage.where
+t: JSON 备份和恢复（换手机用） || JSON backup and restore (for a new phone)
+kz: 备份; 怎么备份; 恢复备份; 导入备份; 换手机; 换手机怎么办; 导入 CSV; 导入别的记账软件; 恢复数据; 备份在哪导入; 导入会覆盖吗
+ke: backup; how to back up; restore a backup; import a backup; new phone; changing phones; import CSV; import from another app; restore data; where to import a backup; does import overwrite
+p: short
+z: 设置 · 导出 / 备份里选「JSON 备份」再分享，小票、店、章、规则、回执和几项设置都在一个文件里，换机用。恢复只在新手引导的第一步：「换过手机？导入备份」，设置页里没有导入入口。
+e: Choose JSON backup in Settings · Export / backup and share it: receipts, shops, stamps, rules, History and a few settings are all in one file, meant for a new phone. Restoring is only offered in step 1 of the guide ("New phone? Import a backup"); there's no import in Settings.
+p: follows
+z: 导入是「清空再导入」：先把整份文件检查一遍，再一次性换掉手机上现有的账，出错就整个退回；它不是合并，也不能撤销，确认框会先告诉你手机上现在有多少张、导入后是多少张。导入时备份里的设置（主币种、结账日、五个开关等）也会写回来。
+e: Importing clears and replaces: the whole file is checked first, then the books on the phone are swapped in one go, and any error rolls everything back. It isn't a merge and can't be undone, and the confirmation says how many receipts the phone has now and how many it will have. The settings in the backup (main currency, month start, the switches and so on) are restored too.
+p: why
+z: 只认这一版的 JSON 备份：选了 CSV 会被拒收，提示「CSV 是导出看的表格，导入要选 JSON 备份」；别的记账 App 的文件、旧版的备份也都导不进来。备份里不含照片本身，只有文件名。
+e: Only this version's JSON backup is accepted: choosing a CSV is refused with a message that a CSV is just a table to look at and a JSON backup is needed, and files from other apps or a backup from the older version can't be imported. A backup carries no photos themselves, only their file names.
+
+@ export.legacy_files | export | export | settings
+refs: storage.auto_backup_1_0, backup_restore.auto_latest_backup_legacy, export.legacy_ledger_export_import, storage.legacy_purge, app_lifecycle.legacy_store_purge
+related: export.backup, storage.where
+t: 「文件」里那份 SmartTally-LatestBackup.json 和旧版的账 || The SmartTally-LatestBackup.json in Files, and your ledger from the older version
+kz: 自动备份; SmartTally-LatestBackup; 自动备份文件; 1.0 的账; 旧版账本; 升级后旧账没了; 旧数据怎么找回; 1.0 备份导入; 为什么导入失败
+ke: automatic backup; SmartTally-LatestBackup; auto backup file; my 1.0 ledger; old version data; old data gone after update; how to recover old data; import 1.0 backup; why did import fail
+p: short
+z: 这一版第一次启动时会把旧版的账本数据库删掉，不迁移，也不能恢复；想找回旧账，只能靠一份这一版能认的 JSON 备份。
+e: The first time this version starts it deletes the older version's ledger database, with no migration and no way to recover it; the only way back to old books is a JSON backup this version recognises.
+p: follows
+z: 「文件」App 的 Smart Tally 文件夹里还会看到 SmartTally-LatestBackup.json，那是旧版格式的自动备份，缺这一版的字段和表，这一版导入会拒收它。它由旧的记账通道（快捷指令等）写入，不能当作这一版的备份来用。
+e: The Smart Tally folder in the Files app may also hold SmartTally-LatestBackup.json, an automatic backup in the older version's format that lacks this version's fields and tables, and this version's import rejects it. It's written by the older logging path (Shortcuts and so on) and can't be used as a backup of this version.
+
+@ storage.where | export | export | settings
+refs: storage.open_store, storage.degraded_mode, app_lifecycle.storage_and_permissions, storage.widget_snapshot, diagnostics.about_counts
+related: export.backup, widgets.how
+t: 账本存在哪里，会不会同步 || Where your ledger is stored, and whether it syncs
+kz: 数据存在哪; 账本存在哪里; 会同步到 iCloud 吗; 数据会上传吗; 换手机会自动过去吗; 数据库; 库打不开; 小组件和快捷指令用同一个账本吗; 隐私
+ke: where is my data stored; where is the ledger; does it sync to iCloud; is my data uploaded; does it transfer to a new phone automatically; database; database can't open; do widgets and shortcuts share the ledger; privacy
+p: short
+z: 账本是手机上的本地数据库，主 App、小组件和快捷指令共用同一份；没有 iCloud 同步，换手机不会自动带过去，要用 JSON 备份。
+e: The ledger is a local database on the phone, shared by the app, the widgets and Shortcuts; there's no iCloud sync and nothing moves to a new phone by itself, so use a JSON backup.
+p: follows
+z: 数据库偶尔会打不开，这时 App 退到一个空的、只读的内存库：一切写入都会被拒绝，关于页会写「库打不开」，页面还附带一份不含金额和商家的诊断信息可以复制或发给反馈。小组件读的是 App 写下的一份数据：装好或升级后还没打开过 App、或者数据库打不开时，小组件只显示空的样子（主屏写「打开 Smart Tally 开街」）。
+e: If the database can't be opened the app falls back to an empty, read-only in-memory ledger: every write is refused and the About page says the database couldn't open, with diagnostic information (no amounts or merchants) that you can copy or send with feedback. Widgets read data the app writes: before you've opened the app after installing or updating, or when the database can't open, they show an empty state (the home screen one says "Open Smart Tally to start").
+p: why
+z: 这一版需要的权限只有相机、相册（保修照片）、麦克风和语音识别（对掌柜说话），不要定位；位置只来自 Apple Pay 自动记账传来的坐标。
+e: The permissions this version needs are the camera and photo library (warranty photos), the microphone and speech recognition (talking to the Keeper); it doesn't ask for location, and a place is only saved from coordinates passed in by Apple Pay automatic logging.
+
+@ app.when_you_open | settings | settings | street
+refs: background-maintenance, maintenance.run, app_lifecycle.launch_and_maintenance, storage.maintenance_run, widgets.snapshot_writer
+related: bills.auto_or_ask, statement.view, day_close.reminder
+t: 打开 App 时自动做的事 || What the app does by itself when you open it
+kz: 自动做什么; 打开 App 自动; 后台任务; 账单什么时候自动打; 月结单什么时候出; 为什么要打开 App 才更新; 小组件什么时候刷新; 维护任务; 提醒什么时候更新
+ke: what does the app do automatically; opening the app; background tasks; when do bills post; when is the statement printed; why do I have to open the app for it to update; when do widgets refresh; maintenance; when do reminders update
+p: short
+z: 这个 App 没有后台任务。每次启动，以及回到前台（离上次至少 60 秒），它才会依次做这些事：补打到期的固定账单、给新的一期续电力、补出月结单、补发章、刷新告示、重排提醒、更新小组件、回执只留最新 200 条。
+e: The app has no background tasks. Each time you launch it, and when you return to it (at least 60 seconds after the last time), it does these in turn: prints due fixed bills, renews power, prints missing statements, catches up stamps, refreshes the Board, reschedules reminders, updates the widgets and keeps only the latest 200 History entries.
+p: follows
+z: 所以账单要等你打开 App 才会补打，一周不打开 App，22:00 提醒就会排空；快捷指令、Siri、Apple Pay 记进来的账，章和小组件要到下次打开 App 才更新。其中一步失败不影响后面的几步。
+e: That's why bills are only printed when you next open the app, a week without opening it empties the 22:00 reminders, and the stamps and widgets for receipts logged by Shortcuts, Siri or Apple Pay update only the next time you open it. If one step fails the others still run.

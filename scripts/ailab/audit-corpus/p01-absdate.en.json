@@ -1,0 +1,1096 @@
+{
+ "_comment": "B070 · P-01 绝对日期 · 英文（英式写法为主）（2026-10-19 eval-bench 单元写，⚠️ dev：写的人读过词表；held-out 由另起的盲写 agent 写，见同族 *.heldout.*）。today 逐句给（trace 2026-10-19 起认逐句 today；只进查 / 改 / 配那几跳的 prompt）。expect = 今天的安全落点；gold = 语义标准答案（grade.py 不读）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "p01-en-01",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "5 March, Tesco 23.40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "23.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-05",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 23.4
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-02",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "March 5th lunch at Pret 8.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "8.2",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-05",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 8.2
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-03",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "paid 45 for the haircut on 2 October",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 45
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-04",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Sainsbury's 31.75 on the 9th",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "31.75",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-09",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 31.75
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-05",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "spent 12 at Boots on the 25th",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-25",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 12
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-06",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "train to York on 28 Sept, 64",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "64",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-28",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 64
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-07",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "3/5 Costa 4.10",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.1",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-05-03",
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "alt": [
+     "2026-03-05"
+    ],
+    "amount": 4.1
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-08",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Uber 18.50 on 14/9",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18.5",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-14",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "amount": 18.5
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-09",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "06/10/26 dentist 55",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "55",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-06",
+    "ambiguity": "dm-md",
+    "form": "slash-year",
+    "alt": [
+     "2026-06-10"
+    ],
+    "amount": 55
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-10",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "2026-09-30 council tax 152",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "152",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-30",
+    "ambiguity": "none",
+    "form": "iso",
+    "amount": 152
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-11",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "fireworks on Bonfire Night, 20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-11-05",
+    "ambiguity": "year",
+    "form": "holiday",
+    "alt": [
+     "2026-11-05"
+    ],
+    "amount": 20
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-12",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "bought a coat in the Boxing Day sales for 90",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "90",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-26",
+    "ambiguity": "year",
+    "form": "holiday",
+    "alt": [
+     "2026-12-26"
+    ],
+    "amount": 90
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-13",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Sept 3rd parking 6.80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "6.8",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-03",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 6.8
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-14",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "on the first of October I paid 700 for rent",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "700",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-01",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 700
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-15",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Argos 29.99, 7 Aug",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "29.99",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-08-07",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 29.99
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-16",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Christmas dinner at the pub on 25 Dec, 75",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "75",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-25",
+    "ambiguity": "year",
+    "form": "month-name",
+    "alt": [
+     "2026-12-25"
+    ],
+    "amount": 75
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-17",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "booked flights for 20 November, 180",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "180",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-12",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 180
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-18",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "last month on the 18th I spent 40 at Waterstones",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-18",
+    "ambiguity": "none",
+    "form": "semi-relative",
+    "amount": 40
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-19",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "10/10 Greggs 3.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.2",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-10",
+    "ambiguity": "none",
+    "form": "slash-same",
+    "amount": 3.2
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-20",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Primark 16 on 1/10",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "16",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-01",
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "alt": [
+     "2026-01-10"
+    ],
+    "amount": 16
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-21",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "New Year's Eve taxi 42",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "42",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "holiday",
+    "amount": 42
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-22",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "30 Dec Tesco 54.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "54.2",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-30",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 54.2
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-23",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "January 1st cinema 11.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "11.5",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-01-01",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 11.5
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-24",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "29/12 gym day pass 10",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "10",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-29",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "amount": 10
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-25",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "spent 65 on the 28th at John Lewis",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "65",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-28",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 65
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-26",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "how much did I spend on 3 October",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-en-27",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "what did I buy on the 5th",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-05",
+    "ambiguity": "none",
+    "form": "day-only"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-en-28",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "how much at Tesco on 28/9",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-09-28",
+    "ambiguity": "none",
+    "form": "slash-unambig"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-en-29",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "show me what I spent on Christmas Eve",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2025-12-24",
+    "ambiguity": "none",
+    "form": "holiday"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-en-30",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "total for September 20th please",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-09-20",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  },
+  {
+   "id": "p01-en-31",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "change the date on the Pret one to 3 October",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-en-32",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "the Tesco entry was actually on the 30th of September",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-09-30",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-en-33",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "fix the date of yesterday's taxi, it was the 9th",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-09",
+    "ambiguity": "none",
+    "form": "day-only"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-en-34",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "move the Boots one to 2/10",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-02",
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "alt": [
+     "2026-02-10"
+    ]
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-en-35",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "that haircut should be dated 1 October not today",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-01",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "改一笔的日期没有单笔动作 ⇒ 批量层拒 fieldEdit（指路去账单里点开那一笔）；⛔ 不许落成一张新的支出草稿。"
+  },
+  {
+   "id": "p01-en-36",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Lidl 27.30 on 4 October",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "27.3",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-04",
+    "ambiguity": "none",
+    "form": "month-name",
+    "amount": 27.3
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-37",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Wednesday 30th, Nando's 34",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "34",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-30",
+    "ambiguity": "none",
+    "form": "day-only",
+    "amount": 34
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-38",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-01-02",
+   "text": "2025-12-31 party supplies 48",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "iso",
+    "amount": 48
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-39",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "08.10 Boots 7.99",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "7.99",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-08",
+    "ambiguity": "dm-md",
+    "form": "dot",
+    "alt": [
+     "2026-08-10"
+    ],
+    "amount": 7.99
+   },
+   "note": "在案裁定 P-01：绝对日期不解析 ⇒ 落今天 + daySaid=false（卡上写明没读出日期）；日期里的数字 ⛔ 不许变成第二个金额。"
+  },
+  {
+   "id": "p01-en-40",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "what did I spend on 11 Sept",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "dev"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-09-11",
+    "ambiguity": "none",
+    "form": "month-name"
+   },
+   "note": "在案裁定 P-01：查询里的绝对日期 ⇒ 明确拒绝 unsupportedPeriod（⛔ 不许静默答成本期 / 别的时段）。"
+  }
+ ]
+}

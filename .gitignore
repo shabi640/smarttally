@@ -1,0 +1,42 @@
+# Xcode & Swift build artifacts
+build/
+DerivedData/
+*.xcresult
+**/xcuserdata/
+*.xcuserstate
+
+# Evaluation & tool build artifacts
+scripts/ailab/.build/
+scripts/ailab/trace/.build/
+scripts/ailab/audit-corpus/tools/threadcheck/.build/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Local AI / agent instructions & internal development notes
+CLAUDE.md
+AGENTS.md
+.claude/
+PROJECT.md
+OPTIMIZATION.md
+TipJar.storekit
+
+# Internal design drafts, scratchpad & launch/audit archives
+/scratchpad/
+/design/
+/docs/*
+!/docs/ARCHITECTURE.md
+!/docs/DESIGN-SYSTEM.md
+!/docs/media/
+!/docs/v7/
+/docs/v7/*
+!/docs/v7/ai/
+/docs/v7/ai/*
+!/docs/v7/ai/win/
+/docs/v7/ai/win/*
+!/docs/v7/ai/win/data/
+/docs/v7/ai/win/data/*
+!/docs/v7/ai/win/data/win-help-search-calls-20261113.jsonl
+!/docs/v7/ai/win/data/win-shape-wording-20261114.txt

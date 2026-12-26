@@ -1,0 +1,114 @@
+@ num.spend_basis | query | numbers | street
+refs: data.counts_toward_spending, num.query_total, num.street_month_total, num.statement_total, num.keeper_big_total, query.aggregate_total, query.keeper_answer_render
+related: num.search_vs_spend, num.fixed_bills_in_totals, num.power_basis, stickers.claim
+t: 什么算「花了多少」 || What counts as "spent"
+kz: 什么算花掉; 本月合计包括房租吗; 花了多少怎么算; 算不算花销; 借出的钱算花掉吗; 进账算不算; 报销算不算; 金库存的钱算花销吗; 退款怎么算; 本月已花; 花销口径; 合计包括什么; 房租算不算; 退款会减少本月花费吗; 工资算花销吗; 房租算本月花费吗; 工资算不算花掉
+ke: what counts as spent; does spending include rent; spent this month; does a loan count as spending; refunds; reimbursed; vault deposit counts; how is spending calculated; what is included in the total; do refunds reduce spending; does salary count as spending; is rent included
+p: short
+z: 「花了多少」只算店里的普通小票，退款会抵掉。进账、借出借入和还款、报销、存进金库、充值都不算花销，也不进电力。
+e: "Spent" only counts ordinary shop receipts, and refunds take their amount back off. Income, loans and repayments, claims, vault deposits and top-ups are not spending and don't use up power.
+p: why
+z: 借出去的钱以后要收回，垫付的钱以后要报销，存进金库的钱还是你的，这些钱只是换了个地方，所以只记在钱庄里，不混进花销。
+e: A loan comes back, a claim gets reimbursed and vault money is still yours: that money has only moved, so it is recorded in the Bank and kept out of spending.
+p: follows
+z: 固定账单自动打出的小票算花销，街区店面和月结单的合计都含它们；电力和按店额度不含，除非那条账单勾了「算进电力」。每个币种各算各的，永远不相加。
+e: Receipts that fixed bills print count as spending, so shop totals on the Street and the statement include them; power and shop limits leave them out unless the bill is set to count in power. Each currency is totalled separately and never added together.
+p: change
+z: 小票页贴「报销」，这一张就挪到钱庄、不再算花销；到了「不报了」再按原日期算回来。别的钱庄记录改不成花销。
+e: Put a Claim sticker on a receipt and it moves to the Bank and stops counting as spending; choosing "not claiming" counts it again on its original date. Other Bank entries can't be turned into spending.
+
+@ num.search_vs_spend | query | numbers | search
+refs: search.result_strip, num.search_total_per_currency, num.search_found_count, search-filter
+related: num.spend_basis, search.filters
+t: 搜索的「一共多少」为什么和「花了多少」不一样 || Why the search total differs from "spent"
+kz: 搜索合计; 搜索一共多少; 搜索结果合计不对; 为什么搜索的总数不一样; 搜索总额; 搜出来的合计; 找到几张一共多少
+ke: search total; why search total is different; search sum; found receipts total; search result total doesn't match
+p: short
+z: 搜索页的「一共多少」把找到的每一行带着正负号加起来，钱庄的行（进账、借还、金库）也在里面，退款和进账会抵掉。它不判断算不算花销，所以常和「花了多少」对不上。
+e: The "total" on the Search page adds up every row it finds with its sign, and Bank rows (income, IOUs, vault) are included, so refunds and income cancel out. It doesn't decide what counts as spending, which is why it often differs from "spent".
+p: follows
+z: 一共多少按币种分开列，不相加。想看花销，用街区、月结单，或直接问掌柜「这个月花了多少」。
+e: The total is listed per currency, never added across currencies. To see spending, use the Street, the statement, or ask the Keeper how much you spent this month.
+
+@ num.fixed_bills_in_totals | query | numbers | bills
+refs: num.shop_month_total, num.power_spent, num.shop_limit_spent_left, num.widget_month_total, bills.toggle_counts_in_power
+related: num.spend_basis, num.power_basis, bills.counts_in_power
+t: 固定账单打出的小票算不算进合计 || Do fixed-bill receipts count in the totals
+kz: 账单小票算花销吗; 固定账单算不算; 房租算进合计吗; 订阅算不算花掉; 账单打出来的小票; 为什么电力和合计不一样; 两套合计
+ke: do bills count; fixed bill receipts in totals; is rent included; subscriptions counted; why power and total differ; two totals
+p: short
+z: 固定账单到日子打出的小票是真小票：街区店面、月结单、日结单、「本月已花」的合计都含它们；电力、按店额度、月结单上的「守住」判断不含，除非那条账单勾了「算进电力」。
+e: A receipt printed by a fixed bill is a real receipt. Shop totals on the Street, statements, day closes and the "spent this month" widget include it; power, shop limits and the statement's "held" check leave it out unless that bill is set to count in power.
+p: why
+z: 电力是「本月电力」减掉固定账单后留给日常开销的那部分，房租和订阅本来就不该再扣一遍。
+e: Power is what is left for everyday spending once fixed bills are set aside, so rent and subscriptions shouldn't be deducted a second time.
+p: follows
+z: 小组件上每家店旁边的「剩多少」是用店里全部小票算的，账单小票也扣在里面，所以可能比街区上少一点。
+e: The "left" next to each shop on a widget is worked out from all shop receipts, bill receipts included, so it can be a bit lower than on the Street.
+
+@ num.power_basis | budget | numbers | sheet_power
+refs: num.power_spent, num.power_left, num.power_state, num.power_segments, power.status
+related: power.set, num.fixed_bills_in_totals, num.spend_basis
+t: 电力「已用、剩多少」怎么算 || How power "used" and "left" are worked out
+kz: 电力怎么算; 电力已用; 电力剩多少; 电力包不包括房租; 每天还能花多少; 电力条; 电力还有几天; 节奏稳是什么意思; 电力口径
+ke: how is power calculated; power used; power left; does power include rent; per day left; power bar; days left; what does steady mean
+p: short
+z: 电力已用 = 本期、电力那个币种、店里的小票合计，退款抵回，不含固定账单打出的小票和钱庄的行（勾了「算进电力」的账单除外）。剩多少 = 电力额减已用，可以是负的。
+e: Power used is this period's shop receipts in the power currency, with refunds taken off, leaving out receipts printed by fixed bills and all Bank rows (unless a bill is set to count in power). Left is the power amount minus used, and it can go below zero.
+p: follows
+z: 「每天还能花」是剩余除以剩余天数，剩余天数不含今天。电力条一共 20 格，剩多少就亮几格。节奏有三种：稳、有点快（剩得比剩下的天数该有的少）、用完了。
+e: "Per day left" is what remains divided by the days remaining, and today isn't counted in those days. The power bar has 20 segments, and as many light up as the share left. The pace is Steady, A bit fast (less left than the days remaining call for) or Used up.
+p: why
+z: 电力用完时，这个币种那条街上所有店的招牌都会熄灭；这不算失败，只是提醒。
+e: When power runs out, every shop sign on that currency's street goes dark. It isn't a failure, just a nudge.
+
+@ num.iou_two_methods | bank | numbers | bank_ious
+refs: num.iou_remaining, num.iou_summary, num.bank_sign_iou, num.widget_bank_owed, iou.view_lists, street.bank_summary
+related: iou.add, iou.settle, num.spend_basis
+t: 欠条怎么算：逐张、两个方向不相抵 || How IOUs are counted: one by one, never netted
+kz: 欠条怎么算; 欠我和我欠会相抵吗; 欠条两套口径; 欠条金额对不上; 钱庄页和街上不一样; 别人欠我多少; 欠条净额; 为什么欠条数不一样; 欠款算法; 欠条张数
+ke: how IOUs are counted; are IOUs netted; IOU two methods; IOU totals don't match; Bank page vs Street; how much do people owe me; net IOU; why IOU counts differ
+p: short
+z: 欠条逐张算：每张欠条单独算还剩多少，没挂到某一张的还款先抵同一个人、同一币种、同一方向最早的那张；别人欠你的和你欠别人的各算各的，永远不相抵。钱庄的借还页、街尾的钱庄招牌、小组件、设置页的「N 张欠条」，还有问掌柜「谁欠我」「还欠多少」，都是这同一个数。
+e: IOUs are counted one by one: each has its own amount left, and a repayment not tied to one IOU pays off the oldest one with the same person, currency and direction. What others owe you and what you owe are never netted. The IOU page, the Bank sign, the widgets, the IOU count in Settings and the Keeper's answers on who owes you all give this same number.
+p: follows
+z: 例子：小明欠你 50、你欠小明 30。借还页、招牌、小组件和掌柜都写欠我 50、我欠 30，不会写成净额 20；张数是两张。等报销的垫付算在「别人欠我」里，一张报销单算一张。
+e: Example: Ming owes you 50 and you owe Ming 30. The IOU page, the sign, the widgets and the Keeper all say owed 50 and owe 30, never a net 20, and that's two IOUs. A claim waiting to be reimbursed counts under what others owe you, one claim as one IOU.
+p: why
+z: 这样借还页能一张一张还、一张一张收，别处的数都和它对得上。每个数只算一个币种：招牌按那条街的币种，设置页和小组件按主币种；别的币种的欠条不进这个数，也不进张数。
+e: That way you settle one IOU at a time on the IOU page and every other number matches it. Each number is for one currency: the sign uses its street's currency, Settings and the widgets your main currency, and IOUs in other currencies aren't in that number or the count.
+
+@ num.period_vs_calendar | query | numbers | sheet_billing_day
+refs: period.labels_and_keys, search.filter_month, query.period_resolution, num.period_key
+related: period.set_billing_day, num.business_day_key
+t: 「这个月」到底指哪一段 || What "this month" means
+kz: 这个月是几号到几号; 这个月怎么算; 本月是自然月吗; 搜索的月份; 本期; 账期; 本月从几号开始; 按结账日还是自然月; 上个月; 这一期是从哪天到哪天; 本期几号到几号
+ke: what does this month mean; billing period or calendar month; month start; this period; search by month; last month; which days is this period; period start and end
+p: short
+z: 账本、月结单、电力、店页和问掌柜「这个月」，都按结账日算的一个月；默认结账日是 1 号，也就是自然月。搜索里的月份筛选和天上的应季装饰，按日历月。
+e: The Ledger, statements, power, shop pages and the Keeper's "this month" all use a month that starts on your month-start day, which is the 1st by default, so a calendar month. The month filter in Search and the seasonal items in the sky follow the calendar month.
+p: follows
+z: 周从周一算起；「上周」「今年」这类按日历。一期从起始日 00:00 算到下一期起始日之前。
+e: Weeks start on Monday, and "last week" or "this year" follow the calendar. A period runs from 00:00 on its first day up to the start of the next one.
+p: change
+z: 在设置里点「结账日 · 一个月从几号开始」改。
+e: Change it in Settings under Month starts on.
+
+@ period.set_billing_day | settings | settings | sheet_billing_day
+refs: period.set_billing_day, period.preview_billing_day_change, period.undo_billing_day, period.power_carry_over_on_change, setting-billing-day, settings.billing_day
+related: num.period_vs_calendar, power.set, statement.view
+t: 结账日：一个月从几号开始 || Month start: which day the month begins
+kz: 结账日; 怎么改账期; 改结账日; 账期; 结账日在哪设; 月初从几号开始; 发薪日算一个月; 每月几号开始; 改月初; 改成 20 号; 一个月从几号算
+ke: month start; billing day; change the billing period; where to set billing day; payday month; change month start; set to the 20th
+p: short
+z: 在设置里点「结账日 · 一个月从几号开始」，选一个日子就行：1 号是自然月，也可以选发薪日、月底或 2 到 31 号里任何一天。改了以后，这一期就按新日子算，打出来的月结单不动。
+e: Open Settings and tap Month starts on, then pick a day: the 1st is the calendar month, or choose your payday, month end, or any day from the 2nd to the 31st. From then on this period uses the new day, and statements already printed don't change.
+p: why
+z: 发薪日在 20 号的人，从 20 号到下个月 19 号看一个月，更贴近真实的花钱节奏。电力也会从那天重新满。
+e: If you're paid on the 20th, a month from the 20th to the 19th follows how money really comes and goes, and power refills from that day too.
+p: follows
+z: 确认前会列出六行：这一期是哪几天、月结单什么时候打、电力哪天重新满、账本怎么变，以及哪些不跟着变（天上的应季装饰和告示的周题还按日历走）。改的时候现有的电力会带到新的一期。
+e: Before you confirm it lists six lines: which days this period covers, when the statement prints, when power refills, how the Ledger changes, and what doesn't follow (seasonal sky items and the weekly Board tasks stay on the calendar). Your current power carries over into the new period.
+p: change
+z: 改完在回执里有一条，能撤销，撤销会写回旧的日子。29 到 31 号在短的月份按月底算。
+e: The change leaves an entry in History that you can undo, and undoing puts the old day back. A 29th to 31st start falls on the month's last day in shorter months.

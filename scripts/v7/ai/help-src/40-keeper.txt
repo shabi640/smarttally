@@ -1,0 +1,132 @@
+@ keeper.what_i_can_do | keeper | keeper | keeper
+refs: keeper-capabilities, keeper-bar, keeper-channel, intents_shortcuts.log_by_sentence
+related: entry.keeper_led, keeper.confirm, keeper.questions, keeper.points_elsewhere
+t: 掌柜能办什么 || What the Keeper can do
+kz: 掌柜能做什么; 掌柜能办什么; 掌柜怎么用; 怎么跟掌柜说话; 掌柜是什么; 掌柜条; 能对掌柜说什么; 可以问掌柜什么; 掌柜会什么
+kz: 掌柜能帮我做什么; 你能做什么; 你能帮我做什么; 你会什么; 掌柜能帮什么忙; 能帮我干嘛; 有什么功能; 掌柜能替我改设置吗; 掌柜能开店吗
+ke: what can the keeper do; how to use the keeper; what is the keeper; talk to the keeper; keeper bar; what can i ask the keeper
+ke: what can the keeper do for me; what can you help me with; can the keeper change settings; can the keeper open a shop
+p: short
+z: 掌柜是你对话的账本助手，入口是每个频道底部的掌柜条。它能记一笔（「楼下面馆 32」）、回答账上的问题（「这个月咖啡多少」）、改或删一笔、设电力和额度、记一条规则。
+e: The Keeper is the assistant you talk to about your ledger, reached from the bar at the bottom of every channel. It can log a receipt ("Noodle bar 32"), answer questions about your accounts ("how much coffee this month"), change or delete a receipt, set power and shop limits, and add a rule.
+p: follows
+z: 记账可以是支出、进账、借出、借入、还钱、收回，也可以是 AA。改账可以改金额、贴贴纸、登记保修，也可以批量换店或批量删；联网时还能批量贴「税」「AA」「报销」「线上」。凡是要改账本的，掌柜都只是先填好或列好后果，要你点「付款」「好」才会写。
+e: Logging can be an expense, income, a loan, a borrowing, a repayment, money back, or an AA split. Edits can change an amount, add stickers, register a warranty, or move or delete receipts in bulk; when the Keeper is online it can also put Tax, Split, Claim or Online stickers on receipts in bulk. Whatever changes your ledger, the Keeper only fills it in or lists the consequences first, and nothing is written until you press Pay or OK.
+p: why
+z: 掌柜联网时，开店、改名、合并或关店、改结账日和主币种、加或改固定账单、加固定进账、存钱目标和存取、改或删一笔进账、一笔还款、一笔存取、导出，它都能直接提出来，或者把那一页填好带你过去，你点了才算；没联网时它用手机自带的模型，这些只告诉你去哪一页。这一版砍掉的功能，它会回「这个现在没有了」。
+e: When the Keeper is online it can propose opening, renaming, merging or closing a shop, changing the month start or main currency, adding or editing fixed bills, adding fixed income, savings goals and vault moves, changing or deleting one income entry, repayment or vault move, and export, either on a slip or by opening the page filled in, and nothing happens until you tap. On-device (the phone's own model) it only tells you which page to use for these. Features removed from this version get "that one isn't here any more".
+
+@ keeper.confirm | keeper | keeper | history
+refs: keeper-confirm, receipts.keeper_bulk_edit, receipts.keeper_patch, receipts.keeper_delete_one, receipts.keeper_set_amount, diagnostics.refusal_copy
+related: history.undo, receipt.edit_amount, receipt.delete
+t: 掌柜改账前的确认小票 || The Keeper's confirmation slip before a change
+kz: 确认小票; 掌柜改账; 掌柜删除; 批量改; 批量删; 掌柜会自己改账吗; 说刚才那笔改成 30; 掌柜改完能撤销吗; 算了和好; 掌柜修改; 一次删多笔; 批量删除; 批量删; 删除多笔
+ke: confirmation slip; keeper edits; keeper deletes; bulk edit; will the keeper change things by itself; undo keeper changes; cancel or ok; delete several at once; bulk delete; delete multiple receipts
+p: short
+z: 掌柜要改账时，会先弹出一张确认小票：写着要改什么、改完有什么后果。点「好」才改，点「算了」什么都不动；删除类的「好」是橙色的。
+e: When the Keeper wants to change something it first shows a confirmation slip with what will change and what follows from it. Tap OK to go ahead or Cancel to leave everything alone; OK is orange for deletions.
+p: follows
+z: 掌柜改的每一件事都在回执里留一条，标着是掌柜做的，里面有你当时那句话，每条都能撤销。说「刚才那笔」时，掌柜只认你今天最后记下、还在账上的那一张（自动打的固定账单不算，第二天就不认了）；对不上或命中不止一笔，它不会猜，会让你说具体点。
+e: Everything the Keeper changes leaves a History entry marked as the Keeper's, with the sentence you said, and each can be undone. When you say "that last one", the Keeper only means the last receipt you logged today that's still there (auto-printed bills don't count, and it resets the next day); if it can't tell, or more than one matches, it won't guess and asks you to be more specific.
+p: why
+z: 批量改（比如「上个月所有楼下超市改成日用」）要说清范围，或说「所有」。超过 500 张时会提示，但不会自己截断。批量改和批量删都可以从回执里整批撤销。
+e: A bulk change needs a clear scope or the word "all" (for example "all Corner Market last month to Grocery"). Over 500 receipts it warns you but doesn't cut the batch short, and bulk edits and bulk deletes can both be undone from History as a whole.
+
+@ keeper.questions | query | keeper | keeper
+refs: query.extract_parameters, query.aggregate_total, query.aggregate_count, query.aggregate_by_category, query.aggregate_top_merchants, query.aggregate_delta, query.aggregate_trend, query.aggregate_last_occurrence, query.period_resolution, query.filter_category, query.filter_merchant, query.filter_currency, query.filter_amount_bounds, query.refusals, query.keeper_answer_render, iou.history_as_of, query.filter_kind_settle
+related: num.spend_basis, num.period_vs_calendar, keeper.points_elsewhere
+t: 问掌柜账上的数：能问什么，不能问什么 || Asking the Keeper about your numbers: what works and what doesn't
+kz: 问账; 怎么问掌柜; 这个月花了多少; 比上个月多吗; 哪家店花得最多; 上一次是什么时候; 走势; 掌柜答不了; 平均; 预测; 去年同期; 超过 50 的; 掌柜能算什么; 答案下面的小票能点吗; 答案卡; 掌柜答案下面的小票
+ke: ask about spending; how do i ask the keeper; how much this month; compared with last month; which shop did i spend the most; when was the last time; trend; averages; forecast; same time last year; over 50; tap a receipt under the answer; answer card
+p: short
+z: 掌柜能回答：花了多少、几张、按店拆开、哪家商户最多、比上一期多还是少、近几个月的走势，以及某样东西上一次是什么时候。可以限定店、商户、币种、金额（「超过 50」）和时段。
+e: The Keeper can answer how much you spent, how many receipts, a breakdown by shop, which merchants came out on top, whether you're up or down on the previous period, a trend over recent months, and when something last happened. You can narrow it by shop, merchant, currency, amount ("over 50") and period.
+p: follows
+z: 时段认「这个月」（按结账日）、「上个月」「上周」「今年」这类说法；周从周一算起。每个币种各答各的，永远不相加。数字口径见「什么算花了多少」。答案卡先印 3 行，能就地展开到 20 行；联网时超过 20 张还有「看全部」，去搜索页看。一家店退款比花的多时，它的合计是负数：联网时按店拆开排在最后，没联网时按店拆开不列它。
+e: Periods like "this month" (by your month start), "last month", "last week" and "this year" work, and weeks start on Monday. Each currency is answered on its own and never added together; see "What counts as spent" for how the numbers are defined. An answer card shows 3 rows and expands in place to 20; online, more than 20 also gets See all, which opens Search. A shop whose refunds outweigh its spending has a negative total; an online breakdown by shop puts it last, and an offline one leaves it out.
+p: why
+z: 联网时掌柜还能比去年同期、比你说的任意一段，给日均，外币按手机上缓存的汇率给一个「≈」参考数（只是参考）；没联网时这些都不行，比较只能和紧挨着的上一期比。掌柜不做预测，也查不到储值卡或卡的余额。
+e: Online the Keeper can also compare with the same stretch a year ago or any stretch you name, give a daily average, and give a ≈ reference figure for a foreign amount at the rate cached on the phone; on-device it can't, and only compares with the period right before. It doesn't forecast and can't look up a card balance.
+p: instead
+z: 问电力要问「电力还剩多少」；报税的小票在账本里的鞋盒；一次只问一件事，金额条件要用阿拉伯数字。限定商户是按名字里包含这几个字来找：「星巴克」也会算上「星巴克臻选」；名字打错了就找不到。没联网时答案下面的「只看某某」贴纸，点了只算这家店里那个商户的小票。
+e: Ask "power left?" for power; tax receipts are in the Shoebox in the Ledger; ask one thing at a time, and write amounts as digits. A merchant filter matches names containing the words, so "Starbucks" also finds "Starbucks Reserve", and a misspelt name finds nothing. Offline, an "Only X" sticker under an answer narrows it to that merchant within the shop.
+p: change
+z: 问钱庄的事（谁还欠我、借出多少、垫付结清了吗、上个月阿明欠我多少）掌柜按钱庄的账直接答，不走花销口径；它只认欠条、报销、金库、进账这几类。
+e: Questions about the Bank (who still owes me, how much I lent, whether a claim was settled, how much Ming owed me last month) the Keeper answers directly from the Bank's books rather than the spending basis; it covers IOUs, claims, the vault and income.
+
+@ keeper.points_elsewhere | keeper | keeper | settings
+refs: export.keeper_cannot_export, settings.cut_1_0_settings, localisation.assistant_multilingual
+related: keeper.what_i_can_do, export.csv, settings.overview
+t: 掌柜让我去设置里办，为什么 || Why the Keeper sends me to Settings
+kz: 掌柜让我去设置; 掌柜不能改设置; 为什么掌柜不帮我设置; 掌柜指路; 掌柜说在设置里; 掌柜不能导出; 掌柜不能开店; 掌柜不能改结账日; 掌柜不能删规则
+ke: why does the keeper send me to settings; keeper can't change settings; keeper can't export; keeper can't open a shop; keeper can't change month start
+p: short
+z: 没联网时（用手机自带的模型），有专门页面的设置掌柜只回一句话告诉你去哪办：开店、改名、合并、关店在设置 · 店；结账日、主币种、固定账单的增改、存钱目标、规则的删改、导出都在设置里各有各的页；回执和撤销在回执页。
+e: On-device (the phone's own model), for settings that have their own pages the Keeper just tells you where to go: opening, renaming, merging and closing shops are in Settings · Shops; month start, main currency, fixed bills, savings goals, editing or deleting rules and export each have their own page under Settings; History and undo are on the History page.
+p: follows
+z: 联网时这些大多能直接办：掌柜提出来或把那一页填好，你点了才算（见「掌柜能办什么」）。没联网时它能直接办的设置只有：设或撤电力、设或撤按店额度、定一条商家规则、打「先问我」的账单。联没联网，掌柜都不能替你换语言：语言跟着手机的系统语言走，只有中文和英文。
+e: When the Keeper is online it can do most of these itself: it proposes the change or opens the page filled in, and nothing happens until you tap (see "What the Keeper can do"). On-device it only sets or removes power, sets or removes a shop limit, adds a merchant rule and posts an ask-first bill. Online or not, it can't switch the language: the app follows your phone's language, Chinese or English only.
+
+@ keeper.unavailable | keeper | keeper | street
+refs: ai_readiness.states, ai_readiness.degradation, error-states
+related: keeper.what_i_can_do, keeper.cloud_consent, entry.pay_in_shop
+t: 掌柜办不了的时候 || When the Keeper can't help
+kz: 掌柜用不了; 掌柜灰了; 掌柜不在; 掌柜条是灰的; Apple 智能没开; 模型下载中; 设备不支持; 掌柜没反应; 没有 Apple 智能怎么办; 现在连不上; 这句要联网; 再试一次; 出票口卡纸了; 卡纸; 掌柜条灰色
+ke: keeper not available; keeper greyed out; keeper's out; apple intelligence off; model downloading; device not supported; keeper not responding; can't connect right now; needs the internet; try again; why is the assistant bar greyed out; assistant greyed out; keeper bar greyed
+p: short
+z: 掌柜答不了，常见有三种：手机的 Apple 智能没开、还在下载或设备不支持；你没同意联网而这句要联网才答得了；同意了但现在没网或请求失败（会写「现在连不上，这句我答不了」，点「再试一次」）。不管哪种，点招牌手记、搜索、账本都照常。
+e: Three common reasons: Apple Intelligence on the phone is off, downloading or unsupported; you haven't agreed to go online and the sentence needs it; or you agreed but there's no connection or the request failed (it says it can't connect and offers Try again). Either way, logging by shop sign, Search and the Ledger keep working.
+p: follows
+z: 手机自带的模型有四种状态：可用、未开启（包括语言或地区不支持）、设备不支持、模型下载中，回到前台时会重新检查。没有模型时，掌柜条会灰着，写「掌柜不在，点店面进店」。快捷指令里的截图记账在模型用不了时会退成普通的识别草稿，钱包自动记账遇到没有规则的商家，订了掌柜联网并同意过的照样用掌柜 AI 定店，不然落「其他」。
+e: The phone's own model has four states: available, not turned on (including an unsupported language or region), device not supported, and model downloading, re-checked when you return to the app. With no model the Keeper bar is greyed out and says the Keeper is out and to tap a shop to go in. Scan & Log in Shortcuts falls back to a plain recognition draft when the model isn't available, and Apple Pay automatic logging still uses Keeper AI to pick a shop for a merchant with no rule if you subscribe to Keeper online and agreed to it, otherwise files it under Other.
+p: change
+z: 要开手机自带的模型：在系统设置里打开 Apple 智能并等模型下载完，设备不支持的没法开。要联网用掌柜，见「掌柜的话会发到哪里」。
+e: To turn on the phone's own model, switch on Apple Intelligence in the system settings and let the model finish downloading; on an unsupported device it can't be turned on. To use the Keeper online, see "Where the Keeper's words go".
+
+@ keeper.cloud_consent | keeper | keeper | settings
+refs: ai_readiness.states, keeper-capabilities
+related: keeper.unavailable, keeper.what_i_can_do, storage.where
+t: 掌柜的话会发到哪里（联网同意） || Where the Keeper's words go (online consent)
+kz: 掌柜联网; 联网同意; 同意联网; 会上传吗; 数据发给谁; 掌柜用 Claude; Anthropic; 云端模型; 隐私; 小票会发出去吗; 怎么关闭联网; 先不用; 撤回同意
+ke: keeper online; online consent; agree to go online; does it upload; who gets my data; keeper uses Claude; Anthropic; cloud model; privacy; are my receipts sent; how to turn off online; not now; withdraw consent
+p: short
+z: 掌柜有两种用法：你同意联网，它就把你的话发给云端的掌柜 AI 去理解（掌柜 AI 用的是美国 Anthropic 公司的 Claude 模型），能办的事更多；不同意，它用手机自带的 Apple 智能，能办的少一些。第一次用掌柜时问你一次，设置里能随时关掉。
+e: The Keeper works in two ways: if you agree to go online, it sends what you say to Keeper AI in the cloud, which runs on Claude by Anthropic in the US, to understand it, and can do more; if you don't, it uses the phone's own Apple Intelligence and can do less. It asks you once the first time you use the Keeper, and you can switch it off any time in Settings.
+p: follows
+z: 会发出去的有：你说的话（这一句，连同这段对话前面几轮：你说的和掌柜答的）；掌柜为了回答去查到的账（小票：商家、金额、日期、备注、地点名、付款卡名；欠条和上面的人名；固定账单；进账；存钱目标；保修的物品；规则；改动记录；设置）和用到的几个数；每句带的一行背景（日期、时刻和时区，语言，主币种，结账日和这一期，店名，你在看哪一页，最近一张小票的编号，摆着没按的草稿卡）；订阅的状态和续费日（取消了的是到期日）。
+e: What is sent: what you say (this message and this chat's earlier turns); the records the Keeper looks up to answer (receipts with their merchant, amount, date, note, place name and card name; IOUs and the names on them; fixed bills; income; savings goals; items under warranty; rules; change history; settings) and the few numbers it uses; context each time (date, time and time zone, language, home currency, period start and dates, shop names, current page, latest receipt number, unconfirmed drafts); and your subscription's status and renewal or expiry date.
+p: follows
+z: 会发出去的还有，刷卡记的账：没有规则的商家名和你的店名，给掌柜 AI 定店。
+e: Also sent, card payments with no rule: merchant name and your shop names, for Keeper AI to pick a shop.
+p: follows
+z: 不会发的有：整本账、备份和小票照片；小票上存的定位坐标也不发，地点只发名字。发到哪：美国的 Anthropic，它只在美国的设施上运行模型，数据也存在美国；路上经过 Cloudflare（美国公司），在它离你最近的机房转发，那个机房不一定在美国。留多久：我们的服务器只转手，不留这些内容。Anthropic 那边默认 30 天内删掉；被它的自动审查判成违规的，最长留 2 年；法律要求时会更久。不拿去训练模型。隐私政策的全文在设置最下面的「关于 Smart Tally」里。
+e: What is never sent: the whole ledger, backups and receipt photos; the coordinates saved on a receipt aren't sent either, only the place name. Sent to: Anthropic, which runs the model and stores the data only in the US; on the way it goes through Cloudflare, a US firm, at its data centre nearest you, which may be outside the US. Kept for: our server keeps none of it. Anthropic deletes it within 30 days by default; up to 2 years if flagged for a policy violation; longer if required by law. Never used for training. The full privacy policy is under About Smart Tally at the bottom of Settings.
+p: why
+z: 点「先不用」，掌柜就改用手机自带的 Apple 智能，没有的话掌柜暂时用不了，手记照常。同意了但没网时，掌柜不会自己换回手机自带的，而是请你再试一次。告示的 AI 题、Siri 和快捷指令的记账不受这个同意影响，仍用手机上的模型。
+e: If you tap Not now, the Keeper uses the phone's own Apple Intelligence, and if there isn't one it is simply unavailable for now, while logging by hand works as usual. If you agreed but have no connection the Keeper doesn't switch to the phone's model by itself; it asks you to try again. The Board's AI task and logging through Siri and Shortcuts aren't affected by this consent and still use the model on the phone.
+
+@ keeper.voice | keeper | keeper | keeper
+refs: feedback_sound.speech_dictation, widgets.say_widget
+related: keeper.what_i_can_do, widgets.log_bank
+t: 对掌柜说话（语音听写） || Talking to the Keeper by voice
+kz: 语音输入; 对掌柜说话; 麦克风; 听写; 语音记账; 掌柜听不到; 麦克风权限; 说话记账
+ke: voice input; speak to the keeper; microphone; dictation; log by voice; keeper can't hear me; microphone permission
+p: short
+z: 掌柜条上有麦克风钮，点一下就开始听，你说的话变成文字放进输入框，仍要你按发送。第一次要允许语音识别和麦克风。
+e: The Keeper bar has a microphone button; tap it to start listening and your words appear as text in the input box, and you still press send. The first time you need to allow speech recognition and the microphone.
+p: follows
+z: 说完停顿约一秒半它会自己停；一开始最多等 5 秒。中文按简体中文听，英文按手机的地区。「记一笔」小组件的大钮也是直接打开掌柜并开麦。
+e: It stops by itself after about a second and a half of silence, and waits up to 5 seconds at the start. Chinese is recognised as Simplified Chinese and English follows your phone's region. The big button on the Log widget also opens the Keeper with the microphone on.
+
+@ nav.channels | settings | street | street
+refs: nav-channels-spine, deep_links.url_scheme_table
+related: keeper.what_i_can_do, settings.overview, ledger.overview
+t: 四个频道在哪：街区、告示、账本、掌柜 || The four channels: Street, Board, Ledger, Keeper
+kz: 怎么回到首页; 首页在哪; 告示在哪; 账本在哪; 频道; 竖栏; 底部导航; 四个页面; 怎么切换页面; 返回; 回到街区; 返回上一页; 怎么回到上一页; 怎么返回
+ke: how to get home; where is the board; where is the ledger; channels; side rail; navigation; switch pages; go back; back to the street; go back; back from a receipt; how do I go back; return to the previous page
+p: short
+z: App 分四个频道：街区（首页，开着 App 先看到它）、告示、账本、掌柜，用每个频道根页右侧的竖栏切换。子页左上角的「‹」回到来路。
+e: The app has four channels: Street (home, what you see first), Board, Ledger and Keeper, switched with the rail on the right of each channel's root page. The ‹ at the top left of a sub-page takes you back the way you came.
+p: follows
+z: 设置在掌柜页右上角的齿轮里，回执在齿轮旁边的钮里。掌柜条在四个频道的根页底部都有。
+e: Settings are behind the gear at the top right of the Keeper page, and History is the button next to it. The Keeper bar sits at the bottom of every channel's root page.

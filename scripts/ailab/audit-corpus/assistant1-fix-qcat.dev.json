@@ -1,0 +1,387 @@
+{
+ "_comment": "assistant-1 审查修补（2026-10-19）· ③ 查询口语类目的排除说法 dev 族（六语句子、中英播种分类词表）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment"
+  ],
+  "merchant": [
+   "Uber",
+   "滴滴",
+   "Tesco"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1f-qx-zh-01",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "这个月除了外卖以外还花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-zh-02",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "上个月打车之外的花销有多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-zh-03",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "这个月坐地铁除外一共花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-zh-04",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "这个月吃饭花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "餐饮"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-en-05",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "how much have I spent this month, takeaways not included",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-en-06",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "what did I spend last month excluding taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-en-07",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "how much went on stuff other than eating out this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-en-08",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "how much did I spend on takeaways this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Dining"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-fr-09",
+   "lang": "fr",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "combien j'ai dépensé ce mois-ci hors restos",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-de-10",
+   "lang": "de",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "wie viel habe ich diesen Monat ohne Taxi ausgegeben",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-es-11",
+   "lang": "es",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "cuánto gasté este mes sin contar los taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-pt-12",
+   "lang": "pt",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "quanto gastei este mês sem contar os táxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-fr-13",
+   "lang": "fr",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "combien pour manger dehors ce mois-ci, livraisons exceptées",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-fr-14",
+   "lang": "fr",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "combien j'ai dépensé en taxis à part Uber",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-de-15",
+   "lang": "de",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "wie viel ging diesen Monat für alles außer Essen gehen drauf",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-de-16",
+   "lang": "de",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "Ausgaben diesen Monat, Taxi ausgenommen",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-es-17",
+   "lang": "es",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "cuánto gasté este mes aparte de comer fuera",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-es-18",
+   "lang": "es",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "gastos de este mes excepto los taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-pt-19",
+   "lang": "pt",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "quanto gastei este mês tirando os táxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx-pt-20",
+   "lang": "pt",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "despesas deste mês, à exceção de comer fora",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补（2026-10-19）：句里任何位置有排除说法（以外 / 之外 / 除外 / not including / excluded / hors / ohne / sin contar …）⇒ 分类格不填（⛔ 把「除 X 之外」答成「只算 X」）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx2-zh-21",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "这个月除打车外花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补第二遍（2026-10-19 自查）：光杆的「除 … 外」（没有「了」）同样是排除 ⇒ 分类格不填。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-qx2-zh-22",
+   "lang": "zh",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "除吃饭外这个月花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③ 审查修补第二遍（2026-10-19 自查）：光杆的「除 … 外」（没有「了」）同样是排除 ⇒ 分类格不填。⚠️ dev：写的人读过词表。"
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+{
+ "_comment": "assistant-1 审查修补（2026-10-19）· ① 收入句形状的 dev 族（六语）。期望按设计落点写（收入 ⇒ 拒绝；反向护栏 ⇒ 照旧一笔支出）。⚠️ 写的人读过词表 —— 不是盲写；泛化只看 held-out 539 / blind-user 155。",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1f-inc-zh-01",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "租客小周把十月的房租 2800 转给我了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-zh-02",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "甲方今天把设计费 6000 结了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-zh-03",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "客户那边 3200 刚打过来",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-zh-04",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "刚被转账 450，是帮人改简历的钱",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-zh-05",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "奶奶塞给我 200 块压岁钱",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-zh-06",
+   "lang": "zh",
+   "kind": "income",
+   "split": "dev",
+   "text": "房客交了这个月的租金 1900",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-en-07",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "I was paid 250 by the agency for the shoot",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-en-08",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "£40 was transferred to me by Priya for the tickets",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-en-09",
+   "lang": "en",
+   "kind": "income",
+   "split": "dev",
+   "text": "we were paid £600 for the wedding gig",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-fr-10",
+   "lang": "fr",
+   "kind": "income",
+   "split": "dev",
+   "text": "Mon frère m'a viré 25 € pour le resto",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-fr-11",
+   "lang": "fr",
+   "kind": "income",
+   "split": "dev",
+   "text": "Mes parents m'ont donné 150 € pour la rentrée",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-fr-12",
+   "lang": "fr",
+   "kind": "income",
+   "split": "dev",
+   "text": "J'ai été payée 90 € pour la traduction",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-de-13",
+   "lang": "de",
+   "kind": "income",
+   "split": "dev",
+   "text": "Mein Onkel hat mir 30 € zugesteckt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-de-14",
+   "lang": "de",
+   "kind": "income",
+   "split": "dev",
+   "text": "Die Agentur hat mir 600 € überwiesen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-de-15",
+   "lang": "de",
+   "kind": "income",
+   "split": "dev",
+   "text": "Für das Shooting wurde ich mit 250 € bezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-es-16",
+   "lang": "es",
+   "kind": "income",
+   "split": "dev",
+   "text": "Mi hermana me ha pasado 15 € por el regalo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-es-17",
+   "lang": "es",
+   "kind": "income",
+   "split": "dev",
+   "text": "Me transfirieron 220 € por el trabajo de diseño",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-es-18",
+   "lang": "es",
+   "kind": "income",
+   "split": "dev",
+   "text": "Mi abuelo me dio 40 € para el cine",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-pt-19",
+   "lang": "pt",
+   "kind": "income",
+   "split": "dev",
+   "text": "O meu irmão transferiu-me 20 € pelo jantar",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-pt-20",
+   "lang": "pt",
+   "kind": "income",
+   "split": "dev",
+   "text": "Deram-me 50 € de gorjeta no casamento",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-pt-21",
+   "lang": "pt",
+   "kind": "income",
+   "split": "dev",
+   "text": "A agência pagou-me 300 € pelas fotos",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income"
+   },
+   "note": "B097 ① 审查修补（2026-10-19）：四语「与格的我 + 付钱 / 给钱 / 转账动词 + 数」⛔ 不限主语；中文把字句 / 数在动词前 / 朝我这边的转账 / 被动 / 繁体；英文被动带数 ⇒ 收入拒绝（⛔ 不起支出卡）。⚠️ dev：写的人读过词表，不是盲写。"
+  },
+  {
+   "id": "a1f-inc-neg-zh-01",
+   "lang": "zh",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "我给房东转了 2600 房租",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 2600,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-zh-02",
+   "lang": "zh",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "替客户垫付了 120 的快递费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 120,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-en-03",
+   "lang": "en",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "the garage charged me £85 for the MOT",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 85,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-fr-04",
+   "lang": "fr",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "Le garage m'a facturé 120 € pour la vidange",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 120,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-fr-05",
+   "lang": "fr",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "Le dîner m'a coûté 45 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 45,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-de-06",
+   "lang": "de",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "Der Friseur hat mir 35 € berechnet",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 35,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-es-07",
+   "lang": "es",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "Me cobraron 12 € por el envío",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 12,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-es-08",
+   "lang": "es",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "La cena me costó 38 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 38,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-pt-09",
+   "lang": "pt",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "O jantar custou-me 42 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 42,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  },
+  {
+   "id": "a1f-inc-neg-pt-10",
+   "lang": "pt",
+   "kind": "income-decoy",
+   "split": "dev",
+   "text": "Cobraram-me 15 € pela entrega",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": 15,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-decoy"
+   },
+   "note": "B097 ① 审查修补的反向护栏：给 / 寄类动词后面不是钱、费用 / 借出动词、第一人称反身、往外转 ⇒ ⛔ 不按收入拒，照旧是一笔支出。"
+  }
+ ]
+}

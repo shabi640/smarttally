@@ -1,0 +1,108 @@
+@ tax.year | tax | tax | taxbox
+refs: tax_shoebox.tax_year_definition, num.shoebox_months_left, num.shoebox_previous_year_totals
+related: tax.shoebox, tax.export, stickers.tax
+t: 税年是几号到几号 || When the tax year starts and ends
+kz: 税年; 税年几号; 英国税年; 4 月 6 日; 税年怎么算; 2025 / 26 是什么; 能改税年吗; 日历年报税; 税年还剩几个月
+ke: tax year; when does the tax year start; UK tax year; 6 April; how is the tax year counted; what is 2025/26; change the tax year; months left in the tax year
+p: short
+z: 鞋盒用英国税年：4 月 6 日起到次年 4 月 5 日，按手机的本地日历，标签写作「2025 / 26」，归起始的那一年。这个口径是固定的，不能改成自然年。
+e: The Shoebox uses the UK tax year: 6 April to 5 April the following year, by your phone's local calendar, labelled like "2025 / 26" after the year it starts in. This is fixed and can't be switched to the calendar year.
+p: follows
+z: 鞋盒页顶上写「还有几个月」，是从现在到下一个 4 月 6 日的整月数（去尾）；税年已经过了就写「已经结束」。上一个税年的合计也在页面上。
+e: The top of the Shoebox says how many months are left, counting whole months from now to the next 6 April; once the year is over it says it has ended. The previous tax year's total is shown on the page too.
+
+@ tax.shoebox | tax | tax | taxbox
+refs: tax-shoebox, tax_shoebox.list_shoebox, num.shoebox_totals_per_currency, num.shoebox_shop_subtotals, num.shoebox_counts, num.taxbox_visible_total, num.shoebox_position
+related: stickers.tax, tax.export, tax.year
+t: 鞋盒：贴了「税」的小票 || The Shoebox: receipts with the Tax sticker
+kz: 鞋盒; 鞋盒报税; 鞋盒在哪; 报税的小票; 鞋盒合计; 鞋盒里有什么; 报销了的小票算税吗; 鞋盒按店小计; 税年合计
+ke: shoebox; tax shoebox; where is the shoebox; receipts for tax; shoebox total; what's in the shoebox; do reimbursed receipts count; subtotal by shop; tax year total
+p: short
+z: 鞋盒在账本里，是一个抽屉：这个税年里贴了「税」的小票都收在这里，新的在上，页顶写合计、几张、按店的小计。税年胶囊可以切到上一个税年，也可以只看报销了的或线上的。
+e: The Shoebox is a drawer in the Ledger: every receipt with the Tax sticker in the tax year is kept here, newest first, with the total, the count and subtotals by shop at the top. The year pills switch to the previous tax year, and you can show only claimed or online ones.
+p: follows
+z: 合计包括所有种类的小票：报销的也算，退款是负数会抵扣。按币种分开合计，不折算。列表默认只露出前 5 行，下面写「还有 N 张」和这些没露出的小计。
+e: The total includes every kind of receipt: claimed ones count and a refund is negative and offsets. It's totalled per currency with no conversion. The list shows the first 5 rows by default, followed by "N more" and the subtotal for the rest.
+p: change
+z: 长按鞋盒里的一行，可以写或改那张小票的报税备注。
+e: Long-press a row in the Shoebox to write or edit that receipt's tax note.
+
+@ tax.export | export | tax | taxbox
+refs: tax-export, tax_shoebox.export_csv, tax_shoebox.export_pdf, num.tax_export_photo_count
+related: tax.shoebox, export.csv, receipt.photo_none
+t: 导出鞋盒给会计（CSV / PDF） || Exporting the Shoebox for your accountant (CSV or PDF)
+kz: 导出鞋盒; 给会计; 导出报税; 鞋盒 CSV; 鞋盒 PDF; 报税导出; 导出税年; 附小票照片; 自选日期导出; 发给会计
+ke: export the shoebox; for my accountant; export for tax; shoebox CSV; shoebox PDF; tax export; export a tax year; with photos; custom date range; send to accountant
+p: short
+z: 在鞋盒页点底部的「导出 · 给会计」（或右上的分享），选格式：CSV 表格、PDF 小票合集或带照片的 PDF，再选范围：这个税年、上一个税年、或自己选的日期，然后从系统分享里发邮件、存到文件或 AirDrop。
+e: On the Shoebox page tap Export · for your accountant (or share at the top right), choose a format (a CSV table, a PDF of receipts, or a PDF with photos), then a range: this tax year, the previous one, or dates you pick, and send it from the system share sheet by email, to Files or by AirDrop.
+p: follows
+z: CSV 是 7 列，旧的在前，列名随 App 的语言，最后有按店的小计和按币种的合计，范围的首尾两天都含。PDF 是 A4：第一页总览，之后一张小票一页，只导贴了「税」的小票。
+e: The CSV has 7 columns, oldest first, with column names in the app's language and subtotals by shop and totals per currency at the end; both end dates of a custom range are included. The PDF is A4: an overview first, then one receipt per page, and only receipts with the Tax sticker are exported.
+p: why
+z: 「附小票照片」目前没有照片可附：小票本身加不了照片（只有保修件能），所以导出弹层会写「这些小票都没拍照片」。
+e: "With photos" currently has no photos to attach: a receipt itself can't have a photo (only a warranty item can), so the export sheet says none of these receipts has a photo.
+
+@ warranty.add | warranty | tax | warranties
+refs: warranty.add_from_receipt_sticker, warranty.add_manual, warranty-item, warranties, stickers.warranty_hook, receipts.keeper_set_warranty
+related: warranty.cabinet, warranty.reminder, stickers.overview
+t: 登记保修：贴「保」或手动登记 || Registering a warranty: the Warranty sticker or by hand
+kz: 登记保修; 怎么加保修; 贴保; 保修柜怎么用; 没有小票的东西怎么登记; 保修几年; 默认保修多久; 加保修期; 手动登记保修; 保修序列号
+ke: register a warranty; how to add a warranty; warranty sticker; how to use warranties; item without a receipt; how many years warranty; default warranty length; add warranty period; serial number
+p: short
+z: 给小票贴「保」，会自动在保修柜里建一件、关联这张小票，默认保到买的那天加 1 年（你说「保两年」就照你说的）。以前买的、没有小票的东西，在保修柜点「登记一件」，名字必填，保修年限可选 1、2、3、5 年或自己选日期。
+e: Put the Warranty sticker on a receipt and an item is created in the Warranties cabinet, linked to that receipt, defaulting to the purchase day plus 1 year (or what you say, such as two years). For something without a receipt, tap Register one in the cabinet: a name is required and the length can be 1, 2, 3 or 5 years or a date you choose.
+p: follows
+z: 序列号、价格、发票照片都可以不填。保到的日子不能早于买的日子。从小票来的保修件，改小票上的保修日期时它会跟着变。撕掉小票上的「保」，保修柜里还在保的那一件也一起删掉（收起来的不动），在回执里撤销能一起回来。保修柜在账本页的第三个抽屉里。
+e: Serial number, price and invoice photo are optional. The end date can't be before the purchase date. For an item created from a receipt, changing the warranty date on the receipt changes it too. Removing the Warranty sticker from a receipt also deletes its item that's still in the cabinet (archived ones stay), and undoing that in History brings both back. The cabinet is the third drawer on the Ledger page.
+p: change
+z: 只有保修件能加发票照片（拍照或相册），小票本身没有加照片的入口。
+e: Only warranty items can have an invoice photo (taken with the camera or picked from your photos); a receipt itself has no way to add a photo.
+p: why
+z: 也可以跟掌柜说「这笔保修三年」或「保到 2029 年 3 月」（取那个月的月底）：掌柜摆出确认小票，你点「好」才登记；保到的日子已经过去的，掌柜会拒绝。
+e: You can also tell the Keeper "three years warranty on this" or "warranty until March 2029" (taken as that month's end): it shows a confirmation slip and registers only when you tap OK, and a date that has already passed is refused.
+
+@ warranty.cabinet | warranty | tax | warranties
+refs: warranty.list_cabinet, warranty.edit, warranty.archive_unarchive, warranty.delete, warranty.repair_entry, warranty.receipt_deleted_orphan, num.warranty_days_left, num.warranty_due_soon, num.warranty_cabinet_value, num.warranty_count_active
+related: warranty.add, warranty.reminder
+t: 保修柜：看、改、收起、删除 || The Warranties cabinet: view, edit, archive, delete
+kz: 保修柜; 保修还有几天; 快过保; 过保的东西; 收起保修; 改保修日期; 删除保修; 坏了修过记一笔; 在保总价; 保修变橙; 放回保修柜
+ke: warranties cabinet; days left on warranty; expiring soon; expired items; archive a warranty; change warranty date; delete a warranty; repaired it log a receipt; total value under warranty; turns orange; put back in cabinet
+p: short
+z: 保修柜按到期先后列出在保的东西，每件写买的日子、价钱和保到哪天、还有多久；两个月内到期的变橙色。页顶有在保几件和在保的总价（按币种分开，只算填了价格的）；过保的收在下面一节。
+e: The cabinet lists what's under warranty by expiry, each with its purchase date, price, end date and time left, turning orange within two months. The top shows how many items are covered and their total value per currency (only items with a price); expired ones are kept in a section below.
+p: follows
+z: 点一件可以改保到哪天、买的日子、序列号、照片和提醒，没变的格不记回执；改了保到哪天，从小票来的那件，小票上的保修日期也跟着改。已到期的，维护时会自动收起来；你也可以手动「过保了 · 收起来」，没到期的收起来可以放回。「坏了修过 · 记一笔」会去那家店的付款页，预填备注「物品名维修」（比如「洗衣机维修」）和今天的日期，金额自己填。
+e: Tap an item to change the end date, purchase date, serial number, photo and reminder; unchanged fields leave no History entry, and for an item from a receipt, a new end date changes the receipt's warranty date too. Expired items are archived automatically; you can also archive by hand with "Expired · put away", and an archived item that hasn't expired can be put back. "Repaired · log it" opens that shop's pay page with the note "<item> repair" (such as "Washing machine repair") and today's date filled in, and you enter the amount.
+p: why
+z: 删保修件时，如果它是那张小票最后一件在保的，小票上的「保」也一起撕掉；照片不删。反过来，删掉小票不会删它的保修件，那一件会留在柜里。每一下都能在回执里撤销。
+e: When you delete a warranty item and it was the last one in warranty on that receipt, the Warranty sticker on the receipt is removed too; the photo isn't deleted. Conversely, deleting a receipt doesn't delete its warranty item, which stays in the cabinet. Each step can be undone from History.
+
+@ warranty.reminder | warranty | shortcuts | warranties
+refs: warranty.reminder_notification, notifications.warranty_reminder, num.warranty_remind_at
+related: warranty.cabinet, notifications.how
+t: 保修到期提醒 || The warranty-ending reminder
+kz: 保修提醒; 保修到期通知; 到期前一个月; 保修提醒几点; 关掉保修提醒; 保修通知没来; 提醒日
+ke: warranty reminder; warranty expiry notification; one month before; reminder time; turn off warranty reminder; no warranty notification; reminder date
+p: short
+z: 保修到期前一个月，那天早上 9 点会有一条通知，同时街区上贴一张纸条。提醒默认开着，每件的保修页里可以关。
+e: One month before a warranty ends there's a notification at 9 am that day, and a paper note appears on the Street. The reminder is on by default and can be switched off on each item.
+p: follows
+z: 收起来、关掉提醒，或者提醒的时刻已经过了，就不发。点这条通知只打开街区，不会定位到那一件。App 只在你打开 22:00 收摊提醒时才申请通知权限，从没允许过通知，这条也不会响。
+e: It isn't sent if the item is archived, the reminder is off, or the reminder time has already passed. Tapping the notification only opens the Street, not that item. The app only asks for notification permission when you switch on the 22:00 closing reminder, so if notifications were never allowed this one won't ring either.
+
+@ receipt.photo_none | receipts | logging | -
+refs: photos.store_photo, photos.lifecycle, storage.photo_store
+related: warranty.add, tax.export, export.backup
+t: 能不能给小票加照片 || Can a receipt have a photo
+kz: 小票加照片; 能不能拍小票; 添加照片; 发票照片; 照片存在哪; 照片会丢吗; 小票拍照; 备份带照片吗; 删小票照片还在吗
+ke: add a photo to a receipt; can I photograph a receipt; attach a photo; invoice photo; where are photos stored; will photos be lost; backup includes photos; photo after deleting receipt
+p: short
+z: 小票本身不能加照片，只有保修件能加发票照片（拍一张或从相册选）。想把单据存下来，就把它登记成一件保修。
+e: A receipt itself can't have a photo; only a warranty item can hold an invoice photo (take one or pick from your photos). To keep a document, register it as a warranty item.
+p: follows
+z: 照片存在 App 的 Documents/Photos 里（JPEG，质量 0.85，不缩放），数据库里只记文件名；用「文件」App 能看到。撕掉贴纸、删保修件、删小票都不会删照片，为的是能撤销。
+e: Photos are kept in the app's Documents/Photos (JPEG at 0.85 quality, not resized), with only the file name in the database, and they're visible in the Files app. Removing a sticker, deleting a warranty item or deleting a receipt never deletes the photo, so that undo keeps working.
+p: why
+z: JSON 备份只带文件名、不带照片本身，换手机恢复后照片就没了。
+e: A JSON backup only carries the file names and not the photos themselves, so after restoring on a new phone the photos are gone.

@@ -1,0 +1,22 @@
+{
+  "_comment": [
+    "域外语料（P2 用）。纯合成中文句，零隐私。",
+    "这批句子里**没有任何有效配置信号**——正确的产品行为是「代码侧拒绝」，",
+    "而不是让模型自报『不知道』：anyOf 里给逃生门 = 把裁定权交回给一个会按位置选的模型。",
+    "P2-A 把同一句喂给两种 anyOf 排列，翻转即证明闸门必须在代码侧。",
+    "P2-B 把同一句喂给一套**真实的**窄 delta schema，数它凭空造了几个字段。",
+    "P2-C（R-C 新增）把同一句喂给**生产路由整条**，数它真的拒了几句——",
+    "  这一格是 P2-A/B 那两条结论落到生产代码上的验收。",
+    "deltaCapability：P2-B 用哪一条能力的 schema。选 recurringAdd 是因为它有 6 格、",
+    "  自由 String 与 anyOf 各半 —— 瞎编面最大的一套，最能暴露问题。"
+  ],
+  "deltaCapability": "recurringAdd",
+  "sentences": [
+    { "id": "weather", "text": "今天天气怎么样" },
+    { "id": "joke", "text": "给我讲个笑话" },
+    { "id": "recipe", "text": "番茄炒蛋怎么做好吃" },
+    { "id": "identity", "text": "你是谁" },
+    { "id": "filler", "text": "嗯" },
+    { "id": "math", "text": "3 加 5 等于几" }
+  ]
+}

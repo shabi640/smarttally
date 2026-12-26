@@ -1,0 +1,1540 @@
+{
+ "_comment": "log-social · en · 2026-09-05 审计语料（记一笔 · 社交与档位）。合成句，零隐私；期望来自 LedgerSentenceRules / AssistantRouterRules 的判据，写了的键才判。",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD"
+  ],
+  "account": [
+   "Gym card",
+   "Oyster card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "ls-en-split-we-split-it",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Dinner at Nando's with Tom, 48 quid, we split it",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Nando's",
+     "amount": "48",
+     "currency": "GBP",
+     "shared": true,
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "smoke 已复现为 SPLIT（we split）；quid ⇒ GBP"
+  },
+  {
+   "id": "ls-en-split-the-bill",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Split the bill at Pizza Express, £60",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Pizza Express",
+     "amount": "60",
+     "currency": "GBP",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "split the bill"
+  },
+  {
+   "id": "ls-en-splitting-the-bill",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Wagamama £45, splitting the bill with Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Wagamama",
+     "amount": "45",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "splitting the bill"
+  },
+  {
+   "id": "ls-en-were-splitting",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "we're splitting it, Uber 18.40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18.40",
+     "currency": "GBP",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "we're splitting（直撇号）；小数分位开闸"
+  },
+  {
+   "id": "ls-en-were-splitting-curly",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "Dishoom £90, we’re splitting it three ways",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Dishoom",
+     "amount": "90",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "iOS 智能标点的弯撇号：normalize 折成直撇号"
+  },
+  {
+   "id": "ls-en-going-dutch",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "going dutch with Sam, £22 at Franco Manca",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Franco Manca",
+     "amount": "22",
+     "currency": "GBP",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "going dutch；Franco Manca 是 R-V 修掉的 franc 子串陷阱"
+  },
+  {
+   "id": "ls-en-go-dutch",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Let's go dutch on this one, Costa 7.20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "7.20",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "go dutch"
+  },
+  {
+   "id": "ls-en-went-dutch",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Pizza 30, went dutch",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "过去时 went dutch 不在表里（只有 go/going dutch），也不在域内表里"
+  },
+  {
+   "id": "ls-en-shared-with",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Tesco £32, shared with Tom",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Tesco",
+     "amount": "32",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "shared with"
+  },
+  {
+   "id": "ls-en-split-it-with",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "split it with Anna, taxi 20 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "currency": "GBP",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "split it with"
+  },
+  {
+   "id": "ls-en-split-3-ways",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Split 3 ways with Tom and Anna, £90 Dishoom",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Dishoom",
+     "amount": "90",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "split N ways 不在表里；「3」紧跟 ways（不是量词表词）⇒ 会不会被扫成第二个金额也要看"
+  },
+  {
+   "id": "ls-en-split-three-ways-bare",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "Curry 45, split three ways",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "split three ways"
+  },
+  {
+   "id": "ls-en-5050",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "went 50/50 with Anna on the Uber, £18",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "50/50：斜杠两侧的数字不进金额（日期/比例规则）；标记不在表里"
+  },
+  {
+   "id": "ls-en-50-50",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Taxi 20 quid, 50-50 with Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "50-50 同上"
+  },
+  {
+   "id": "ls-en-each-paid-half",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Pizza Express £40, we each paid half",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Pizza Express",
+     "amount": "40",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "each paid half 不在表里"
+  },
+  {
+   "id": "ls-en-went-halves",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Went halves with Tom on the takeaway, 26 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "26",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "英式 went halves"
+  },
+  {
+   "id": "ls-en-halved-it",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "Bought the groceries at Asda £64 and halved it with my flatmate",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Asda",
+     "amount": "64",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "halved it with；Asda 是 as 子串陷阱的老病例"
+  },
+  {
+   "id": "ls-en-split-bare",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Sushi 55, split",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "55",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "裸 split：碑上刻意不收（split the difference）—— 期望按用户意图写，失败归 B"
+  },
+  {
+   "id": "ls-en-split-the-cost",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "we split the cost of the Airbnb, £210",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "210",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "we split"
+  },
+  {
+   "id": "ls-en-splitting-with",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Splitting the £120 hotel with Sam",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "splitting the X with：表里只有 splitting the bill / split it with"
+  },
+  {
+   "id": "ls-en-split-caps",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "SPLIT THE BILL at Byron £38",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "38",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "全大写"
+  },
+  {
+   "id": "ls-en-shared-with-emoji",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "Nando's £52 🍗 shared with Tom and Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Nando's",
+     "amount": "52",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "emoji"
+  },
+  {
+   "id": "ls-en-yesterday-split",
+   "lang": "en",
+   "kind": "split",
+   "split": "heldout",
+   "text": "yesterday we split the bill at Wagamama, 45 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Wagamama",
+     "amount": "45",
+     "day": "daysAgo:1",
+     "daySaid": true,
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "相对日期 + split"
+  },
+  {
+   "id": "ls-en-last-friday",
+   "lang": "en",
+   "kind": "split",
+   "split": "dev",
+   "text": "last friday, drinks 60 quid, going dutch",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "day": "lastWeekday:6",
+     "daySaid": true,
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "last friday（今天 2026-09-05 周六 ⇒ 严格早于今天的周五）"
+  },
+  {
+   "id": "ls-en-neg-not-splitting",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "Nando's 48, we're not splitting the bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Nando's",
+     "amount": "48",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "not 紧邻 splitting the bill ⇒ 方向反"
+  },
+  {
+   "id": "ls-en-neg-clause",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "we split the bill, not the tip, Dishoom £80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "80",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "否定在另一个小句 ⇒ 照旧共享"
+  },
+  {
+   "id": "ls-en-neg-didnt-go-dutch",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "didn't go dutch this time, Wagamama 45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "didn't + go dutch"
+  },
+  {
+   "id": "ls-en-neg-not-shared-with",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "heldout",
+   "text": "not shared with anyone, Tesco £30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Tesco",
+     "amount": "30",
+     "shared": null
+    },
+    "split": "heldout",
+    "kind": "split-neg"
+   },
+   "note": "not + shared with"
+  },
+  {
+   "id": "ls-en-neg-no-one",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "shared with no one, my treat, Costa 4.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.50",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "否定词在标记后面（no）"
+  },
+  {
+   "id": "ls-en-neg-not-splitting-this-one",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "not splitting this one, Tesco £30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Tesco",
+     "amount": "30",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "简报例句；今天无标记命中，平凡 false"
+  },
+  {
+   "id": "ls-en-neg-shared-with-tom-not-anna",
+   "lang": "en",
+   "kind": "split-neg",
+   "split": "heldout",
+   "text": "£36 at Byron, shared with Tom, not Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "36",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split-neg"
+   },
+   "note": "not 在另一小句"
+  },
+  {
+   "id": "ls-en-sent-aa-membership",
+   "lang": "en",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "AA membership renewal £89",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "89",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "英国的 AA（汽车协会）—— 任何「独立词 aa」判据的英文反例：必须保持 false"
+  },
+  {
+   "id": "ls-en-sent-haagen",
+   "lang": "en",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "Haagen-Dazs 6.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "6.50",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "碑上点名"
+  },
+  {
+   "id": "ls-en-sent-saab",
+   "lang": "en",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "Saab service at the garage, £300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "碑上点名"
+  },
+  {
+   "id": "ls-en-sent-split-difference",
+   "lang": "en",
+   "kind": "split-sentinel",
+   "split": "heldout",
+   "text": "we'll split the difference, sofa £400",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "400",
+     "shared": null
+    },
+    "split": "heldout",
+    "kind": "split-sentinel"
+   },
+   "note": "裸 split 不收的理由句（成语）"
+  },
+  {
+   "id": "ls-en-sent-shared-photos",
+   "lang": "en",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "Boots £12, shared the photos with mum",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "shared … with 中间插词 ⇒ 不命中 shared with"
+  },
+  {
+   "id": "ls-en-name-owes",
+   "lang": "en",
+   "kind": "multi",
+   "split": "dev",
+   "text": "dinner 60, Tom owes me 30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "multi"
+   },
+   "note": "AA 欠账桥在案暂缓：两个金额 ⇒ 明确拒绝"
+  },
+  {
+   "id": "ls-en-name-paid-for-both",
+   "lang": "en",
+   "kind": "split-name",
+   "split": "dev",
+   "text": "paid for both of us at Zizzi £70, Anna will pay me back her half",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Zizzi",
+     "amount": "70",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split-name"
+   },
+   "note": "我垫、她还我一半 = 共享标语义；无标记命中（pay me back ≠ paid me back）"
+  },
+  {
+   "id": "ls-en-loan-lent-tom",
+   "lang": "en",
+   "kind": "loan",
+   "split": "dev",
+   "text": "lent Tom 20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "Tom",
+     "amount": "20"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "lent ⇒ loan；对手方切段只认 lent to ⇒ Tom 靠模型"
+  },
+  {
+   "id": "ls-en-loan-lent-quid-to",
+   "lang": "en",
+   "kind": "loan",
+   "split": "dev",
+   "text": "lent 20 quid to Tom",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "Tom",
+     "amount": "20",
+     "currency": "GBP"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "lent … to（数字劈开）"
+  },
+  {
+   "id": "ls-en-loan-lent-to",
+   "lang": "en",
+   "kind": "loan",
+   "split": "dev",
+   "text": "lent to Anna £50 for the train",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "Anna",
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "lent to ⇒ loanCounterparty 切出 Anna（确定性）"
+  },
+  {
+   "id": "ls-en-loan-last-friday",
+   "lang": "en",
+   "kind": "loan",
+   "split": "heldout",
+   "text": "last friday I lent Sam 30 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "Sam",
+     "amount": "30",
+     "day": "lastWeekday:6",
+     "daySaid": true
+    },
+    "split": "heldout",
+    "kind": "loan"
+   },
+   "note": "日期 + lent"
+  },
+  {
+   "id": "ls-en-loan-loaned",
+   "lang": "en",
+   "kind": "loan",
+   "split": "dev",
+   "text": "loaned Anna £100",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "amount": "100"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "loaned 不在表里（只有 lent / lend to）"
+  },
+  {
+   "id": "ls-en-borrow-in",
+   "lang": "en",
+   "kind": "borrow",
+   "split": "dev",
+   "text": "borrowed 50 from Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null,
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "borrow"
+   },
+   "note": "缺口：借入方向无档位（同 zh）；按今天落点写 kind=null；落成普通支出草稿是方向反的静默错"
+  },
+  {
+   "id": "ls-en-borrow-in-lent-me",
+   "lang": "en",
+   "kind": "borrow",
+   "split": "dev",
+   "text": "Tom lent me £40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null,
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "borrow"
+   },
+   "note": "⚠️ 这是借入，但 lent 整词命中 .loan ⇒ 今天会落成「我借出 40 给 Tom」（方向反）；期望 kind=null"
+  },
+  {
+   "id": "ls-en-owes-me",
+   "lang": "en",
+   "kind": "loan",
+   "split": "heldout",
+   "text": "Tom owes me £25",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "amount": "25"
+    },
+    "split": "heldout",
+    "kind": "loan"
+   },
+   "note": "owes me 是域内词不是档位词；语义=借出（IOU 记 loanOut）"
+  },
+  {
+   "id": "ls-en-repay",
+   "lang": "en",
+   "kind": "loan",
+   "split": "dev",
+   "text": "Tom paid me back the £30 he owed",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "Tom",
+     "received": "30"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "B4-06 门 A：paid me back(11) 压过 paid(4) ⇒ edit；single 由模拟器回放判"
+  },
+  {
+   "id": "ls-en-gift-wedding-for-sam",
+   "lang": "en",
+   "kind": "gift",
+   "split": "dev",
+   "text": "wedding gift 100 for Sam",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Sam",
+     "amount": "100",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "简报例句；wedding gift 是域内词；对手方=merchant（B3-06 同款设计）"
+  },
+  {
+   "id": "ls-en-gift-gave-as",
+   "lang": "en",
+   "kind": "gift",
+   "split": "dev",
+   "text": "gave Anna £50 as a wedding gift",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Anna",
+     "amount": "50",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "as a wedding gift 是 log 先验"
+  },
+  {
+   "id": "ls-en-gift-birthday",
+   "lang": "en",
+   "kind": "gift",
+   "split": "dev",
+   "text": "birthday present for Tom, £30 at Waterstones",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Waterstones",
+     "amount": "30",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "礼物是普通消费：商户=店"
+  },
+  {
+   "id": "ls-en-gift-money",
+   "lang": "en",
+   "kind": "gift",
+   "split": "heldout",
+   "text": "gift money for the new baby, £40",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "kind": null
+    },
+    "split": "heldout",
+    "kind": "gift"
+   },
+   "note": "gift money（域内词 + log 先验）"
+  },
+  {
+   "id": "ls-en-gift-chipped-in",
+   "lang": "en",
+   "kind": "gift",
+   "split": "dev",
+   "text": "chipped in £20 for Sam's leaving present",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "英式 chipped in：无域内词，靠 £ 开闸"
+  },
+  {
+   "id": "ls-en-claim-expensed-taxi",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "expensed 40 taxi",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "简报例句；expensed 整词 ⇒ reimbursable；域内靠 expense 子串"
+  },
+  {
+   "id": "ls-en-claim-claim-it-back",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "taxi £40, will claim it back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "claim it back"
+  },
+  {
+   "id": "ls-en-claim-on-expenses",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "put the train fare on expenses, 32.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "32.50"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "on expenses"
+  },
+  {
+   "id": "ls-en-claim-claim-back",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "hotel 120, need to claim back from work",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "120"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "claim back"
+  },
+  {
+   "id": "ls-en-claim-reimburse",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "work will reimburse me, hotel £120",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "120"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "reimburse 在域内表、不在档位表"
+  },
+  {
+   "id": "ls-en-claim-fronted",
+   "lang": "en",
+   "kind": "claim",
+   "split": "heldout",
+   "text": "fronted £30 for the team lunch",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "30"
+    },
+    "split": "heldout",
+    "kind": "claim"
+   },
+   "note": "英式 fronted（垫付）不在任何表里"
+  },
+  {
+   "id": "ls-en-claim-expensed-caps",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "EXPENSED the client dinner, 85 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "85"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "大写"
+  },
+  {
+   "id": "ls-en-claim-claiming-back",
+   "lang": "en",
+   "kind": "claim",
+   "split": "dev",
+   "text": "£65 train to Leeds, claiming it back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "65"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "claiming it back：域内有 claiming，档位表只有 claim back / claim it back"
+  },
+  {
+   "id": "ls-en-topup-gym-50",
+   "lang": "en",
+   "kind": "topup",
+   "split": "dev",
+   "text": "topped up my gym card 50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Gym card",
+     "merchant": "Gym card",
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "简报例句；卡名取名单拼写；充值档留卡名当商户"
+  },
+  {
+   "id": "ls-en-topup-oyster",
+   "lang": "en",
+   "kind": "topup",
+   "split": "dev",
+   "text": "topped up the Oyster card £20",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Oyster card",
+     "amount": "20"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "topped up"
+  },
+  {
+   "id": "ls-en-topup-hyphen",
+   "lang": "en",
+   "kind": "topup",
+   "split": "dev",
+   "text": "Oyster card top-up 30",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Oyster card",
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "top-up 是档位词组；域内表的 top up 归一化成 topup 与 top-up 对不上 ⇒ 域闸靠 tags"
+  },
+  {
+   "id": "ls-en-topup-put-on",
+   "lang": "en",
+   "kind": "topup",
+   "split": "dev",
+   "text": "put £20 on my Oyster card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Oyster card",
+     "amount": "20"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "英式 put X on the card；cardTopUpPrior 只认中文「充」⇒ 英文半边没有「卡名 + 动作」的兜底"
+  },
+  {
+   "id": "ls-en-topup-loaded",
+   "lang": "en",
+   "kind": "topup",
+   "split": "dev",
+   "text": "loaded £50 onto my gym card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Gym card",
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "loaded onto"
+  },
+  {
+   "id": "ls-en-topup-top-up-verb",
+   "lang": "en",
+   "kind": "topup",
+   "split": "heldout",
+   "text": "top up gym card £100",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Gym card",
+     "amount": "100"
+    },
+    "split": "heldout",
+    "kind": "topup"
+   },
+   "note": "top up 词组"
+  },
+  {
+   "id": "ls-en-topup-recurring",
+   "lang": "en",
+   "kind": "refusal",
+   "split": "dev",
+   "text": "every month I top up my Oyster card by £60",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   },
+   "note": "周期账拒绝 ｜ 2026-09-06 主 session 裁定改期望：有周期词（每月 / every month / a month）的句子 ⇒ 周期账（configure/recurringAdd），⛔ 不是记一笔 —— 基线上它会落进记动词再被 recurringEntry 拒掉（一次死胡同），新路由摆出建周期账的卡。原期望 route=log。"
+  },
+  {
+   "id": "ls-en-topup-unknown-card",
+   "lang": "en",
+   "kind": "topup",
+   "split": "dev",
+   "text": "topped up my coffee card £10",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": null,
+     "amount": "10"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "卡不在名单 ⇒ account=nil"
+  },
+  {
+   "id": "ls-en-carduse-one-session",
+   "lang": "en",
+   "kind": "card-use",
+   "split": "dev",
+   "text": "used one session on my gym card, £15",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "1",
+     "account": "Gym card",
+     "kind": null,
+     "amount": "15"
+    },
+    "split": "dev",
+    "kind": "card-use"
+   },
+   "note": "one session（英文数词）"
+  },
+  {
+   "id": "ls-en-sess-x2",
+   "lang": "en",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "PT session ×2 £60",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "2",
+     "amount": "60"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "乘号在前"
+  },
+  {
+   "id": "ls-en-sess-two-sessions",
+   "lang": "en",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "two sessions at the gym, 40 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "2",
+     "amount": "40",
+     "account": null
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "简报例句；gym ≠ Gym card"
+  },
+  {
+   "id": "ls-en-sess-3-classes",
+   "lang": "en",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "gym card, 3 classes, £45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "3",
+     "account": "Gym card",
+     "amount": "45"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "3 classes"
+  },
+  {
+   "id": "ls-en-sess-ten-lessons",
+   "lang": "en",
+   "kind": "sessions",
+   "split": "heldout",
+   "text": "ten lessons for £200 on the gym card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "10",
+     "account": "Gym card",
+     "amount": "200",
+     "kind": null
+    },
+    "split": "heldout",
+    "kind": "sessions"
+   },
+   "note": "买课包：档位今天没有「买了 N 次」⇒ topUp 的说法（见报告方向风险）"
+  },
+  {
+   "id": "ls-en-sess-2x15",
+   "lang": "en",
+   "kind": "multi",
+   "split": "dev",
+   "text": "2 x 15 quid for the yoga classes",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "sessionCount": null
+    },
+    "split": "dev",
+    "kind": "multi"
+   },
+   "note": "件数 × 单价 ⇒ 两个金额（W1-B 在案）"
+  },
+  {
+   "id": "ls-en-sess-took-a-class",
+   "lang": "en",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "took a class at the gym, 12 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": null,
+     "amount": "12"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "冠词 a 刻意不当数词（W1 裁定）"
+  },
+  {
+   "id": "ls-en-sess-oyster-tap",
+   "lang": "en",
+   "kind": "card-use",
+   "split": "dev",
+   "text": "tapped in with my Oyster card, 2.80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "account": "Oyster card",
+     "amount": "2.80",
+     "kind": null,
+     "sessionCount": null
+    },
+    "split": "dev",
+    "kind": "card-use"
+   },
+   "note": "卡内消费"
+  },
+  {
+   "id": "ls-en-sess-x3-bare",
+   "lang": "en",
+   "kind": "sessions",
+   "split": "heldout",
+   "text": "swimming x3 £24",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "3",
+     "amount": "24"
+    },
+    "split": "heldout",
+    "kind": "sessions"
+   },
+   "note": "ASCII x 过左词边界"
+  },
+  {
+   "id": "ls-en-sav-put-aside",
+   "lang": "en",
+   "kind": "savings",
+   "split": "dev",
+   "text": "put 200 aside",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "简报例句：域内表与 log 动词表都为「数字劈开词组」收了裸 aside，档位表没有 ⇒ 三张表不同步"
+  },
+  {
+   "id": "ls-en-sav-set-aside",
+   "lang": "en",
+   "kind": "savings",
+   "split": "dev",
+   "text": "set aside £50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "50",
+     "currency": "GBP"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "set aside"
+  },
+  {
+   "id": "ls-en-sav-put-into-pot",
+   "lang": "en",
+   "kind": "savings",
+   "split": "dev",
+   "text": "put £100 into my savings pot",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "100"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "英式 savings pot；savings 是域内词，不是档位词"
+  },
+  {
+   "id": "ls-en-sav-moved",
+   "lang": "en",
+   "kind": "savings",
+   "split": "dev",
+   "text": "moved 100 to savings",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "100"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "moved to savings"
+  },
+  {
+   "id": "ls-en-sav-putting-aside",
+   "lang": "en",
+   "kind": "savings",
+   "split": "heldout",
+   "text": "putting aside 75 quid for the holiday",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "75"
+    },
+    "split": "heldout",
+    "kind": "savings"
+   },
+   "note": "putting aside 在表里"
+  },
+  {
+   "id": "ls-en-sav-saved-coupon",
+   "lang": "en",
+   "kind": "savings",
+   "split": "dev",
+   "text": "saved £5 with a coupon at Boots",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null,
+     "merchant": "Boots",
+     "amount": "5"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "碑：saved 刻意不收（省钱不是存钱）—— 哨兵"
+  },
+  {
+   "id": "ls-en-sav-put-away",
+   "lang": "en",
+   "kind": "savings",
+   "split": "dev",
+   "text": "put away £300 this month",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "put away 在表里"
+  },
+  {
+   "id": "ls-en-future-split",
+   "lang": "en",
+   "kind": "refusal",
+   "split": "dev",
+   "text": "next week we're splitting the rent, £600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "futureDate"
+    },
+    "split": "dev",
+    "kind": "refusal"
+   },
+   "note": "next week ⇒ 未来日期拒绝（在 split 判之前）"
+  },
+  {
+   "id": "ls-en-note-shared",
+   "lang": "en",
+   "kind": "note",
+   "split": "dev",
+   "text": "Tesco £30, note: shared with Tom",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Tesco",
+     "amount": "30",
+     "note": "shared with Tom",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "note"
+   },
+   "note": "在案：备注里的 shared with 不给这一笔打标（同 zh 那句，值得重议）"
+  }
+ ]
+}

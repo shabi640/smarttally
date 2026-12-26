@@ -1,0 +1,158 @@
+@MainActor
+@Suite("验收工具：模拟器完整审计trace（手工启用；非P9简化链）", .serialized,
+       .enabled(if: ProcessInfo.processInfo.environment["PAYLOG_SIM_AUDIT"] == "1", "仅在分配模型/构建槽后手工启用"))
+struct SimAuditTraceAdapterTests {
+    private func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func verifySource(at sourceRoot: URL, expected: [String: String], trace: String) throws -> [String: String] {
+        var actual: [String: String] = [:]
+        for (relative, stamp) in expected {
+            let bytes = try Data(contentsOf: sourceRoot.appendingPathComponent(relative))
+            let value = digest(bytes)
+            try #require(value == stamp)
+            actual[relative] = value
+        }
+        let traceValue = digest(try Data(contentsOf: sourceRoot.appendingPathComponent("scripts/ailab/trace/Sources/main.swift")))
+        try #require(traceValue == trace)
+        return actual
+    }
+
+    @available(iOS 27.0, *)
+    @Test("冻结语料完整trace，JSONL兼容canonical grader；默认零模型")
+    func replayFrozenAudit() async throws {
+        typealias C = SimAuditCanonicalTrace
+        let fm = FileManager.default
+        let root = try #require(fm.urls(for: .documentDirectory, in: .userDomainMask).first)
+            .appendingPathComponent("SimAudit", isDirectory: true)
+        let manifestData = try Data(contentsOf: root.appendingPathComponent("manifest.json"))
+        let manifest = try #require(try JSONSerialization.jsonObject(with: manifestData) as? [String: Any])
+        let runID = try #require(manifest["run_id"] as? String)
+        let expectedProduction = try #require(manifest["production_sha256"] as? [String: String])
+        try #require(expectedProduction == C.compiledProductionSHA256)
+        try #require(manifest["canonical_trace_sha256"] as? String == C.canonicalTraceSHA256)
+        try #require(manifest["production"] as? String == C.frozenProduction)
+        try #require(manifest["profile"] as? String == C.profileName)
+        let sourceRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().resolvingSymlinksInPath()
+        let actualSourceSHA256 = try verifySource(at: sourceRoot, expected: C.compiledProductionSHA256, trace: C.canonicalTraceSHA256)
+        let actualTraceSHA256 = digest(try Data(contentsOf: sourceRoot.appendingPathComponent("scripts/ailab/trace/Sources/main.swift")))
+        let files = try #require(manifest["files"] as? [[String: Any]])
+        let requested = ProcessInfo.processInfo.environment["PAYLOG_SIM_AUDIT_FILE"]
+        let selected = files.filter { requested == nil || ($0["relative_path"] as? String) == requested }
+        try #require(!selected.isEmpty)
+        if requested == nil {
+            try #require(selected.count == 20)
+            try #require(selected.compactMap { $0["rows"] as? Int }.reduce(0, +) == 695)
+        }
+        let mode = ProcessInfo.processInfo.environment["PAYLOG_SIM_AUDIT_MODE"] ?? "no-model"
+        try #require(mode == "no-model" || mode == "model")
+        C.Args.noModel = mode == "no-model"
+        C.Args.noTags = false
+        C.Args.keys = root.appendingPathComponent("keys.json").path
+        let keyData = try Data(contentsOf: root.appendingPathComponent("keys.json"))
+        try #require(digest(keyData) == (manifest["keys_sha256"] as? String))
+        if let negativeRoot = ProcessInfo.processInfo.environment["PAYLOG_SIM_AUDIT_NEGATIVE_SOURCE_ROOT"] {
+            // A scratch-only failure probe cannot replace the actual-source check above or enter replay/model mode.
+            try #require(C.Args.noModel && ProcessInfo.processInfo.environment["PAYLOG_SIM_AUDIT_PREFLIGHT_ONLY"] == "1")
+            _ = try verifySource(at: URL(fileURLWithPath: negativeRoot), expected: C.compiledProductionSHA256, trace: C.canonicalTraceSHA256)
+        }
+        if ProcessInfo.processInfo.environment["PAYLOG_SIM_AUDIT_PREFLIGHT_ONLY"] == "1" {
+            let record: [String: Any] = ["profile": C.profileName, "production": C.frozenProduction,
+                "source_root": sourceRoot.path, "actual_source_sha256": actualSourceSHA256,
+                "actual_trace_sha256": actualTraceSHA256, "manifest_sha256": digest(manifestData),
+                "preflight_only": true, "model_requests": 0, "replayed_cases": 0]
+            let bytes = try JSONSerialization.data(withJSONObject: record, options: [.sortedKeys, .prettyPrinted])
+            Attachment.record(bytes, named: "sim-audit-source-preflight.json")
+            print("SIM-AUDIT source preflight passed profile=\(C.profileName) requests=0 cases=0")
+            return
+        }
+        try #require(!runID.isEmpty && !runID.contains("/") && !runID.contains(".."))
+        let outputParent = root.appendingPathComponent("output", isDirectory: true)
+        try fm.createDirectory(at: outputParent, withIntermediateDirectories: true)
+        let output = outputParent.appendingPathComponent(runID, isDirectory: true)
+        // Reserving a fresh run directory also protects every target and run-manifest from replacement.
+        try #require(!fm.fileExists(atPath: output.path))
+        try fm.createDirectory(at: output, withIntermediateDirectories: false)
+        var resolved: [[String: Any]] = []
+        var total = 0
+        for spec in selected {
+            let relative = try #require(spec["relative_path"] as? String)
+            try #require(!relative.contains("..") && !relative.hasPrefix("/"))
+            let file = root.appendingPathComponent("inputs", isDirectory: true).appendingPathComponent(relative)
+            let data = try Data(contentsOf: file)
+            try #require(digest(data) == (spec["sha256"] as? String))
+            C.Args.file = file.path
+            C.Args.text = nil
+            C.Args.today = nil
+            C.Args.home = "GBP"
+            C.Args.lang = nil
+            let input = C.loadInput()
+            try #require(input.cases.count == (spec["rows"] as? Int))
+            let target = output.appendingPathComponent(relative).deletingPathExtension().appendingPathExtension("jsonl")
+            try #require(!fm.fileExists(atPath: target.path))
+            // Canonical main's per-file smoke is preserved in real mode. Zero-model makes no respond call.
+            if !C.Args.noModel {
+                let session = LanguageModelSession()
+                do {
+                    _ = try await session.respond(to: "Reply with the single word OK.",
+                                                  options: AssistantModelOptions.standard)
+                } catch {
+                    Issue.record("canonical per-file smoke failed: \(C.errorTag(error)) / \(String(reflecting: error))")
+                    throw error
+                }
+            }
+            try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data().write(to: target, options: .withoutOverwriting)
+            let handle = try FileHandle(forWritingTo: target)
+            let start = Date()
+            for c in input.cases {
+                let t = await C.trace(c, input)
+                let line = try JSONSerialization.data(withJSONObject: t, options: [.sortedKeys, .withoutEscapingSlashes])
+                handle.write(line)
+                handle.write(Data([10]))
+                print(C.summary(t))
+                total += 1
+            }
+            try handle.close()
+            var modelEnvironment: [String: Any] = [:]
+            if !C.Args.noModel {
+                let primary = SystemLanguageModel.default
+                let tagging = SystemLanguageModel(useCase: .contentTagging)
+                modelEnvironment = ["variant": primary.variant.displayName, "context_size": primary.contextSize,
+                    "availability": String(describing: primary.availability),
+                    "tagging_availability": String(describing: tagging.availability)]
+            }
+            resolved.append([
+                "model_environment_after_file": modelEnvironment,
+                "relative_path": relative, "input_sha256": digest(data), "rows": input.cases.count,
+                "today": input.today, "home": input.home, "categories": input.categories,
+                "currencies": input.currencies, "accounts": input.accounts, "merchants": input.merchants,
+                "templates": input.templates, "allKeys": input.allKeys,
+                "case_today": input.cases.compactMap { c -> [String: String]? in
+                    guard let today = c.today else { return nil }
+                    return ["id": c.id, "today": today]
+                },
+                "seconds": Date().timeIntervalSince(start),
+                "output_sha256": digest(try Data(contentsOf: target))
+            ])
+            print("SIM-AUDIT file=\(relative) mode=\(mode) rows=\(input.cases.count)")
+        }
+        if requested == nil { try #require(total == 695) }
+        let report: [String: Any] = [
+            "profile": C.profileName, "production": C.frozenProduction, "production_sha256": C.compiledProductionSHA256,
+            "source_root": sourceRoot.path, "actual_source_sha256": actualSourceSHA256,
+            "actual_trace_sha256": actualTraceSHA256,
+            "canonical_trace_sha256": C.canonicalTraceSHA256, "canonical_core_sha256": C.canonicalCoreSHA256,
+            "manifest_sha256": digest(manifestData), "keys_sha256": digest(keyData),
+            "mode": mode, "rows": total, "files": resolved,
+            "selected_file": requested ?? NSNull(), "system": ProcessInfo.processInfo.operatingSystemVersionString,
+            "time_zone": TimeZone.current.identifier,
+            "route_filter": "none; every input case enters canonical trace()"
+        ]
+        let reportData = try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes])
+        try reportData.write(to: output.appendingPathComponent("run-manifest.json"), options: .withoutOverwriting)
+        Attachment.record(reportData, named: "sim-audit-run-manifest.json")
+        print("SIM-AUDIT completed mode=\(mode) files=\(selected.count) rows=\(total)")
+    }
+}

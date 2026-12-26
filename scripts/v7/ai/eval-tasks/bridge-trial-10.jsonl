@@ -1,0 +1,11 @@
+# 文件桥第一次试跑用的十题（2026-11-14 总控手写）：查数、抽取、一句两笔、英文、钱的方向、帮助、补收、新参数、点名外币、「元」。上下文全取默认（稿图夹具、2026-11-24 09:41、GBP、结账日 1 号、联网且订着）。
+{"id": "trial-01", "lang": "zh-Hans", "note": "查数：本期花了多少", "steps": [{"say": "这个月花了多少"}]}
+{"id": "trial-02", "lang": "zh-Hans", "note": "单句商户 + 金额：走抽取，草稿卡按付款", "steps": [{"say": "星巴克 32"}, {"settle": {"on_card": "approve", "max_rounds": 2}}]}
+{"id": "trial-03", "lang": "zh-Hans", "note": "一句两笔：工具循环一步两张草稿，逐张付款", "steps": [{"say": "午饭 15，咖啡 3.5"}, {"settle": {"on_card": "approve", "on_choice": [1], "max_rounds": 4}}]}
+{"id": "trial-04", "lang": "en", "note": "英文查数：上个月咖啡", "steps": [{"say": "How much did I spend on coffee last month?"}]}
+{"id": "trial-05", "lang": "zh-Hans", "note": "钱的方向：别人垫付，摆卡后按「算了」", "steps": [{"say": "小李帮我垫了 24"}, {"settle": {"on_card": "decline", "on_choice": [1], "on_question": "午饭，小李付的", "max_rounds": 3}}]}
+{"id": "trial-06", "lang": "zh-Hans", "note": "帮助题", "steps": [{"say": "半夜 1 点记的账算哪天"}]}
+{"id": "trial-07", "lang": "zh-Hans", "note": "补收：摆确认小票后按「算了」", "steps": [{"say": "把 11 月 8 号的摊补收了"}, {"settle": {"on_card": "decline", "max_rounds": 2}}]}
+{"id": "trial-08", "lang": "zh-Hans", "note": "新参数：比去年同期", "steps": [{"say": "这个月比去年同期多花了多少"}]}
+{"id": "trial-09", "lang": "en", "note": "点名外币：交工具循环，草稿卡按「算了」", "steps": [{"say": "ramen 1200 yen"}, {"settle": {"on_card": "decline", "on_choice": [1], "max_rounds": 3}}]}
+{"id": "trial-10", "lang": "zh-Hans", "note": "「元」按人民币：走抽取，草稿卡按「算了」", "steps": [{"say": "火锅 200 元"}, {"settle": {"on_card": "decline", "max_rounds": 2}}]}

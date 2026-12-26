@@ -1,0 +1,333 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ③ 查询口语类目整句白名单的 dev 族（六语；四语只收「不填」那一侧 —— 填哪个名字要单一语言的账本，见 assistant1-qcat.<lang>.json）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Entertainment"
+  ],
+  "merchant": [
+   "Uber",
+   "Tesco",
+   "滴滴",
+   "星巴克"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1r3-qc-zh-01",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "这个月抛开外卖花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-zh-02",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "这个月扣掉打车花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-zh-03",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "上个月外卖、超市一共花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-zh-04",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "这个月吃饭和打车哪个花得多",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-en-05",
+   "lang": "en",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "how much this month ignoring takeaways",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-en-06",
+   "lang": "en",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "how much this month excl. taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-en-07",
+   "lang": "en",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "how much more on taxis than on the bus this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-fr-08",
+   "lang": "fr",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "combien ce mois-ci en dehors des restos",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-fr-09",
+   "lang": "fr",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "combien ce mois-ci, taxis non compris",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-de-10",
+   "lang": "de",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "wie viel diesen Monat abzüglich Taxi",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-de-11",
+   "lang": "de",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "wie viel diesen Monat, Taxis ausgeklammert",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-es-12",
+   "lang": "es",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "cuánto este mes quitando los taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-es-13",
+   "lang": "es",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "cuánto este mes salvo comer fuera",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-pt-14",
+   "lang": "pt",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "quanto este mês descontando os táxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-pt-15",
+   "lang": "pt",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "quanto este mês fora os táxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-zh-16",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "这个月吃饭一共花了多少钱",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "餐饮"
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-zh-17",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "上个月打车花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "交通"
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-zh-18",
+   "lang": "zh",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "这周坐地铁花了多少？",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "交通"
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-qc-en-20",
+   "lang": "en",
+   "kind": "query-category-r3",
+   "split": "dev",
+   "text": "what did eating out cost me last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Dining"
+    },
+    "split": "dev",
+    "kind": "query-category-r3"
+   },
+   "note": "B097 ③ 第三轮审查修补（2026-10-20）：活动词先验只在整句是「问这一桶」时填（去掉活动词之后只许剩问数的框架词与时段）；排除 / 并列 / 比较一律不填（交模型那一格）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

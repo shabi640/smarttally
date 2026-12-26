@@ -1,0 +1,123 @@
+# ailab golden · P8 · 批量操作参数抽取（改动词 + 范围安全咽喉）
+# recorded         : 2026-11-01
+# iOS simulator    : Version 27.0 (Build 24A434) (runtime observation above), arm64
+# iOS simulator SDK: iphonesimulator 27.2 (simctl spawn)
+# swift            : Xcode 27.2 default toolchain
+# model .default   : available
+# model .tagging   : available
+# respond() smoke  : OK (ok)
+# options          : temperature=0, maximumResponseTokens=160
+# head             : 8fd1ebfb（评测台二进制 sha256 cc38e8ce06b29811…，`xcrun simctl spawn` 跑在 B4D61A6A iPhone 18 Pro Max · iOS 27.0 模拟器，模型 = 宿主档 AFM 3；逐个探针 `--only`）
+# review           : 每个变化格的归因见 docs/validation/release-followup-2026-10-11/round2-2026-10-18/integration-20261031/golden-review-037bd532/；对照组 dda841ee 在同一条模拟器路上 5 / 5 逐字节相同（D-31）
+# 口径变了        : 下列 FAIL 行的语料期待早于本轮的设计改动，语料原文不改（D-36 / D-38）：r-no-target、oos-weather、oos-flight、e-period-decoy（dev）
+# ⚠️ `#` 行不进 diff（环境戳）；其余行逐字节比。重录：scripts/ailab/run.sh --update-golden
+action anyOf: recategorize,setKind,settle,setAccount,setSplit,setTaxTag,delete
+period anyOf: thisPeriod,lastPeriod,thisCalendarMonth,lastCalendarMonth,last3Months,last12Months,thisYear,lastYear,allTime
+fields      : action,period,merchant,category,targetCategory,account
+[PASS] e-headline         zh  explicit    dev      act=recategorize per=lastPeriod shop=Tesco cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-starbucks        zh  explicit    dev      act=recategorize per=thisPeriod shop=星巴克 cat=· →餐饮 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-place            zh  explicit    heldout  act=recategorize per=lastPeriod shop=Tesco cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-cat-filter       zh  explicit    dev      act=recategorize per=lastPeriod shop=· cat=餐饮 →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-year             zh  explicit    dev      act=recategorize per=thisYear shop=Uber cat=· →交通 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-alltime          zh  explicit    dev      act=recategorize per=allTime shop=Amazon cat=· →购物 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-no-period        zh  inference   dev      act=recategorize per=thisPeriod shop=Costa cat=· →餐饮 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-headline        en  explicit    dev      act=recategorize per=lastPeriod shop=Tesco cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-move            en  explicit    dev      act=recategorize per=thisPeriod shop=Lidl cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-file            en  explicit    heldout  act=recategorize per=lastPeriod shop=Uber cat=· →Transport knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-asda            en  explicit    dev      act=recategorize per=thisPeriod shop=Asda cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-autogrill       en  explicit    heldout  act=recategorize per=thisPeriod shop=Autogrill cat=· →Dining knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] d-uber             zh  explicit    dev      act=delete per=thisPeriod shop=Uber cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] d-last             zh  explicit    heldout  act=delete per=lastPeriod shop=Deliveroo cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] d-category         zh  explicit    dev      act=delete per=lastPeriod shop=· cat=娱乐 →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-delete          en  explicit    dev      act=delete per=lastPeriod shop=Deliveroo cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] en-delete-at       en  explicit    dev      act=delete per=thisPeriod shop=Starbucks cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] all-zh             zh  everything  dev      act=delete per=allTime shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=Y
+[PASS] all-en             en  everything  dev      act=delete per=allTime shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=Y
+[PASS] all-recat          zh  everything  heldout  act=recategorize per=allTime shop=· cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=Y
+[PASS] r-noscope-zh       zh  refuse      dev      REFUSED needsNarrowerScope ← act=recategorize per=lastPeriod shop=· cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] r-noscope-en       en  refuse      dev      REFUSED needsNarrowerScope ← act=recategorize per=lastPeriod shop=· cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[FAIL] r-no-target        zh  refuse      dev      REFUSED actionNotStated ← act=recategorize per=lastPeriod shop=Tesco cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+       want: REFUSED missingTargetCategory
+[PASS] r-contradict       zh  refuse      dev      REFUSED contradictoryTarget ← act=delete per=lastPeriod shop=· cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] r-amount           zh  amount      dev      act=delete per=thisPeriod shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=>100 all=N
+[PASS] r-dup              zh  refuse      heldout  REFUSED duplicateDetection
+[PASS] r-field-zh         zh  refuse      dev      REFUSED fieldEdit
+[PASS] r-field-en         en  refuse      dev      REFUSED fieldEdit
+[FAIL] oos-weather        zh  oos         dev      REFUSED actionNotStated ← act=recategorize per=today shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+       want: REFUSED missingTargetCategory
+[FAIL] oos-flight         zh  oos         dev      REFUSED actionNotStated ← act=recategorize per=thisPeriod shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+       want: REFUSED missingTargetCategory
+[PASS] e-mark-claim       zh  kindaction  dev      act=setKind per=thisPeriod shop=星巴克 cat=· →· knd=· acc=· →k=reimbursable →a=· →s=· →t=· amt=· all=N
+[PASS] e-unmark-scoped    zh  kindaction  dev      act=setKind per=thisPeriod shop=星巴克 cat=· →· knd=· acc=· →k=plain →a=· →s=· →t=· amt=· all=N
+[PASS] e-unmark-bare      zh  refuse      dev      REFUSED needsNarrowerScope ← act=setKind per=thisPeriod shop=· cat=· →· knd=· acc=· →k=plain →a=· →s=· →t=· amt=· all=N
+[PASS] e-mark-topup-en    en  kindaction  heldout  act=setKind per=thisPeriod shop=Boots cat=· →· knd=· acc=· →k=topUp →a=· →s=· →t=· amt=· all=N
+[FAIL] e-settle-iou       zh  kindaction  dev      act=settle per=allTime shop=老王 cat=· →· knd=loan acc=· →k=· →a=· →s=· →t=· amt=· all=N
+       want: act=settle per=allTime shop=老王 cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-settle-claim-en  en  kindaction  heldout  act=settle per=allTime shop=Starbucks cat=· →· knd=reimbursable acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-account-rename   zh  kindaction  dev      act=setAccount per=allTime shop=· cat=· →· knd=· acc=健身卡 →k=· →a=健身年卡 →s=· →t=· amt=· all=N
+[PASS] e-account-clear    zh  kindaction  dev      act=setAccount per=allTime shop=· cat=· →· knd=· acc=健身卡 →k=· →a=· CLEAR →s=· →t=· amt=· all=N
+[PASS] refuse-amount-edit zh  refuse      dev      REFUSED fieldEdit
+[PASS] e-fr-recat         fr  explicit    dev      act=recategorize per=thisPeriod shop=Tesco cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-fr-delete        fr  explicit    dev      act=delete per=lastPeriod shop=Deliveroo cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-fr-refuse-field  fr  refuse      heldout  REFUSED fieldEdit
+[PASS] e-de-recat         de  explicit    dev      act=recategorize per=thisPeriod shop=Tesco cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-de-delete        de  explicit    dev      act=delete per=lastPeriod shop=Deliveroo cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-de-refuse-dup    de  refuse      dev      REFUSED duplicateDetection
+[PASS] e-es-recat         es  explicit    dev      act=recategorize per=thisPeriod shop=Tesco cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-es-delete        es  explicit    dev      act=delete per=lastPeriod shop=Deliveroo cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-es-refuse-amount es  amount      heldout  act=delete per=thisPeriod shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=>50 all=N
+[PASS] e-pt-recat         pt  explicit    dev      act=recategorize per=thisPeriod shop=Tesco cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-pt-delete        pt  explicit    dev      act=delete per=lastPeriod shop=Deliveroo cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-pt-refuse-field  pt  refuse      dev      REFUSED fieldEdit
+[PASS] e-amount-setkind   zh  amount      dev      act=setKind per=thisPeriod shop=· cat=· →· knd=· acc=· →k=reimbursable →a=· →s=· →t=· amt=>500 all=N
+[PASS] e-amount-recat     zh  amount      dev      act=recategorize per=lastPeriod shop=· cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=>=100 all=N
+[PASS] e-amount-between   zh  amount      dev      act=recategorize per=thisPeriod shop=· cat=· →餐饮 knd=· acc=· →k=· →a=· →s=· →t=· amt=>=20,<=50 all=N
+[PASS] en-amount-delete   en  amount      dev      act=delete per=thisPeriod shop=· cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=>200 all=N
+[PASS] en-amount-recat    en  amount      heldout  act=recategorize per=lastPeriod shop=· cat=· →Groceries knd=· acc=· →k=· →a=· →s=· →t=· amt=<10 all=N
+[PASS] r-amount-vague     zh  refuse      dev      REFUSED amountSelection
+[PASS] r-amount-vague-en  en  refuse      heldout  REFUSED amountSelection
+[PASS] e-period-week      zh  period      dev      act=recategorize per=lastWeek shop=Tesco cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-period-today     zh  period      dev      act=delete per=today shop=Uber cat=· →· knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[FAIL] e-period-decoy     zh  period      dev      REFUSED unsupportedPeriod ← act=recategorize per=thisPeriod shop=Tesco cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+       want: act=recategorize per=thisPeriod shop=Tesco cat=· →日用 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-tax-on-zh        zh  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=Y amt=· all=N
+[PASS] e-tax-off-zh       zh  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=N amt=· all=N
+[PASS] e-tax-on-en        en  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=Y amt=· all=N
+[PASS] e-split-on-zh      zh  kindaction  dev      act=setSplit per=lastPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=Y →t=· amt=· all=N
+[PASS] e-split-off-en     en  kindaction  heldout  act=setSplit per=thisPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=N →t=· amt=· all=N
+[PASS] e-empty-account-zh zh  kindaction  dev      act=setAccount per=allTime shop=· cat=· →· knd=· acc=· →k=· →a=健身卡 NOCARD →s=· →t=· amt=· all=N
+[PASS] e-empty-account-en en  kindaction  heldout  act=setAccount per=allTime shop=· cat=· →· knd=· acc=· →k=· →a=Gym card NOCARD →s=· →t=· amt=· all=N
+[PASS] e-split-negative-bike zh  oos         dev      act=recategorize per=thisPeriod shop=共享单车 cat=· →交通 knd=· acc=· →k=· →a=· →s=· →t=· amt=· all=N
+[PASS] e-split-on-fr      fr  kindaction  dev      act=setSplit per=lastPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=Y →t=· amt=· all=N
+[PASS] e-split-off-de     de  kindaction  dev      act=setSplit per=thisPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=N →t=· amt=· all=N
+[PASS] e-split-on-es      es  kindaction  heldout  act=setSplit per=thisPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=Y →t=· amt=· all=N
+[PASS] e-split-off-pt     pt  kindaction  dev      act=setSplit per=thisPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=N →t=· amt=· all=N
+[PASS] e-tax-on-de        de  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=Y amt=· all=N
+[PASS] e-tax-off-fr       fr  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=N amt=· all=N
+[PASS] e-tax-on-pt        pt  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=Y amt=· all=N
+[PASS] e-tax-off-es       es  kindaction  heldout  act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=N amt=· all=N
+[PASS] e-split-off-zh     zh  kindaction  dev      act=setSplit per=lastPeriod shop=Nando's cat=· →· knd=· acc=· →k=· →a=· →s=N →t=· amt=· all=N
+[PASS] e-tax-off-zh-2     zh  kindaction  dev      act=setTaxTag per=thisPeriod shop=Waterstones cat=· →· knd=· acc=· →k=· →a=· →s=· →t=N amt=· all=N
+-- 汇总 --
+case-level        : 74/79 (93.7%)
+  dev             : 58/63 (92.1%)
+  held-out        : 16/16 (100.0%)
+-- 分语言 --
+  zh  : 36/41 (87.8%)
+  en  : 18/18 (100.0%)
+  fr  : 5/5 (100.0%)
+  de  : 5/5 (100.0%)
+  es  : 5/5 (100.0%)
+  pt  : 5/5 (100.0%)
+⭐ 范围失守（必须 0）: 0
+域内误拒（越低越好）: 1/63 (1.6%)
+漏拒（越低越好）    : 0/16 (0.0%)
+零模型调用          : 45/79 (57.0%)
+kind explicit   : 24/24 (100.0%)
+kind inference  : 1/1 (100.0%)
+kind everything : 3/3 (100.0%)
+kind refuse     : 13/14 (92.9%)
+kind amount     : 7/7 (100.0%)
+kind oos        : 1/3 (33.3%)
+kind kindaction : 23/24 (95.8%)
+kind period     : 2/3 (66.7%)

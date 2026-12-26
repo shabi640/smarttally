@@ -1,0 +1,761 @@
+{
+ "_comment": "assistant-1 第 6 轮修补（2026-10-20）· ⑧ 撤回之后的时段 / 大写词 / 留到 X、括号与星号里的玩笑、愚人节 ⇒ chips；撤回之后的新指令 / 新值、括号里的补充说明 ⇒ 照旧（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r6-ret-en-01",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the blur. Kidding, maybe after Easter.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-02",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Delete my savings goal. Scratch that, next year perhaps.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-01",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "取消预算，开玩笑的，下个月再说吧",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-02",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "把语言改成法语，算了，等暑假",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-fr-01",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Désactive le budget. Laisse tomber, après les vacances peut-être.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-de-01",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Deaktivier das Budget. Vergiss es, vielleicht im Sommer.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-es-01",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto. Olvídalo, quizá en verano.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-pt-01",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento. Esquece, talvez no verão.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-de-02",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Schalt das Budget aus. Spaß, lass es bis Weihnachten.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-fr-02",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Désactive le budget. Je plaisante, garde-le pour le moment.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-03",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Delete my savings goal. Nah, leave it till the 25th.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-04",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Cancel my budget. jk, keep it on through December",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-03",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "关掉预算（开玩笑的）",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-04",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "把预算设成 5000【逗你的】",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-fr-03",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Supprime le budget (je rigole)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-de-03",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Lösch das Budget (nur Spaß)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-es-02",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto (es broma)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-pt-02",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento (é brincadeira)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-05",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn on the app lock *jk*",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-06",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Rename Dining to Food (kidding)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-05",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "把预算关掉，愚人节快乐！",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-fr-04",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Supprime le budget. Poisson d'avril !",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-de-04",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Lösch das Budget. April, April!",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-es-03",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto. ¡Inocente!",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-pt-03",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento. Feliz dia das mentiras!",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-07",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Switch the language to German. April fool!",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-es-04",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto. Es broma, mantenlo por ahora.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-pt-04",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento. É brincadeira, deixa-o até ao Natal.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-08",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Blur my amounts (not really)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-09",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Cancel my budget (never mind)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-06",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "关掉预算（算了）",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-de-05",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Schalt das Budget aus (doch nicht)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-fr-05",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Désactive le budget (laisse tomber)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-es-05",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto (olvídalo)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-pt-05",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento (esquece)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-zh-07",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "把预算关了，开玩笑的，开回来吧",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-en-10",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget. Kidding, turn it back on.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-de-06",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Schalt das Budget aus. War nur Spaß, schalt es wieder ein.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-fr-06",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Désactive le budget. Je rigole, remets-le.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-es-06",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto. Es broma, vuelve a activarlo.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-pt-06",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento. É brincadeira, volta a ativá-lo.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-01",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget. Never mind, delete the savings goal instead",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-02",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget. Kidding, set it to 500 instead",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-03",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Set my budget to 2000. Kidding, make it 1500.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-04",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Switch the currency to euros (EUR)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-05",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget (the monthly one)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-06",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget. Actually, turn off the blur too",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-zh-01",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "关掉预算，算了，把模糊打开吧",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-fr-01",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Désactive le budget, en fait non, désactive le flou",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-de-01",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Lösch das Budget, ach nee, lösch das Sparziel",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-pt-01",
+   "lang": "pt",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desativa o orçamento. Afinal não, muda o idioma para inglês.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-es-01",
+   "lang": "es",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Desactiva el presupuesto. Mejor no, cambia el idioma a inglés.",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-zh-02",
+   "lang": "zh",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "把预算改成（大概）3000",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-fr-02",
+   "lang": "fr",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Désactive le budget, en fait non, change la langue en anglais",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-de-02",
+   "lang": "de",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Schalt das Budget aus, ach nee, stell die Sprache auf Englisch",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-07",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget (please)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-08",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Set the budget to 500 (not 400)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-ret-guard-en-09",
+   "lang": "en",
+   "kind": "retract-r6",
+   "split": "dev",
+   "text": "Turn off the budget. Actually no, turn the rules back on",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r6"
+   },
+   "note": "B097 ⑧ 第 6 轮修补（审查第五轮 major ⑧）：撤回信号之后只带时段词 / 大写词 / 留到 X 的一片⛔ 算改口；括号 / 星号里的玩笑走词干；愚人节六语进词干 ⇒ 整句被否决（chips）；撤回之后又说了一条新指令或一个值、括号里只是补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

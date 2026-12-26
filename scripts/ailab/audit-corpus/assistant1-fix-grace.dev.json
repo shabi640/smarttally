@@ -1,0 +1,363 @@
+{
+ "_comment": "assistant-1 审查修补（2026-10-19）· ⑤ 宽限 0 的 dev 族（六语，带模型量；零模型不算 delta）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-19",
+ "cases": [
+  {
+   "id": "a1f-gr-zh-01",
+   "lang": "zh",
+   "kind": "grace",
+   "split": "dev",
+   "text": "一切到后台就立刻锁上",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-zh-02",
+   "lang": "zh",
+   "kind": "grace",
+   "split": "dev",
+   "text": "离开 App 就马上锁",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-zh-03",
+   "lang": "zh",
+   "kind": "grace",
+   "split": "dev",
+   "text": "宽限改成立即",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-en-04",
+   "lang": "en",
+   "kind": "grace",
+   "split": "dev",
+   "text": "lock it the moment I switch apps",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-en-05",
+   "lang": "en",
+   "kind": "grace",
+   "split": "dev",
+   "text": "lock instantly when I leave the app",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-fr-06",
+   "lang": "fr",
+   "kind": "grace",
+   "split": "dev",
+   "text": "verrouille tout de suite quand je change d'appli",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-fr-07",
+   "lang": "fr",
+   "kind": "grace",
+   "split": "dev",
+   "text": "verrouillage immédiat quand je quitte",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-de-08",
+   "lang": "de",
+   "kind": "grace",
+   "split": "dev",
+   "text": "sperr die App gleich, wenn ich sie verlasse",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-de-09",
+   "lang": "de",
+   "kind": "grace",
+   "split": "dev",
+   "text": "sofort sperren, sobald ich rausgehe",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-es-10",
+   "lang": "es",
+   "kind": "grace",
+   "split": "dev",
+   "text": "bloquea la app enseguida cuando salga",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-es-11",
+   "lang": "es",
+   "kind": "grace",
+   "split": "dev",
+   "text": "bloquéala de inmediato al salir",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-pt-12",
+   "lang": "pt",
+   "kind": "grace",
+   "split": "dev",
+   "text": "bloqueia logo que eu saia",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-pt-13",
+   "lang": "pt",
+   "kind": "grace",
+   "split": "dev",
+   "text": "bloqueia imediatamente quando mudo de app",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-zh-01",
+   "lang": "zh",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "宽限调到最长，立刻改",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-zh-02",
+   "lang": "zh",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "别一走开就锁，给我五分钟",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-en-03",
+   "lang": "en",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "make the grace period the longest, right away",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-en-04",
+   "lang": "en",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "don't lock straight away, give it a minute",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-fr-05",
+   "lang": "fr",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "ne verrouille pas tout de suite, laisse une minute",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-de-06",
+   "lang": "de",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "nicht gleich sperren, eine Minute warten",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-es-07",
+   "lang": "es",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "no bloquees enseguida, espera un minuto",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  },
+  {
+   "id": "a1f-gr-x-pt-08",
+   "lang": "pt",
+   "kind": "grace-decoy",
+   "split": "dev",
+   "text": "não bloqueies logo, espera um minuto",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-decoy"
+   },
+   "note": "B097 ⑤ 审查修补（2026-10-19）：宽限 0 只在「立刻直接修饰锁、整句无否定 / 抱怨 / 目标值 / 开锁说法」时覆盖模型；否则交模型（期望写用户要的那一档，带模型量）。⚠️ dev：写的人读过词表。"
+  }
+ ]
+}

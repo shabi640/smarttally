@@ -1,0 +1,89 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_GB",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "5C1B7E52-5F0A-4E0B-9B5D-6A1D2F7C8E01",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_GB",
+    "_storefront" : "GBR",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "5C1B7E52",
+      "localizations" : [
+
+      ],
+      "name" : "Smart Tally",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+            {
+              "displayPrice" : "1.49",
+              "eligibility" : [
+                "existing",
+                "expired",
+                "new"
+              ],
+              "internalID" : "5C1B7E52-5F0A-4E0B-9B5D-6A1D2F7C8E04",
+              "isStackable" : false,
+              "numberOfPeriods" : 3,
+              "offerID" : "STREET50",
+              "paymentMode" : "payAsYouGo",
+              "referenceName" : "STREET50-3M",
+              "subscriptionPeriod" : "P1M"
+            }
+          ],
+          "displayPrice" : "2.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "5C1B7E52-5F0A-4E0B-9B5D-6A1D2F7C8E02",
+          "introductoryOffer" : {
+            "internalID" : "5C1B7E52-5F0A-4E0B-9B5D-6A1D2F7C8E03",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1M"
+          },
+          "localizations" : [
+            {
+              "description" : "The Keeper goes online.",
+              "displayName" : "Smart Tally Monthly",
+              "locale" : "en_GB"
+            }
+          ],
+          "productID" : "mingzhouli.paylog.personal.finance.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Smart Tally Monthly",
+          "subscriptionGroupID" : "5C1B7E52",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 5,
+    "minor" : 0
+  }
+}

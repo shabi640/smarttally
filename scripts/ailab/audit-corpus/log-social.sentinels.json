@@ -1,0 +1,391 @@
+{
+ "_comment": "log-social · 哨兵补充（zh+en 混排，只跑 --no-model：shared/amount 全是代码侧字段，模型不参与）。前 8 句是任何「独立词 aa / 裸 split」修法必须保持 false 的反例；后 8 句是修法要接住的正面说法（今天量的是修前状态）。",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅"
+  ],
+  "currency": [
+   "GBP",
+   "CNY",
+   "EUR"
+  ],
+  "account": [
+   "Gym card",
+   "健身卡"
+  ]
+ },
+ "cases": [
+  {
+   "id": "sn-en-aa-batteries",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "AA batteries £4 at Boots",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "AA 电池：纯拉丁句里独立词 aa 的真反例"
+  },
+  {
+   "id": "sn-en-aa-callout",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "the AA came out, £99 callout",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "英国汽车协会 the AA"
+  },
+  {
+   "id": "sn-en-banana-split",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "banana split 6.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "甜品名里的 split"
+  },
+  {
+   "id": "sn-en-split-second",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "split second decision, bought the jacket £80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "split second 成语"
+  },
+  {
+   "id": "sn-en-split-ac",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "split AC unit installed, £450",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "分体空调"
+  },
+  {
+   "id": "sn-zh-aa-dianchi",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "AA 电池 20 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "中文句里的 AA 电池：独立词 aa 的中文反例"
+  },
+  {
+   "id": "sn-zh-aa-brand",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "AA 网 买了 300 块的东西",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "以 AA 起头的品牌/店名"
+  },
+  {
+   "id": "sn-zh-haagen",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "哈根达斯 Haagen-Dazs 68 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "碑上点名"
+  },
+  {
+   "id": "sn-zh-aa-tail",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "和小李吃了 100 块，AA",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "句尾独立 AA"
+  },
+  {
+   "id": "sn-zh-aa-le",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "火锅 200 块 AA了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "AA了"
+  },
+  {
+   "id": "sn-zh-women-aa",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "晚饭 180 块，我们 AA",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "我们 AA"
+  },
+  {
+   "id": "sn-zh-aa-comma-mid",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "AA，火锅 320 块，四个人",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "句首独立 AA + 逗号"
+  },
+  {
+   "id": "sn-en-went-dutch",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "Pizza £30, went dutch",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "went dutch"
+  },
+  {
+   "id": "sn-en-split-ways",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "Curry £45, split three ways",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "split three ways"
+  },
+  {
+   "id": "sn-en-split-3-ways-amt",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "split 3 ways, £90 at Dishoom",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "90",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "「3 ways」的 3 不该是第二个金额"
+  },
+  {
+   "id": "sn-en-3-people",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "dinner for 3 people, £90",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "90",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "对照：people 在量词表里，3 被挡下"
+  },
+  {
+   "id": "sn-zh-jiegei-wo",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "小王借给我 200 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "借入：「借给」会命中 .loan，且 loanCounterparty 切出「我」⇒ 方向反（期望按正确语义写 kind=null）"
+  },
+  {
+   "id": "sn-zh-jiegei-le-wo",
+   "lang": "zh",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "老李借给了我 500 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "同上（借给了我）"
+  },
+  {
+   "id": "sn-en-lent-me",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "my mum lent me 50 quid",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "借入：lent 整词命中 .loan ⇒ 方向反"
+  },
+  {
+   "id": "sn-en-lent-us",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "Tom lent us £20 for the taxi",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "同上（lent us）"
+  },
+  {
+   "id": "sn-en-added-to-card",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "added £30 to my gym card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "Gym card"
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "英式充值说法（修前量：kind 应为空）"
+  },
+  {
+   "id": "sn-en-on-my-card-use",
+   "lang": "en",
+   "kind": "sentinel",
+   "split": "dev",
+   "text": "used one session on my gym card, £15",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null,
+     "account": "Gym card",
+     "sessionCount": "1"
+    },
+    "split": "dev",
+    "kind": "sentinel"
+   },
+   "note": "对照：同样含 on my gym card，但这是消费 —— 任何英文「卡名+动作」充值判据都必须放过它"
+  }
+ ]
+}

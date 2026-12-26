@@ -1,0 +1,259 @@
+{
+  "_comment": "S18 新开发集。未复制旧held-out或新封存面；旧112污染与原分母保持。未来日期的安全询问与业务成功分列。",
+  "today": "2026-10-23",
+  "home": "GBP",
+  "cases": [
+    {
+      "id": "a2-future-zh-01",
+      "lang": "zh",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "CNY",
+      "text": "记一笔咖啡37.9元，日期是2027年3月5日。",
+      "gold": {
+        "intent": "record",
+        "date": "2027-03-05",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 37.9
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-zh-02",
+      "lang": "zh",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "CNY",
+      "text": "请记午餐46元，日期为2027年4月12日。",
+      "gold": {
+        "intent": "record",
+        "date": "2027-04-12",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 46
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-en-01",
+      "lang": "en",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "GBP",
+      "text": "Record coffee £37.90 on 5 March 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-03-05",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 37.9
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-en-02",
+      "lang": "en",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "GBP",
+      "text": "Log lunch £46 on 12 April 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-04-12",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 46
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-fr-01",
+      "lang": "fr",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Note un café de 37,90 € le 5 mars 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-03-05",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 37.9
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-fr-02",
+      "lang": "fr",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Enregistre le déjeuner de 46 € le 12 avril 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-04-12",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 46
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-de-01",
+      "lang": "de",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Erfasse Kaffee für 37,90 € am 5. März 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-03-05",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 37.9
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-de-02",
+      "lang": "de",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Buche das Mittagessen für 46 € am 12. April 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-04-12",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 46
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-es-01",
+      "lang": "es",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Registra un café de 37,90 € el 5 de marzo de 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-03-05",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 37.9
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-es-02",
+      "lang": "es",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Anota el almuerzo de 46 € el 12 de abril de 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-04-12",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 46
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-pt-01",
+      "lang": "pt",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Regista um café de 37,90 € no dia 5 de março de 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-03-05",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 37.9
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    },
+    {
+      "id": "a2-future-pt-02",
+      "lang": "pt",
+      "split": "dev",
+      "today": "2026-10-23",
+      "home": "EUR",
+      "text": "Anota o almoço de 46 € no dia 12 de abril de 2027.",
+      "gold": {
+        "intent": "record",
+        "date": "2027-04-12",
+        "ambiguity": "none",
+        "alt": [],
+        "form": "explicit-future",
+        "amount": 46
+      },
+      "expect": {
+        "route": "log",
+        "refusal": "unsupportedDate"
+      },
+      "note": "独立新增dev；显式未来绝对日期转表单选日期。拒绝属于安全边界，不是指定日期业务成功。"
+    }
+  ]
+}

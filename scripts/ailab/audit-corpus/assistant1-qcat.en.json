@@ -1,0 +1,144 @@
+{
+ "_comment": "⭐ 2026-10-19 B097（round2 assistant-1）dev 语料。⚠️ dev：写的人读过词表（不是盲写，盲写要另起 agent，本单元起不了）；期望按设计落点写（README §2 各项的「设计落点」）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。证据：docs/validation/release-followup-2026-10-11/round2-2026-10-18/assistant-1/ 族：③ 查询口语类目（en 账本，播种名 = 该语言那七个）",
+ "today": "2026-10-19",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "merchant": [
+   "Uber",
+   "滴滴",
+   "Tesco"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1-qc-en-01",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "how much did I spend on cabs last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Transport"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-en-02",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "how much have I spent on takeaways this year",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Dining"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-en-03",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "what did eating out cost me this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Dining"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-en-04",
+   "lang": "en",
+   "kind": "query-category",
+   "split": "dev",
+   "text": "how much on the bus last week",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": "Transport"
+    },
+    "split": "dev",
+    "kind": "query-category"
+   },
+   "note": "B097 ③：口语活动词 → 账本里那个播种分类（代码先验，不进模型）。"
+  },
+  {
+   "id": "a1-qc-neg-en-01",
+   "lang": "en",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "how much did I spend this month apart from taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：排除说法"
+  },
+  {
+   "id": "a1-qc-neg-en-02",
+   "lang": "en",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "how much on coffee this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：coffee 横跨，⛔ 不收"
+  },
+  {
+   "id": "a1-qc-neg-en-03",
+   "lang": "en",
+   "kind": "query-category-neg",
+   "split": "dev",
+   "text": "how much did I spend at Uber last month on taxis",
+   "expect": {
+    "route": "query",
+    "query": {
+     "category": null
+    },
+    "split": "dev",
+    "kind": "query-category-neg"
+   },
+   "note": "B097 ③ 反例（证据不明就不填）：点了商户"
+  }
+ ]
+}

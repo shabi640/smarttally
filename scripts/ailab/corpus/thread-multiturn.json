@@ -1,0 +1,578 @@
+{
+  "_note": "P10 —— 有界多轮对话（R-O）。⚠️ 这份语料与前九组结构不同：一条 case 是**一段对话**，而每一句的裁定取决于上一句留下的挂起。⭐ 三类场景各占一批：slot（缺槽追问）/ card（上一张卡指代）/ draft（草稿连续修改），外加 drop（换话题弃挂起的**负例** —— 它才是这轮真正要防的那件事：一句关于别的事的话被读成改一张旧卡）。⚠️ `pendingAfter` 由语料声明，理由写在 Probes.assistantThread 的函数头（挂起的推进有一半在 Mac 上编不动，那一半由 financeTests/AssistantThreadTests 钉）。⚠️ 中英各半 —— 语言覆盖本身就是判据的一部分（R-C/R-D/R-F 各被「中英两张表不对称」咬过一次）。held-out 5/22 ≈ 23%，⛔ 不许对着调。",
+  "today": "2026-08-18",
+  "vocabulary": {
+    "category": [
+      "餐饮",
+      "交通",
+      "购物",
+      "日用",
+      "娱乐",
+      "咖啡",
+      "Dining",
+      "Groceries",
+      "Transport"
+    ],
+    "currency": [
+      "GBP",
+      "EUR",
+      "CNY"
+    ]
+  },
+  "cases": [
+    {
+      "id": "slot-budget-zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "note": "⭐ 场景 1 的门面链路：一句不完整的话 → 追问 → 一个裸数字。R-O 之前第二句会整条落到域外/新话题。",
+      "turns": [
+        {
+          "text": "把预算改一下",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "800",
+          "expectFollow": "slotValue(budgetAmount=800)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-budget-en",
+      "kind": "slot",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "change my monthly budget",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "2000",
+          "expectFollow": "slotValue(budgetAmount=2000)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "start": "none"
+    },
+    {
+      "id": "slot-period-zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "note": "⭐ 这一段跑的是**单格窄 schema** 那一跳：「每月 5 号」里的 5 后面跟着「号」，代码侧的金额判据刻意不认它（那是日号不是钱），于是这一格交给 anyOf。",
+      "turns": [
+        {
+          "text": "把月周期改一下",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "monthPeriodSet",
+          "pendingAfter": "slot:monthPeriodSet.monthPeriodDay"
+        },
+        {
+          "text": "每月 5 号",
+          "expectFollow": "slotNarrow(monthPeriodDay)",
+          "expectValue": "5",
+          "pendingAfter": "card:config:monthPeriodSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-period-en",
+      "kind": "slot",
+      "split": "heldout",
+      "start": "none",
+      "note": "⚠️⚠️ **这段 held-out 两句都红，⛔ 刻意不修**（held-out 纪律：不许对着调）。两条都是真缺陷，已记进 PROJECT.md §7：① t1 被判**域外** —— `domainLexicon` 的英文半边一个「billing period / month cycle / period」都没有，而中文半边有「月周期/账期/发薪」（中英不对称这个形状本仓第七次复发；`AssistantCapabilityMatcher` 里倒是有 `billing period`，但那张表要等动词判成 configure 之后才查，域闸先把整句顶回去了）。② t2「the 5th」过不了残余闸 —— 剪掉金额 `5` 之后剩一个序数后缀 `th`，而 `fillerWords` 里没有 st/nd/rd/th。两条都留给下一轮用**新语料**修（R-Q 是词表那一轮的单写者）。",
+      "turns": [
+        {
+          "text": "change my billing period",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "monthPeriodSet",
+          "pendingAfter": "slot:monthPeriodSet.monthPeriodDay"
+        },
+        {
+          "text": "the 5th",
+          "expectFollow": "slotValue(monthPeriodDay=5)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-category-zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "note": "自由文本那一格：代码⛔不猜名字，整格交给单格窄 schema。",
+      "turns": [
+        {
+          "text": "新建一个分类",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "categoryCreate",
+          "pendingAfter": "slot:categoryCreate.newCategoryName"
+        },
+        {
+          "text": "叫咖啡",
+          "expectFollow": "slotNarrow(newCategoryName)",
+          "expectValue": "咖啡",
+          "pendingAfter": "card:config:categoryCreate"
+        }
+      ]
+    },
+    {
+      "id": "slot-category-en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "turns": [
+        {
+          "text": "create a new category",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "categoryCreate",
+          "pendingAfter": "slot:categoryCreate.newCategoryName"
+        },
+        {
+          "text": "call it Pets",
+          "expectFollow": "slotNarrow(newCategoryName)",
+          "expectValue": "Pets",
+          "pendingAfter": "card:config:categoryCreate"
+        }
+      ]
+    },
+    {
+      "id": "slot-unread-zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "note": "⭐ 读不出值时挂起**留着**（⛔ 不静默丢），屏幕上换一句话再问一次；下一句给出数字就落地。",
+      "turns": [
+        {
+          "text": "我不知道",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "1200",
+          "expectFollow": "slotValue(budgetAmount=1200)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-two-numbers-zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "note": "⛔ 一句里两个数一个都不取（同 .multipleAmounts 那条碑：别挑一个）。",
+      "turns": [
+        {
+          "text": "800 或者 1000",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        }
+      ]
+    },
+    {
+      "id": "card-amend-zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "note": "⭐ 场景 2 的门面链路：卡还在屏幕上时说「改成 900」，再说「不要了」。",
+      "turns": [
+        {
+          "text": "改成 900",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=900)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ]
+    },
+    {
+      "id": "card-amend-en",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "make it 1500",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ]
+    },
+    {
+      "id": "card-cancel-zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "note": "⭐⭐ 短语表按**整句相等**判的读者：「取消」是撤这张卡，「取消预算」是一条能力。⛔ 改成 contains 这两句就分不开了。",
+      "turns": [
+        {
+          "text": "取消",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ]
+    },
+    {
+      "id": "card-undo-zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "note": "「撤销刚才那个」只有对着**已落库的回执**才是撤销 —— 走既有撤销通道（反向参数 → 预览 → 再确认）。",
+      "turns": [
+        {
+          "text": "撤销刚才那个",
+          "expectFollow": "undo(budgetSet)",
+          "pendingAfter": "none"
+        }
+      ]
+    },
+    {
+      "id": "card-undo-en",
+      "kind": "card",
+      "split": "heldout",
+      "start": "card:receipt:bulkLedgerEdit",
+      "note": "批量那一族的回执键不是 CapabilityKey（它动的是账本）—— 撤销通道另一条，但这一层的裁定一模一样。",
+      "turns": [
+        {
+          "text": "undo that",
+          "expectFollow": "undo(bulkLedgerEdit)",
+          "pendingAfter": "none"
+        }
+      ]
+    },
+    {
+      "id": "card-undo-before-apply-zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "note": "⭐ 卡还没按下去时说「撤销」= 「算了」。⛔ 别去撤一件还没发生的事，也别假装撤了。",
+      "turns": [
+        {
+          "text": "撤销",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ]
+    },
+    {
+      "id": "draft-chain-zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "note": "⭐ 场景 3 的门面链路：三句连改，补丁逐句叠加（⛔ 不是每次重新抽整句）。金额与日期仍然全部代码解析。",
+      "turns": [
+        {
+          "text": "日期改昨天",
+          "expectFollow": "draftPatch(day=daysAgo:1)",
+          "expectDraft": "shop=星巴克 amt=32 cur=GBP day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "分类换餐饮",
+          "expectFollow": "draftPatch(category=餐饮)",
+          "expectDraft": "shop=星巴克 amt=32 cur=GBP day=daysAgo:1 cat=餐饮 knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "改成 35",
+          "expectFollow": "draftPatch(amount=35)",
+          "expectDraft": "shop=星巴克 amt=35 cur=GBP day=daysAgo:1 cat=餐饮 knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "draft-chain-en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Tesco",
+        "amount": "12.40",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "the date was yesterday",
+          "expectFollow": "draftPatch(day=daysAgo:1)",
+          "expectDraft": "shop=Tesco amt=12.4 cur=GBP day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "category is Dining",
+          "expectFollow": "draftPatch(category=Dining)",
+          "expectDraft": "shop=Tesco amt=12.4 cur=GBP day=daysAgo:1 cat=Dining knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "draft-merchant-zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": null,
+        "amount": "32",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "note": "商户是这条链路唯一的自由文本格 —— 单格窄 schema 再抽一次，落地照旧过 sanitizedMerchant 的五道闸。",
+      "turns": [
+        {
+          "text": "店名改成 Tesco",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "Tesco",
+          "expectDraft": "shop=Tesco amt=32 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "draft-merchant-en",
+      "kind": "draft",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": null,
+        "amount": "9.99",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "the merchant is Boots",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "Boots",
+          "expectDraft": "shop=Boots amt=9.99 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "draft-kind-zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "健身卡",
+        "amount": "500",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "note": "档位走代码侧词表（⛔ 模型不碰）—— 多轮改的是「听懂哪一格」，不是把已经关死的门重新打开。",
+      "turns": [
+        {
+          "text": "这是充值",
+          "expectFollow": "draftPatch(kind=topUp)",
+          "expectDraft": "shop=健身卡 amt=500 cur=GBP day=today(default) cat=· knd=topUp acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "drop-topic-zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "note": "⭐⭐ 负例：正在等「预算改成多少」时用户改口说币种。挂起必须当场作废，**并且真的落到新话题上** —— 只丢不落等于把用户的话吞了。",
+      "turns": [
+        {
+          "text": "主要币种换成欧元",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "homeCurrencySet",
+          "pendingAfter": "card:config:homeCurrencySet"
+        }
+      ]
+    },
+    {
+      "id": "drop-verb-en",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "note": "⭐ 第二道闸：一句话里一个话题词都没有，但它明摆着是一句查账。",
+      "turns": [
+        {
+          "text": "how much did I spend this month",
+          "expectFollow": "fresh",
+          "expectRoute": "query",
+          "pendingAfter": "card:opaque"
+        }
+      ]
+    },
+    {
+      "id": "drop-newlog-zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "note": "⭐⭐ 这条链路上最贵的一种错的负例：确认卡还在屏幕上时用户打了一句新账 —— ⛔ 绝不许变成「把预算改成 32」。",
+      "turns": [
+        {
+          "text": "在星巴克花了 32 块",
+          "expectFollow": "fresh",
+          "expectRoute": "log",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "drop-newlog-en",
+      "kind": "drop",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "note": "残余闸的负例：草稿卡在场时的一句完整新账（店名 + 金额）不是补丁。",
+      "turns": [
+        {
+          "text": "Tesco 12.40",
+          "expectFollow": "fresh",
+          "expectRoute": "log",
+          "pendingAfter": "card:draft"
+        }
+      ]
+    },
+    {
+      "id": "drop-clear-zh",
+      "kind": "drop",
+      "split": "heldout",
+      "start": "card:config:budgetSet",
+      "note": "同一个话题、相反的方向：「不要预算了」不是改这张卡的值，是另一条能力（budgetClear）。",
+      "turns": [
+        {
+          "text": "不要预算了",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetClear",
+          "pendingAfter": "card:config:budgetClear"
+        }
+      ]
+    },
+    {
+      "id": "slot-budget-fr",
+      "kind": "slot",
+      "lang": "fr",
+      "split": "dev",
+      "start": "none",
+      "note": "R-Q 四语缺槽追问：一句不完整的话 → 追问 → 一个裸数字。数字在六种语言里长得一样。",
+      "turns": [
+        {
+          "text": "change le budget",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "800",
+          "expectFollow": "slotValue(budgetAmount=800)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-budget-de",
+      "kind": "slot",
+      "lang": "de",
+      "split": "dev",
+      "start": "none",
+      "note": "R-Q 四语缺槽追问：一句不完整的话 → 追问 → 一个裸数字。数字在六种语言里长得一样。",
+      "turns": [
+        {
+          "text": "ändere das Budget",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "800",
+          "expectFollow": "slotValue(budgetAmount=800)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-budget-es",
+      "kind": "slot",
+      "lang": "es",
+      "split": "dev",
+      "start": "none",
+      "note": "R-Q 四语缺槽追问：一句不完整的话 → 追问 → 一个裸数字。数字在六种语言里长得一样。",
+      "turns": [
+        {
+          "text": "cambia el presupuesto",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "800",
+          "expectFollow": "slotValue(budgetAmount=800)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ]
+    },
+    {
+      "id": "slot-budget-pt",
+      "kind": "slot",
+      "lang": "pt",
+      "split": "heldout",
+      "start": "none",
+      "note": "R-Q 四语缺槽追问：一句不完整的话 → 追问 → 一个裸数字。数字在六种语言里长得一样。",
+      "turns": [
+        {
+          "text": "muda o orçamento",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "800",
+          "expectFollow": "slotValue(budgetAmount=800)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ]
+    }
+  ],
+  "_comment_l10n": "R-Q（2026-08-19）四语抽取采样：fr/de/es/pt 各若干句。⚠️⚠️ **分类词表刻意没动**（仍是 zh/en 两半）—— anyOf 的取值集合是联合分布，往里加四语分类名会把既有 zh/en 语料的每一条一起搅动，而本轮要量的是「四语句子能不能被抽准」，不是「换一套词表会怎样」。所以四语句子引用的是词表里真实存在的英文分类名（一个双语用户本来就会这么用）。"
+}

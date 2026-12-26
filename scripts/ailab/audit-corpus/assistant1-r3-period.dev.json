@@ -1,0 +1,452 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ② 事件 / 节日 / 近几天当时段的 dev 族（六语，改 + 查；末尾 4 句是读得出的反向护栏）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment"
+  ],
+  "merchant": [
+   "Uber",
+   "Tesco",
+   "滴滴",
+   "星巴克",
+   "淘宝"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ]
+ },
+ "cases": [
+  {
+   "id": "a1r3-pe-zh-01",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "把出差期间的滴滴都改成交通",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-zh-02",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "把双十二的淘宝都改成购物",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-zh-03",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "把搬家那周的 Tesco 都标成共享",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-zh-04",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "把前几天的滴滴都改成交通",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-zh-05",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "把周一以来的星巴克都改成餐饮",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-06",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "move my Uber rides from the Lisbon trip to Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-07",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "mark the Tesco ones from Black Friday as shared",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-08",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "move the Uber ones from the other day to Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-09",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "recategorise the Uber rides since Monday as Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-10",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "move my Uber rides from Monday to Wednesday to Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-fr-11",
+   "lang": "fr",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "déplace les Uber des vacances vers Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-de-12",
+   "lang": "de",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "verschiebe die Uber-Fahrten aus dem Urlaub nach Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-es-13",
+   "lang": "es",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "pasa los Uber de las vacaciones a Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-pt-14",
+   "lang": "pt",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "passa os Uber das férias para Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-zh-15",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "出差期间打车花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-zh-16",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "双十二花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-17",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "how much did I spend over Christmas",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-en-18",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "how much did I spend on my birthday",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-fr-19",
+   "lang": "fr",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "combien j'ai dépensé pendant les vacances",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-de-20",
+   "lang": "de",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "wie viel habe ich im Urlaub ausgegeben",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-es-21",
+   "lang": "es",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "cuánto gasté en las vacaciones",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-pt-22",
+   "lang": "pt",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "quanto gastei nas férias",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-guard-en-01",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "move my Uber rides from last week to Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "period": "lastWeek",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-guard-zh-02",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "把上个月的滴滴都改成交通",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "period": "lastPeriod",
+     "unsupported": null
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-guard-en-03",
+   "lang": "en",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "how much did I spend on Christmas presents last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "lastPeriod",
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-pe-guard-zh-04",
+   "lang": "zh",
+   "kind": "period-r3",
+   "split": "dev",
+   "text": "今年以来打车花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "thisYear",
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "period-r3"
+   },
+   "note": "B097 ② 第三轮审查修补（2026-10-20）：事件 / 节日 / 说不出边界的近几天（出差期间 / 生日那天 / 双十二 / the Lisbon trip / Black Friday / the other day / since Monday / vacances / Urlaub …）⇒ 读不出（改：unsupportedPeriod；查：拒绝），⛔ 不落默认本期的批量卡；读得出的照旧执行。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

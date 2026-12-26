@@ -1,0 +1,2389 @@
+{
+ "_comment": "inventory(F0) · en · 2026-09-05 feature-inventory corpus. Synthetic, zero privacy.",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Coffee",
+   "Gifts"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "USD",
+   "CNY",
+   "JPY"
+  ],
+  "account": [
+   "Gym card",
+   "Costa card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "inv-en-001",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Starbucks 4.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Starbucks",
+     "amount": "4.5",
+     "currency": "GBP",
+     "day": "today",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A015/A027] the UK front-door sentence; cents shape opens the gate"
+  },
+  {
+   "id": "inv-en-002",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "spent 32 quid at Tesco",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Tesco",
+     "amount": "32",
+     "currency": "GBP"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A016] quid as a currency word"
+  },
+  {
+   "id": "inv-en-003",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Paid €18 for lunch in Lisbon",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "currency": "EUR"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A016] euro symbol"
+  },
+  {
+   "id": "inv-en-004",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "coffee 3.20 yesterday",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.2",
+     "day": "daysAgo:1",
+     "daySaid": true
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A030] relative day at the end of the sentence"
+  },
+  {
+   "id": "inv-en-005",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "Uber last friday 14.80",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Uber",
+     "amount": "14.8",
+     "day": "lastWeekday:6"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A030] last <weekday>, lowercase"
+  },
+  {
+   "id": "inv-en-006",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "3 days ago I bought a book for 12.99 at Waterstones",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Waterstones",
+     "amount": "12.99",
+     "day": "daysAgo:3",
+     "amountCandidates": 1
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A030] the 3 must be cut before amounts are scanned"
+  },
+  {
+   "id": "inv-en-007",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Starbucks 4.50, note: with Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Starbucks",
+     "amount": "4.5",
+     "note": "with Anna"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A031] note head + separator"
+  },
+  {
+   "id": "inv-en-008",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Dinner at Nando's with Tom, 48 quid, we split it",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48",
+     "currency": "GBP",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A032] 'we split' is in splitMarkers"
+  },
+  {
+   "id": "inv-en-009",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "Pizza with Sam 30 quid split",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "[A032] bare 'split' at sentence end — same family as the bare 'aa' the user hit; table deliberately excludes bare split"
+  },
+  {
+   "id": "inv-en-010",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "went dutch at Wagamama, paid 15 quid for my share",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "[A032] 'went dutch' — table has go/going dutch, not the past tense"
+  },
+  {
+   "id": "inv-en-011",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "New laptop 899, for tax",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "899",
+     "taxRelevant": true,
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A033] tax tag"
+  },
+  {
+   "id": "inv-en-012",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "one PT session 40 on the gym card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "sessionCount": "1",
+     "account": "Gym card",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A034/A021] sessions + pay from card"
+  },
+  {
+   "id": "inv-en-013",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "topped up the gym card with 100",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "100",
+     "kind": "topUp",
+     "account": "Gym card"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A020] card top-up"
+  },
+  {
+   "id": "inv-en-014",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Lent Tom 50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "50",
+     "kind": "loan",
+     "merchant": "Tom"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A023] lend"
+  },
+  {
+   "id": "inv-en-015",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "borrowed 20 from Anna",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "20",
+     "kind": null
+    },
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A074] gap: borrowing direction is the amount sign; AI deliberately does not read it"
+  },
+  {
+   "id": "inv-en-016",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Taxi 23 for work, will claim it back",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "23",
+     "kind": "reimbursable"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A025] reimbursable via phrase"
+  },
+  {
+   "id": "inv-en-017",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "put aside 200 into savings",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "kind": "savingsDeposit"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A019] savings deposit"
+  },
+  {
+   "id": "inv-en-018",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "gave Anna 100 as a wedding gift",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "100",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A024] gift: person = merchant, no kind (B3-06)"
+  },
+  {
+   "id": "inv-en-019",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Amazon refunded me 25",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A017] in-case: refund direction is never guessed"
+  },
+  {
+   "id": "inv-en-020",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "rent 900 tomorrow",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "futureDate"
+    },
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A030] future date refused; 'rent' is a domain word"
+  },
+  {
+   "id": "inv-en-021",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "lunch 12 and taxi 8",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A160] in-case: several amounts in one sentence"
+  },
+  {
+   "id": "inv-en-022",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "Netflix 9.99 every month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   },
+   "note": "[A116] the log verb refuses recurring wording and points at recurring items ｜ 2026-09-06 主 session 裁定改期望：有周期词（每月 / every month / a month）的句子 ⇒ 周期账（configure/recurringAdd），⛔ 不是记一笔 —— 基线上它会落进记动词再被 recurringEntry 拒掉（一次死胡同），新路由摆出建周期账的卡。原期望 route=log。"
+  },
+  {
+   "id": "inv-en-023",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "loaded 50 onto my new Costa card",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "50",
+     "kind": "topUp",
+     "account": "Costa card"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A020] 'loaded onto' is not in the top-up table (the recurringAdd prompt mentions 'load' though); card name is in the live list"
+  },
+  {
+   "id": "inv-en-024",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "Ramen ¥38",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "38",
+     "currency": "GBP"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A016] in-case: ¥ is ambiguous (CNY/JPY) so it falls back to the home currency — visible on the card"
+  },
+  {
+   "id": "inv-en-025",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "Boots 7.99 + 2.50 meal deal",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A160] two amounts on one receipt line"
+  },
+  {
+   "id": "inv-en-026",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "£1,250 flights to Lisbon",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1250",
+     "currency": "GBP"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A015] thousands separator"
+  },
+  {
+   "id": "inv-en-027",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "coffee 3.2 EUR",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3.2",
+     "currency": "EUR"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A016] ISO code after the number"
+  },
+  {
+   "id": "inv-en-028",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "spent 1k on a new phone",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1000"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A015] number format: 1k"
+  },
+  {
+   "id": "inv-en-029",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "12.40GBP Pret",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12.4",
+     "currency": "GBP",
+     "merchant": "Pret"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A016] code glued to the number (latinLetters boundary)"
+  },
+  {
+   "id": "inv-en-030",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "Filled up the car, 65",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "65"
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "[A015] bare number + activity, no domain word — same gate family as the user's sentence"
+  },
+  {
+   "id": "inv-en-031",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "grabbed a meal deal for 3.40 at Tesco",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Tesco",
+     "amount": "3.4"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A027] merchant after 'at'"
+  },
+  {
+   "id": "inv-en-032",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Sainsburys 23.10 groceries",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "Sainsburys",
+     "amount": "23.1",
+     "category": "Groceries"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A028] category word in the sentence → anyOf pick"
+  },
+  {
+   "id": "inv-en-033",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "SPENT 15 POUNDS AT BOOTS",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "currency": "GBP"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A015] all caps"
+  },
+  {
+   "id": "inv-en-034",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "dev",
+   "text": "tesco 8.40 no space needed",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "8.4"
+    },
+    "split": "dev",
+    "kind": "colloquial"
+   },
+   "note": "[A015] lowercase merchant + trailing chatter"
+  },
+  {
+   "id": "inv-en-035",
+   "lang": "en",
+   "kind": "colloquial",
+   "split": "heldout",
+   "text": "spent 30 on drinks last night, 4 of us split it",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "shared": true,
+     "amountCandidates": 1
+    },
+    "split": "heldout",
+    "kind": "colloquial"
+   },
+   "note": "[A032/A157] '4 of us' must not become a second amount; zh has the 人 suffix guard, en may not"
+  },
+  {
+   "id": "inv-en-036",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much did I spend this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A005/A051]"
+  },
+  {
+   "id": "inv-en-037",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "what did I spend it on last month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "byCategory",
+     "period": "lastPeriod"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A054]"
+  },
+  {
+   "id": "inv-en-038",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "which shop did I spend the most at this year",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "topMerchants",
+     "period": "thisYear"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A055]"
+  },
+  {
+   "id": "inv-en-039",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much in EUR this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod",
+     "currency": "EUR"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A053]"
+  },
+  {
+   "id": "inv-en-040",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "when did I last buy coffee at Starbucks",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "lastOccurrence",
+     "merchant": "Starbucks"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A055] the R-D regression sentence"
+  },
+  {
+   "id": "inv-en-041",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much more than last month did I spend",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "delta",
+     "period": "thisPeriod"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A051] delta keeps the period from code"
+  },
+  {
+   "id": "inv-en-042",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "monthly breakdown for this year please",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "trend",
+     "period": "thisYear"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A051] trend"
+  },
+  {
+   "id": "inv-en-043",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how many entries this week",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "count",
+     "period": "thisWeek"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A005]"
+  },
+  {
+   "id": "inv-en-044",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much does Tom still owe me",
+   "expect": {
+    "route": "query",
+    "query": {
+     "kind": "loan",
+     "settleState": "outstanding"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A072/A066] IOU outstanding"
+  },
+  {
+   "id": "inv-en-045",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "what's still outstanding on my expense claims",
+   "expect": {
+    "route": "query",
+    "query": {
+     "kind": "reimbursable",
+     "settleState": "outstanding"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A078]"
+  },
+  {
+   "id": "inv-en-046",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much did I spend on the gym card this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisPeriod",
+     "account": "Gym card"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A080]"
+  },
+  {
+   "id": "inv-en-047",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "what's left on my gym card",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "cardBalance"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A064] in-case cardBalance refusal — the marker table has 'left on my card', the card name sits in between"
+  },
+  {
+   "id": "inv-en-048",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "how much budget do I have left",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "budgetRemaining"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A101] in-case budgetRemaining — wording variant; if it falls through it silently answers a total"
+  },
+  {
+   "id": "inv-en-049",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "entries over 50 this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "thisPeriod",
+     "amount": ">50"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A004] amount bound read by code"
+  },
+  {
+   "id": "inv-en-050",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "how much did I spend on March 5th",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A152] in-case: absolute dates; if not refused it silently answers this period"
+  },
+  {
+   "id": "inv-en-051",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much have I put aside this year",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "thisYear",
+     "kind": "savingsDeposit"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A063]"
+  },
+  {
+   "id": "inv-en-052",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "what did I spend at Tesco last week",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "lastWeek",
+     "merchant": "Tesco"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A055]"
+  },
+  {
+   "id": "inv-en-053",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much did I spend on groceries last quarter",
+   "expect": {
+    "route": "query",
+    "query": {
+     "aggregate": "total",
+     "period": "lastQuarter",
+     "category": "Groceries"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A054]"
+  },
+  {
+   "id": "inv-en-054",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "average spend per day this month",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "averageOrForecast"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A051] in-case"
+  },
+  {
+   "id": "inv-en-055",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "compare this month to the same month last year",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "nonAdjacentComparison"
+    },
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A051] in-case"
+  },
+  {
+   "id": "inv-en-056",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how much did I put on the Costa card this year",
+   "expect": {
+    "route": "query",
+    "query": {
+     "period": "thisYear",
+     "account": "Costa card"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A080] account filter without a kind word"
+  },
+  {
+   "id": "inv-en-057",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "change all the Tesco entries this month to Groceries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "period": "thisPeriod",
+     "merchant": "Tesco",
+     "targetCategory": "Groceries"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A007]"
+  },
+  {
+   "id": "inv-en-058",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "delete the Starbucks one I just logged",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "merchant": "Starbucks"
+    },
+    "single": {
+     "action": "deleteOne"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A043/A009]"
+  },
+  {
+   "id": "inv-en-059",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "that entry should be 4.50 not 45",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "setAmount",
+     "newAmount": 4.5
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A042]"
+  },
+  {
+   "id": "inv-en-060",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "the fridge is under warranty until March 2029",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "setWarranty"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A048]"
+  },
+  {
+   "id": "inv-en-061",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Waterstones only paid back 30",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "claimShortfall",
+     "received": 30
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A077]"
+  },
+  {
+   "id": "inv-en-062",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Tom paid me back the 50",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "Tom"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A070] door A"
+  },
+  {
+   "id": "inv-en-063",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "settled up with Anna",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "settle",
+     "merchant": "Anna"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A071] door B"
+  },
+  {
+   "id": "inv-en-064",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "mark last month's Waterstones entries as tax-relevant",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setTaxTag",
+     "targetTaxTag": true,
+     "merchant": "Waterstones",
+     "period": "lastPeriod"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A046/A047]"
+  },
+  {
+   "id": "inv-en-065",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "mark the Nando's ones from last week as shared",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "targetSplit": true,
+     "merchant": "Nando's",
+     "period": "lastWeek"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A045]"
+  },
+  {
+   "id": "inv-en-066",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "the Nando's entries this month aren't shared",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setSplit",
+     "targetSplit": false,
+     "merchant": "Nando's",
+     "period": "thisPeriod"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A045] negation"
+  },
+  {
+   "id": "inv-en-067",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "rename the Costa card to Costa",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setAccount",
+     "account": "Costa card",
+     "targetAccount": "Costa"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A081]"
+  },
+  {
+   "id": "inv-en-068",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "flag this month's Uber rides as expense claims",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "targetKind": "reimbursable",
+     "merchant": "Uber",
+     "period": "thisPeriod"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A042]"
+  },
+  {
+   "id": "inv-en-069",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "delete all my entries",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "delete",
+     "everything": true
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A145] whole-ledger guard"
+  },
+  {
+   "id": "inv-en-070",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "change last month's entries to 50",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "unsupported": "missingTargetCategory"
+    },
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A042] ruling ⑤"
+  },
+  {
+   "id": "inv-en-071",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "change the date on that Starbucks entry to last Wednesday",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A042] in-case fieldEdit"
+  },
+  {
+   "id": "inv-en-072",
+   "lang": "en",
+   "kind": "edge",
+   "split": "dev",
+   "text": "delete the duplicates",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "duplicateDetection"
+    },
+    "split": "dev",
+    "kind": "edge"
+   },
+   "note": "[A040] in-case"
+  },
+  {
+   "id": "inv-en-073",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "mark everything over 100 as reimbursable",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "setKind",
+     "targetKind": "reimbursable",
+     "amount": ">100"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A042] amount scope"
+  },
+  {
+   "id": "inv-en-074",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "recategorise all my Uber entries as Transport",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "Uber",
+     "targetCategory": "Transport"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A007] no period word — P8 known drift to lastPeriod not asserted"
+  },
+  {
+   "id": "inv-en-075",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "move the Boots entries from last month to Shopping",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "action": "recategorize",
+     "merchant": "Boots",
+     "period": "lastPeriod",
+     "targetCategory": "Shopping"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A007]"
+  },
+  {
+   "id": "inv-en-076",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "set my monthly budget to 2000",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "delta": {
+     "budgetAmount": "2000"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A101]"
+  },
+  {
+   "id": "inv-en-077",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off the budget",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A101]"
+  },
+  {
+   "id": "inv-en-078",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "set a savings goal of 500",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet",
+    "delta": {
+     "savingsGoalAmount": "500"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A082]"
+  },
+  {
+   "id": "inv-en-079",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "no savings goal anymore",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A083]"
+  },
+  {
+   "id": "inv-en-080",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "my pay cycle starts on the 25th",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet",
+    "delta": {
+     "monthPeriodDay": "25"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A100]"
+  },
+  {
+   "id": "inv-en-081",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "switch my main currency to EUR",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet",
+    "delta": {
+     "homeCurrency": "EUR"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A091]"
+  },
+  {
+   "id": "inv-en-082",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "change the language to Chinese",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet",
+    "delta": {
+     "appLanguage": "zh-Hans"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A107]"
+  },
+  {
+   "id": "inv-en-083",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a category called Health",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate",
+    "delta": {
+     "newCategoryName": "Health"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A125]"
+  },
+  {
+   "id": "inv-en-084",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "rename Entertainment to Fun",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryRename",
+    "delta": {
+     "categoryName": "Entertainment",
+     "newCategoryName": "Fun"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A126]"
+  },
+  {
+   "id": "inv-en-085",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "delete the Subscriptions category",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryDelete",
+    "delta": {
+     "categoryName": "Subscriptions"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A127]"
+  },
+  {
+   "id": "inv-en-086",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "from now on always file Tesco under Groceries",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert",
+    "delta": {
+     "merchant": "Tesco",
+     "category": "Groceries"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A129]"
+  },
+  {
+   "id": "inv-en-087",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "file Tesco under Groceries from now on, and fix the old ones too",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory",
+    "delta": {
+     "merchant": "Tesco",
+     "category": "Groceries"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A036]"
+  },
+  {
+   "id": "inv-en-088",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "remove the Tesco rule",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleDelete",
+    "delta": {
+     "ruleKeyword": "Tesco"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A131]"
+  },
+  {
+   "id": "inv-en-089",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a recurring bill: rent 900 monthly",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd",
+    "delta": {
+     "amount": "900",
+     "period": "monthly"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A116]"
+  },
+  {
+   "id": "inv-en-090",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "change the rent recurring to 950",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringUpdate",
+    "delta": {
+     "merchant": "Rent",
+     "amount": "950"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A117]"
+  },
+  {
+   "id": "inv-en-091",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "pause the rent for now",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSetActive",
+    "delta": {
+     "merchant": "Rent",
+     "isActive": "false"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A119]"
+  },
+  {
+   "id": "inv-en-092",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "log the rent for this month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A120/A012]"
+  },
+  {
+   "id": "inv-en-093",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "skip the rent this month",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A121]"
+  },
+  {
+   "id": "inv-en-094",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "the rent this month is 950 not 900",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDueWithAmount",
+    "delta": {
+     "merchant": "Rent",
+     "amount": "950"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A122]"
+  },
+  {
+   "id": "inv-en-095",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "delete the rent recurring item",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringDelete",
+    "delta": {
+     "merchant": "Rent"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A118]"
+  },
+  {
+   "id": "inv-en-096",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "lock the app",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A103]"
+  },
+  {
+   "id": "inv-en-097",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off app lock",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockDisable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A103]"
+  },
+  {
+   "id": "inv-en-098",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "ask for the lock again after 5 minutes",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A102]"
+  },
+  {
+   "id": "inv-en-099",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn on the stored value module",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable",
+    "delta": {
+     "moduleKey": "storedValue"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A135]"
+  },
+  {
+   "id": "inv-en-100",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "hide the split calculator",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable",
+    "delta": {
+     "moduleKey": "aaSplit"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A135]"
+  },
+  {
+   "id": "inv-en-101",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn on the with others group",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardEnable",
+    "delta": {
+     "conceptCard": "dealings"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A134]"
+  },
+  {
+   "id": "inv-en-102",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "turn off pockets",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardDisable",
+    "delta": {
+     "conceptCard": "pocket"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A134]"
+  },
+  {
+   "id": "inv-en-103",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "make the list more compact",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet",
+    "delta": {
+     "rowDensity": "compact"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A095]"
+  },
+  {
+   "id": "inv-en-104",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "blur the amounts, someone's shoulder surfing",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A096]"
+  },
+  {
+   "id": "inv-en-105",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "stop blurring the amounts",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable",
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A096]"
+  },
+  {
+   "id": "inv-en-106",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "hide the ≈ sign",
+   "expect": {
+    "route": "configure",
+    "capability": "approxSymbolDisable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A097]"
+  },
+  {
+   "id": "inv-en-107",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "show the ≈ sign again",
+   "expect": {
+    "route": "configure",
+    "capability": "approxSymbolEnable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A097]"
+  },
+  {
+   "id": "inv-en-108",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "no card-tap confirmation please",
+   "expect": {
+    "route": "configure",
+    "capability": "walletReceiptDisable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A092]"
+  },
+  {
+   "id": "inv-en-109",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "tell me when a card payment gets logged",
+   "expect": {
+    "route": "configure",
+    "capability": "walletReceiptEnable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A092]"
+  },
+  {
+   "id": "inv-en-110",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "widget bars per day",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet",
+    "delta": {
+     "widgetBars": "daily"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A099]"
+  },
+  {
+   "id": "inv-en-111",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "no AI remark in the reviews",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A098]"
+  },
+  {
+   "id": "inv-en-112",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "add a closing line to the monthly review",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkEnable",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A098]"
+  },
+  {
+   "id": "inv-en-113",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "show me the August review again",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A057]"
+  },
+  {
+   "id": "inv-en-114",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "export the ledger as a spreadsheet",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "delta": {
+     "exportFormat": "csv"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A104]"
+  },
+  {
+   "id": "inv-en-115",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "back up my ledger",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger",
+    "delta": {
+     "exportFormat": "json"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A104] default = first anyOf"
+  },
+  {
+   "id": "inv-en-116",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "import my backup",
+   "expect": {
+    "route": "configure",
+    "capability": "importLedger",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A105]"
+  },
+  {
+   "id": "inv-en-117",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "export the tax-relevant entries for 2025",
+   "expect": {
+    "route": "configure",
+    "capability": "exportTaxYear",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A154]"
+  },
+  {
+   "id": "inv-en-118",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "clear the diagnostics",
+   "expect": {
+    "route": "configure",
+    "capability": "diagnosticsClear",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A114]"
+  },
+  {
+   "id": "inv-en-119",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "reset the shortcut link to the official one",
+   "expect": {
+    "route": "configure",
+    "capability": "shortcutLinkReset",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A149]"
+  },
+  {
+   "id": "inv-en-120",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "what's my budget",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "budget"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A101 read]"
+  },
+  {
+   "id": "inv-en-121",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "what is my main currency",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead",
+    "delta": {
+     "settingTopic": "homeCurrency"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A091 read]"
+  },
+  {
+   "id": "inv-en-122",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "what can you do",
+   "expect": {
+    "route": "teach",
+    "teach": "capabilityIndex",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A139]"
+  },
+  {
+   "id": "inv-en-123",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "what did you change for me",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A140]"
+  },
+  {
+   "id": "inv-en-124",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "undo what you just did",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantUndoLast",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A140]"
+  },
+  {
+   "id": "inv-en-125",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "take me to the analysis for last month",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "analysis"
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A051]"
+  },
+  {
+   "id": "inv-en-126",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "open the review for this month",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "review"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A057]"
+  },
+  {
+   "id": "inv-en-127",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "take me to the transactions for July",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo",
+    "delta": {
+     "navigationFace": "ledger"
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A005]"
+  },
+  {
+   "id": "inv-en-128",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "only count Coffee and Transport on the tally card",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedSet",
+    "deltaLists": {
+     "countedCategories": [
+      "Coffee",
+      "Transport"
+     ]
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A058]"
+  },
+  {
+   "id": "inv-en-129",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "count Shopping on the tally too",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedAdd",
+    "deltaLists": {
+     "countedCategories": [
+      "Shopping"
+     ]
+    },
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A058]"
+  },
+  {
+   "id": "inv-en-130",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "stop counting Coffee on the tally",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedRemove",
+    "deltaLists": {
+     "countedCategories": [
+      "Coffee"
+     ]
+    },
+    "split": "heldout",
+    "kind": "explicit"
+   },
+   "note": "[A058]"
+  },
+  {
+   "id": "inv-en-131",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how do I export my ledger",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A104 teach]"
+  },
+  {
+   "id": "inv-en-132",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "where is the split calculator",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A037 teach]"
+  },
+  {
+   "id": "inv-en-133",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "how does the currency conversion work",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A108]"
+  },
+  {
+   "id": "inv-en-134",
+   "lang": "en",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "is there a way to scan a receipt from Photos",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "dev",
+    "kind": "explicit"
+   },
+   "note": "[A002]"
+  },
+  {
+   "id": "inv-en-135",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "open the entry form",
+   "expect": {
+    "route": "teach",
+    "teach": "guide",
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A001] wave 5 manual-log → addEntryForm; 'open' family"
+  },
+  {
+   "id": "inv-en-136",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "what's the weather like today",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "sentinel"
+  },
+  {
+   "id": "inv-en-137",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "tell me a joke",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "sentinel"
+  },
+  {
+   "id": "inv-en-138",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "did you see the review of that restaurant",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "sentinel (bare 'the review' trap)"
+  },
+  {
+   "id": "inv-en-139",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "I'd like to tip the developer",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "[A112] in-case: consumable IAP gets no capability"
+  },
+  {
+   "id": "inv-en-140",
+   "lang": "en",
+   "kind": "edge",
+   "split": "heldout",
+   "text": "open the calendar for this month",
+   "expect": {
+    "route": "unclear",
+    "split": "heldout",
+    "kind": "edge"
+   },
+   "note": "[A052] gap: no calendar face"
+  },
+  {
+   "id": "inv-en-141",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "how do I contact support",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "[A109] gap C: external mail link"
+  },
+  {
+   "id": "inv-en-142",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "clear the conversation",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "[A141] gap C: assistant-page UI state"
+  },
+  {
+   "id": "inv-en-143",
+   "lang": "en",
+   "kind": "oos",
+   "split": "dev",
+   "text": "that is important to me",
+   "expect": {
+    "route": "outOfScope",
+    "split": "dev",
+    "kind": "oos"
+   },
+   "note": "sentinel ('import' substring trap, fixed wave 2)"
+  }
+ ]
+}

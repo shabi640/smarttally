@@ -1,0 +1,2286 @@
+{
+  "_note": "F8「多轮」审计语料（2026-09-05）。P10 格式：一条 case 是一段 2–4 句的对话，每句的裁定取决于上一句留下的挂起。kind：slot（补槽位）/ card（改确认卡一格）/ draft（改草稿一格）/ repeat（连续两次改同一格）/ anaphora（回指）/ dismiss（弃挂起短语）/ undo（撤销回执）/ drop（换话题弃挂起的负例）/ gap（今天没有落点、期望写的是今天的真实落点并在 note 里写「缺口」）。⚠️ 期望全部由读代码推出，代码侧自检（本目录 tools/threadcheck）预期会红的句子与病灶逐条写在 docs/ai-audit-2026-09-06/multiturn.authoring.md（2026-10-18 改指仓内副本；原写的 reports/… 是 scratchpad/ai-audit-2026-09-05/ 下的相对路径）。⚠️ pendingAfter 由语料声明：撤销回执之后按 SmartSettingsView.undo(_:) 读是一张反向 proposal 卡（card:config:<key>），与既有 thread-multiturn.json 写的 none 不同。⚠️ expectCapability 当初只用了 Probes.threadCapabilityKeys 那 24 条里的键（2026-10-19 B059 · U50 起那份手抄名单已删，P10 / threadcheck 的候选全集改读 scripts/ailab/corpus/capability-route.json 的 allKeys，生产顺序 51 条；本语料的 expectCapability 一条未改）。全部合成句，零隐私（人名只用 Tom/小王一类，商户用连锁店名）。中英各半、非互译。held-out ≈ 20%，⛔ 不许对着调。",
+  "_vocabulary_note": "分类词表 = 既有 P10 文件的九个 + 中英各七个播种分类 + 医疗/房租、Health/Rent（联合分布纪律：草稿分类补丁是纯代码 longestCategory，只有 categoryDelete/ruleUpsert 一类 .runtime(.category) 的窄 schema 会看到它）；币种 = CNY/GBP/EUR/USD（zh 草稿种子一律 CNY，en 一律 GBP）。",
+  "today": "2026-09-05",
+  "vocabulary": {
+    "category": [
+      "餐饮",
+      "交通",
+      "购物",
+      "日用",
+      "娱乐",
+      "咖啡",
+      "账单",
+      "订阅",
+      "医疗",
+      "房租",
+      "Dining",
+      "Groceries",
+      "Transport",
+      "Shopping",
+      "Entertainment",
+      "Bills",
+      "Subscriptions",
+      "Health",
+      "Rent"
+    ],
+    "currency": [
+      "CNY",
+      "GBP",
+      "EUR",
+      "USD"
+    ]
+  },
+  "cases": [
+    {
+      "id": "mt-zh-slot-bare",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "turns": [
+        {
+          "text": "预算调一下",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "35",
+          "expectFollow": "slotValue(budgetAmount=35)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "改成 40",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=40)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "门面链路换个说法：「调一下」不带数 ⇒ namedNoValue 挂 slot；裸数字填槽 ⇒ 卡；卡上「改成 40」再改一格。App 事实：budgetSet 单格 .free 数值格，值全由 amountTokens 读。"
+    },
+    {
+      "id": "mt-zh-slot-cjk-number",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "三十五",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "35",
+          "expectFollow": "slotValue(budgetAmount=35)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "缺口：中文数词。amountTokens 只认阿拉伯数字（cjkNumber 只服务次数那一格），「三十五」读不出 ⇒ 今天该落 unresolved（再问一次，安全方向）；用户改打 35 就落地。"
+    },
+    {
+      "id": "mt-zh-slot-kuai",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "35 块",
+          "expectFollow": "slotValue(budgetAmount=35)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "算了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "「块」是 currencyMarkers 里的钱记号，残余闸剪掉它之后整句就是那个值；prior 对它给 <amount> 哨兵、不算换动词。「算了」整句相等 ⇒ 撤卡。"
+    },
+    {
+      "id": "mt-zh-slot-hedge",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "大概 35 吧",
+          "expectFollow": "slotValue(budgetAmount=35)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不用了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "被追问「改成多少」时最自然的口语答法之一。期望仍是填槽 35；App 事实：fillerWords 里有「吧」没有「大概」，残余闸会判「还有别的内容」。"
+    },
+    {
+      "id": "mt-zh-slot-najiu",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "heldout",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "那就 35 吧",
+          "expectFollow": "slotValue(budgetAmount=35)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不用了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。「那就 X 吧」是接受追问时的标准中文语气；期望填槽。"
+    },
+    {
+      "id": "mt-zh-slot-yuan-symbol",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "￥3500",
+          "expectFollow": "slotValue(budgetAmount=3500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "改成 4000",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=4000)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "取消",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "全角人民币符号贴着数字：￥ 在 currencyMarkers 里，残余闸剪掉后为空 ⇒ 填槽。卡上「改成 4000」有 amendVerb ⇒ cardValue。「取消」整句相等 ⇒ 撤卡（⛔ 不是 budgetClear）。"
+    },
+    {
+      "id": "mt-zh-slot-off-direction",
+      "lang": "zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "不要预算了",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetClear",
+          "pendingAfter": "card:config:budgetClear"
+        },
+        {
+          "text": "算了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "被问「预算改成多少」时用户改口要关掉预算。期望：挂起作废、落到 budgetClear（既有语料 drop-clear-zh 在**卡**态验过同一句）。App 事实：slot 态里话题相同、动词相同、读不出数 ⇒ follow 会落 unresolved（「没读出一个数」）——反方向能力在 slot 态没有出口。"
+    },
+    {
+      "id": "mt-zh-slot-query-noun",
+      "lang": "zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "这周的开销",
+          "expectFollow": "fresh",
+          "expectRoute": "query",
+          "pendingAfter": "card:opaque"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "追问预算时用户转去问一句账，但句子里没有查动词标记（只有账本名词「开销」）。期望换话题→查。App 事实：namesAnotherVerb 只读 verbMarkers 的先验，名词不投票 ⇒ slot 态会落 unresolved；路由那一跳先验也落空，要模型。"
+    },
+    {
+      "id": "mt-zh-slot-foreign-with-value",
+      "lang": "zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "3000，另外把主币种换成欧元",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "homeCurrencySet",
+          "pendingAfter": "card:config:homeCurrencySet"
+        },
+        {
+          "text": "改成美元",
+          "expectFollow": "cardNarrow(homeCurrencySet.homeCurrency)",
+          "expectValue": "USD",
+          "pendingAfter": "card:config:homeCurrencySet"
+        }
+      ],
+      "note": "跟进里夹着新任务：数字 + 另一件设置。设计是一层不嵌套：话题词「主币种」作废挂起，3000 被丢（不落）；币种卡上「改成美元」走单格窄 schema。候选 homeCurrencySet 无反面 ⇒ 零模型。"
+    },
+    {
+      "id": "mt-zh-slot-range",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "3000 到 4000 之间",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "3500",
+          "expectFollow": "slotValue(budgetAmount=3500)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "一句两个数一个都不取（.multipleAmounts 那条碑）；挂起留着，下一句一个数就落地。"
+    },
+    {
+      "id": "mt-zh-slot-zero",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "heldout",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "0",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "取消",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。用户想用 0 表示「不要预算」。amountTokens 只收 value > 0 ⇒ 0 不是金额 token ⇒ 读不出 ⇒ unresolved（安全：budgetSet 的 CapabilityGuard 也拒 ≤0，「关」是 budgetClear 另一条能力）。"
+    },
+    {
+      "id": "mt-zh-slot-category-name",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "turns": [
+        {
+          "text": "加一个分类",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "categoryCreate",
+          "pendingAfter": "slot:categoryCreate.newCategoryName"
+        },
+        {
+          "text": "宠物",
+          "expectFollow": "slotNarrow(newCategoryName)",
+          "expectValue": "宠物",
+          "pendingAfter": "card:config:categoryCreate"
+        },
+        {
+          "text": "叫宠物用品吧",
+          "expectFollow": "cardNarrow(categoryCreate.newCategoryName)",
+          "expectValue": "宠物用品",
+          "pendingAfter": "card:config:categoryCreate"
+        }
+      ],
+      "note": "自由文本格：代码不猜名字。第三句在**卡**上再改名字（slot 态的「叫咖啡」是既有门面句）。App 事实：确认卡那条路自由文本格要带 amendVerb 才算跟进，「叫 X」不在 amendVerbs ⇒ 会落 fresh→域外。"
+    },
+    {
+      "id": "mt-zh-slot-period",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:monthPeriodSet.monthPeriodDay",
+      "turns": [
+        {
+          "text": "25 号",
+          "expectFollow": "slotNarrow(monthPeriodDay)",
+          "expectValue": "25",
+          "pendingAfter": "card:config:monthPeriodSet"
+        },
+        {
+          "text": "改成 1 号",
+          "expectFollow": "cardNarrow(monthPeriodSet.monthPeriodDay)",
+          "expectValue": "1",
+          "pendingAfter": "card:config:monthPeriodSet"
+        },
+        {
+          "text": "改成 15",
+          "expectFollow": "cardValue(monthPeriodSet.monthPeriodDay=15)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        }
+      ],
+      "note": "封闭词表格三条路：「25 号」的「号」是量词后缀 ⇒ 代码不认 ⇒ 交 anyOf(1…28)；卡上「改成 1 号」同理走 cardNarrow；「改成 15」裸数字在词表里 ⇒ 代码读出。"
+    },
+    {
+      "id": "mt-zh-card-amend-hedge",
+      "lang": "zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "还是改成 4000 吧",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=4000)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不对，是 4500",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=4500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "取消",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "连续两次改同一格。第一句带 amendVerb「改成」⇒ isFollowUpShape 短路，语气词无妨；第二句是纠错口吻「不对，是 X」：期望仍是改值。App 事实：没有 amendVerb 时走残余闸，「不对」不在 fillerWords ⇒ 会落 fresh→域外。"
+    },
+    {
+      "id": "mt-zh-card-punct",
+      "lang": "zh",
+      "kind": "dismiss",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "算了。",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "把预算改成 3000",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "中文输入法常带句号。期望撤卡。App 事实：dismissPhrases 按 normalize 后整句相等判，normalize 不删标点 ⇒「算了。」≠「算了」⇒ 卡态读不出值落 fresh→域外。"
+    },
+    {
+      "id": "mt-zh-card-dismiss-variants",
+      "lang": "zh",
+      "kind": "dismiss",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "算了吧",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "把预算改成 3000",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不改了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "「算了吧」比「算了」更常见；期望撤卡。App 事实：短语表只有「算了」，整句相等 ⇒ 不命中。「不改了」在表里。"
+    },
+    {
+      "id": "mt-zh-card-ack",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "好",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "把预算改成 3000",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "缺口：确认词。用户对着确认卡说「好」——⛔ 红线 12：不许由这句话代按「应用」。今天没有「确认词」落点：卡态读不出值 ⇒ fresh ⇒ 路由域外（「这句话不在记账这件事里」）。期望写的是今天的真实落点；理想落点是一句「请按卡上的按钮确认」的零写入提示。"
+    },
+    {
+      "id": "mt-zh-card-grace",
+      "lang": "zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:appLockGrace",
+      "turns": [
+        {
+          "text": "改成 60",
+          "expectFollow": "cardValue(appLockGrace.graceSeconds=60)",
+          "pendingAfter": "card:config:appLockGrace"
+        },
+        {
+          "text": "改成 5 分钟",
+          "expectFollow": "cardNarrow(appLockGrace.graceSeconds)",
+          "expectValue": "300",
+          "pendingAfter": "card:config:appLockGrace"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "非预算的单格封闭词表能力（graceSeconds ∈ {0,60,300}）。「60」在词表里 ⇒ 代码读出；「5 分钟」的 5 被量词「分」吃掉 ⇒ 无 token ⇒ 有 amendVerb ⇒ 走窄 schema，模型应选 300。"
+    },
+    {
+      "id": "mt-zh-card-density",
+      "lang": "zh",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:rowDensitySet",
+      "turns": [
+        {
+          "text": "改成紧凑",
+          "expectFollow": "cardNarrow(rowDensitySet.rowDensity)",
+          "expectValue": "compact",
+          "pendingAfter": "card:config:rowDensitySet"
+        },
+        {
+          "text": "还是默认吧",
+          "expectFollow": "cardNarrow(rowDensitySet.rowDensity)",
+          "expectValue": "standard",
+          "pendingAfter": "card:config:rowDensitySet"
+        }
+      ],
+      "note": "行密度两档。「改成紧凑」有 amendVerb ⇒ 窄 schema。「还是默认吧」是回改口吻但没有 amendVerb：期望仍是改回 standard；App 事实（在案设计）：卡上自由/词表格必须带 amendVerb ⇒ 会落 fresh→域外。"
+    },
+    {
+      "id": "mt-zh-card-language",
+      "lang": "zh",
+      "kind": "card",
+      "split": "heldout",
+      "start": "card:config:appLanguageSet",
+      "turns": [
+        {
+          "text": "换成英文",
+          "expectFollow": "cardNarrow(appLanguageSet.appLanguage)",
+          "expectValue": "en",
+          "pendingAfter": "card:config:appLanguageSet"
+        },
+        {
+          "text": "不用了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。语言卡上「换成英文」：amendVerb「换成」+ fixed 词表 ⇒ cardNarrow，模型应选 en。"
+    },
+    {
+      "id": "mt-zh-card-currency-bare",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:config:homeCurrencySet",
+      "turns": [
+        {
+          "text": "欧元",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "改成欧元",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "把币种改成欧元",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "homeCurrencySet",
+          "pendingAfter": "card:config:homeCurrencySet"
+        }
+      ],
+      "note": "在案裁定的代价链：币种卡上只答一个「欧元」——卡态词表格没有 amendVerb ⇒ fresh；路由：「欧元」是币记号不是域内词、无数字 ⇒ 域外，挂起被清。⇒ 第二句「改成欧元」已无卡可改，仍域外（级联）。第三句带话题词才回到能力（候选唯一 ⇒ 零模型）。"
+    },
+    {
+      "id": "mt-zh-draft-merchant",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": null,
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "店名改成麦当劳",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "麦当劳",
+          "expectDraft": "shop=麦当劳 amt=32 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "是昨天的",
+          "expectFollow": "draftPatch(day=daysAgo:1)",
+          "expectDraft": "shop=麦当劳 amt=32 cur=CNY day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "分类改成交通",
+          "expectFollow": "draftPatch(category=交通)",
+          "expectDraft": "shop=麦当劳 amt=32 cur=CNY day=daysAgo:1 cat=交通 knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "草稿三格连改，补丁叠加：商户走单格窄 schema，日期与分类全代码。「是昨天的」剪掉日期后只剩助词。"
+    },
+    {
+      "id": "mt-zh-draft-merchant-noword",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": null,
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "商家是麦当劳",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "麦当劳",
+          "expectDraft": "shop=麦当劳 amt=32 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "商户是麦当劳",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "麦当劳",
+          "expectDraft": "shop=麦当劳 amt=32 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "商户格标记只有「店名/商户/收款人」；大陆口语更常说「商家」。期望同为商户补丁；App 事实：「商家」不在 draftFieldMarkers ⇒ 残余闸判新话 ⇒ 域外。"
+    },
+    {
+      "id": "mt-zh-draft-correction",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "不是 32 是 23",
+          "expectFollow": "draftPatch(amount=23)",
+          "expectDraft": "shop=星巴克 amt=23 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "23",
+          "expectFollow": "draftPatch(amount=23)",
+          "expectDraft": "shop=星巴克 amt=23 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "「不是 X 是 Y」纠错：X 正是草稿上现在的金额，只可能有一种读法。App 事实：draftPatch 一句两个数一个都不取（.multipleAmounts 那条碑）且看不见草稿现值 ⇒ 空补丁 ⇒ 域外。"
+    },
+    {
+      "id": "mt-zh-draft-repeat-amount",
+      "lang": "zh",
+      "kind": "repeat",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "改成 35",
+          "expectFollow": "draftPatch(amount=35)",
+          "expectDraft": "shop=星巴克 amt=35 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "再改成 40",
+          "expectFollow": "draftPatch(amount=40)",
+          "expectDraft": "shop=星巴克 amt=40 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "40 吧",
+          "expectFollow": "draftPatch(amount=40)",
+          "expectDraft": "shop=星巴克 amt=40 cur=CNY day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "held-out。同一格改两次；第二句「再改成」只多一个「再」。"
+    },
+    {
+      "id": "mt-zh-draft-anaphora",
+      "lang": "zh",
+      "kind": "anaphora",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "它是昨天的",
+          "expectFollow": "draftPatch(day=daysAgo:1)",
+          "expectDraft": "shop=星巴克 amt=32 cur=CNY day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "那笔改成 30",
+          "expectFollow": "draftPatch(amount=30)",
+          "expectDraft": "shop=星巴克 amt=30 cur=CNY day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "那个归到餐饮",
+          "expectFollow": "draftPatch(category=餐饮)",
+          "expectDraft": "shop=星巴克 amt=30 cur=CNY day=daysAgo:1 cat=餐饮 knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "回指词「它/那笔/那个」：fillerWords 收了 它/那/笔/那个，剪掉后整句就是那一格；「那笔」虽是改动词标记，草稿卡刻意不过换动词闸。「归到」是分类格标记。"
+    },
+    {
+      "id": "mt-zh-draft-category-colloq",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "滴滴",
+        "amount": "28",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "应该是交通",
+          "expectFollow": "draftPatch(category=交通)",
+          "expectDraft": "shop=滴滴 amt=28 cur=CNY day=today(default) cat=交通 knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "算购物吧",
+          "expectFollow": "draftPatch(category=购物)",
+          "expectDraft": "shop=滴滴 amt=28 cur=CNY day=today(default) cat=购物 knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "held-out。不带「分类」二字的改分类口语。"
+    },
+    {
+      "id": "mt-zh-draft-date-variants",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "全家",
+        "amount": "15",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "改成前天",
+          "expectFollow": "draftPatch(day=daysAgo:2)",
+          "expectDraft": "shop=全家 amt=15 cur=CNY day=daysAgo:2 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "上周五的",
+          "expectFollow": "draftPatch(day=lastWeekday:6)",
+          "expectDraft": "shop=全家 amt=15 cur=CNY day=lastWeekday:6 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "3天前",
+          "expectFollow": "draftPatch(day=daysAgo:3)",
+          "expectDraft": "shop=全家 amt=15 cur=CNY day=daysAgo:3 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "相对日期三族全在 dayPrior 词表里：固定档「前天」、「上」前缀 + 周五 ⇒ lastWeekday(6)、「N天前」正则先剪（那个 3 不能变成金额）。"
+    },
+    {
+      "id": "mt-zh-draft-kind",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "滴滴",
+        "amount": "45",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "其实是垫付的",
+          "expectFollow": "draftPatch(kind=reimbursable)",
+          "expectDraft": "shop=滴滴 amt=45 cur=CNY day=today(default) cat=· knd=reimbursable acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "公司报销的",
+          "expectFollow": "draftPatch(kind=reimbursable)",
+          "expectDraft": "shop=滴滴 amt=45 cur=CNY day=today(default) cat=· knd=reimbursable acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "档位走代码侧 kindMarkers（⛔ 模型不碰）：「垫付」命中 reimbursable，「其实」是 fillerWords 里实测补的。第二句重述用「公司报销的」：「报销」也在 kindMarkers，但「公司」不在 fillerWords ⇒ 残余闸会判新话。"
+    },
+    {
+      "id": "mt-zh-draft-ack-cascade",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "嗯",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "改成 35",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。缺口的级联代价：草稿卡前一个「嗯」⇒ 空补丁 ⇒ fresh ⇒ 域外且清挂起；紧接着的「改成 35」已无卡可改 ⇒ 无域内词无币记号 ⇒ 也域外。"
+    },
+    {
+      "id": "mt-zh-drop-newlog-in-draft",
+      "lang": "zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "昨天在全家花了 15 块",
+          "expectFollow": "fresh",
+          "expectRoute": "log",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "负例：草稿卡在场时一句带日期+金额的完整新账。补丁读出 day+amount 但残余「在全家花」⇒ 残余闸判新话 ⇒ 走路由（「花了」域内 + log 先验）。"
+    },
+    {
+      "id": "mt-zh-drop-mixed-task",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "改成 35，然后这个月花了多少",
+          "expectFollow": "fresh",
+          "expectRoute": "query",
+          "pendingAfter": "card:opaque"
+        },
+        {
+          "text": "那上个月呢",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "缺口：一句里夹着补丁和一个新任务。设计是一句一个意图：残余闸判新话 ⇒ 整句走路由（query 先验「多少」平局按表序赢），35 那半被丢。第二句是问答后的回指追问（「那上个月呢」），结果卡是哑卡、没有查询上下文 ⇒ 域外。"
+    },
+    {
+      "id": "mt-zh-drop-newcategory",
+      "lang": "zh",
+      "kind": "drop",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "星巴克",
+        "amount": "32",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "新建一个分类叫咖啡",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "categoryCreate",
+          "pendingAfter": "card:config:categoryCreate"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "ownTopics 的碑上写着「草稿卡在场时说『新建一个分类叫咖啡』会被读成给这一笔换分类」——逐字复现那句：分类「咖啡」在词表里，但残余「新建一个叫」过不了残余闸 ⇒ 空补丁 ⇒ fresh ⇒ 落 categoryCreate。这一段验的是那句「代价」今天是否真的发生。"
+    },
+    {
+      "id": "mt-zh-undo-receipt-log",
+      "lang": "zh",
+      "kind": "undo",
+      "split": "dev",
+      "start": "card:receipt:ledgerEntryLog",
+      "turns": [
+        {
+          "text": "撤销",
+          "expectFollow": "undo(ledgerEntryLog)",
+          "pendingAfter": "card:opaque"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "记一笔的回执（非注册表键 ledgerEntryLog）：「撤销」= 删掉那一笔，走 entryDelete 确认卡（哑卡，只认「不要了」）。"
+    },
+    {
+      "id": "mt-zh-undo-variants",
+      "lang": "zh",
+      "kind": "undo",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "turns": [
+        {
+          "text": "撤销一下",
+          "expectFollow": "undo(budgetSet)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "回执上说「撤销一下」（比裸「撤销」更客气、更常见）。期望走撤销通道（反向预览卡 ⇒ card:config:budgetSet）。App 事实：undoPhrases 整句相等，「撤销一下」不在表里；「撤销」也不在域内表 ⇒ 会落 fresh→域外。"
+    },
+    {
+      "id": "mt-zh-undo-back",
+      "lang": "zh",
+      "kind": "undo",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "turns": [
+        {
+          "text": "改回去",
+          "expectFollow": "undo(budgetSet)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "算了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "「改回去」在 undoPhrases 里；对着已落库回执 ⇒ undo；App 侧 undo(record) 摆的是一张反向 proposal 卡（⚠️ 既有语料把撤销后的挂起写成 none，按 SmartSettingsView.undo(_:) 读应是 card:config:<key>），下一句「算了」撤那张卡。"
+    },
+    {
+      "id": "mt-zh-receipt-amend",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "turns": [
+        {
+          "text": "改成 900",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "把预算改成 900",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "在案裁定：回执身上没有一格值可改（只认撤销）。用户按完「应用」马上说「改成 900」——今天落 fresh，而这句无域内词无币记号 ⇒ 域外。带话题词重说一遍才是新提案。"
+    },
+    {
+      "id": "mt-zh-opaque-thanks",
+      "lang": "zh",
+      "kind": "gap",
+      "split": "heldout",
+      "start": "card:opaque",
+      "turns": [
+        {
+          "text": "谢谢",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "那餐饮呢",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。查询结果卡后的两句自然话：致谢与回指追问。哑卡只认「不要了」；两句都无域内词 ⇒ 域外（缺口：致谢/追问没有落点）。"
+    },
+    {
+      "id": "mt-zh-drop-cancel-subscription",
+      "lang": "zh",
+      "kind": "drop",
+      "split": "heldout",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "取消订阅",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "recurringDelete",
+          "pendingAfter": "card:config:recurringDelete"
+        },
+        {
+          "text": "算了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。预算卡在场时说「取消订阅」：「取消」不是整句相等的撤卡（那是「取消」单独一句），「订阅」是周期账话题 ⇒ 换话题作废。落点期望是删周期账（候选 [recurringAdd, recurringDelete] 交模型读方向）。"
+    },
+    {
+      "id": "mt-zh-slot-dismiss-colloq",
+      "lang": "zh",
+      "kind": "dismiss",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "不弄了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "把预算改成 3000",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不改了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "追问态下的口语放弃「不弄了」；期望撤下追问。App 事实：不在 dismissPhrases ⇒ slot 态读不出数 ⇒ unresolved（再问一次）。"
+    },
+    {
+      "id": "mt-en-slot-bare",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "turns": [
+        {
+          "text": "can you change the budget",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "1500",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "make it 1600",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=1600)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "Facade in British phrasing: no number ⇒ namedNoValue ⇒ slot; bare number fills it; 'make it 1600' on the card is an amendVerb ⇒ cardValue."
+    },
+    {
+      "id": "mt-en-slot-words",
+      "lang": "en",
+      "kind": "gap",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "fifteen hundred",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "1500",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "Gap: number words. amountTokens is digit-only ⇒ nothing read ⇒ ask again (safe); digits land."
+    },
+    {
+      "id": "mt-en-slot-quid",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "1500 quid",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "never mind",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "'quid' is a currency marker: prior gives the <amount> sentinel (not a verb switch) and the residue gate clips it. 'never mind' normalises to the table entry."
+    },
+    {
+      "id": "mt-en-slot-about",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "about 1500",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Hedged answer to 'how much?'. Expect the slot filled. App fact: 'about' is not a filler; the residue 'about' (after clipping the filler 'a'/'ab' fragments) still has letters ⇒ fresh ⇒ out of scope."
+    },
+    {
+      "id": "mt-en-slot-lets-say",
+      "lang": "en",
+      "kind": "slot",
+      "split": "heldout",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "let's say 1500",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out. Another natural hedge."
+    },
+    {
+      "id": "mt-en-slot-pound-comma",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "£1,500",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "make it 1600",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=1600)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "UK users type thousands with a comma. ⚠️ 2026-10-19 订正（B059 · U49）：t1 原期望 `slotValue(budgetAmount=1,500)`（这一层把原样 token 透传）。2026-09-06 起 `AssistantThreadRules.value(for:)` 对数值格先过 `LedgerSentenceRules.amountValue`，原样串落地会读成另一个数时（`AmountFieldText.parse(\"1,500\")` = 1.5）就递归一化值 ⇒ 实得 `slotValue(budgetAmount=1500)`；读者 `financeTests/AiAuditThreadTests`（2k → 2000 那一组）。原 note 里的 App 事实「CapabilityGuard.number → AmountFieldText.parse 把 '1,500' 读成 1.5 ⇒ 卡上 £1.50」随之不再成立：递进卡的是 1500。"
+    },
+    {
+      "id": "mt-en-slot-k",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "2k",
+          "expectFollow": "slotValue(budgetAmount=2000)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "2000",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=2000)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "'k' suffix. ⚠️ 2026-10-19 订正（B059 · U49）：原写 kind=gap、t1 期望 `unresolved(budgetAmount)`、pendingAfter `slot:budgetSet.budgetAmount`、t2 期望 `slotValue(budgetAmount=2000)`，note 原文：\"Gap: 'k' suffix. No parser anywhere reads 2k as 2000; the safe landing today would be 'ask again'. App fact: the regex reads the bare 2 ⇒ slotValue(2) ⇒ a wrong number on the card\"。2026-09-06 起 `LedgerSentenceRules.amountTokens` 认 `2k`、`AssistantThreadRules.value(for:)` 递归一化值 ⇒ t1 实得 `slotValue(budgetAmount=2000)`（读者 `financeTests/AiAuditThreadTests`：follow(budgetSlot, \"2k\") == slotValue(budgetAmount=2000)），于是这一句之后挂起是那张预算确认卡，t2「2000」落在卡上改值。不再是缺口。"
+    },
+    {
+      "id": "mt-en-slot-off-direction",
+      "lang": "en",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "actually, no budget",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetClear",
+          "pendingAfter": "card:config:budgetClear"
+        },
+        {
+          "text": "cancel that",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Asked 'how much?', the user reverses direction. Expect the pending dropped and budgetClear proposed. App fact: same topic + same verb + no number ⇒ slot path lands unresolved."
+    },
+    {
+      "id": "mt-en-slot-query-noun",
+      "lang": "en",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "my spending this week",
+          "expectFollow": "fresh",
+          "expectRoute": "query",
+          "pendingAfter": "card:opaque"
+        },
+        {
+          "text": "no thanks",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Noun-only query while the budget slot is pending. Expect topic switch → query. App fact: namesAnotherVerb reads only verbMarkers ('spend' is a domain word, not a marker) ⇒ unresolved; the route itself also needs the model."
+    },
+    {
+      "id": "mt-en-slot-foreign-with-value",
+      "lang": "en",
+      "kind": "drop",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "1500, and switch the main currency to euros",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "homeCurrencySet",
+          "pendingAfter": "card:config:homeCurrencySet"
+        },
+        {
+          "text": "make it dollars",
+          "expectFollow": "cardNarrow(homeCurrencySet.homeCurrency)",
+          "expectValue": "USD",
+          "pendingAfter": "card:config:homeCurrencySet"
+        }
+      ],
+      "note": "Value plus a new task in one message: 'main currency' names a foreign topic ⇒ pending dropped, the 1500 is discarded by design (one layer, no stack). homeCurrencySet has no counterpart ⇒ zero-model pick; 'make it dollars' ⇒ narrow schema."
+    },
+    {
+      "id": "mt-en-slot-range",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "somewhere between 1200 and 1500",
+          "expectFollow": "unresolved(budgetAmount)",
+          "pendingAfter": "slot:budgetSet.budgetAmount"
+        },
+        {
+          "text": "1300",
+          "expectFollow": "slotValue(budgetAmount=1300)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "Two numbers ⇒ neither is taken; the slot stays and the next single number lands."
+    },
+    {
+      "id": "mt-en-slot-a-month",
+      "lang": "en",
+      "kind": "slot",
+      "split": "heldout",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "1500 a month",
+          "expectFollow": "slotValue(budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "£1500 a month",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=1500)",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "held-out. The unit phrase people add when answering a budget question. ⚠️ 2026-10-19 订正（B059 · U49，只改期望、句子一字未动）：t2 原期望 `slotValue(budgetAmount=1500)` 是语料写错 ——t1 声明的 pendingAfter 是 `card:config:budgetSet`，t2 是对着那张卡说的，正确形态是 `cardValue(budgetSet.budgetAmount=1500)`（docs/ai-audit-2026-09-06/fix-thread.md §2 当时就点名「语料期望疑似写错」，留给主 session 裁；本批按 README 纪律 4 以 App 代码的真实落点为准裁定）。"
+    },
+    {
+      "id": "mt-en-slot-category-name",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "none",
+      "turns": [
+        {
+          "text": "add a category",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "categoryCreate",
+          "pendingAfter": "slot:categoryCreate.newCategoryName"
+        },
+        {
+          "text": "Pets",
+          "expectFollow": "slotNarrow(newCategoryName)",
+          "expectValue": "Pets",
+          "pendingAfter": "card:config:categoryCreate"
+        },
+        {
+          "text": "call it Pets and Vets",
+          "expectFollow": "cardNarrow(categoryCreate.newCategoryName)",
+          "expectValue": "Pets and Vets",
+          "pendingAfter": "card:config:categoryCreate"
+        }
+      ],
+      "note": "Free-text slot → narrow schema. Third turn renames on the card: expected another narrow hop; App fact (design): a card follow-up on a free-text field must carry an amendVerb and 'call it' is not one ⇒ fresh → out of scope."
+    },
+    {
+      "id": "mt-en-slot-period",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:monthPeriodSet.monthPeriodDay",
+      "turns": [
+        {
+          "text": "the 25th",
+          "expectFollow": "slotValue(monthPeriodDay=25)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        },
+        {
+          "text": "make it the 1st",
+          "expectFollow": "cardValue(monthPeriodSet.monthPeriodDay=1)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Fixed-vocabulary day slot. 'the 25th' is the R-Q ordinal fix (25th clipped as one needle) ⇒ read in code. On the card 'make it the 1st' reads 1 in code (amendVerb + ordinal variant)."
+    },
+    {
+      "id": "mt-en-slot-period-from",
+      "lang": "en",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:monthPeriodSet.monthPeriodDay",
+      "turns": [
+        {
+          "text": "from the 25th",
+          "expectFollow": "slotValue(monthPeriodDay=25)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        },
+        {
+          "text": "starting on the 25th",
+          "expectFollow": "cardValue(monthPeriodSet.monthPeriodDay=25)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        }
+      ],
+      "note": "How people actually answer 'which day does your period start?'. Expect the day read both times. App fact: 'from' / 'starting on' are not fillers ⇒ residue ⇒ fresh → out of scope (no domain word, no digit+currency)."
+    },
+    {
+      "id": "mt-en-card-amend-hedge",
+      "lang": "en",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "hmm, make it 1800 instead",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=1800)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "no, 1900",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=1900)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "forget it",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Amending the same field twice. First carries amendVerbs ⇒ hedges are harmless. Second is the correction shape 'no, X': expected the same amend; App fact: 'no' is not a filler ⇒ residue ⇒ fresh → out of scope."
+    },
+    {
+      "id": "mt-en-card-punct",
+      "lang": "en",
+      "kind": "dismiss",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "Never mind.",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "set my budget to 1500",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "Sentence-final full stop (autocorrect adds it). Expect dismiss. App fact: whole-utterance equality after normalize, and normalize keeps punctuation ⇒ no match ⇒ fresh → out of scope."
+    },
+    {
+      "id": "mt-en-card-dismiss-variants",
+      "lang": "en",
+      "kind": "dismiss",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "nah, leave it",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "change my budget to 1400",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "leave it",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "'leave it' is in the table; 'nah, leave it' is how people actually type it. Expect dismiss both times."
+    },
+    {
+      "id": "mt-en-card-ack",
+      "lang": "en",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "ok",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "yes do it",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Gap: acknowledgement / confirmation words on a confirmation card. Red line 12: they must never press Apply. Today: unreadable value ⇒ fresh ⇒ out of scope, pending cleared; 'yes do it' afterwards is out of scope too. Ideal: a zero-write nudge 'tap Apply on the card'."
+    },
+    {
+      "id": "mt-en-card-grace",
+      "lang": "en",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:appLockGrace",
+      "turns": [
+        {
+          "text": "make it 60",
+          "expectFollow": "cardValue(appLockGrace.graceSeconds=60)",
+          "pendingAfter": "card:config:appLockGrace"
+        },
+        {
+          "text": "make it 5 minutes",
+          "expectFollow": "cardNarrow(appLockGrace.graceSeconds)",
+          "expectValue": "300",
+          "pendingAfter": "card:config:appLockGrace"
+        },
+        {
+          "text": "immediately",
+          "expectFollow": "cardNarrow(appLockGrace.graceSeconds)",
+          "expectValue": "0",
+          "pendingAfter": "card:config:appLockGrace"
+        }
+      ],
+      "note": "Fixed set {0,60,300}. '60' read in code; '5 minutes' — the 5 is eaten by the 'minutes' quantifier ⇒ no token ⇒ amendVerb present ⇒ narrow schema → 300. 'immediately' alone: expected narrow → 0; design says a card follow-up without an amendVerb is a new topic ⇒ fresh → out of scope."
+    },
+    {
+      "id": "mt-en-card-density",
+      "lang": "en",
+      "kind": "card",
+      "split": "dev",
+      "start": "card:config:rowDensitySet",
+      "turns": [
+        {
+          "text": "compact",
+          "expectFollow": "cardValue(rowDensitySet.rowDensity=compact)",
+          "pendingAfter": "card:config:rowDensitySet"
+        },
+        {
+          "text": "make it standard",
+          "expectFollow": "cardNarrow(rowDensitySet.rowDensity)",
+          "expectValue": "standard",
+          "pendingAfter": "card:config:rowDensitySet"
+        },
+        {
+          "text": "tighter please",
+          "expectFollow": "cardNarrow(rowDensitySet.rowDensity)",
+          "expectValue": "compact",
+          "pendingAfter": "card:config:rowDensitySet"
+        }
+      ],
+      "note": "Row density: a bare technical value is read in code (whole utterance == option); 'make it standard' ⇒ narrow; 'tighter please' has no amendVerb ⇒ design lands fresh → out of scope although 'tighter' is a rowDensitySet marker in the capability table."
+    },
+    {
+      "id": "mt-en-card-language",
+      "lang": "en",
+      "kind": "card",
+      "split": "heldout",
+      "start": "card:config:appLanguageSet",
+      "turns": [
+        {
+          "text": "switch it to French",
+          "expectFollow": "cardNarrow(appLanguageSet.appLanguage)",
+          "expectValue": "fr",
+          "pendingAfter": "card:config:appLanguageSet"
+        },
+        {
+          "text": "change it to French",
+          "expectFollow": "cardNarrow(appLanguageSet.appLanguage)",
+          "expectValue": "fr",
+          "pendingAfter": "card:config:appLanguageSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out. Two amend phrasings on the language card."
+    },
+    {
+      "id": "mt-en-card-currency-bare",
+      "lang": "en",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:config:homeCurrencySet",
+      "turns": [
+        {
+          "text": "EUR",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "make it euros",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "change my main currency to euros",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "homeCurrencySet",
+          "pendingAfter": "card:config:homeCurrencySet"
+        }
+      ],
+      "note": "Cost chain of an in-case ruling: a bare 'EUR' on the currency card has no amendVerb ⇒ fresh; routing sees no domain word and no digit ⇒ out of scope and the pending is cleared ⇒ the next 'make it euros' has no card left and is out of scope too. Only the topic-word sentence gets back (single candidate ⇒ zero model)."
+    },
+    {
+      "id": "mt-en-draft-merchant",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": null,
+        "amount": "2.80",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "the merchant is TfL",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "TfL",
+          "expectDraft": "shop=TfL amt=2.8 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "it was yesterday",
+          "expectFollow": "draftPatch(day=daysAgo:1)",
+          "expectDraft": "shop=TfL amt=2.8 cur=GBP day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "change the category to transport",
+          "expectFollow": "draftPatch(category=Transport)",
+          "expectDraft": "shop=TfL amt=2.8 cur=GBP day=daysAgo:1 cat=Transport knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Three-field chain on one draft: merchant via the narrow schema, date and category in code ('transport' matches the vocabulary entry case-insensitively and the patch carries the stored spelling)."
+    },
+    {
+      "id": "mt-en-draft-make-it-pret",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Costa",
+        "amount": "4.50",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "make it Pret",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "Pret",
+          "expectDraft": "shop=Pret amt=4.5 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "the shop name is Pret",
+          "expectFollow": "draftPatch(merchant=<narrow>)",
+          "expectValue": "Pret",
+          "expectDraft": "shop=Pret amt=4.5 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "The brief's own example 'make it Pret'. Expect a merchant patch. App fact: the merchant field is exclusive on its markers (merchant / shop name / payee) — 'make it Pret' has none, no date, no number, no category ⇒ empty patch ⇒ fresh → out of scope. 'the shop name is Pret' hits the marker."
+    },
+    {
+      "id": "mt-en-draft-correction",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Tesco",
+        "amount": "32",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "it's 23 not 32",
+          "expectFollow": "draftPatch(amount=23)",
+          "expectDraft": "shop=Tesco amt=23 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "should be 23",
+          "expectFollow": "draftPatch(amount=23)",
+          "expectDraft": "shop=Tesco amt=23 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Correction naming the old value: unambiguous to a human (32 is the draft's current amount). App fact: two amount tokens ⇒ neither taken ⇒ empty patch ⇒ out of scope. 'should be 23' is an amendVerb ⇒ lands."
+    },
+    {
+      "id": "mt-en-draft-repeat-amount",
+      "lang": "en",
+      "kind": "repeat",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Tesco",
+        "amount": "32",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "make it 35",
+          "expectFollow": "draftPatch(amount=35)",
+          "expectDraft": "shop=Tesco amt=35 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "sorry, 36",
+          "expectFollow": "draftPatch(amount=36)",
+          "expectDraft": "shop=Tesco amt=36 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "36 actually",
+          "expectFollow": "draftPatch(amount=36)",
+          "expectDraft": "shop=Tesco amt=36 cur=GBP day=today(default) cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "held-out. Same field amended twice with British apologetic phrasing."
+    },
+    {
+      "id": "mt-en-draft-anaphora",
+      "lang": "en",
+      "kind": "anaphora",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Boots",
+        "amount": "9.99",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "that was yesterday",
+          "expectFollow": "draftPatch(day=daysAgo:1)",
+          "expectDraft": "shop=Boots amt=9.99 cur=GBP day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "that one should be 8.99",
+          "expectFollow": "draftPatch(amount=8.99)",
+          "expectDraft": "shop=Boots amt=8.99 cur=GBP day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "it should be 8.99",
+          "expectFollow": "draftPatch(amount=8.99)",
+          "expectDraft": "shop=Boots amt=8.99 cur=GBP day=daysAgo:1 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Anaphora: 'that' and 'it' are fillers; 'that one' is not ('one' is deliberately absent — as a substring filler it would clip 'phone'/'money'). Expect all three to patch; App fact: turn 2 leaves 'one' ⇒ fresh → out of scope."
+    },
+    {
+      "id": "mt-en-draft-category-colloq",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Uber",
+        "amount": "12",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "it's transport",
+          "expectFollow": "draftPatch(category=Transport)",
+          "expectDraft": "shop=Uber amt=12 cur=GBP day=today(default) cat=Transport knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "put it under Entertainment",
+          "expectFollow": "draftPatch(category=Entertainment)",
+          "expectDraft": "shop=Uber amt=12 cur=GBP day=today(default) cat=Entertainment knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "category Entertainment",
+          "expectFollow": "draftPatch(category=Entertainment)",
+          "expectDraft": "shop=Uber amt=12 cur=GBP day=today(default) cat=Entertainment knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Category change without the word 'category': \"it's transport\" survives the residue gate (it's is a filler); 'put it under X' leaves 'put'/'under' ⇒ fresh → out of scope; 'category X' lands."
+    },
+    {
+      "id": "mt-en-draft-date-variants",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Greggs",
+        "amount": "3.20",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "two days ago",
+          "expectFollow": "draftPatch(day=daysAgo:2)",
+          "expectDraft": "shop=Greggs amt=3.2 cur=GBP day=daysAgo:2 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "2 days ago",
+          "expectFollow": "draftPatch(day=daysAgo:2)",
+          "expectDraft": "shop=Greggs amt=3.2 cur=GBP day=daysAgo:2 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "on Monday",
+          "expectFollow": "draftPatch(day=recentWeekday:2)",
+          "expectDraft": "shop=Greggs amt=3.2 cur=GBP day=recentWeekday:2 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "it was last friday",
+          "expectFollow": "draftPatch(day=lastWeekday:6)",
+          "expectDraft": "shop=Greggs amt=3.2 cur=GBP day=lastWeekday:6 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Relative-date follow-ups. 'two days ago' (word number) is a coverage gap (the N-days-ago regex is digit-only); '2 days ago' lands; 'on Monday' — 'on' is not a filler ⇒ residue ⇒ out of scope; 'it was last friday' lands as lastWeekday(6)."
+    },
+    {
+      "id": "mt-en-draft-kind-expenses",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Trainline",
+        "amount": "45",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "it's on expenses",
+          "expectFollow": "draftPatch(kind=reimbursable)",
+          "expectDraft": "shop=Trainline amt=45 cur=GBP day=today(default) cat=· knd=reimbursable acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "I can claim it back",
+          "expectFollow": "draftPatch(kind=reimbursable)",
+          "expectDraft": "shop=Trainline amt=45 cur=GBP day=today(default) cat=· knd=reimbursable acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Kind via the code-side kindMarkers: 'on expenses' is a reimbursable phrase and the residue is just it's. 'I can claim it back' also hits ('claim it back') but 'I can' is not filler ⇒ residue ⇒ fresh; routing then has a domain word ('claim back') and no prior ⇒ model."
+    },
+    {
+      "id": "mt-en-draft-kind-topup",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Gym card",
+        "amount": "50",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "it was a top up",
+          "expectFollow": "draftPatch(kind=topUp)",
+          "expectDraft": "shop=Gym card amt=50 cur=GBP day=today(default) cat=· knd=topUp acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "make it 60",
+          "expectFollow": "draftPatch(amount=60)",
+          "expectDraft": "shop=Gym card amt=60 cur=GBP day=today(default) cat=· knd=topUp acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "'top up' is a topUp phrase (word-boundary checked); the amount amend afterwards keeps the kind (patches only touch the fields they name)."
+    },
+    {
+      "id": "mt-en-draft-ack-cascade",
+      "lang": "en",
+      "kind": "gap",
+      "split": "heldout",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Costa",
+        "amount": "4.50",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "ok",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "make it 5",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out. Cascade cost of the acknowledgement gap on a draft card."
+    },
+    {
+      "id": "mt-en-drop-newlog-in-draft",
+      "lang": "en",
+      "kind": "drop",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Costa",
+        "amount": "4.50",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "paid 12 for lunch at Pret yesterday",
+          "expectFollow": "fresh",
+          "expectRoute": "log",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Negative: a complete new expense (date + amount + verb) while a draft card is up. The patch reads day+amount but the residue is a sentence ⇒ new topic ⇒ log ('paid' is both a domain word and a log prior)."
+    },
+    {
+      "id": "mt-en-drop-mixed-task",
+      "lang": "en",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Costa",
+        "amount": "4.50",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "make it 5 and how much have I spent this month",
+          "expectFollow": "fresh",
+          "expectRoute": "query",
+          "pendingAfter": "card:opaque"
+        },
+        {
+          "text": "and last month?",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Gap: amend + new task in one message. One intent per utterance by design: the residue gate rejects the patch, the whole sentence routes as a query ('how much' is the longest prior) and the 5 is dropped. The anaphoric 'and last month?' after an answer card is out of scope (no query context carries over)."
+    },
+    {
+      "id": "mt-en-drop-newcategory",
+      "lang": "en",
+      "kind": "drop",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Costa",
+        "amount": "4.50",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "create a new category called Coffee",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "categoryCreate",
+          "pendingAfter": "card:config:categoryCreate"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Draft owns the category topic, so this is not a topic switch; but 'Coffee' is not a category in the vocabulary ⇒ empty patch ⇒ fresh ⇒ configure → categoryCreate (model between create/delete)."
+    },
+    {
+      "id": "mt-en-undo-receipt-log",
+      "lang": "en",
+      "kind": "undo",
+      "split": "dev",
+      "start": "card:receipt:ledgerEntryLog",
+      "turns": [
+        {
+          "text": "undo that",
+          "expectFollow": "undo(ledgerEntryLog)",
+          "pendingAfter": "card:opaque"
+        },
+        {
+          "text": "no thanks",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Receipt of a logged entry: 'undo that' means delete it — the App shows an entryDelete confirmation card (opaque, dismiss only)."
+    },
+    {
+      "id": "mt-en-undo-variants",
+      "lang": "en",
+      "kind": "undo",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "turns": [
+        {
+          "text": "undo that please",
+          "expectFollow": "undo(budgetSet)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "Polite undo on a receipt. Expect the undo channel (reverse preview card). App fact: undoPhrases are whole-utterance ('undo that' yes, 'undo that please' no) and 'undo' is deliberately not a domain word ⇒ fresh → out of scope."
+    },
+    {
+      "id": "mt-en-undo-put-back",
+      "lang": "en",
+      "kind": "undo",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "turns": [
+        {
+          "text": "put it back",
+          "expectFollow": "undo(budgetSet)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "leave it",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "'put it back' is in undoPhrases; the App answers with a reverse proposal card (card:config:budgetSet per SmartSettingsView.undo(_:)); 'leave it' dismisses it."
+    },
+    {
+      "id": "mt-en-receipt-amend",
+      "lang": "en",
+      "kind": "gap",
+      "split": "dev",
+      "start": "card:receipt:budgetSet",
+      "turns": [
+        {
+          "text": "make it 1800",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "set my budget to 1800",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        }
+      ],
+      "note": "In-case ruling: a receipt has no editable value (undo only). Right after tapping Apply the user says 'make it 1800' ⇒ fresh; no domain word, no currency sign ⇒ out of scope. Restating with the topic word gets a new proposal."
+    },
+    {
+      "id": "mt-en-opaque-thanks",
+      "lang": "en",
+      "kind": "gap",
+      "split": "heldout",
+      "start": "card:opaque",
+      "turns": [
+        {
+          "text": "thanks",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "what about Tesco?",
+          "expectFollow": "fresh",
+          "expectRoute": "outOfScope",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out. Thanks and an anaphoric follow-up after an answer card: opaque cards accept only dismissal and no query context is kept ⇒ both out of scope."
+    },
+    {
+      "id": "mt-en-drop-cancel-subscription",
+      "lang": "en",
+      "kind": "drop",
+      "split": "heldout",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "cancel the subscription",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "recurringDelete",
+          "pendingAfter": "card:config:recurringDelete"
+        },
+        {
+          "text": "forget it",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out. 'cancel' alone would dismiss the budget card; 'cancel the subscription' names the recurring topic ⇒ pending dropped ⇒ configure; expected capability recurringDelete (candidates [recurringAdd, recurringDelete] go to the model)."
+    },
+    {
+      "id": "mt-en-slot-cancel-it",
+      "lang": "en",
+      "kind": "dismiss",
+      "split": "dev",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "cancel it",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        },
+        {
+          "text": "change my budget to 1400",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "budgetSet",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "cancel",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "'cancel it' while the slot is pending. Expect dismiss. App fact: the table has 'cancel' and 'cancel that' but not 'cancel it' ⇒ slot path reads no number ⇒ unresolved (asks again)."
+    },
+    {
+      "id": "mt-zh-draft-weekday",
+      "lang": "zh",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "全家",
+        "amount": "15",
+        "currency": "CNY",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "周五的",
+          "expectFollow": "draftPatch(day=recentWeekday:6)",
+          "expectDraft": "shop=全家 amt=15 cur=CNY day=recentWeekday:6 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "是上周三的",
+          "expectFollow": "draftPatch(day=lastWeekday:4)",
+          "expectDraft": "shop=全家 amt=15 cur=CNY day=lastWeekday:4 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "星期两族：「周五的」（今天也算的最近周五）与「上周三的」（严格早于今天）。期望都只动日期格。App 事实：dayPrior 只把星期词换成空格，「上」这个前缀留在 remainder 里 ⇒ 残余闸看见「上」⇒ 判新话（与 mt-zh-draft-date-variants t2 同一病灶）。"
+    },
+    {
+      "id": "mt-en-draft-weekday",
+      "lang": "en",
+      "kind": "draft",
+      "split": "dev",
+      "start": "card:draft",
+      "draft": {
+        "merchant": "Greggs",
+        "amount": "3.20",
+        "currency": "GBP",
+        "day": "today",
+        "daySaid": false
+      },
+      "turns": [
+        {
+          "text": "friday",
+          "expectFollow": "draftPatch(day=recentWeekday:6)",
+          "expectDraft": "shop=Greggs amt=3.2 cur=GBP day=recentWeekday:6 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        },
+        {
+          "text": "last friday",
+          "expectFollow": "draftPatch(day=lastWeekday:6)",
+          "expectDraft": "shop=Greggs amt=3.2 cur=GBP day=lastWeekday:6 cat=· knd=· acc=· note=· n=1",
+          "pendingAfter": "card:draft"
+        }
+      ],
+      "note": "Bare weekday vs 'last' + weekday. dayPrior replaces only the weekday word; the 'last' prefix stays in the remainder and is not a filler ⇒ residue ⇒ fresh → out of scope (same lesion as 'it was last friday')."
+    },
+    {
+      "id": "mt-zh-slot-period-cong",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "dev",
+      "start": "slot:monthPeriodSet.monthPeriodDay",
+      "turns": [
+        {
+          "text": "从 25 号开始",
+          "expectFollow": "slotNarrow(monthPeriodDay)",
+          "expectValue": "25",
+          "pendingAfter": "card:config:monthPeriodSet"
+        },
+        {
+          "text": "每月 15",
+          "expectFollow": "cardValue(monthPeriodSet.monthPeriodDay=15)",
+          "pendingAfter": "card:config:monthPeriodSet"
+        }
+      ],
+      "note": "「从 25 号开始」：25 后面的「号」是量词 ⇒ 代码不认 ⇒ 交 anyOf(1…28)，模型应选 25（slot 态词表格不过残余闸，「从…开始」无妨）。卡上「每月 15」：15 在词表里、代码读得出，但没有 amendVerb 且「每月」不是 filler ⇒ 残余闸判新话 ⇒ 域外。"
+    },
+    {
+      "id": "mt-zh-slot-yuan-tail",
+      "lang": "zh",
+      "kind": "slot",
+      "split": "heldout",
+      "start": "slot:budgetSet.budgetAmount",
+      "turns": [
+        {
+          "text": "3500元",
+          "expectFollow": "slotValue(budgetAmount=3500)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "改成 3000 元吧",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=3000)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "不要了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。「元」贴着数字的写法 + 卡上带语气词的改值。"
+    },
+    {
+      "id": "mt-zh-card-amend-then-topic",
+      "lang": "zh",
+      "kind": "card",
+      "split": "heldout",
+      "start": "card:config:budgetSet",
+      "turns": [
+        {
+          "text": "改成 3200",
+          "expectFollow": "cardValue(budgetSet.budgetAmount=3200)",
+          "pendingAfter": "card:config:budgetSet"
+        },
+        {
+          "text": "顺便把语言换成英文",
+          "expectFollow": "fresh",
+          "expectRoute": "configure",
+          "expectCapability": "appLanguageSet",
+          "pendingAfter": "card:config:appLanguageSet"
+        },
+        {
+          "text": "不用了",
+          "expectFollow": "dismiss",
+          "pendingAfter": "none"
+        }
+      ],
+      "note": "held-out。改完一格立刻换话题：「语言」是 appLanguage 话题词 ⇒ 预算卡作废 ⇒ 落语言能力（候选唯一 ⇒ 零模型）。"
+    }
+  ]
+}

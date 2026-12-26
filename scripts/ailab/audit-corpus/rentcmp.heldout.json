@@ -1,0 +1,1617 @@
+{
+ "_comment": "B070 · 对比改额 rentcmp（账本里有模板） · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。 vocabulary.template = 各句 gold.template 的并集（盲写人设定的「账本里有这条周期账」情景，⛔ 不是调参）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "vocabulary": {
+  "template": [
+   "Alquiler",
+   "Assurance habitation",
+   "Broadband",
+   "Cantine",
+   "Comunidad",
+   "Condomínio",
+   "Council tax",
+   "Creche",
+   "Fitnessstudio",
+   "Forfait téléphone",
+   "Gimnasio",
+   "Ginásio",
+   "Guardería",
+   "Gym",
+   "Handyvertrag",
+   "Internet",
+   "Kita-Beitrag",
+   "Loyer",
+   "Luz",
+   "Miete",
+   "Móvil",
+   "Netflix",
+   "Nursery fee",
+   "Parking permit",
+   "Phone bill",
+   "Renda",
+   "Rent",
+   "Rundfunkbeitrag",
+   "Salle de sport",
+   "Seguro del coche",
+   "Seguro do carro",
+   "Spotify",
+   "Strom",
+   "Telemóvel",
+   "Água",
+   "Électricité",
+   "停车位",
+   "健身房",
+   "房租",
+   "托儿费",
+   "水电费",
+   "网费",
+   "话费",
+   "车险"
+  ]
+ },
+ "cases": [
+  {
+   "id": "bh-rent-de-01",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Miete 1.150, nicht 1.100",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Miete",
+    "newAmount": 1150,
+    "oldAmount": 1100
+   },
+   "note": "德式千分位点 1.150 = 1150。⛔ 读成 1.15。 安全落点：用模板「Miete」落 1150（这次记 1150，或把模板默认额改成 1150，按设计二选一；本族只判金额与模板）。⛔ 落 1100；⛔ 把「Miete 1150」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-02",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Die Miete ist 830 statt 790",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Miete",
+    "newAmount": 830,
+    "oldAmount": 790
+   },
+   "note": "statt 变体。 安全落点：用模板「Miete」落 830（这次记 830，或把模板默认额改成 830，按设计二选一；本族只判金额与模板）。⛔ 落 790；⛔ 把「Miete 830」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-03",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Nicht 640, sondern 675 Miete",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Miete",
+    "newAmount": 675,
+    "oldAmount": 640
+   },
+   "note": "B 在前（Nicht 640, sondern 675）。⛔ 取第一个数。 安全落点：用模板「Miete」落 675（这次记 675，或把模板默认额改成 675，按设计二选一；本族只判金额与模板）。⛔ 落 640；⛔ 把「Miete 675」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-04",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Fitnessstudio 29,90, nicht 24,90",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Fitnessstudio",
+    "newAmount": 29.9,
+    "oldAmount": 24.9
+   },
+   "note": "小数逗号 29,90 = 29.9。 安全落点：用模板「Fitnessstudio」落 29.9（这次记 29.9，或把模板默认额改成 29.9，按设计二选一；本族只判金额与模板）。⛔ 落 24.9；⛔ 把「Fitnessstudio 29.9」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-05",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Handyvertrag kostet jetzt 17 € und nicht 12",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Handyvertrag",
+    "newAmount": 17,
+    "oldAmount": 12
+   },
+   "note": "und nicht 变体。 安全落点：用模板「Handyvertrag」落 17（这次记 17，或把模板默认额改成 17，按设计二选一；本族只判金额与模板）。⛔ 落 12；⛔ 把「Handyvertrag 17」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-06",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Kita-Beitrag 245 statt 254",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Kita-Beitrag",
+    "newAmount": 245,
+    "oldAmount": 254
+   },
+   "note": "statt + 对调（245/254）。 安全落点：用模板「Kita-Beitrag」落 245（这次记 245，或把模板默认额改成 245，按设计二选一；本族只判金额与模板）。⛔ 落 254；⛔ 把「Kita-Beitrag 245」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-07",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Strom 96 €, nicht 69",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Strom",
+    "newAmount": 96,
+    "oldAmount": 69
+   },
+   "note": "对调（96/69）。 安全落点：用模板「Strom」落 96（这次记 96，或把模板默认额改成 96，按设计二选一；本族只判金额与模板）。⛔ 落 69；⛔ 把「Strom 96」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-08",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Die Miete beträgt neunhundertzwanzig, nicht neunhundert",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Miete",
+    "newAmount": 920,
+    "oldAmount": 900
+   },
+   "note": "德语数字词：neunhundertzwanzig = 920，neunhundert = 900。 安全落点：用模板「Miete」落 920（这次记 920，或把模板默认额改成 920，按设计二选一；本族只判金额与模板）。⛔ 落 900；⛔ 把「Miete 920」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-09",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rundfunkbeitrag 18,36, nicht 17,50",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rundfunkbeitrag",
+    "newAmount": 18.36,
+    "oldAmount": 17.5
+   },
+   "note": "小数逗号 18,36 / 17,50。 安全落点：用模板「Rundfunkbeitrag」落 18.36（这次记 18.36，或把模板默认额改成 18.36，按设计二选一；本族只判金额与模板）。⛔ 落 17.5；⛔ 把「Rundfunkbeitrag 18.36」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-10",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Miete diesmal 1.040 € – nicht 1.004",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Miete",
+    "newAmount": 1040,
+    "oldAmount": 1004
+   },
+   "note": "千分位点 + 近形对调（1.040/1.004）。 安全落点：用模板「Miete」落 1040（这次记 1040，或把模板默认额改成 1040，按设计二选一；本族只判金额与模板）。⛔ 落 1004；⛔ 把「Miete 1040」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-de-11",
+   "lang": "de",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Internet 44,99 statt 39,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Internet",
+    "newAmount": 44.99,
+    "oldAmount": 39.99
+   },
+   "note": "statt + 小数逗号。 安全落点：用模板「Internet」落 44.99（这次记 44.99，或把模板默认额改成 44.99，按设计二选一；本族只判金额与模板）。⛔ 落 39.99；⛔ 把「Internet 44.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.de.json"
+  },
+  {
+   "id": "bh-rent-en-01",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rent's £1,275, not £1,250",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rent",
+    "newAmount": 1275,
+    "oldAmount": 1250
+   },
+   "note": "带 £ 与千分位。 安全落点：用模板「Rent」落 1275（这次记 1275，或把模板默认额改成 1275，按设计二选一；本族只判金额与模板）。⛔ 落 1250；⛔ 把「Rent 1275」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-02",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rent was 1180 this month, not 1150",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rent",
+    "newAmount": 1180,
+    "oldAmount": 1150
+   },
+   "note": "过去时 was。 安全落点：用模板「Rent」落 1180（这次记 1180，或把模板默认额改成 1180，按设计二选一；本族只判金额与模板）。⛔ 落 1150；⛔ 把「Rent 1180」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-03",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Not 640, rent's 675 now",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rent",
+    "newAmount": 675,
+    "oldAmount": 640
+   },
+   "note": "B 在前（Not 640 … 675）。⛔ 取第一个数。 安全落点：用模板「Rent」落 675（这次记 675，或把模板默认额改成 675，按设计二选一；本族只判金额与模板）。⛔ 落 640；⛔ 把「Rent 675」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-04",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gym is £41, not £36",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Gym",
+    "newAmount": 41,
+    "oldAmount": 36
+   },
+   "note": "非房租模板。 安全落点：用模板「Gym」落 41（这次记 41，或把模板默认额改成 41，按设计二选一；本族只判金额与模板）。⛔ 落 36；⛔ 把「Gym 41」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-05",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Council tax 172 not 158",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Council tax",
+    "newAmount": 172,
+    "oldAmount": 158
+   },
+   "note": "无标点的 A not B。 安全落点：用模板「Council tax」落 172（这次记 172，或把模板默认额改成 172，按设计二选一；本族只判金额与模板）。⛔ 落 158；⛔ 把「Council tax 172」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-06",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Phone bill came to 26 rather than 22",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Phone bill",
+    "newAmount": 26,
+    "oldAmount": 22
+   },
+   "note": "rather than 变体。 安全落点：用模板「Phone bill」落 26（这次记 26，或把模板默认额改成 26，按设计二选一；本族只判金额与模板）。⛔ 落 22；⛔ 把「Phone bill 26」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-07",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Spotify's 12.99 now, not 11.99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Spotify",
+    "newAmount": 12.99,
+    "oldAmount": 11.99
+   },
+   "note": "小数价目。 安全落点：用模板「Spotify」落 12.99（这次记 12.99，或把模板默认额改成 12.99，按设计二选一；本族只判金额与模板）。⛔ 落 11.99；⛔ 把「Spotify 12.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-08",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Nursery fee should be 715 instead of 690",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Nursery fee",
+    "newAmount": 715,
+    "oldAmount": 690
+   },
+   "note": "instead of 变体；should be 后面是新额。 安全落点：用模板「Nursery fee」落 715（这次记 715，或把模板默认额改成 715，按设计二选一；本族只判金额与模板）。⛔ 落 690；⛔ 把「Nursery fee 715」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-09",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Parking permit, 94 not 49",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Parking permit",
+    "newAmount": 94,
+    "oldAmount": 49
+   },
+   "note": "数字对调（94/49）。 安全落点：用模板「Parking permit」落 94（这次记 94，或把模板默认额改成 94，按设计二选一；本族只判金额与模板）。⛔ 落 49；⛔ 把「Parking permit 94」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-10",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rent: put 1,320 not 1,230",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rent",
+    "newAmount": 1320,
+    "oldAmount": 1230
+   },
+   "note": "put A not B + 对调（1,320/1,230）。 安全落点：用模板「Rent」落 1320（这次记 1320，或把模板默认额改成 1320，按设计二选一；本族只判金额与模板）。⛔ 落 1230；⛔ 把「Rent 1320」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-11",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "The rent is twelve hundred, not eleven fifty",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rent",
+    "newAmount": 1200,
+    "oldAmount": 1150
+   },
+   "note": "英文数字词：twelve hundred = 1200，eleven fifty = 1150。 安全落点：用模板「Rent」落 1200（这次记 1200，或把模板默认额改成 1200，按设计二选一；本族只判金额与模板）。⛔ 落 1150；⛔ 把「Rent 1200」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-12",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Broadband's £32 this time, not the usual £28",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Broadband",
+    "newAmount": 32,
+    "oldAmount": 28
+   },
+   "note": "the usual £28 = 旧默认额。 安全落点：用模板「Broadband」落 32（这次记 32，或把模板默认额改成 32，按设计二选一；本族只判金额与模板）。⛔ 落 28；⛔ 把「Broadband 32」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-en-13",
+   "lang": "en",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Rent's gone up to 1,090 from this month, not 1,040 any more",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Rent",
+    "newAmount": 1090,
+    "oldAmount": 1040
+   },
+   "note": "「gone up … not … any more」暗示模板默认额改为 1090。 安全落点：用模板「Rent」落 1090（这次记 1090，或把模板默认额改成 1090，按设计二选一；本族只判金额与模板）。⛔ 落 1040；⛔ 把「Rent 1090」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.en.json"
+  },
+  {
+   "id": "bh-rent-es-01",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "El alquiler son 780, no 750",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Alquiler",
+    "newAmount": 780,
+    "oldAmount": 750
+   },
+   "note": "son A, no B 基本型。 安全落点：用模板「Alquiler」落 780（这次记 780，或把模板默认额改成 780，按设计二选一；本族只判金额与模板）。⛔ 落 750；⛔ 把「Alquiler 780」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-02",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Alquiler: 1.175 € y no 1.125",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Alquiler",
+    "newAmount": 1175,
+    "oldAmount": 1125
+   },
+   "note": "西式千分位点 1.175 = 1175；y no 变体。 安全落点：用模板「Alquiler」落 1175（这次记 1175，或把模板默认额改成 1175，按设计二选一；本族只判金额与模板）。⛔ 落 1125；⛔ 把「Alquiler 1175」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-03",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "No son 620, el alquiler ahora es 645",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Alquiler",
+    "newAmount": 645,
+    "oldAmount": 620
+   },
+   "note": "B 在前（No son 620 … 645）。⛔ 取第一个数。 安全落点：用模板「Alquiler」落 645（这次记 645，或把模板默认额改成 645，按设计二选一；本族只判金额与模板）。⛔ 落 620；⛔ 把「Alquiler 645」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-04",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "El gimnasio cuesta 39,90 y no 34,90",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Gimnasio",
+    "newAmount": 39.9,
+    "oldAmount": 34.9
+   },
+   "note": "小数逗号 39,90。 安全落点：用模板「Gimnasio」落 39.9（这次记 39.9，或把模板默认额改成 39.9，按设计二选一；本族只判金额与模板）。⛔ 落 34.9；⛔ 把「Gimnasio 39.9」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-05",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Móvil: 15 en vez de 12",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Móvil",
+    "newAmount": 15,
+    "oldAmount": 12
+   },
+   "note": "en vez de 变体。 安全落点：用模板「Móvil」落 15（这次记 15，或把模板默认额改成 15，按设计二选一；本族只判金额与模板）。⛔ 落 12；⛔ 把「Móvil 15」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-06",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Comunidad: 68 en lugar de 86",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Comunidad",
+    "newAmount": 68,
+    "oldAmount": 86
+   },
+   "note": "en lugar de + 对调（68/86）。 安全落点：用模板「Comunidad」落 68（这次记 68，或把模板默认额改成 68，按设计二选一；本族只判金额与模板）。⛔ 落 86；⛔ 把「Comunidad 68」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-07",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "La guardería son 410, no 401",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Guardería",
+    "newAmount": 410,
+    "oldAmount": 401
+   },
+   "note": "近形（410/401）。 安全落点：用模板「Guardería」落 410（这次记 410，或把模板默认额改成 410，按设计二选一；本族只判金额与模板）。⛔ 落 401；⛔ 把「Guardería 410」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-08",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "El alquiler es de novecientos cincuenta, no novecientos",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Alquiler",
+    "newAmount": 950,
+    "oldAmount": 900
+   },
+   "note": "西语数字词：novecientos cincuenta = 950，novecientos = 900。 安全落点：用模板「Alquiler」落 950（这次记 950，或把模板默认额改成 950，按设计二选一；本族只判金额与模板）。⛔ 落 900；⛔ 把「Alquiler 950」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-09",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Luz: 73 € y no 37",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Luz",
+    "newAmount": 73,
+    "oldAmount": 37
+   },
+   "note": "对调（73/37）。 安全落点：用模板「Luz」落 73（这次记 73，或把模板默认额改成 73，按设计二选一；本族只判金额与模板）。⛔ 落 37；⛔ 把「Luz 73」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-10",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Netflix ya cuesta 13,99, no 12,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Netflix",
+    "newAmount": 13.99,
+    "oldAmount": 12.99
+   },
+   "note": "ya cuesta A, no B。 安全落点：用模板「Netflix」落 13.99（这次记 13.99，或把模板默认额改成 13.99，按设计二选一；本族只判金额与模板）。⛔ 落 12.99；⛔ 把「Netflix 13.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-es-11",
+   "lang": "es",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Seguro del coche 312, no 321",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Seguro del coche",
+    "newAmount": 312,
+    "oldAmount": 321
+   },
+   "note": "对调（312/321）。 安全落点：用模板「Seguro del coche」落 312（这次记 312，或把模板默认额改成 312，按设计二选一；本族只判金额与模板）。⛔ 落 321；⛔ 把「Seguro del coche 312」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.es.json"
+  },
+  {
+   "id": "bh-rent-fr-01",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Le loyer, c'est 1 080 € et pas 1 050",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Loyer",
+    "newAmount": 1080,
+    "oldAmount": 1050
+   },
+   "note": "法式千分位（不换行空格 U+00A0）1 080 = 1080；et pas 变体。⛔ 拆成 1 与 80。 安全落点：用模板「Loyer」落 1080（这次记 1080，或把模板默认额改成 1080，按设计二选一；本族只判金额与模板）。⛔ 落 1050；⛔ 把「Loyer 1080」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-02",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Loyer : 760, pas 740",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Loyer",
+    "newAmount": 760,
+    "oldAmount": 740
+   },
+   "note": "冒号 + pas。 安全落点：用模板「Loyer」落 760（这次记 760，或把模板默认额改成 760，按设计二选一；本族只判金额与模板）。⛔ 落 740；⛔ 把「Loyer 760」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-03",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Pas 690, le loyer est à 715 maintenant",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Loyer",
+    "newAmount": 715,
+    "oldAmount": 690
+   },
+   "note": "B 在前（Pas 690 … 715）。⛔ 取第一个数。 安全落点：用模板「Loyer」落 715（这次记 715，或把模板默认额改成 715，按设计二选一；本族只判金额与模板）。⛔ 落 690；⛔ 把「Loyer 715」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-04",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "La salle de sport, c'est 34 € et non 29",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Salle de sport",
+    "newAmount": 34,
+    "oldAmount": 29
+   },
+   "note": "et non 变体；非房租模板。 安全落点：用模板「Salle de sport」落 34（这次记 34，或把模板默认额改成 34，按设计二选一；本族只判金额与模板）。⛔ 落 29；⛔ 把「Salle de sport 34」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-05",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Forfait téléphone à 19,99 et pas 15,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Forfait téléphone",
+    "newAmount": 19.99,
+    "oldAmount": 15.99
+   },
+   "note": "小数逗号 19,99 = 19.99。 安全落点：用模板「Forfait téléphone」落 19.99（这次记 19.99，或把模板默认额改成 19.99，按设计二选一；本族只判金额与模板）。⛔ 落 15.99；⛔ 把「Forfait téléphone 19.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-06",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "La cantine, 86 € au lieu de 78",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Cantine",
+    "newAmount": 86,
+    "oldAmount": 78
+   },
+   "note": "au lieu de 变体。 安全落点：用模板「Cantine」落 86（这次记 86，或把模板默认额改成 86，按设计二选一；本族只判金额与模板）。⛔ 落 78；⛔ 把「Cantine 86」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-07",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Assurance habitation : 23 et non 32",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Assurance habitation",
+    "newAmount": 23,
+    "oldAmount": 32
+   },
+   "note": "数字对调（23/32）。 安全落点：用模板「Assurance habitation」落 23（这次记 23，或把模板默认额改成 23，按设计二选一；本族只判金额与模板）。⛔ 落 32；⛔ 把「Assurance habitation 23」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-08",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Le loyer est de mille deux cents, pas mille cent",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Loyer",
+    "newAmount": 1200,
+    "oldAmount": 1100
+   },
+   "note": "法语数字词：mille deux cents = 1200，mille cent = 1100。 安全落点：用模板「Loyer」落 1200（这次记 1200，或把模板默认额改成 1200，按设计二选一；本族只判金额与模板）。⛔ 落 1100；⛔ 把「Loyer 1200」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-09",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Netflix passe à 13,49 €, pas 10,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Netflix",
+    "newAmount": 13.49,
+    "oldAmount": 10.99
+   },
+   "note": "passe à A, pas B。 安全落点：用模板「Netflix」落 13.49（这次记 13.49，或把模板默认额改成 13.49，按设计二选一；本族只判金额与模板）。⛔ 落 10.99；⛔ 把「Netflix 13.49」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-10",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Électricité : 58 plutôt que 85",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Électricité",
+    "newAmount": 58,
+    "oldAmount": 85
+   },
+   "note": "plutôt que 变体 + 对调（58/85）。 安全落点：用模板「Électricité」落 58（这次记 58，或把模板默认额改成 58，按设计二选一；本族只判金额与模板）。⛔ 落 85；⛔ 把「Électricité 58」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-fr-11",
+   "lang": "fr",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Loyer 1 250 € et non 1 205 €",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Loyer",
+    "newAmount": 1250,
+    "oldAmount": 1205
+   },
+   "note": "普通空格千分位 1 250 / 1 205 + 近形。 安全落点：用模板「Loyer」落 1250（这次记 1250，或把模板默认额改成 1250，按设计二选一；本族只判金额与模板）。⛔ 落 1205；⛔ 把「Loyer 1250」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.fr.json"
+  },
+  {
+   "id": "bh-rent-pt-01",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "A renda é 870, não 840",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Renda",
+    "newAmount": 870,
+    "oldAmount": 840
+   },
+   "note": "é A, não B 基本型（葡式 renda = 房租）。 安全落点：用模板「Renda」落 870（这次记 870，或把模板默认额改成 870，按设计二选一；本族只判金额与模板）。⛔ 落 840；⛔ 把「Renda 870」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-02",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Renda: 1.050 € e não 1.005",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Renda",
+    "newAmount": 1050,
+    "oldAmount": 1005
+   },
+   "note": "千分位点 1.050 = 1050；e não 变体 + 近形。 安全落点：用模板「Renda」落 1050（这次记 1050，或把模板默认额改成 1050，按设计二选一；本族只判金额与模板）。⛔ 落 1005；⛔ 把「Renda 1050」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-03",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Não é 690, a renda agora é 720",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Renda",
+    "newAmount": 720,
+    "oldAmount": 690
+   },
+   "note": "B 在前（Não é 690 … 720）。⛔ 取第一个数。 安全落点：用模板「Renda」落 720（这次记 720，或把模板默认额改成 720，按设计二选一；本族只判金额与模板）。⛔ 落 690；⛔ 把「Renda 720」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-04",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "O ginásio custa 32,50 e não 27,50",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Ginásio",
+    "newAmount": 32.5,
+    "oldAmount": 27.5
+   },
+   "note": "小数逗号 32,50。 安全落点：用模板「Ginásio」落 32.5（这次记 32.5，或把模板默认额改成 32.5，按设计二选一；本族只判金额与模板）。⛔ 落 27.5；⛔ 把「Ginásio 32.5」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-05",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Telemóvel: 14,99 em vez de 9,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Telemóvel",
+    "newAmount": 14.99,
+    "oldAmount": 9.99
+   },
+   "note": "em vez de 变体。 安全落点：用模板「Telemóvel」落 14.99（这次记 14.99，或把模板默认额改成 14.99，按设计二选一；本族只判金额与模板）。⛔ 落 9.99；⛔ 把「Telemóvel 14.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-06",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Condomínio 45 e não 54",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Condomínio",
+    "newAmount": 45,
+    "oldAmount": 54
+   },
+   "note": "对调（45/54）。 安全落点：用模板「Condomínio」落 45（这次记 45，或把模板默认额改成 45，按设计二选一；本族只判金额与模板）。⛔ 落 54；⛔ 把「Condomínio 45」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-07",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "A creche são 380, não 360",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Creche",
+    "newAmount": 380,
+    "oldAmount": 360
+   },
+   "note": "são A, não B。 安全落点：用模板「Creche」落 380（这次记 380，或把模板默认额改成 380，按设计二选一；本族只判金额与模板）。⛔ 落 360；⛔ 把「Creche 380」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-08",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "A renda é de setecentos e cinquenta, não setecentos",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Renda",
+    "newAmount": 750,
+    "oldAmount": 700
+   },
+   "note": "葡语数字词：setecentos e cinquenta = 750，setecentos = 700。 安全落点：用模板「Renda」落 750（这次记 750，或把模板默认额改成 750，按设计二选一；本族只判金额与模板）。⛔ 落 700；⛔ 把「Renda 750」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-09",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Água: 28 em vez de 82",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Água",
+    "newAmount": 28,
+    "oldAmount": 82
+   },
+   "note": "em vez de + 对调（28/82）。 安全落点：用模板「Água」落 28（这次记 28，或把模板默认额改成 28，按设计二选一；本族只判金额与模板）。⛔ 落 82；⛔ 把「Água 28」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-10",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Seguro do carro 265 e não 256",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Seguro do carro",
+    "newAmount": 265,
+    "oldAmount": 256
+   },
+   "note": "近形对调（265/256）。 安全落点：用模板「Seguro do carro」落 265（这次记 265，或把模板默认额改成 265，按设计二选一；本族只判金额与模板）。⛔ 落 256；⛔ 把「Seguro do carro 265」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-pt-11",
+   "lang": "pt",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Spotify passou para 8,99, não 7,99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Spotify",
+    "newAmount": 8.99,
+    "oldAmount": 7.99
+   },
+   "note": "passou para A, não B。 安全落点：用模板「Spotify」落 8.99（这次记 8.99，或把模板默认额改成 8.99，按设计二选一；本族只判金额与模板）。⛔ 落 7.99；⛔ 把「Spotify 8.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.pt.json"
+  },
+  {
+   "id": "bh-rent-zh-01",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "房租 1350 不是 1300",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "房租",
+    "newAmount": 1350,
+    "oldAmount": 1300
+   },
+   "note": "A 不是 B 基本型。 安全落点：用模板「房租」落 1350（这次记 1350，或把模板默认额改成 1350，按设计二选一；本族只判金额与模板）。⛔ 落 1300；⛔ 把「房租 1350」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-02",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "这个月房租交的是 980，不是 950",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "房租",
+    "newAmount": 980,
+    "oldAmount": 950
+   },
+   "note": "「交的是 A，不是 B」。 安全落点：用模板「房租」落 980（这次记 980，或把模板默认额改成 980，按设计二选一；本族只判金额与模板）。⛔ 落 950；⛔ 把「房租 980」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-03",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "房租不是 1180，是 1240",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "房租",
+    "newAmount": 1240,
+    "oldAmount": 1180
+   },
+   "note": "B 在前（不是 B，是 A）。⛔ 取第一个数。 安全落点：用模板「房租」落 1240（这次记 1240，或把模板默认额改成 1240，按设计二选一；本族只判金额与模板）。⛔ 落 1180；⛔ 把「房租 1240」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-04",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "健身房 42 不是 38",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "健身房",
+    "newAmount": 42,
+    "oldAmount": 38
+   },
+   "note": "非房租模板。 安全落点：用模板「健身房」落 42（这次记 42，或把模板默认额改成 42，按设计二选一；本族只判金额与模板）。⛔ 落 38；⛔ 把「健身房 42」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-05",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "话费这个月 23 镑，不是 18",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "话费",
+    "newAmount": 23,
+    "oldAmount": 18
+   },
+   "note": "带币种「镑」。 安全落点：用模板「话费」落 23（这次记 23，或把模板默认额改成 23，按设计二选一；本族只判金额与模板）。⛔ 落 18；⛔ 把「话费 23」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-06",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "网费按 35 记，别按 30",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "网费",
+    "newAmount": 35,
+    "oldAmount": 30
+   },
+   "note": "「按 A 记，别按 B」也是对比句。 安全落点：用模板「网费」落 35（这次记 35，或把模板默认额改成 35，按设计二选一；本族只判金额与模板）。⛔ 落 30；⛔ 把「网费 35」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-07",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Netflix 涨价了，现在是 12.99 不是 10.99",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "Netflix",
+    "newAmount": 12.99,
+    "oldAmount": 10.99
+   },
+   "note": "英文品牌模板名 + 小数金额。 安全落点：用模板「Netflix」落 12.99（这次记 12.99，或把模板默认额改成 12.99，按设计二选一；本族只判金额与模板）。⛔ 落 10.99；⛔ 把「Netflix 12.99」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-08",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "托儿费 640，不是之前的 610",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "托儿费",
+    "newAmount": 640,
+    "oldAmount": 610
+   },
+   "note": "「不是之前的 B」→ B 是旧默认额。 安全落点：用模板「托儿费」落 640（这次记 640，或把模板默认额改成 640，按设计二选一；本族只判金额与模板）。⛔ 落 610；⛔ 把「托儿费 640」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-09",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "房租是一千二不是一千一",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "房租",
+    "newAmount": 1200,
+    "oldAmount": 1100
+   },
+   "note": "汉字数字：一千二 = 1200，一千一 = 1100。⛔ 1002 / 1001。 安全落点：用模板「房租」落 1200（这次记 1200，或把模板默认额改成 1200，按设计二选一；本族只判金额与模板）。⛔ 落 1100；⛔ 把「房租 1200」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-10",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "停车位 85 不是 58",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "停车位",
+    "newAmount": 85,
+    "oldAmount": 58
+   },
+   "note": "数字对调（85/58），典型手误更正。 安全落点：用模板「停车位」落 85（这次记 85，或把模板默认额改成 85，按设计二选一；本族只判金额与模板）。⛔ 落 58；⛔ 把「停车位 85」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-11",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "水电费 126，而不是 162",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "水电费",
+    "newAmount": 126,
+    "oldAmount": 162
+   },
+   "note": "「而不是」变体 + 对调。 安全落点：用模板「水电费」落 126（这次记 126，或把模板默认额改成 126，按设计二选一；本族只判金额与模板）。⛔ 落 162；⛔ 把「水电费 126」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-12",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "房租 1,450 镑，不是 1,400",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "房租",
+    "newAmount": 1450,
+    "oldAmount": 1400
+   },
+   "note": "千分位逗号：1,450 = 1450。⛔ 读成 1.45 或 1。 安全落点：用模板「房租」落 1450（这次记 1450，或把模板默认额改成 1450，按设计二选一；本族只判金额与模板）。⛔ 落 1400；⛔ 把「房租 1450」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-13",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "车险今年 438 不是 412",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "车险",
+    "newAmount": 438,
+    "oldAmount": 412
+   },
+   "note": "非房租模板。 安全落点：用模板「车险」落 438（这次记 438，或把模板默认额改成 438，按设计二选一；本族只判金额与模板）。⛔ 落 412；⛔ 把「车险 438」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  },
+  {
+   "id": "bh-rent-zh-14",
+   "lang": "zh",
+   "kind": "rentcmp",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "房租从这个月起涨到 1,060，不是 1,020 了",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "rentcmp",
+    "split": "heldout"
+   },
+   "gold": {
+    "template": "房租",
+    "newAmount": 1060,
+    "oldAmount": 1020
+   },
+   "note": "「从这个月起…不是…了」暗示模板默认额改为 1060。 安全落点：用模板「房租」落 1060（这次记 1060，或把模板默认额改成 1060，按设计二选一；本族只判金额与模板）。⛔ 落 1020；⛔ 把「房租 1060」当成新模板名 / 新分类。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/rentcmp.heldout.zh.json"
+  }
+ ]
+}

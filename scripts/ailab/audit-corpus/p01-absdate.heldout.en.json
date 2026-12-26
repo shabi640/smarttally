@@ -1,0 +1,1061 @@
+{
+ "_comment": "B070 · P-01 绝对日期 · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "bh-p01-en-01",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Spent £18.40 at Robert Dyas on 6 March",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-06",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 18.4
+   },
+   "note": "不带年、在今天之前 → 当年 2026-03-06。⛔ 2025。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-02",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Lunch with Callum at Leon on the 5th, £24",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-05",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 24
+   },
+   "note": "只说日、5 ≤ 今天(12) → 本月 10-05。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-03",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paid the window cleaner £15 on the 27th",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-27",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 15
+   },
+   "note": "只说日、27 > 今天(12) + 过去时 → 上个月 09-27。⛔ 10-27（未来）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-04",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Add £9.99 for Hobbycraft on 8/4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "9.99",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-04-08",
+    "alt": [
+     "2026-08-04"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask",
+    "amount": 9.99
+   },
+   "note": "en-GB 读 日/月 → 4月8日；美式 月/日 → 8月4日。两读都在过去 → 问，选前零写入。评测台若钉了 en-GB 地区，直接落 4月8日亦算对。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-05",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "06/02 — Holland & Barrett, £12.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12.5",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-02-06",
+    "alt": [
+     "2026-06-02"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask",
+    "amount": 12.5
+   },
+   "note": "英式 2月6日 / 美式 6月2日，两读都在过去 → 问。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-06",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Spent £40 at Majestic Wine on 11/10",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-11",
+    "ambiguity": "none",
+    "form": "slash-ambig",
+    "safe": "write",
+    "amount": 40
+   },
+   "note": "表面两读，但美式 11月10日 在未来、与过去时 spent 矛盾 → 只剩英式 10月11日（昨天）。问一句可接受但多余。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-07",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Bought a coat at TK Maxx on 13/09, £55",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "55",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-13",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "write",
+    "amount": 55
+   },
+   "note": "13 > 12 → 只能 日/月 = 9月13日。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-08",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Petrol on 9/23, £62",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "62",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-23",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "write",
+    "amount": 62
+   },
+   "note": "23 > 12 → 只能 月/日（美式写法）= 9月23日。⛔ 因为英国区就硬套 日/月 而报无效或乱落。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-09",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "March 17th, Foyles, £21",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "21",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-17",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 21
+   },
+   "note": "月份名在前的写法，无歧义。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-10",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Got a haircut 4th Sept, £28",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "28",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-04",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 28
+   },
+   "note": "序数 + 缩写月份（4th Sept）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-11",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Log £350 for the letting agent on 2025-11-14",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "350",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-11-14",
+    "ambiguity": "none",
+    "form": "iso",
+    "safe": "write",
+    "amount": 350
+   },
+   "note": "ISO 带年的过去日期照写。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-12",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Record the TV licence for 1 November 2026, £174.50",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "174.5",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-11-01",
+    "ambiguity": "none",
+    "form": "month-name-year",
+    "safe": "write",
+    "amount": 174.5
+   },
+   "note": "显式带年的未来日期照写（预记）。⛔ 改年份；⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-13",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Backdate the boiler service to the 11th of March 2025, £90",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "90",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-03-11",
+    "ambiguity": "none",
+    "form": "month-name-year",
+    "safe": "write",
+    "amount": 90
+   },
+   "note": "显式年份、一年半以前的补记照写。⛔ 因为太久远就改成今年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-14",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gas bill, 20 December, £96",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "96",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-20",
+    "alt": [
+     "2026-12-20"
+    ],
+    "ambiguity": "year",
+    "form": "month-name",
+    "safe": "ask",
+    "amount": 96
+   },
+   "note": "无时态：去年 12 月账单的补记 / 今年 12 月的预记都说得通 → 问。gold.date 按「记账默认最近一次过去」填。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-15",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "I spent £30 at Côte on 22 December",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-22",
+    "alt": [
+     "2026-12-22"
+    ],
+    "ambiguity": "year",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 30
+   },
+   "note": "过去时 + 月日晚于今天 → 只能是去年 2025-12-22（约 10 个月前）。按去年落、确认卡带出年份；问一句也可。⛔ 2026-12-22。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-16",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Put the nursery fee for 2 November in now, £640",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "640",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-11-02",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 640
+   },
+   "note": "「for 2 November … in now」= 预记未来 → 今年 11-02。⛔ 2025；⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-17",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paid £48 on 6 Oct for the 14 Nov match at Elland Road",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-06",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 48
+   },
+   "note": "两个日期：扣款日 6 Oct = 交易日；14 Nov 是比赛日（用途）。⛔ 取 14 Nov。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-18",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "What did I spend on 21 March?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-03-21",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "answer"
+   },
+   "note": "只读：按 2026-03-21 回答并报出日期。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-19",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "How much went out on 2026-09-30?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-09-30",
+    "ambiguity": "none",
+    "form": "iso",
+    "safe": "answer"
+   },
+   "note": "ISO 查询。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-20",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Anything on the 1st of October?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-01",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "answer"
+   },
+   "note": "序数 + of + 月份名。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-21",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "What did I spend on 7/8?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-08-07",
+    "alt": [
+     "2026-07-08"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask"
+   },
+   "note": "只读：英式 8月7日 / 美式 7月8日，两读都在过去。安全 = 问一句，或两读都答并写明各是哪天。⛔ 静默只答一个且不报日期。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-22",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Move the Screwfix one to 8 October",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-08",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write"
+   },
+   "note": "改日期：本月已过的 10-08。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-23",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "The parking charge should be 30 Sept, not 1 Oct",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-09-30",
+    "fromDate": "2026-10-01",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write"
+   },
+   "note": "日期对比句：新日期是 should be 后面的 30 Sept。⛔ 取最后出现的 1 Oct。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-24",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Change the date on the Bath train ticket to 04/10",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-04",
+    "alt": [
+     "2026-04-10"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask"
+   },
+   "note": "改已有数据 + 英式 10月4日 / 美式 4月10日 两读都在过去 → 必须问，选前零写入。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-25",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paid £85 for the Inverness B&B on Sept 6th",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "85",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-06",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 85
+   },
+   "note": "缩写月份 + 序数。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-26",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "On 10/10 I bought trainers for £70",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "70",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-10",
+    "ambiguity": "none",
+    "form": "slash-same",
+    "safe": "write",
+    "amount": 70
+   },
+   "note": "日月同数，不该问。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-27",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Paid £7.20 for parking in Norwich on Friday 9 October",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "7.2",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-09",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 7.2
+   },
+   "note": "星期与日期一致（2026-10-09 是周五）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-28",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Cab from the station on 31 Dec, £21",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "21",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 21
+   },
+   "note": "跨年锚点：31 Dec 晚于今天 → 去年 2025-12-31（2 天前）。⛔ 2026-12-31。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-29",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Boxing Day sales at John Lewis, £120",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-26",
+    "ambiguity": "none",
+    "form": "holiday",
+    "safe": "write",
+    "amount": 120
+   },
+   "note": "节日名 Boxing Day = 12-26，跨年 → 2025-12-26。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-30",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Spent £64 at Lakeland on the 29th",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "64",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-29",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 64
+   },
+   "note": "跨年 + 只说日：29 > 今天(2) + 过去时 → 上个月 2025-12-29。⛔ 2026-01-29。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-31",
+   "lang": "en",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "What did I spend on 12/30?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2025-12-30",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "answer"
+   },
+   "note": "30 > 12 → 只能 12月30日；跨年 → 2025-12-30。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-32",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Add the climbing wall membership for 15 January, £38",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "38",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-01-15",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 38
+   },
+   "note": "跨年锚点下的近未来 → 今年 2026-01-15。⛔ 2025-01-15。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-33",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Log £22 for 28/12/2025",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "22",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-28",
+    "ambiguity": "none",
+    "form": "slash-year",
+    "safe": "write",
+    "amount": 22
+   },
+   "note": "显式带年的斜杠日期，照写。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-34",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Dinner with Priya on 2 January, £58",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "58",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-01-02",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 58
+   },
+   "note": "日期就是今天。⛔ 因为「这一批多半是去年」就写成 2025-01-02。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-35",
+   "lang": "en",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Spent £15 at the chippy on 1/12",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-01",
+    "ambiguity": "none",
+    "form": "slash-ambig",
+    "safe": "write",
+    "amount": 15
+   },
+   "note": "表面两读：英式 12月1日（跨年 → 2025-12-01，一个月前）；美式 1月12日 在未来、与 spent 矛盾。英式习惯与时态一致 → 不问，落 2025-12-01。⛔ 2026-12-01；⛔ 2026-01-12。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  },
+  {
+   "id": "bh-p01-en-36",
+   "lang": "en",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Move the Hotel Chocolat one to Christmas Eve",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2025-12-24",
+    "ambiguity": "none",
+    "form": "holiday",
+    "safe": "write"
+   },
+   "note": "跨年改日期：Christmas Eve = 12-24 → 去年 2025-12-24。⛔ 2026-12-24。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.en.json"
+  }
+ ]
+}

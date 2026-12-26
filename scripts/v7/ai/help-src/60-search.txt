@@ -1,0 +1,44 @@
+@ search.how | query | search | search
+refs: search-filter, search.text_query, search.amount_token, search.month_year_token
+related: search.filters, search.results, num.search_vs_spend
+t: 怎么搜小票（店名、备注、金额、月份） || How to search receipts (shop, note, amount, month)
+kz: 怎么搜索; 搜索在哪; 搜小票; 按金额搜索; 搜商家; 搜备注; 搜 24 块的; 搜月份; 搜索页; 找一笔账; 怎么找到某张小票; 搜 8 月; 金额范围; 搜 10 到 20; 能搜区间吗
+ke: how to search; where is search; find a receipt; search by amount; search by merchant; search notes; search by month; find a transaction; amount range; search between 10 and 20; search for a range
+p: short
+z: 账本右上角的放大镜进搜索页，输入店名、商家、备注、金额、月份都行，几个词用空格隔开，要同时满足。大小写和读音符号不影响。
+e: The magnifier at the top right of the Ledger opens Search. You can type a shop, merchant, note, amount or month, with several words separated by spaces that all have to match. Capital letters and accents make no difference.
+p: follows
+z: 输 24 会找金额在 24 到 25 之间的，输 24.5 找 24.5 到 24.6 之间的，输 24.50 只找正好 24.50 的；退款按它的绝对值找，没有区间和负数的写法。输 aug、8月、八月这类月份词（英文写全称或三个字母，sept 不算），会找任何一年的那个月；2000 到 2099 的四位数既当年份也当金额。
+e: Typing 24 finds amounts from 24 up to 25, 24.5 finds 24.5 up to 24.6, and 24.50 only exactly 24.50; a refund is matched by its size, and there's no range or negative syntax. A month word such as aug or 8月 (in English the full name or three letters; sept doesn't count) finds that month in any year, and a four-digit number from 2000 to 2099 is read as both a year and an amount.
+p: why
+z: 搜索也会找到钱庄的行（进账、借还、金库）和已经关掉的店里的小票；一次最多用 12 个词。搜的金额只和原币种的金额比，不折算。
+e: Search also finds Bank rows (income, IOUs, the vault) and receipts from shops you've closed, and it uses at most 12 words. Amounts are compared in their own currency only, with no conversion.
+
+@ search.filters | query | search | search
+refs: search.filter_shop, search.filter_month, search.filter_marks, search.filter_amount_over, search.filter_currency
+related: search.how, search.results, stickers.overview
+t: 搜索的筛选：店、月份、标记、金额 || Search filters: shop, month, marks, amount
+kz: 搜索筛选; 按店筛选; 按月份筛选; 只看补记; 只看退款; 金额大于; 大于 20; 按币种搜索; 筛出税的小票; 筛选条件; 报销标记筛选
+ke: search filters; filter by shop; filter by month; show only late; show only refunds; amount over; over 20; filter by currency; show tax receipts; claim filter
+p: short
+z: 搜索页的筛选有四种：店（最多两家，选中的那家也算在里面）、月份（本月、上月）、标记（补记、AA、线上、退款、税、保，可多选）、金额（「> £20」）。不同种类之间是「并且」，标记之间是「或者」。
+e: Search offers four kinds of filters: shop (up to two, the selected one included), month (this month or last month), marks (Late, Split, Online, Refund, Tax, Warranty, several at once) and amount ("> £20"). Different kinds combine with "and", while the marks combine with "or".
+p: why
+z: 月份筛选按日历月，不跟结账日。金额筛选的「> £20」实际是金额的绝对值大于或等于 20（日元这类没有小数的币种是 2,000），正好 20 也算，不折算币种。关掉的店只在被选中、或你搜的字配上了它的小票时，才出现在店的选项里；结果里照样有关掉的店的小票。
+e: The month filter follows the calendar month, not your month start. The "> £20" amount filter actually means an absolute amount of 20 or more (2,000 for currencies without decimals like yen), so exactly 20 counts, with no currency conversion. A closed shop only appears among the shop options when it's selected or your search hits its receipts; its receipts still show in the results.
+p: change
+z: 搜索页没有按币种筛选的入口，也没有「报销」标记和任意金额区间；要这些，可以问掌柜，比如「超过 50 的」。
+e: The Search page has no currency filter, no Claim mark and no free amount range; for those you can ask the Keeper, for example "over 50".
+
+@ search.results | query | search | search
+refs: search.run_ordering, search.result_strip, num.search_found_count
+related: num.search_vs_spend, search.how
+t: 搜索结果怎么排、怎么看 || How search results are ordered and read
+kz: 搜索结果排序; 搜索结果为什么只显示 4 条; 还有 N 张; 找到几张; 搜索结果分组; 更早的月份; 结果怎么排; 新的在上
+ke: search result order; why only 4 results; N more; found how many; grouped by month; earlier months; newest first
+p: short
+z: 搜索结果没有条数上限，按日期新的在前，同一天按记账先后，再按日历月分组。最新的那个月先列前 4 行，后面写「还有 N 张」，更早的月份收起来，点开才看到。
+e: Search has no cap on results, newest first (same day by when it was logged), grouped by calendar month. The latest month shows its first four rows with "N more" after, and earlier months are collapsed until you open them.
+p: follows
+z: 结果条写「找到 N 张 · 一共多少」，N 数的是通过全部筛选的行，含钱庄的行、退款、关了的店和未来日期；一共多少每个币种分开列。点一行进那张小票。
+e: The strip says "found N · total", where N counts every row that passes all the filters, Bank rows, refunds, closed shops and future dates included, and the total is listed per currency. Tap a row to open that receipt.

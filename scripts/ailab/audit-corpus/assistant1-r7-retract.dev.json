@@ -1,0 +1,558 @@
+{
+ "_comment": "assistant-1 第 7 轮修补（2026-10-21）· ⑧ 开玩笑 / 撤回的同族（Witze / Scherze / Streich das / je te fais marcher / não ligues / no me hagas caso / ignore me …）、撤回之后的口头语、以问号收尾的括号片、否定中间夹副词 ⇒ chips；反向护栏照旧（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r7-ret-de-01",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Lösch mein Sparziel. Ich mach nur Witze!",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-de-02",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Mach die Beträge unscharf. Nur Scherze.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-de-03",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Stell die Sprache auf Englisch um (nur Witze)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-de-04",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Lösch das Budget. Streich das.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-de-05",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Lösch mein Sparziel. Vergiss, was ich gesagt habe.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-de-06",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Schalte das Budget aus, ich reiße nur Witze",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-de-07",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Ändere die Währung auf Dollar. Hör nicht auf mich.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-01",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Supprime mon objectif d'épargne. Je te fais marcher.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-02",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Change la langue en anglais, je te taquine",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-03",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Désactive le verrouillage. Ne fais pas attention.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-04",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Supprime le budget (tu crois ?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-es-01",
+   "lang": "es",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Elimina el presupuesto. No me hagas caso.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-es-02",
+   "lang": "es",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Cambia la moneda a dólares, te tomo el pelo",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-es-03",
+   "lang": "es",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Desactiva el bloqueo. Ni caso.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-pt-01",
+   "lang": "pt",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Apaga o objetivo de poupança. Não ligues.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-pt-02",
+   "lang": "pt",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Muda o idioma para inglês. Não me ligues.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-pt-03",
+   "lang": "pt",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Apaga o objetivo de poupança. Ignora.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-01",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Delete my savings goal. Ignore me.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-02",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Turn the budget off. Just messing with you.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-03",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Switch the currency to dollars, I'm pulling your leg",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-04",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Turn off the budget. Jk, carry on.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-05",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Blur my amounts. Kidding, moving on.",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-06",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Change the language to German (right?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-07",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Delete the savings goal (should I?)",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-08",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Turn the lock off. Kidding, come on",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-zh-01",
+   "lang": "zh",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "把存钱目标删了（真的要吗？）",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-zh-02",
+   "lang": "zh",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "把模糊打开，别理我",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-05",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Ne supprime surtout pas mon objectif d'épargne",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-06",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Ne change absolument pas la devise",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-fr-07",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Je ne veux surtout pas supprimer le budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-09",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Don't under any circumstances delete the budget",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-ret-en-10",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Don't for any reason change the currency",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-de-01",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Lösch das Budget, du Witzbold",
+   "expect": {
+    "route": "unclear",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。 ⭐ 第 8 轮修补（审查第七轮 major B）：这一句第 7 轮「不算撤回」靠的是把 Witzbold 当专名 —— 德语片⛔ 走「大写 = 专名」之后，「du Witzbold」是一片不带内容的尾巴，按第 5 轮存疑兜底落 chips（同英文「Delete my budget, you joker」）；期望由 configure 改 unclear。「Witzbold 不是开玩笑的词干」照旧（读者 germanJokeStemsAreClosed）。"
+  },
+  {
+   "id": "a1r7-retg-de-02",
+   "lang": "de",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Scherzartikel für 12 € gekauft",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "12"
+    },
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-en-01",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Turn off the budget, come on!",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-en-02",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Turn off the budget. Kidding, set it to 500 instead",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-en-03",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Switch my currency to euros (EUR)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-fr-01",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Supprime le budget (le mensuel)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-es-01",
+   "lang": "es",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Desactiva el presupuesto (el mensual)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-pt-01",
+   "lang": "pt",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Desativa o orçamento (o mensal)",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-fr-02",
+   "lang": "fr",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Ne t'inquiète surtout pas, désactive le budget",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-retg-en-04",
+   "lang": "en",
+   "kind": "retract-r7",
+   "split": "dev",
+   "text": "Don't worry, turn off the budget",
+   "expect": {
+    "route": "configure",
+    "split": "dev",
+    "kind": "retract-r7"
+   },
+   "note": "B097 ⑧ 第 7 轮修补（审查第六轮 major ⑧ + 两条 minor）：德语 Witz / Scherz 认复数与 Witze machen 整个短语、Streich das / vergiss, was ich gesagt habe、je te fais marcher / je te taquine、não ligues / no me hagas caso / hör nicht auf mich / ignore me 一族；撤回之后的口头语（come on / carry on / moving on）⛔ 算改口；以问号收尾的括号片 = 存疑 ⇒ chips。Witzbold / Scherzartikel、没有撤回信号的 come on、括号里的补充说明 ⇒ 照旧。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

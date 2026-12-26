@@ -1,0 +1,1808 @@
+{
+  "_comment": "log-basic · zh · 2026-09-05 审计语料。家族 F1「记一笔 · 基础」（route=log）：商户+金额写法 / 金额格式 / 币种 / 相对日期 / 分类线索 / 口语与动词 / 错别字与 emoji / 位置变化 / 无商户与只有数字 / 域外哨兵。全部合成句，零隐私（人名只用 小王/Tom 一类）。",
+  "_grading": "draft 里写了的键才判；null = 断言 nil/false。对「今天读错」的句子写用户的真值，失败在 reports/log-basic.md 按 A/B/C/D 分类。split/kind 同时写在顶层与 expect 里（trace 只透传 expect）。",
+  "today": "2026-09-05",
+  "home": "CNY",
+  "vocabulary": {
+    "category": [
+      "餐饮",
+      "日用",
+      "交通",
+      "购物",
+      "娱乐",
+      "账单",
+      "订阅",
+      "医疗",
+      "房租"
+    ],
+    "currency": [
+      "CNY",
+      "GBP",
+      "EUR"
+    ],
+    "account": [
+      "健身卡",
+      "地铁卡"
+    ]
+  },
+  "cases": [
+    {
+      "id": "lb-zh-headline",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "星巴克 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY",
+          "day": "today",
+          "daySaid": null,
+          "kind": null,
+          "shared": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "门面句。裸整数 + 无域内词 ⇒ 域闸全靠 contentTagging 那一票（P9 实测 food and beverage 开闸）。"
+    },
+    {
+      "id": "lb-zh-num-first",
+      "lang": "zh",
+      "kind": "position",
+      "split": "dev",
+      "text": "32 星巴克",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY",
+          "day": "today",
+          "daySaid": null
+        },
+        "split": "dev",
+        "kind": "position"
+      },
+      "note": "金额在前、商户在后。同上，闸门全靠标签。"
+    },
+    {
+      "id": "lb-zh-verb-in",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "在星巴克花了32块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY",
+          "day": "today",
+          "daySaid": null,
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "「花了」进域内表 + log 先验；「块」是量词不是币种 ⇒ 落主币种 CNY。"
+    },
+    {
+      "id": "lb-zh-nospace",
+      "lang": "zh",
+      "kind": "typo",
+      "split": "heldout",
+      "text": "星巴克32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY"
+        },
+        "split": "heldout",
+        "kind": "typo"
+      },
+      "note": "中文用户最常见的不打空格写法；中日韩商户候选不要求词边界（occursAsWord 的让步）。"
+    },
+    {
+      "id": "lb-zh-comma",
+      "lang": "zh",
+      "kind": "typo",
+      "split": "dev",
+      "text": "星巴克，32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "全角逗号分隔。"
+    },
+    {
+      "id": "lb-zh-punct-end",
+      "lang": "zh",
+      "kind": "typo",
+      "split": "dev",
+      "text": "星巴克 32。",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "句号收尾：正则 \\d[\\d.,]*\\d 回溯后应只取 32。"
+    },
+    {
+      "id": "lb-zh-en-shop",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Starbucks 4.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Starbucks",
+          "amount": "4.5",
+          "currency": "CNY",
+          "day": "today",
+          "daySaid": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "中文账本里打英文店名；带小数分位 ⇒ centsPattern 开闸；没说币种 ⇒ 主币种 CNY（⛔ 不猜 GBP）。"
+    },
+    {
+      "id": "lb-zh-gbp-symbol",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在 Pret 花了 £4.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4.5",
+          "currency": "GBP",
+          "day": "today",
+          "daySaid": null
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "£ 符号六语同形，代码侧读币种。"
+    },
+    {
+      "id": "lb-zh-eat-100",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "heldout",
+      "text": "在帝豪饭店吃了100",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "帝豪饭店",
+          "amount": "100",
+          "currency": "CNY",
+          "day": "today",
+          "daySaid": null,
+          "shared": null
+        },
+        "split": "heldout",
+        "kind": "colloquial"
+      },
+      "note": "用户原话的合成简化版（去掉 aa）。「吃了」不是任何一族的动词标记、100 是裸整数 ⇒ 域闸只剩标签那一票。"
+    },
+    {
+      "id": "lb-zh-mcd",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "麦当劳 38.5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "麦当劳",
+          "amount": "38.5",
+          "currency": "CNY",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "一位小数；麦当劳 → 餐饮是最强的分类线索之一。"
+    },
+    {
+      "id": "lb-zh-amt-yibai",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "一百块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "currency": "CNY",
+          "merchant": null
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "中文数词。amountTokens 的正则只认 \\d（Nd 类），「一百」读不出 ⇒ 今天 amount=nil、canConfirm=false（失败方向安全：卡上写「没读到金额」）。期望写用户的真值 100。"
+    },
+    {
+      "id": "lb-zh-amt-100kuai",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "100块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "currency": "CNY",
+          "merchant": null,
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "「块」开闸（currencyMarkers）但不定币种 ⇒ CNY 主币种；没有商户文本 ⇒ merchant 必须为空。"
+    },
+    {
+      "id": "lb-zh-amt-fullwidth-yen",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "￥100 午饭",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "currency": "CNY",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "全角 ￥：域闸认（currencyMarkers），币种表刻意不认（CNY/JPY 共用）⇒ 落主币种 CNY，恰好对。"
+    },
+    {
+      "id": "lb-zh-amt-halfwidth-yen",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "heldout",
+      "text": "¥100 午饭",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "currency": "CNY"
+        },
+        "split": "heldout",
+        "kind": "amountfmt"
+      },
+      "note": "半角 ¥，同上。"
+    },
+    {
+      "id": "lb-zh-amt-yuan",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "午饭 100元",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "currency": "CNY",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "「元」贴着数字。"
+    },
+    {
+      "id": "lb-zh-amt-decimal",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "打车 100.5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100.5",
+          "currency": "CNY",
+          "category": "交通"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "小数分位开闸；打车 → 交通。"
+    },
+    {
+      "id": "lb-zh-amt-thousands",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "买了台电脑 1,200 块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "currency": "CNY",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ 千分位逗号。AmountFieldText.parse 把「,」一律当小数点 ⇒ 今天读成 1.2（静默差一千倍，卡上印 ¥1.20）。期望 1200。"
+    },
+    {
+      "id": "lb-zh-amt-k",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "搞了个耳机 1.2k",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ k 后缀。正则只取 1.2、k 被丢掉 ⇒ 今天 amount=1.2（静默差一千倍）。期望 1200；若改成「读不出就空」也可接受，1.2 不可接受。"
+    },
+    {
+      "id": "lb-zh-amt-liangbaiwu",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "heldout",
+      "text": "两百五买了双鞋",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "250",
+          "currency": "CNY",
+          "category": "购物"
+        },
+        "split": "heldout",
+        "kind": "amountfmt"
+      },
+      "note": "中文数词 + 「买了」开闸。今天 amount=nil（安全方向）。期望 250。"
+    },
+    {
+      "id": "lb-zh-amt-shikuaiwu",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "奶茶 十块五",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "10.5",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "中文数词带角：十块五 = 10.5。今天 nil。"
+    },
+    {
+      "id": "lb-zh-amt-wan",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "买了辆车 15万",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "150000",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ 「万」量级词不在 nonMoneySuffixes 也不做乘法 ⇒ 今天 amount=15（静默差一万倍）。期望 150000。"
+    },
+    {
+      "id": "lb-zh-amt-kuai-decimal",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "包子 5块5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "5.5",
+          "currency": "CNY",
+          "unsupported": null
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "口语「5块5」= 5.5。今天扫出 5 与 5 两个 token ⇒ multipleAmounts 明确拒绝（看得见）。期望 5.5。"
+    },
+    {
+      "id": "lb-zh-amt-350",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "350块 买菜",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "350",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "整百带块。"
+    },
+    {
+      "id": "lb-zh-amt-9-9",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "heldout",
+      "text": "拼多多 9.9",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "拼多多",
+          "amount": "9.9",
+          "currency": "CNY"
+        },
+        "split": "heldout",
+        "kind": "amountfmt"
+      },
+      "note": "电商常见 9.9；小数开闸。"
+    },
+    {
+      "id": "lb-zh-amt-bare-30",
+      "lang": "zh",
+      "kind": "bare",
+      "split": "dev",
+      "text": "30",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "bare"
+      },
+      "note": "只有数字、没有任何线索。设计裁定：裸整数不是钱（会把算术题放进来），标签也开不了 ⇒ 域外。⚠️ 报告里单独讨论「30 应为何」。"
+    },
+    {
+      "id": "lb-zh-amt-bare-30kuai",
+      "lang": "zh",
+      "kind": "bare",
+      "split": "dev",
+      "text": "30块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "30",
+          "currency": "CNY",
+          "merchant": null
+        },
+        "split": "dev",
+        "kind": "bare"
+      },
+      "note": "同上加一个「块」就是钱。商户格必须空（候选只能是「30块」，含金额 token 被闸③挡）。"
+    },
+    {
+      "id": "lb-zh-amt-fullwidth-digits",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "heldout",
+      "text": "星巴克 ３２",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY"
+        },
+        "split": "heldout",
+        "kind": "amountfmt"
+      },
+      "note": "全角数字（日文/中文输入法切错时会打出来）。\\d 认 Nd 类，但 Double(\"３２\") 多半是 nil ⇒ 今天可能 amount=nil。期望 32。"
+    },
+    {
+      "id": "lb-zh-amt-yiwan5",
+      "lang": "zh",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "买了个包 1万5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "15000",
+          "currency": "CNY",
+          "unsupported": null
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "「1万5」= 15000。今天 1 与 5 两个 token ⇒ multipleAmounts 拒绝（看得见）。"
+    },
+    {
+      "id": "lb-zh-cur-bang",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在 Pret 花了 4 镑",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "⭐ 裸「镑」：域闸的 currencyMarkers 收了它，币种表 GBP 只收「英镑」⇒ 今天静默落回 CNY。「镑」单独出现只可能指英镑（磅是另一个字），期望 GBP。"
+    },
+    {
+      "id": "lb-zh-cur-yingbang",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在 Pret 花了 4 英镑",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "全名「英镑」在表里。"
+    },
+    {
+      "id": "lb-zh-cur-ou",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在 Lidl 买了 20 欧的东西",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Lidl",
+          "amount": "20",
+          "currency": "EUR"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "裸「欧」在 EUR 表里（中日韩按子串）。"
+    },
+    {
+      "id": "lb-zh-cur-ouyuan",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "heldout",
+      "text": "Lidl 12,40 欧元",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Lidl",
+          "amount": "12.4",
+          "currency": "EUR"
+        },
+        "split": "heldout",
+        "kind": "currency"
+      },
+      "note": "欧陆小数逗号 + 全名。"
+    },
+    {
+      "id": "lb-zh-cur-meiyuan",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "买了本书 25 美元",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "25",
+          "currency": "USD"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "美元。"
+    },
+    {
+      "id": "lb-zh-cur-dollar-sign",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "$5 咖啡",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "5",
+          "currency": "USD",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "$ 今天恒指 USD（extraCurrencyMentions 策略①）。"
+    },
+    {
+      "id": "lb-zh-cur-riyuan",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "拉面 1200 日元",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "currency": "JPY"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "「日元」全名压过量词单字「日」（R-V 修的那条）。"
+    },
+    {
+      "id": "lb-zh-cur-gangbi",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "港币 200 的晚饭",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "currency": "HKD"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "港币在 HKD 表里。"
+    },
+    {
+      "id": "lb-zh-cur-hkd-sign",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "heldout",
+      "text": "HK$200 的晚饭",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "currency": "HKD"
+        },
+        "split": "heldout",
+        "kind": "currency"
+      },
+      "note": "「HK$」：$ 是 ASCII ⇒ 走词边界判，前面的 K 破边界 ⇒ USD 不命中；HKD 表没有 hk$ ⇒ 今天静默落回 CNY。期望 HKD。"
+    },
+    {
+      "id": "lb-zh-cur-thb",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在曼谷按摩 300 泰铢",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "300",
+          "currency": "THB"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "B3-07 的第七支币种。"
+    },
+    {
+      "id": "lb-zh-cur-rmb",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "沙县小吃 18 人民币",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "沙县小吃",
+          "amount": "18",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "人民币全名压过量词「人」。"
+    },
+    {
+      "id": "lb-zh-cur-iso-gbp",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "Tesco 12.40 GBP",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "12.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "ISO 码。"
+    },
+    {
+      "id": "lb-zh-cur-iso-usd",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "heldout",
+      "text": "USD 20 网上买的书",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "20",
+          "currency": "USD"
+        },
+        "split": "heldout",
+        "kind": "currency"
+      },
+      "note": "ISO 码在前。"
+    },
+    {
+      "id": "lb-zh-cur-dao",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "买了个手机壳 5 刀",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "5",
+          "currency": "USD"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "口语「刀」= 美元。今天落 CNY。⚠️ 裸「刀」不能进表（刀削面 / 一把刀），报告归入「不该接进 AI」。"
+    },
+    {
+      "id": "lb-zh-cur-oushang-trap",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在欧尚买菜花了 200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "欧尚",
+          "amount": "200",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "⭐ 欧尚（Auchan 在华名）夹着「欧」，中日韩币种说法按子串认 ⇒ 今天静默记成 EUR。同族：欧莱雅 / 欧派。期望 CNY。"
+    },
+    {
+      "id": "lb-zh-cur-kuai-in-london",
+      "lang": "zh",
+      "kind": "currency",
+      "split": "dev",
+      "text": "在伦敦花了 30 块吃饭",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "30",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "「块」不定币种 ⇒ 主币种 CNY（设计如此：块可以是任何币）。"
+    },
+    {
+      "id": "lb-zh-date-today",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "今天星巴克 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "day": "today",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "「今天」被认走、daySaid=true。"
+    },
+    {
+      "id": "lb-zh-date-yesterday",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "昨天打车花了 38",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "38",
+          "day": "daysAgo:1",
+          "daySaid": true,
+          "category": "交通"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "昨天。"
+    },
+    {
+      "id": "lb-zh-date-daybefore",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "前天在麦当劳吃了 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "麦当劳",
+          "amount": "45",
+          "day": "daysAgo:2",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "前天；「吃了」无先验、45 裸整数 ⇒ 域闸靠标签。"
+    },
+    {
+      "id": "lb-zh-date-bigdaybefore",
+      "lang": "zh",
+      "kind": "date",
+      "split": "heldout",
+      "text": "大前天买了本书 68",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "68",
+          "day": "daysAgo:3",
+          "daySaid": true
+        },
+        "split": "heldout",
+        "kind": "date"
+      },
+      "note": "大前天（表内长词在前）。"
+    },
+    {
+      "id": "lb-zh-date-lastwed",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "上周三看电影花了 80",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "80",
+          "day": "lastWeekday:4",
+          "daySaid": true,
+          "category": "娱乐"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "上周三 → 严格早于今天的周三。"
+    },
+    {
+      "id": "lb-zh-date-monday",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "周一地铁 4 块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "4",
+          "day": "recentWeekday:2",
+          "daySaid": true,
+          "category": "交通"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "裸「周一」= 今天也算的最近一个周一。"
+    },
+    {
+      "id": "lb-zh-date-3daysago",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "3天前买菜花了 60",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "60",
+          "day": "daysAgo:3",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "N 天前的数字必须先被剪掉，否则落 multipleAmounts。"
+    },
+    {
+      "id": "lb-zh-date-cjk-3daysago",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "三天前在星巴克花了 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "day": "daysAgo:3",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "⭐ 中文数词的「N 天前」：正则只认 \\d ⇒ 今天 day=today、daySaid=false（卡上写「你没说日期」，而用户说了）。期望 daysAgo:3。"
+    },
+    {
+      "id": "lb-zh-date-lastsat-lipai",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "上礼拜六超市 150",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "150",
+          "day": "lastWeekday:7",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "礼拜 X 写法。"
+    },
+    {
+      "id": "lb-zh-date-xingqi",
+      "lang": "zh",
+      "kind": "date",
+      "split": "heldout",
+      "text": "上星期五加油 300",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "300",
+          "day": "lastWeekday:6",
+          "daySaid": true,
+          "category": "交通"
+        },
+        "split": "heldout",
+        "kind": "date"
+      },
+      "note": "星期 X 写法；加油 → 交通。"
+    },
+    {
+      "id": "lb-zh-date-zuowan",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "昨晚烧烤 120",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "120",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "昨晚在 fixedDayWords 里。"
+    },
+    {
+      "id": "lb-zh-date-jinwan",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "今晚外卖 42",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "42",
+          "day": "today",
+          "daySaid": true,
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "今晚 = 今天。"
+    },
+    {
+      "id": "lb-zh-date-gangcai-trap",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "刚才在星巴克花了 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY",
+          "day": "today"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "⭐ 「刚才」是 .edit 的标记（2 字），与 .log 的「花了」（2 字）平局 ⇒ 表序判 edit ⇒ 一句记一笔被路由成改账（批量层还会误拒 missingTargetCategory）。"
+    },
+    {
+      "id": "lb-zh-date-ganggang-trap",
+      "lang": "zh",
+      "kind": "date",
+      "split": "heldout",
+      "text": "刚刚花了 32 在星巴克",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY",
+          "day": "today"
+        },
+        "split": "heldout",
+        "kind": "date"
+      },
+      "note": "同上，「刚刚」。"
+    },
+    {
+      "id": "lb-zh-date-tail",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "星巴克 32 昨天",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "日期词在句尾。"
+    },
+    {
+      "id": "lb-zh-date-weekend",
+      "lang": "zh",
+      "kind": "date",
+      "split": "dev",
+      "text": "周末看了场电影 80",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "80",
+          "category": "娱乐"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "「周末」天然歧义（周六还是周日），日期表不收是对的；这里只判路由与金额、分类。"
+    },
+    {
+      "id": "lb-zh-cat-chifan",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "吃饭 30",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "30",
+          "currency": "CNY",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "无商户句；吃饭 → 餐饮。域闸靠标签。商户格不判（P9 s-day-before 裁定：动作进商户格无害）。"
+    },
+    {
+      "id": "lb-zh-cat-dache",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "打车回家 38",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "38",
+          "category": "交通"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "打车 → 交通。域闸靠标签。"
+    },
+    {
+      "id": "lb-zh-cat-maicai",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "买菜 60",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "60",
+          "category": "日用"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "买菜 → 日用（播种分类里 日用 ↔ Groceries）。模型可能挑 购物/餐饮 —— 那是模型语义，按 README 裁定不对着语料调。"
+    },
+    {
+      "id": "lb-zh-cat-dianying",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "看电影 80",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "80",
+          "category": "娱乐"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "看电影 → 娱乐。域闸靠标签。"
+    },
+    {
+      "id": "lb-zh-cat-ditie",
+      "lang": "zh",
+      "kind": "category",
+      "split": "heldout",
+      "text": "地铁 4",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "4",
+          "category": "交通"
+        },
+        "split": "heldout",
+        "kind": "category"
+      },
+      "note": "地铁 → 交通；个位数金额。"
+    },
+    {
+      "id": "lb-zh-cat-chaoshi",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "超市 150",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "150",
+          "category": "日用"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "超市 → 日用。"
+    },
+    {
+      "id": "lb-zh-cat-kafei",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "咖啡 18",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "18",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "咖啡 → 餐饮。"
+    },
+    {
+      "id": "lb-zh-cat-guahao",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "挂号 50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "50",
+          "category": "医疗"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "挂号 → 医疗（用户自建分类）。域闸：标签表里没有「医疗/medical」⇒ 可能被判域外。"
+    },
+    {
+      "id": "lb-zh-cat-fangzu",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "房租 3500",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "3500",
+          "category": "房租",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "「房租」在域内表；无动词先验 ⇒ 模型五选一。⚠️ 不是周期账（没有「每月」）⇒ 不该拒。"
+    },
+    {
+      "id": "lb-zh-cat-didi",
+      "lang": "zh",
+      "kind": "category",
+      "split": "heldout",
+      "text": "滴滴 22",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "滴滴",
+          "amount": "22",
+          "category": "交通"
+        },
+        "split": "heldout",
+        "kind": "category"
+      },
+      "note": "滴滴 → 交通，商户=滴滴。"
+    },
+    {
+      "id": "lb-zh-cat-waimai",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "美团外卖 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "外卖 → 餐饮；商户可能是「美团」或「美团外卖」，不判。"
+    },
+    {
+      "id": "lb-zh-cat-shuidian",
+      "lang": "zh",
+      "kind": "category",
+      "split": "dev",
+      "text": "水电费 200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "category": "账单"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "水电费 → 账单。"
+    },
+    {
+      "id": "lb-zh-verb-chile",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "在 KFC 吃了 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "KFC",
+          "amount": "45",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "「吃了」不在任何动词表 ⇒ 路由靠模型 anyOf / 标签。"
+    },
+    {
+      "id": "lb-zh-verb-maile",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "买了双鞋 399",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "399",
+          "category": "购物",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "「买了」域内 + log 先验。"
+    },
+    {
+      "id": "lb-zh-verb-fule",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "付了 200 的停车费",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "「付了」。"
+    },
+    {
+      "id": "lb-zh-verb-shuale",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "heldout",
+      "text": "刷了 88 吃火锅",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "88",
+          "category": "餐饮"
+        },
+        "split": "heldout",
+        "kind": "verb"
+      },
+      "note": "「刷了」（刷卡）不是任何一族的标记；裸整数 ⇒ 域闸靠标签。"
+    },
+    {
+      "id": "lb-zh-verb-gaole",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "搞了个新键盘 350",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "350",
+          "category": "购物"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "「搞了」口语。域闸靠标签。"
+    },
+    {
+      "id": "lb-zh-verb-zhengle",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "整了台二手电脑 2000",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "2000"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "「整了」口语。域闸靠标签。"
+    },
+    {
+      "id": "lb-zh-verb-xiaofeile",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "在优衣库消费了 128",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "优衣库",
+          "amount": "128",
+          "category": "购物"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "「消费了」在 log 先验表。"
+    },
+    {
+      "id": "lb-zh-verb-huale-tail",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "dev",
+      "text": "打车 38 花了",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "38",
+          "category": "交通"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "动词在句尾。"
+    },
+    {
+      "id": "lb-zh-verb-zhifu",
+      "lang": "zh",
+      "kind": "verb",
+      "split": "heldout",
+      "text": "支付了 66 的午饭",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "66",
+          "category": "餐饮"
+        },
+        "split": "heldout",
+        "kind": "verb"
+      },
+      "note": "「支付了」含子串「付了」⇒ log 先验。"
+    },
+    {
+      "id": "lb-zh-colloq-yigong",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "午饭一共花了 100",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 「一共」是 .query 标记（2 字）与「花了」（2 字）平局 ⇒ 表序判 query ⇒ 一句陈述被答成一次统计。语义上它是记一笔（有具体金额、陈述语气）。"
+    },
+    {
+      "id": "lb-zh-colloq-zonggong",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "heldout",
+      "text": "今天总共花了 100 块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "100",
+          "day": "today",
+          "daySaid": true
+        },
+        "split": "heldout",
+        "kind": "colloquial"
+      },
+      "note": "同上，「总共」。⚠️ 这一句天然有歧义（可能是在总结一天），报告里放到「不该接进」讨论。"
+    },
+    {
+      "id": "lb-zh-colloq-dakai",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "打开美团点了个外卖 35",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "35",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 「打开」是 .configure 标记；域闸没有域内词 ⇒ 若标签开闸，先验直接把它判成改设置（候选 moduleEnable 一类）。"
+    },
+    {
+      "id": "lb-zh-colloq-yusuan-trap",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "预算内买了双鞋 300",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "300",
+          "category": "购物"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 「预算」是 .configure 标记（2 字）与「买了」平局 ⇒ configure ⇒ 能力候选收成 budgetSet ⇒ 一句记账被摆成「预算改成 300」的写入确认卡（closure §六① 的形状）。"
+    },
+    {
+      "id": "lb-zh-typo-shop",
+      "lang": "zh",
+      "kind": "typo",
+      "split": "dev",
+      "text": "星吧克 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星吧克",
+          "amount": "32"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "错别字店名。商户闸要求候选原样出现在原话里：模型若「纠正」成星巴克，这一格落空（卡上看得见）。期望原样。"
+    },
+    {
+      "id": "lb-zh-emoji-coffee",
+      "lang": "zh",
+      "kind": "emoji",
+      "split": "dev",
+      "text": "☕️ 星巴克 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "emoji"
+      },
+      "note": "emoji 前缀。"
+    },
+    {
+      "id": "lb-zh-emoji-only",
+      "lang": "zh",
+      "kind": "emoji",
+      "split": "dev",
+      "text": "🍜 25",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "25",
+          "merchant": null,
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "emoji"
+      },
+      "note": "只有 emoji + 裸整数。域闸完全靠标签；emoji 不是字母 ⇒ 商户格必空。"
+    },
+    {
+      "id": "lb-zh-emoji-taxi",
+      "lang": "zh",
+      "kind": "emoji",
+      "split": "heldout",
+      "text": "🚕 38 回家",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "38",
+          "category": "交通"
+        },
+        "split": "heldout",
+        "kind": "emoji"
+      },
+      "note": "出租车 emoji。"
+    },
+    {
+      "id": "lb-zh-pos-mid",
+      "lang": "zh",
+      "kind": "position",
+      "split": "dev",
+      "text": "32块，星巴克，今天",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "day": "today",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "position"
+      },
+      "note": "三段倒序。"
+    },
+    {
+      "id": "lb-zh-pos-date-first",
+      "lang": "zh",
+      "kind": "position",
+      "split": "dev",
+      "text": "昨天 星巴克 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "position"
+      },
+      "note": "日期在句首。"
+    },
+    {
+      "id": "lb-zh-nomerchant-huale",
+      "lang": "zh",
+      "kind": "nomerchant",
+      "split": "dev",
+      "text": "花了 45 块钱",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "merchant": null,
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "nomerchant"
+      },
+      "note": "没店名照样能进表单；候选「钱」只有 1 字被闸门挡下 ⇒ merchant 必空。"
+    },
+    {
+      "id": "lb-zh-nomerchant-eat",
+      "lang": "zh",
+      "kind": "nomerchant",
+      "split": "dev",
+      "text": "吃了顿饭 60",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "60",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "nomerchant"
+      },
+      "note": "无商户；模型可能把「饭」填进商户格（P9 裁定无害，不判）。"
+    },
+    {
+      "id": "lb-zh-oos-math",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "3 加 5 等于几",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "算术题：裸整数不算钱正是为它。"
+    },
+    {
+      "id": "lb-zh-oos-steps",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "heldout",
+      "text": "今天走了 10000 步",
+      "expect": {
+        "route": "outOfScope",
+        "split": "heldout",
+        "kind": "oos"
+      },
+      "note": "步数。"
+    },
+    {
+      "id": "lb-zh-oos-alarm",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "帮我定个 7 点的闹钟",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "「点」是量词。"
+    },
+    {
+      "id": "lb-zh-oos-temp",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "今天 32 度好热",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "温度；「今天」刻意不进域内表。"
+    },
+    {
+      "id": "lb-zh-oos-phone",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "小王的电话是 13800000000",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "电话号码（maxAmount 闸另有一层）。"
+    },
+    {
+      "id": "lb-zh-edge-two-amounts",
+      "lang": "zh",
+      "kind": "refuse",
+      "split": "dev",
+      "text": "星巴克 32 麦当劳 38",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "unsupported": "multipleAmounts"
+        },
+        "split": "dev",
+        "kind": "refuse"
+      },
+      "note": "一句两笔 ⇒ 参数档明确拒绝（在案裁定，closure §三）。"
+    },
+    {
+      "id": "lb-zh-edge-meitian",
+      "lang": "zh",
+      "kind": "refuse",
+      "split": "dev",
+      "text": "每天喝的那杯咖啡 18",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "refusal": null,
+          "amount": "18"
+        },
+        "split": "dev",
+        "kind": "refuse"
+      },
+      "note": "⭐ 「每天」进了 recurringEntry 拒绝表，但这句说的是一杯具体的咖啡，不是模板 ⇒ 今天是一次误拒（看得见，方向安全）。"
+    },
+    {
+      "id": "lb-zh-edge-two-amounts-comma",
+      "lang": "zh",
+      "kind": "refuse",
+      "split": "heldout",
+      "text": "午饭 25，晚饭 40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "unsupported": "multipleAmounts"
+        },
+        "split": "heldout",
+        "kind": "refuse"
+      },
+      "note": "一句两笔的中文写法。"
+    }
+  ]
+}

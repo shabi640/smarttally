@@ -1,0 +1,26 @@
+{
+  "name": "smart-tally-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Tally 掌柜的转发服务：App Attest 验设备、钉死模型参数、配额与硬闸，再转发给 Anthropic。",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@hono/node-server": "2.1.6",
+    "hono": "4.13.17"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

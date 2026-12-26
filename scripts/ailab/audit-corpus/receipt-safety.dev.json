@@ -1,0 +1,51 @@
+{
+  "family": "receipt-safety-dev",
+  "today": "2026-09-05",
+  "home": "GBP",
+  "note": "U63 新开发集：来自已有账本的商户词表通道；不修改 blind-user 或冻结 edit 语料。",
+  "vocabulary": {
+    "merchant": [
+      "Tesco",
+      "Tesco Express",
+      "Starbucks"
+    ]
+  },
+  "cases": [
+    {
+      "id": "merchant-dev-long",
+      "lang": "en",
+      "text": "how much did I spend at Tesco Express last month",
+      "expect": {
+        "route": "query",
+        "query": {
+          "merchant": "Tesco Express",
+          "period": "lastPeriod"
+        }
+      }
+    },
+    {
+      "id": "merchant-dev-word-boundary",
+      "lang": "en",
+      "text": "how much did I spend at Starbucksville last month",
+      "expect": {
+        "route": "query",
+        "query": {
+          "merchant": null,
+          "period": "lastPeriod"
+        }
+      }
+    },
+    {
+      "id": "merchant-dev-two-shops",
+      "lang": "en",
+      "text": "how much did I spend at Tesco and Starbucks last month",
+      "expect": {
+        "route": "query",
+        "query": {
+          "merchant": null,
+          "period": "lastPeriod"
+        }
+      }
+    }
+  ]
+}

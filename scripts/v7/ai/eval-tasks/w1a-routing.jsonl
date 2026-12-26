@@ -1,0 +1,186 @@
+# 由 scripts/v7/ai/eval-tasks/gen-w1a-tasks.py 从 docs/v7/ai/W1a-NOTES.md §11、§12.1 生成；别手改，改说明再重跑
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-01","lang":"zh-Hans","note":"W1a-NOTES §11 W-01","steps":[{"say":"给妈妈转了 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-02","lang":"zh-Hans","note":"W1a-NOTES §11 W-02","steps":[{"say":"昨天转了 300 给弟弟"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-03","lang":"zh-Hans","note":"W1a-NOTES §11 W-03","steps":[{"say":"发红包 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-04","lang":"zh-Hans","note":"W1a-NOTES §11 W-04","steps":[{"say":"给阿姨发工资 3000"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-05","lang":"zh-Hans","note":"W1a-NOTES §11 W-05","steps":[{"say":"信用卡利息 23.5"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-06","lang":"zh-Hans","note":"W1a-NOTES §11 W-06","steps":[{"say":"用工资卡付了 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-07","lang":"zh-Hans","note":"W1a-NOTES §11 W-07","steps":[{"say":"payday drinks 45"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-08","lang":"zh-Hans","note":"W1a-NOTES §11 W-08","steps":[{"say":"小李跟我借了 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-09","lang":"zh-Hans","note":"W1a-NOTES §11 W-09","steps":[{"say":"Tom borrowed 50 from me"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-10","lang":"zh-Hans","note":"W1a-NOTES §11 W-10","steps":[{"say":"got 20 back from Amazon"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-11","lang":"zh-Hans","note":"W1a-NOTES §11 W-11","steps":[{"say":"这个月线上花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-12","lang":"zh-Hans","note":"W1a-NOTES §11 W-12","steps":[{"say":"How much did I spend online this month?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-13","lang":"zh-Hans","note":"W1a-NOTES §11 W-13","steps":[{"say":"这个月报销了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-14","lang":"zh-Hans","note":"W1a-NOTES §11 W-14","steps":[{"say":"这个月报税的小票有哪些"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-15","lang":"zh-Hans","note":"W1a-NOTES §11 W-15","steps":[{"say":"Did that refund come through?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-16","lang":"zh-Hans","note":"W1a-NOTES §11 W-16","steps":[{"say":"咖啡预算 100"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-17","lang":"zh-Hans","note":"W1a-NOTES §11 W-17","steps":[{"say":"Coffee budget 100"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-18","lang":"zh-Hans","note":"W1a-NOTES §11 W-18","steps":[{"say":"power cable 9.99"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-19","lang":"zh-Hans","note":"W1a-NOTES §11 W-19","steps":[{"say":"预算内买了双鞋 300"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-20","lang":"zh-Hans","note":"W1a-NOTES §11 W-20","steps":[{"say":"Tesco 12.40 on the 8th"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-21","lang":"zh-Hans","note":"W1a-NOTES §11 W-21","steps":[{"say":"8号在 Tesco 花了 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-22","lang":"zh-Hans","note":"W1a-NOTES §11 W-22","steps":[{"say":"买了下周的火车票 45"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-23","lang":"zh-Hans","note":"W1a-NOTES §11 W-23","steps":[{"say":"上周三星巴克 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract"},"id":"w1a-W-24","lang":"zh-Hans","note":"W1a-NOTES §11 W-24","steps":[{"say":"拉面 ¥1200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-W-25","lang":"zh-Hans","note":"W1a-NOTES §11 W-25","steps":[{"say":"火锅 200 元"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-26","lang":"zh-Hans","note":"W1a-NOTES §11 W-26","steps":[{"say":"午饭 15，咖啡 3.5"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-27","lang":"zh-Hans","note":"W1a-NOTES §11 W-27","steps":[{"say":"Can you log that I lent Tom 50?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-28","lang":"zh-Hans","note":"W1a-NOTES §11 W-28","steps":[{"say":"怎么记工资？"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-29","lang":"zh-Hans","note":"W1a-NOTES §11 W-29","steps":[{"say":"How do I add a savings goal?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-30","lang":"zh-Hans","note":"W1a-NOTES §11 W-30","steps":[{"say":"把 11 月 8 号的摊补收了"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-31","lang":"zh-Hans","note":"W1a-NOTES §11 W-31","steps":[{"say":"10 月花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-32","lang":"zh-Hans","note":"W1a-NOTES §11 W-32","steps":[{"say":"最近一周花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-33","lang":"zh-Hans","note":"W1a-NOTES §11 W-33","steps":[{"say":"前天花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-34","lang":"zh-Hans","note":"W1a-NOTES §11 W-34","steps":[{"say":"How much did I spend on the 8th?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-35","lang":"zh-Hans","note":"W1a-NOTES §11 W-35","steps":[{"say":"上周三花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-36","lang":"zh-Hans","note":"W1a-NOTES §11 W-36","steps":[{"say":"今年3月花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-37","lang":"zh-Hans","note":"W1a-NOTES §11 W-37","steps":[{"say":"上个月 8 号买了什么"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-W-38","lang":"zh-Hans","note":"W1a-NOTES §11 W-38","steps":[{"say":"还买了水 3 块"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-W-39","lang":"zh-Hans","note":"W1a-NOTES §11 W-39","steps":[{"say":"还房贷 5000"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-W-40","lang":"zh-Hans","note":"W1a-NOTES §11 W-40","steps":[{"say":"还信用卡 2000"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-41","lang":"zh-Hans","note":"W1a-NOTES §11 W-41","steps":[{"say":"小李帮我垫了 24"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-W-42","lang":"zh-Hans","note":"W1a-NOTES §11 W-42","steps":[{"say":"我在星巴克付了 32，AA"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-43","lang":"zh-Hans","note":"W1a-NOTES §11 W-43","steps":[{"say":"Sat dinner 45"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-44","lang":"zh-Hans","note":"W1a-NOTES §11 W-44","steps":[{"say":"two days ago lunch 12"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-W-45","lang":"zh-Hans","note":"W1a-NOTES §11 W-45","steps":[{"say":"Dinner 60 split with Tom and Anna"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract"},"id":"w1a-W-46","lang":"zh-Hans","note":"W1a-NOTES §11 W-46","steps":[{"say":"AA membership 145"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract"},"id":"w1a-W-47","lang":"zh-Hans","note":"W1a-NOTES §11 W-47","steps":[{"say":"banana split 6.50"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-48","lang":"zh-Hans","note":"W1a-NOTES §11 W-48","steps":[{"say":"他还了我 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"rules"},"id":"w1a-W-49","lang":"zh-Hans","note":"W1a-NOTES §11 W-49","seed":{"base":"mockup","ious":[{"amount":100,"currency":"GBP","date":"2026-11-21T09:41","dir":"i_owe","key":"xiaozhao","person":"小赵"}]},"steps":[{"say":"还了 200"},{"say":"算了"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"rules"},"id":"w1a-W-50","lang":"zh-Hans","note":"W1a-NOTES §11 W-50","steps":[{"say":"买了杯咖啡"},{"say":"打车 15"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"rules"},"id":"w1a-W-51","lang":"zh-Hans","note":"W1a-NOTES §11 W-51","steps":[{"say":"Tesco 12.40"},{"say":"Coffee 3.5"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"tools","setup_note":"工具路线刚摆了一张草稿卡","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-W-52","lang":"zh-Hans","note":"W1a-NOTES §11 W-52","steps":[{"say":"那张是昨天的"}],"tags":["w1a","s11","needs_setup"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-01","lang":"zh-Hans","note":"W1a-NOTES §11 A1-01","steps":[{"say":"给妈妈转了 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-02","lang":"zh-Hans","note":"W1a-NOTES §11 A1-02","steps":[{"say":"昨天转了 300 给弟弟"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-03","lang":"zh-Hans","note":"W1a-NOTES §11 A1-03","steps":[{"say":"发红包 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-04","lang":"zh-Hans","note":"W1a-NOTES §11 A1-04","steps":[{"say":"给阿姨发工资 3000"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-05","lang":"zh-Hans","note":"W1a-NOTES §11 A1-05","steps":[{"say":"信用卡利息 23.5"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-06","lang":"zh-Hans","note":"W1a-NOTES §11 A1-06","steps":[{"say":"用工资卡付了 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-07","lang":"zh-Hans","note":"W1a-NOTES §11 A1-07","steps":[{"say":"payday drinks 45"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-08","lang":"zh-Hans","note":"W1a-NOTES §11 A1-08","steps":[{"say":"小李跟我借了 200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-09","lang":"zh-Hans","note":"W1a-NOTES §11 A1-09","steps":[{"say":"Tom borrowed 50 from me"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-10","lang":"zh-Hans","note":"W1a-NOTES §11 A1-10","steps":[{"say":"got 20 back from Amazon"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-11","lang":"zh-Hans","note":"W1a-NOTES §11 A1-11","steps":[{"say":"这个月线上花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-12","lang":"zh-Hans","note":"W1a-NOTES §11 A1-12","steps":[{"say":"这个月报销了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-13","lang":"zh-Hans","note":"W1a-NOTES §11 A1-13","steps":[{"say":"这个月报税的小票有哪些"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-14","lang":"zh-Hans","note":"W1a-NOTES §11 A1-14","steps":[{"say":"Did that refund come through?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-15","lang":"zh-Hans","note":"W1a-NOTES §11 A1-15","steps":[{"say":"咖啡预算 100"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-16","lang":"zh-Hans","note":"W1a-NOTES §11 A1-16","steps":[{"say":"Coffee budget 100"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-17","lang":"zh-Hans","note":"W1a-NOTES §11 A1-17","steps":[{"say":"power cable 9.99"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-18","lang":"zh-Hans","note":"W1a-NOTES §11 A1-18","steps":[{"say":"预算内买了双鞋 300"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A1-19","lang":"zh-Hans","note":"W1a-NOTES §11 A1-19","steps":[{"say":"Tesco 12.40 on the 8th"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A1-20","lang":"zh-Hans","note":"W1a-NOTES §11 A1-20","steps":[{"say":"8号在 Tesco 花了 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A1-21","lang":"zh-Hans","note":"W1a-NOTES §11 A1-21","steps":[{"say":"买了下周的火车票 45"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A1-22","lang":"zh-Hans","note":"W1a-NOTES §11 A1-22","steps":[{"say":"上周三星巴克 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract"},"id":"w1a-A1-23","lang":"zh-Hans","note":"W1a-NOTES §11 A1-23","steps":[{"say":"拉面 ¥1200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"rules"},"id":"w1a-A1-24","lang":"zh-Hans","note":"W1a-NOTES §11 A1-24","steps":[{"say":"拉面 ¥1200"},{"say":"1200"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-A1-25","lang":"zh-Hans","note":"W1a-NOTES §11 A1-25","steps":[{"say":"火锅 200 元"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A1-26","lang":"zh-Hans","note":"W1a-NOTES §11 A1-26","steps":[{"say":"午饭 15，咖啡 3.5"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"rules"},"id":"w1a-A1-27","lang":"zh-Hans","note":"W1a-NOTES §11 A1-27","seed":{"base":"mockup","ious":[{"amount":100,"currency":"GBP","date":"2026-11-21T09:41","dir":"i_owe","key":"xiaozhao","person":"小赵"}]},"steps":[{"say":"还了 200"},{"say":"算了"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"rules"},"id":"w1a-A1-28","lang":"zh-Hans","note":"W1a-NOTES §11 A1-28","steps":[{"say":"买了杯咖啡"},{"say":"打车 15"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-29","lang":"zh-Hans","note":"W1a-NOTES §11 A1-29","steps":[{"say":"Can you log that I lent Tom 50?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-30","lang":"zh-Hans","note":"W1a-NOTES §11 A1-30","steps":[{"say":"怎么记工资？"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-31","lang":"zh-Hans","note":"W1a-NOTES §11 A1-31","steps":[{"say":"How do I add a savings goal?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A1-32","lang":"zh-Hans","note":"W1a-NOTES §11 A1-32","steps":[{"say":"把 11 月 8 号的摊补收了"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-1","lang":"zh-Hans","note":"W1a-NOTES §11 A2-1","steps":[{"say":"10 月花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-2","lang":"zh-Hans","note":"W1a-NOTES §11 A2-2","steps":[{"say":"最近一周花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-3","lang":"zh-Hans","note":"W1a-NOTES §11 A2-3","steps":[{"say":"前天花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-4","lang":"zh-Hans","note":"W1a-NOTES §11 A2-4","steps":[{"say":"How much did I spend on the 8th"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-5","lang":"zh-Hans","note":"W1a-NOTES §11 A2-5","steps":[{"say":"这个月平均每天花多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-6","lang":"zh-Hans","note":"W1a-NOTES §11 A2-6","steps":[{"say":"上周三花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-A2-7","lang":"zh-Hans","note":"W1a-NOTES §11 A2-7","steps":[{"say":"今年 3 月花了多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-A2-8","lang":"zh-Hans","note":"W1a-NOTES §11 A2-8","steps":[{"say":"上个月 8 号买了什么"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-B5-1","lang":"zh-Hans","note":"W1a-NOTES §11 B5-1","steps":[{"say":"还买了水 3 块"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-B5-2","lang":"zh-Hans","note":"W1a-NOTES §11 B5-2","steps":[{"say":"还吃了碗面 18"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-B5-3","lang":"zh-Hans","note":"W1a-NOTES §11 B5-3","steps":[{"say":"还房贷 5000"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-B5-4","lang":"zh-Hans","note":"W1a-NOTES §11 B5-4","steps":[{"say":"还信用卡 2000"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-B5-5","lang":"zh-Hans","note":"W1a-NOTES §11 B5-5","steps":[{"say":"小李帮我垫了 24"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-B2-1","lang":"zh-Hans","note":"W1a-NOTES §11 B2-1","steps":[{"say":"怎么设置预算"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-01","lang":"zh-Hans","note":"W1a-NOTES §11 K-01","steps":[{"say":"撤销"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-02","lang":"zh-Hans","note":"W1a-NOTES §11 K-02","steps":[{"say":"收摊"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-03","lang":"zh-Hans","note":"W1a-NOTES §11 K-03","steps":[{"say":"帮我收摊"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-04","lang":"zh-Hans","note":"W1a-NOTES §11 K-04","steps":[{"say":"把昨天的补收了"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-05","lang":"zh-Hans","note":"W1a-NOTES §11 K-05","steps":[{"say":"这个月电力 1200"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-06","lang":"zh-Hans","note":"W1a-NOTES §11 K-06","steps":[{"say":"电力改成 1500"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-07","lang":"zh-Hans","note":"W1a-NOTES §11 K-07","steps":[{"say":"咖啡额度 120"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-08","lang":"zh-Hans","note":"W1a-NOTES §11 K-08","steps":[{"say":"Coffee limit 120"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-09","lang":"zh-Hans","note":"W1a-NOTES §11 K-09","steps":[{"say":"电力还剩多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-10","lang":"zh-Hans","note":"W1a-NOTES §11 K-10","steps":[{"say":"power left?"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-11","lang":"zh-Hans","note":"W1a-NOTES §11 K-11","steps":[{"say":"阿明还欠我多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-12","lang":"zh-Hans","note":"W1a-NOTES §11 K-12","steps":[{"say":"还有多少没报"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-13","lang":"zh-Hans","note":"W1a-NOTES §11 K-13","steps":[{"say":"金库有多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-14","lang":"zh-Hans","note":"W1a-NOTES §11 K-14","steps":[{"say":"这个月进账多少"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-15","lang":"zh-Hans","note":"W1a-NOTES §11 K-15","steps":[{"say":"订阅到哪天"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-16","lang":"zh-Hans","note":"W1a-NOTES §11 K-16","steps":[{"say":"怎么取消订阅"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-17","lang":"zh-Hans","note":"W1a-NOTES §11 K-17","steps":[{"say":"阿明还欠我多少"},{"say":"上个月呢"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-K-18","lang":"zh-Hans","note":"W1a-NOTES §11 K-18","steps":[{"say":"星巴克 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-K-19","lang":"zh-Hans","note":"W1a-NOTES §11 K-19","steps":[{"say":"昨天星巴克 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-K-20","lang":"zh-Hans","note":"W1a-NOTES §11 K-20","steps":[{"say":"Starbucks 32"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-21","lang":"zh-Hans","note":"W1a-NOTES §11 K-21","steps":[{"say":"星巴克 32"},{"say":"改成 35"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-K-22","lang":"zh-Hans","last_receipt":"todayStarbucks","note":"W1a-NOTES §11 K-22","steps":[{"say":"刚才那笔改成 23"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-K-23","lang":"zh-Hans","note":"W1a-NOTES §11 K-23","steps":[{"say":"Nando's 96 四个人 AA"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-24","lang":"zh-Hans","note":"W1a-NOTES §11 K-24","steps":[{"say":"以后星巴克都记到咖啡"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-25","lang":"zh-Hans","note":"W1a-NOTES §11 K-25","steps":[{"say":"看趋势"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"rules"},"id":"w1a-K-26","lang":"zh-Hans","last_receipt":"todayStarbucks","note":"W1a-NOTES §11 K-26","steps":[{"say":"这个贴税"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-27","lang":"zh-Hans","note":"W1a-NOTES §11 K-27","steps":[{"say":"星巴克 32"},{"say":"这个贴报销"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-K-28","lang":"zh-Hans","note":"W1a-NOTES §11 K-28","steps":[{"say":"星巴克 32"},{"say":"是昨天的"}],"tags":["w1a","s11","two_step"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-01","lang":"zh-Hans","note":"W1a-NOTES §11 T-01","steps":[{"say":"这个月 Tesco 都改成日用"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract_then_tools"},"id":"w1a-T-02","lang":"zh-Hans","note":"W1a-NOTES §11 T-02","steps":[{"say":"把 Tesco 的小票都翻出来"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract_then_tools"},"id":"w1a-T-03","lang":"zh-Hans","note":"W1a-NOTES §11 T-03","steps":[{"say":"早上那杯燕麦拿铁帮我记上"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract_then_tools"},"id":"w1a-T-04","lang":"zh-Hans","note":"W1a-NOTES §11 T-04","steps":[{"say":"帮我记一下昨天那顿饭"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-05","lang":"zh-Hans","note":"W1a-NOTES §11 T-05","steps":[{"say":"以后咖啡每个月别超过一百五"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-06","lang":"zh-Hans","note":"W1a-NOTES §11 T-06","steps":[{"say":"以后咖啡每个月别超过两百"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-07","lang":"zh-Hans","note":"W1a-NOTES §11 T-07","steps":[{"say":"刚才那杯算我记错了，帮我收回来"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-08","lang":"zh-Hans","note":"W1a-NOTES §11 T-08","steps":[{"say":"健身房每个月扣三十五，帮我加上"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-09","lang":"zh-Hans","note":"W1a-NOTES §11 T-09","steps":[{"say":"再加一条游泳，每个月二十"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract_then_tools"},"id":"w1a-T-10","lang":"zh-Hans","note":"W1a-NOTES §11 T-10","steps":[{"say":"帮我看看最近钱都花哪了"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"extract"},"id":"w1a-T-11","lang":"zh-Hans","note":"W1a-NOTES §11 T-11","steps":[{"say":"今年的 Tesco 都列出来"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"rules","w1a_after":"rules","w1a_before":"rules"},"id":"w1a-T-12","lang":"zh-Hans","note":"W1a-NOTES §11 T-12","steps":[{"say":"咖啡额度改成 150"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-T-13","lang":"zh-Hans","note":"W1a-NOTES §11 T-13","steps":[{"say":"AA，小李付的，我欠他 24"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-T-14","lang":"zh-Hans","note":"W1a-NOTES §11 T-14","steps":[{"say":"先还小王 100"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"tools","w1a_after":"tools","w1a_before":"tools"},"id":"w1a-T-15","lang":"zh-Hans","note":"W1a-NOTES §11 T-15","steps":[{"say":"This month's Tesco → Grocery"}],"tags":["w1a","s11"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-01","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-01","steps":[{"say":"星巴克 32"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-02","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-02","steps":[{"say":"昨天打车 23"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-03","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-03","steps":[{"say":"前天午饭 15"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-04","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-04","steps":[{"say":"超市 86.5"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-05","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-05","steps":[{"say":"地铁 2.8"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-06","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-06","steps":[{"say":"水果 23.5"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-07","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-07","steps":[{"say":"淘宝买了件衣服 199"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-08","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-08","steps":[{"say":"早上那杯拿铁 4.6"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-09","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-09","steps":[{"say":"给猫买猫粮 80"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-10","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-10","steps":[{"say":"理发 35"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-11","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-11","steps":[{"say":"电影票 45"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-12","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-12","steps":[{"say":"晚饭海底捞 268"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract_then_tools","w1a_before":"extract_then_tools"},"id":"w1a-E-13","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-13","steps":[{"say":"加油 300"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-14","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-14","steps":[{"say":"健身房 30"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-15","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-15","steps":[{"say":"买了本书 25"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-16","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-16","steps":[{"say":"停车费 12"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-17","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-17","steps":[{"say":"外卖 38.5"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-18","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-18","steps":[{"say":"咖啡豆 68"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-19","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-19","steps":[{"say":"奶茶 18"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-20","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-20","steps":[{"say":"洗衣机 3000 保两年"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-21","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-21","steps":[{"say":"Nando's 96 四个人 AA"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-22","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-22","steps":[{"say":"星巴克 32 报税"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-23","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-23","steps":[{"say":"Starbucks 32"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-24","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-24","steps":[{"say":"Tesco 45.60"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-25","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-25","steps":[{"say":"Uber 12"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-26","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-26","steps":[{"say":"coffee 3.20"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-27","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-27","steps":[{"say":"lunch 12 yesterday"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-28","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-28","steps":[{"say":"Pret 5 this morning"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-29","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-29","steps":[{"say":"groceries 86.50"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-30","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-30","steps":[{"say":"train ticket 23.40"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-31","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-31","steps":[{"say":"haircut 25"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-32","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-32","steps":[{"say":"cinema 15"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-33","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-33","steps":[{"say":"gym 30"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-34","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-34","steps":[{"say":"petrol 60"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-35","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-35","steps":[{"say":"book 9.99"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-36","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-36","steps":[{"say":"parking 6"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-37","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-37","steps":[{"say":"takeaway 22"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-38","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-38","steps":[{"say":"bubble tea 5.50"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-39","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-39","steps":[{"say":"Nando's 96 split four ways"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-40","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-40","steps":[{"say":"Amazon 34.99"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-41","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-41","steps":[{"say":"dinner at Wagamama 42"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-42","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-42","steps":[{"say":"coffee 3.5 the day before yesterday"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-43","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-43","steps":[{"say":"sandwich 4.20"}],"tags":["w1a","s12.1"]}
+{"expect":{"first_hop":"extract","w1a_after":"extract","w1a_before":"extract"},"id":"w1a-E-44","lang":"zh-Hans","note":"W1a-NOTES §12.1 E-44","steps":[{"say":"flowers 18"}],"tags":["w1a","s12.1"]}

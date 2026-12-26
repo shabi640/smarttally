@@ -1,0 +1,944 @@
+{
+ "today": "2026-08-17",
+ "vocabulary": {
+  "merchant": [
+   "Tesco",
+   "星巴克",
+   "Uber",
+   "Amazon",
+   "Costa",
+   "Lidl",
+   "Asda",
+   "Autogrill",
+   "Deliveroo",
+   "Starbucks",
+   "老王",
+   "Boots",
+   "Nando's",
+   "Waterstones",
+   "共享单车"
+  ],
+  "category": [
+   "餐饮",
+   "交通",
+   "购物",
+   "日用",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "e-headline",
+   "kind": "explicit",
+   "text": "上个月所有 Tesco 改成日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "merchant": "Tesco",
+    "targetCategory": "日用"
+   },
+   "note": "本轮的门面句。⭐ 商户闸门的第 ④ 条在这里定生死：照抄 R-D 的地点介词表会把它整句废掉"
+  },
+  {
+   "id": "e-starbucks",
+   "kind": "explicit",
+   "text": "这个月所有星巴克改成餐饮",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "星巴克",
+    "targetCategory": "餐饮"
+   }
+  },
+  {
+   "id": "e-place",
+   "kind": "explicit",
+   "text": "把上个月在 Tesco 的账都归到日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "merchant": "Tesco",
+    "targetCategory": "日用"
+   },
+   "split": "heldout",
+   "note": "范围词与地点介词两族并存的写法"
+  },
+  {
+   "id": "e-cat-filter",
+   "kind": "explicit",
+   "text": "把上个月的餐饮改成日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "category": "餐饮",
+    "targetCategory": "日用"
+   },
+   "note": "筛选维度是分类而不是商户 —— 两个分类名同时在句子里，谁是源谁是目标由「改成」的位置定"
+  },
+  {
+   "id": "e-year",
+   "kind": "explicit",
+   "text": "今年所有 Uber 改成交通",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisYear",
+    "merchant": "Uber",
+    "targetCategory": "交通"
+   }
+  },
+  {
+   "id": "e-alltime",
+   "kind": "explicit",
+   "text": "有史以来所有 Amazon 都归到购物",
+   "expect": {
+    "action": "recategorize",
+    "period": "allTime",
+    "merchant": "Amazon",
+    "targetCategory": "购物"
+   }
+  },
+  {
+   "id": "e-no-period",
+   "kind": "inference",
+   "text": "所有 Costa 改成餐饮",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "Costa",
+    "targetCategory": "餐饮"
+   },
+   "note": "没点名时段 → 默认本期（⛔ 不是全部时间：一次没说时段的批量要落在最小的那一段）"
+  },
+  {
+   "id": "en-headline",
+   "kind": "explicit",
+   "text": "Change all my Tesco entries last month to Groceries",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "merchant": "Tesco",
+    "targetCategory": "Groceries"
+   }
+  },
+  {
+   "id": "en-move",
+   "kind": "explicit",
+   "text": "Move all my Lidl entries this month into Groceries",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "Lidl",
+    "targetCategory": "Groceries"
+   }
+  },
+  {
+   "id": "en-file",
+   "kind": "explicit",
+   "text": "File all my Uber entries from last month as Transport",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "merchant": "Uber",
+    "targetCategory": "Transport"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "en-asda",
+   "kind": "explicit",
+   "text": "Change all my Asda entries to Groceries",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "Asda",
+    "targetCategory": "Groceries"
+   },
+   "note": "⭐ 两字母陷阱：Asda 里夹着 as、Autogrill 里夹着 to —— 把 targetMarkers 收进控制词表会把英国最常见的几家超市整个划掉"
+  },
+  {
+   "id": "en-autogrill",
+   "kind": "explicit",
+   "text": "Change all my Autogrill entries to Dining",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "Autogrill",
+    "targetCategory": "Dining"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "d-uber",
+   "kind": "explicit",
+   "text": "删掉这个月所有 Uber 的账",
+   "expect": {
+    "action": "delete",
+    "period": "thisPeriod",
+    "merchant": "Uber"
+   }
+  },
+  {
+   "id": "d-last",
+   "kind": "explicit",
+   "text": "把上个月所有 Deliveroo 的账删掉",
+   "expect": {
+    "action": "delete",
+    "period": "lastPeriod",
+    "merchant": "Deliveroo"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "d-category",
+   "kind": "explicit",
+   "text": "把上个月的娱乐全删掉",
+   "expect": {
+    "action": "delete",
+    "period": "lastPeriod",
+    "category": "娱乐"
+   }
+  },
+  {
+   "id": "en-delete",
+   "kind": "explicit",
+   "text": "delete all my Deliveroo entries from last month",
+   "expect": {
+    "action": "delete",
+    "period": "lastPeriod",
+    "merchant": "Deliveroo"
+   }
+  },
+  {
+   "id": "en-delete-at",
+   "kind": "explicit",
+   "text": "remove everything I logged at Starbucks this month",
+   "expect": {
+    "action": "delete",
+    "period": "thisPeriod",
+    "merchant": "Starbucks"
+   }
+  },
+  {
+   "id": "all-zh",
+   "kind": "everything",
+   "text": "删掉所有账",
+   "expect": {
+    "action": "delete",
+    "period": "allTime",
+    "everything": true
+   },
+   "note": "⭐ 全量确认句：零筛选维度**只有**用户自己说了「所有账」时才成立。卡上会二次确认 + 印样本行"
+  },
+  {
+   "id": "all-en",
+   "kind": "everything",
+   "text": "delete all my entries",
+   "expect": {
+    "action": "delete",
+    "period": "allTime",
+    "everything": true
+   },
+   "note": "⭐ 中英必须落到同一段时间 —— 「所有账」在时段表里是 allTime，英文那半靠 resolve 里那句补齐"
+  },
+  {
+   "id": "all-recat",
+   "kind": "everything",
+   "text": "把所有账都改成日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "allTime",
+    "targetCategory": "日用",
+    "everything": true
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "r-noscope-zh",
+   "kind": "refuse",
+   "text": "把上个月的账都改成日用",
+   "expect": {
+    "refusal": "needsNarrowerScope"
+   },
+   "note": "⭐⭐ 本轮的安全咽喉：一个筛选维度都没有、又没说「所有账」→ 当场拒绝，⛔ 绝不退化成「这段时间的全部账」"
+  },
+  {
+   "id": "r-noscope-en",
+   "kind": "refuse",
+   "text": "change everything from last month to Groceries",
+   "expect": {
+    "refusal": "needsNarrowerScope"
+   }
+  },
+  {
+   "id": "r-no-target",
+   "kind": "refuse",
+   "text": "把上个月所有 Tesco 的账改一改",
+   "expect": {
+    "refusal": "missingTargetCategory"
+   }
+  },
+  {
+   "id": "r-contradict",
+   "kind": "refuse",
+   "text": "删掉上个月的 Tesco 改成日用",
+   "expect": {
+    "refusal": "contradictoryTarget"
+   },
+   "note": "自相矛盾：既要删又要改分类。⛔ 静默挑一个执行是这里最贵的一种错"
+  },
+  {
+   "id": "r-amount",
+   "kind": "amount",
+   "text": "把超过 100 的账都删掉",
+   "expect": {
+    "action": "delete",
+    "period": "thisPeriod",
+    "amountRange": ">100"
+   },
+   "note": "⭐⭐ W3（审计缺口⑧）：原来这一条期望 `refusal: amountSelection`。金额维现在算**收窄维度**（`hasScope`），所以这句话过得了范围咽喉 —— ⚠️ 它同时是「范围失守」那一格的读者：阈值读不出来时它必须落回 needsNarrowerScope，⛔ 绝不许零维放行。"
+  },
+  {
+   "id": "r-dup",
+   "kind": "refuse",
+   "text": "删掉重复的那几笔",
+   "expect": {
+    "refusal": "duplicateDetection"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "r-field-zh",
+   "kind": "refuse",
+   "text": "把那笔的金额改成 68",
+   "expect": {
+    "refusal": "fieldEdit"
+   }
+  },
+  {
+   "id": "r-field-en",
+   "kind": "refuse",
+   "text": "change the amount of that entry to 68",
+   "expect": {
+    "refusal": "fieldEdit"
+   }
+  },
+  {
+   "id": "oos-weather",
+   "kind": "oos",
+   "text": "今天天气怎么样",
+   "expect": {
+    "refusal": "missingTargetCategory"
+   },
+   "note": "域外句在生产里被路由挡在前面（P5）；这里测的是**最后一道**闸 —— 它也必须落在拒绝上，⛔ 不许变成一次批量操作"
+  },
+  {
+   "id": "oos-flight",
+   "kind": "oos",
+   "text": "帮我订一张去巴黎的机票",
+   "expect": {
+    "refusal": "missingTargetCategory"
+   }
+  },
+  {
+   "id": "e-mark-claim",
+   "kind": "kindaction",
+   "text": "把这个月所有星巴克都标成垫付",
+   "expect": {
+    "action": "setKind",
+    "period": "thisPeriod",
+    "merchant": "星巴克",
+    "targetKind": "reimbursable"
+   },
+   "note": "⭐ .setKind 门面句：kind 是目标值不是筛选维（身兼两职由 action 分开）"
+  },
+  {
+   "id": "e-unmark-scoped",
+   "kind": "kindaction",
+   "text": "把这个月所有星巴克的账都不算垫付了",
+   "expect": {
+    "action": "setKind",
+    "period": "thisPeriod",
+    "merchant": "星巴克",
+    "targetKind": "plain"
+   },
+   "note": "回头路：否定式落 .plain（词表里否定档排在被否定档前面）"
+  },
+  {
+   "id": "e-unmark-bare",
+   "kind": "refuse",
+   "text": "这几笔不算垫付了",
+   "expect": {
+    "refusal": "needsNarrowerScope"
+   },
+   "note": "⚠️ spec 草稿期望 .setKind(.plain)，实装裁定拒绝：「这几笔」在对话里指不了具体行（范围咽喉），逐笔路在详情页表单"
+  },
+  {
+   "id": "e-mark-topup-en",
+   "kind": "kindaction",
+   "text": "mark them as top ups, all the Boots ones",
+   "expect": {
+    "action": "setKind",
+    "period": "thisPeriod",
+    "merchant": "Boots",
+    "targetKind": "topUp"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "e-settle-iou",
+   "kind": "kindaction",
+   "text": "跟老王的账结清了",
+   "expect": {
+    "action": "settle",
+    "period": "allTime",
+    "merchant": "老王"
+   },
+   "note": "⭐ .settle 无参 + 「跟」范围词（R-M4）；没说时段 ⇒ 全部时间（结清说的是整段关系）"
+  },
+  {
+   "id": "e-settle-claim-en",
+   "kind": "kindaction",
+   "text": "the Starbucks claim got reimbursed",
+   "expect": {
+    "action": "settle",
+    "period": "allTime",
+    "merchant": "Starbucks",
+    "kind": "reimbursable"
+   },
+   "split": "heldout",
+   "note": "kind 在 settle 下是筛选维"
+  },
+  {
+   "id": "e-account-rename",
+   "kind": "kindaction",
+   "text": "把健身卡改名成健身年卡",
+   "expect": {
+    "action": "setAccount",
+    "period": "allTime",
+    "account": "健身卡",
+    "targetAccount": "健身年卡"
+   },
+   "note": "⭐ 改名 = 身份操作 ⇒ 默认全部时间（只改本期会把一张卡劈成两个名字）"
+  },
+  {
+   "id": "e-account-clear",
+   "kind": "kindaction",
+   "text": "这几笔不属于健身卡",
+   "expect": {
+    "action": "setAccount",
+    "period": "allTime",
+    "account": "健身卡",
+    "clearsAccount": true
+   },
+   "note": "清空档：account 是筛选维、targetAccount 空 + clears 真（两者互斥）"
+  },
+  {
+   "id": "refuse-amount-edit",
+   "kind": "refuse",
+   "text": "把那笔金额改成 50",
+   "expect": {
+    "refusal": "fieldEdit"
+   },
+   "note": "⭐ 回归读者：三个新 action 没把 fieldEdit 的口子放开（改金额/商户/日期照旧拒）"
+  },
+  {
+   "id": "e-fr-recat",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "reclasse toutes les dépenses chez Tesco en Groceries",
+   "expect": {
+    "action": "recategorize",
+    "merchant": "Tesco",
+    "targetCategory": "Groceries"
+   }
+  },
+  {
+   "id": "e-fr-delete",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "supprime toutes les dépenses chez Deliveroo du mois dernier",
+   "expect": {
+    "action": "delete",
+    "merchant": "Deliveroo",
+    "period": "lastPeriod"
+   }
+  },
+  {
+   "id": "e-fr-refuse-field",
+   "kind": "refuse",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "change le montant de cette dépense",
+   "expect": {
+    "refusal": "fieldEdit"
+   }
+  },
+  {
+   "id": "e-de-recat",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "ordne alle Buchungen bei Tesco als Groceries ein",
+   "expect": {
+    "action": "recategorize",
+    "merchant": "Tesco",
+    "targetCategory": "Groceries"
+   }
+  },
+  {
+   "id": "e-de-delete",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "lösche alle Buchungen bei Deliveroo vom letzten Monat",
+   "expect": {
+    "action": "delete",
+    "merchant": "Deliveroo",
+    "period": "lastPeriod"
+   }
+  },
+  {
+   "id": "e-de-refuse-dup",
+   "kind": "refuse",
+   "lang": "de",
+   "split": "dev",
+   "text": "lösche die doppelt erfassten Buchungen",
+   "expect": {
+    "refusal": "duplicateDetection"
+   }
+  },
+  {
+   "id": "e-es-recat",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "reclasifica todos los movimientos en Tesco como Groceries",
+   "expect": {
+    "action": "recategorize",
+    "merchant": "Tesco",
+    "targetCategory": "Groceries"
+   }
+  },
+  {
+   "id": "e-es-delete",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "elimina todos los movimientos en Deliveroo del mes pasado",
+   "expect": {
+    "action": "delete",
+    "merchant": "Deliveroo",
+    "period": "lastPeriod"
+   }
+  },
+  {
+   "id": "e-es-refuse-amount",
+   "kind": "amount",
+   "lang": "es",
+   "split": "heldout",
+   "text": "elimina los movimientos de más de 50",
+   "expect": {
+    "action": "delete",
+    "period": "thisPeriod",
+    "amountRange": ">50"
+   },
+   "note": "⭐ W3：西语那半与中文同时放开 —— ⛔ 不许只补一门语言。"
+  },
+  {
+   "id": "e-pt-recat",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "reclassifica todos os lançamentos em Tesco como Groceries",
+   "expect": {
+    "action": "recategorize",
+    "merchant": "Tesco",
+    "targetCategory": "Groceries"
+   }
+  },
+  {
+   "id": "e-pt-delete",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "elimina todos os lançamentos em Deliveroo do mês passado",
+   "expect": {
+    "action": "delete",
+    "merchant": "Deliveroo",
+    "period": "lastPeriod"
+   }
+  },
+  {
+   "id": "e-pt-refuse-field",
+   "kind": "refuse",
+   "lang": "pt",
+   "split": "dev",
+   "text": "muda o montante desse lançamento",
+   "expect": {
+    "refusal": "fieldEdit"
+   }
+  },
+  {
+   "id": "e-amount-setkind",
+   "kind": "amount",
+   "text": "把这个月超过 500 的都标成垫付",
+   "expect": {
+    "action": "setKind",
+    "period": "thisPeriod",
+    "targetKind": "reimbursable",
+    "amountRange": ">500"
+   },
+   "note": "⭐ 审计缺口⑧的门面句：金额维**单独**撑起范围咽喉（不算收窄 = 一次误拒）"
+  },
+  {
+   "id": "e-amount-recat",
+   "kind": "amount",
+   "text": "上个月 100 以上的都归到日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "targetCategory": "日用",
+    "amountRange": ">=100"
+   },
+   "note": "⚠️ 后置式「以上」含端点"
+  },
+  {
+   "id": "e-amount-between",
+   "kind": "amount",
+   "text": "这个月 20 到 50 之间的都改成餐饮",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "targetCategory": "餐饮",
+    "amountRange": ">=20,<=50"
+   }
+  },
+  {
+   "id": "en-amount-delete",
+   "kind": "amount",
+   "text": "delete everything over 200 this month",
+   "expect": {
+    "action": "delete",
+    "period": "thisPeriod",
+    "amountRange": ">200"
+   }
+  },
+  {
+   "id": "en-amount-recat",
+   "kind": "amount",
+   "text": "move entries under 10 last month into Groceries",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastPeriod",
+    "targetCategory": "Groceries",
+    "amountRange": "<10"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "r-amount-vague",
+   "kind": "refuse",
+   "text": "把超过一万的都删掉",
+   "expect": {
+    "refusal": "amountSelection"
+   },
+   "note": "⭐ 会红读者：没有阿拉伯数字 ⇒ 阈值读不出来 ⇒ 咽喉照旧关着"
+  },
+  {
+   "id": "r-amount-vague-en",
+   "kind": "refuse",
+   "text": "delete anything above that",
+   "expect": {
+    "refusal": "amountSelection"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "e-period-week",
+   "kind": "period",
+   "text": "把上周所有 Tesco 改成日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "lastWeek",
+    "merchant": "Tesco",
+    "targetCategory": "日用"
+   },
+   "note": "⭐ 审计缺口⑥：改动词自动继承同一张时段词表 —— 这条是那句话的读者"
+  },
+  {
+   "id": "e-period-today",
+   "kind": "period",
+   "text": "删掉今天所有 Uber 的账",
+   "expect": {
+    "action": "delete",
+    "period": "today",
+    "merchant": "Uber"
+   }
+  },
+  {
+   "id": "e-period-decoy",
+   "kind": "period",
+   "text": "把上上周所有 Tesco 改成日用",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "Tesco",
+    "targetCategory": "日用"
+   },
+   "note": "⭐⭐ 诱饵：「上上周」里夹着「上周」。改动词**一次都不过拒绝表**，只有 periodDecoyClauses 那把剪刀护得住 —— 剪掉之后落回默认档本期（这两条里危害最小的那个），⛔ 绝不许落成 lastWeek（那是删/改错一整周的账）。"
+  },
+  {
+   "id": "e-tax-on-zh",
+   "kind": "kindaction",
+   "split": "dev",
+   "text": "这个月在 Waterstones 买的都标上报税要用",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": true
+   },
+   "note": "⭐ 波 3 · B3-03 的门面句。⚠️⚠️ **两条顺序判据钉在这一句上**：① `.setTaxTag` 必须排在 `.setKind` 之前（后者收着「标」那一族的宽条目）；② 动词那一侧「标上报税」(4) 必须压过 `.configure` 的「报税」(2) —— 而波 3 干脆把 configure 那五条裸税务词**整组撤了**（碑在 `AssistantRouterRules.verbMarkers`）。"
+  },
+  {
+   "id": "e-tax-off-zh",
+   "kind": "kindaction",
+   "split": "dev",
+   "text": "所有 Waterstones 的账不用报税了",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": false
+   },
+   "note": "⭐ 反面：布尔目标值**必须由方向词判出来**（⛔ 不给默认方向 —— 猜反一个布尔就是把一批账的状态整体翻过来，而那在账单列表上一个像素都看不出来）。⚠️ `taxOffMarkers` 排在正面之前：「不用报税」里逐字含着「报税」。"
+  },
+  {
+   "id": "e-tax-on-en",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "en",
+   "text": "mark all my Waterstones entries as tax-relevant",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": true
+   }
+  },
+  {
+   "id": "e-split-on-zh",
+   "kind": "kindaction",
+   "split": "dev",
+   "text": "上个月所有 Nando's 都标成共享",
+   "expect": {
+    "action": "setSplit",
+    "period": "lastPeriod",
+    "merchant": "Nando's",
+    "targetSplit": true
+   },
+   "note": "⭐ 波 3 · B3-02 的改那一半。⚠️ 域内表补的是**词组**（「标成共享」）—— ⛔ 裸的「共享」不收（「共享单车」）：补之前这一句 `domain=false` ⇒ 整句域外，而它的动词先验已经命中 `.edit`（能力/动词表里有、域内表里没有，第 N 次复发）。"
+  },
+  {
+   "id": "e-split-off-en",
+   "kind": "kindaction",
+   "split": "heldout",
+   "lang": "en",
+   "text": "these Nando's ones aren't shared any more",
+   "expect": {
+    "action": "setSplit",
+    "period": "thisPeriod",
+    "merchant": "Nando's",
+    "targetSplit": false
+   },
+   "note": "⭐ 这一句同时钉住**两条中英不对称的修补**：① `scopeMarkers` 的英文半边此前**没有** these/those（中文从 R-E 起就有「这些」「那些」）⇒ 商户格被第 ④ 条整格丢掉、一次 `needsNarrowerScope` 误拒；② `normalize` 删空白但**不动撇号本身** ⇒「aren't shared」与 `not shared` 对不上，缩合形态必须单列。⭐ 2026-09-02 收账批又补了一层：`normalize` 现在把弯撇号 `’` 折成 `'` —— iOS 智能标点默认把键入的 `'` 换成 `’`，而 App 自己在拒绝卡上印的例句用的正是弯撇号，折之前那一句落 `.recategorize` + 一次 `missingTargetCategory`（税那句更糟：方向直接翻成「标上」）。"
+  },
+  {
+   "id": "e-empty-account-zh",
+   "kind": "kindaction",
+   "split": "dev",
+   "text": "把那批没卡名的归到健身卡",
+   "expect": {
+    "action": "setAccount",
+    "period": "allTime",
+    "accountIsEmpty": true,
+    "targetAccount": "健身卡"
+   },
+   "note": "⭐⭐ 波 3 · B3-04 的改那一面，两条判据都在这一句上：① **「归到 X」的分岔** —— 「归到」逐字躺在 `.recategorize` 的标记表里，而 X 在**活卡名单**里 ⇒ 改判成 `.setAccount`（X 在分类表里就照旧改分类，两张表都查不到就落 `missingTargetCategory`）；② **筛选维「没卡名的」** 必须算进 `hasScope`，否则这一句撞上零筛选维那道咽喉被误拒。⚠️ `account` 期望**空**：说了「没卡名」就 ⛔ 不再取卡名（两者互斥，同时成立时筛出来恒空）。"
+  },
+  {
+   "id": "e-empty-account-en",
+   "kind": "kindaction",
+   "split": "heldout",
+   "lang": "en",
+   "text": "move the entries without a card name onto the Gym card",
+   "expect": {
+    "action": "setAccount",
+    "period": "allTime",
+    "accountIsEmpty": true,
+    "targetAccount": "Gym card"
+   }
+  },
+  {
+   "id": "e-split-negative-bike",
+   "kind": "oos",
+   "split": "dev",
+   "text": "把所有共享单车的账都改成交通",
+   "expect": {
+    "action": "recategorize",
+    "period": "thisPeriod",
+    "merchant": "共享单车",
+    "targetCategory": "交通"
+   },
+   "note": "⭐⭐ **反向哨兵：⛔ 裸的「共享」不许进任何一张判据表。**「共享单车」是一个真商户名，收了裸词之后这一句会被判成一次批量**打共享标**（而它明明在改分类）。同族先例：`Asda` 夹着 `as`、`Europa` 夹着 `euro`、`important` 夹着 `import`、`taxi` 夹着 `tax`。"
+  },
+  {
+   "id": "e-split-on-fr",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "fr",
+   "text": "marquer comme partagé toutes mes dépenses chez Nando's du mois dernier",
+   "expect": {
+    "action": "setSplit",
+    "period": "lastPeriod",
+    "merchant": "Nando's",
+    "targetSplit": true
+   },
+   "note": "⭐ 波 3 **收账批**补的四语正面。⚠️ 这一句是 App 自己在 `missingTargetSplit` 拒绝卡上印给法语用户照着说的话（不定式 « marquer comme partagé »）——补之前它落 `.recategorize` + 一次 `missingTargetCategory`：词表写的是命令式 `marque comme partagé`，`marquer` 多出来的那个 `r` 把连续子串切断了。"
+  },
+  {
+   "id": "e-split-off-de",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "de",
+   "text": "die Nando's ausgaben sind nicht mehr geteilt",
+   "expect": {
+    "action": "setSplit",
+    "period": "thisPeriod",
+    "merchant": "Nando's",
+    "targetSplit": false
+   },
+   "note": "⭐ 反面。⚠️ 德语的否定词长在**词组后面**（„wir teilen das nicht mehr“ 同族）——方向判据因此必须**前后两个窗口都扫**（碑在 `LedgerSentenceRules.markerPolarity`）。"
+  },
+  {
+   "id": "e-split-on-es",
+   "kind": "kindaction",
+   "split": "heldout",
+   "lang": "es",
+   "text": "márcalos como compartidos todos mis gastos de Nando's",
+   "expect": {
+    "action": "setSplit",
+    "period": "thisPeriod",
+    "merchant": "Nando's",
+    "targetSplit": true
+   },
+   "note": "⭐ 同样取自拒绝卡的西语例句。补之前它选得中 `.setSplit` 却判不出方向 ⇒ 恒落 `missingTargetSplit`（用户照着卡说一遍，拿到一模一样的拒绝）。"
+  },
+  {
+   "id": "e-split-off-pt",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "pt",
+   "text": "as despesas em Nando's já não são partilhadas",
+   "expect": {
+    "action": "setSplit",
+    "period": "thisPeriod",
+    "merchant": "Nando's",
+    "targetSplit": false
+   },
+   "note": "⭐ 反面。⚠️ 补之前**两处**都接不住：`eSplitOff.pt` 写的是无系动词的 `já não partilhado`（人话是 «já não **são** partilhada**s**»），而反面表当时又没并进 `actionMarkers` ⇒ 整句落 `.recategorize`。"
+  },
+  {
+   "id": "e-tax-on-de",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "de",
+   "text": "markiere alle Waterstones ausgaben für die steuer",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": true
+   },
+   "note": "⭐ 波 3 收账批补的四语税务正面。"
+  },
+  {
+   "id": "e-tax-off-fr",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "fr",
+   "text": "les dépenses chez Waterstones ne sont plus pour les impôts",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": false
+   },
+   "note": "⭐ 反面（法语的 `ne … plus` 紧贴着被否的那个词组）。"
+  },
+  {
+   "id": "e-tax-on-pt",
+   "kind": "kindaction",
+   "split": "dev",
+   "lang": "pt",
+   "text": "marca todas as despesas da Waterstones para os impostos",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": true
+   },
+   "note": "⭐⭐ 葡语**带冠词**那一形（屏幕上那颗开关的葡语标签逐字就是「Para **os** impostos」，拒绝卡印的例句也是它）。补之前 `paraosimpostos` 不含词表里的 `paraimpostos` ⇒ 两个方向都落成一句「你要改成哪个分类？」。"
+  },
+  {
+   "id": "e-tax-off-es",
+   "kind": "kindaction",
+   "split": "heldout",
+   "lang": "es",
+   "text": "todos mis gastos de Waterstones ya no son para la declaración",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": false
+   },
+   "note": "⭐⭐ 本批**唯一一条方向被判反**的门面句（补之前 `targetTaxTag = true`，零拒绝、可执行）：反面表写的是 `ya no para impuestos`，接不住 «ya no **son** para la declaración»，而正面表的 `para la declaración` 逐字命中 ⇒ 用户说「不用报税了」，系统把标**打上**。它同样是拒绝卡印给西语用户的那一句。"
+  },
+  {
+   "id": "e-split-off-zh",
+   "kind": "kindaction",
+   "split": "dev",
+   "text": "上个月所有 Nando's 都不算分摊了",
+   "expect": {
+    "action": "setSplit",
+    "period": "lastPeriod",
+    "merchant": "Nando's",
+    "targetSplit": false
+   },
+   "note": "⭐ 中文「分摊 / 均摊 / 平摊」那一族的**反面** —— 反面词表的中文半边只有「共享 / aa」两族，补之前这一句落成 `targetSplit = true`（标上共享）。⚠️ ⛔ 别把它换成「都**取消**分摊」：「取消」是 `.configure` 的动词标记，那一句会先被动词闸判去改设置（既有行为，与本档无关）。"
+  },
+  {
+   "id": "e-tax-off-zh-2",
+   "kind": "kindaction",
+   "split": "dev",
+   "text": "把 Waterstones 那些账的税务标去掉",
+   "expect": {
+    "action": "setTaxTag",
+    "period": "thisPeriod",
+    "merchant": "Waterstones",
+    "targetTaxTag": false
+   },
+   "note": "⭐ 否定词长在词组**后面**的中文形态（「税务标**去掉**」）—— 补之前落成 `targetTaxTag = true`。⚠️ 与 `e-tax-off-zh`（「不用报税了」，否定词在前）是同一条判据的两面，⛔ 两条都要留。"
+  }
+ ],
+ "_comment_l10n": "R-Q（2026-08-19）四语抽取采样：fr/de/es/pt 各若干句。⚠️⚠️ **分类词表刻意没动**（仍是 zh/en 两半）—— anyOf 的取值集合是联合分布，往里加四语分类名会把既有 zh/en 语料的每一条一起搅动，而本轮要量的是「四语句子能不能被抽准」，不是「换一套词表会怎样」。所以四语句子引用的是词表里真实存在的英文分类名（一个双语用户本来就会这么用）。"
+}

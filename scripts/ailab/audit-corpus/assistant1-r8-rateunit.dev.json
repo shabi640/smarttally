@@ -1,0 +1,490 @@
+{
+ "_comment": "assistant-1 第 8 轮修补（2026-10-21）· ⑦ 计价写法的缩写 / 省音 / 缩合冠词 / 介词 + 冠词（l'heure / la journée / à hora / el día / den Tag / in der Stunde / für den Liter / pro Std. / x km / per hr / an hr / ph / per diem / per ltr）⇒ 问一句；冠词 + 时间在说哪天 ⇒ 照旧记那个数（五语）。期望按设计落点写（⛔ 永远不印单价）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r8-c-fr-01",
+   "lang": "fr",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Ménage 14 € l'heure",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-fr-02",
+   "lang": "fr",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Location de vélo 18 € la journée",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-fr-03",
+   "lang": "fr",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Kayak 25 € la demi-journée",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-fr-04",
+   "lang": "fr",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Parking 2,50 € à l'heure",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-pt-01",
+   "lang": "pt",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Babysitter 9 € à hora",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-pt-02",
+   "lang": "pt",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Aluguer de bicicleta 15 € o dia",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-pt-03",
+   "lang": "pt",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Estacionamento 1 € à hora",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-de-01",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Nachhilfe 20 € je Std",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-de-02",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Parkhaus 3 € in der Stunde",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-de-03",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Diesel 1,65 € fuer den Liter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-de-04",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Leihwagen 39 € den Tag",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-de-05",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Babysitterin 13 € für die Stunde",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-de-06",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Heizöl 1,10 € für den Liter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-es-01",
+   "lang": "es",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Coche de alquiler 35 € el día",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-es-02",
+   "lang": "es",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Taxi 1,10 € x km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-es-03",
+   "lang": "es",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Gasolina 1,60 € x litro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-en-01",
+   "lang": "en",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Tutor £30 per hrs",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-en-02",
+   "lang": "en",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Diesel £1.52 a ltr",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-en-03",
+   "lang": "en",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Dog walker £12 ph",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-en-04",
+   "lang": "en",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Van hire £60 per diem",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-c-en-05",
+   "lang": "en",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Parking £3 an hr",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-es-01",
+   "lang": "es",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Comida 12 € el día de la mudanza",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "12"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-pt-01",
+   "lang": "pt",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Paguei 20 € o dia antes",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "20"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-de-01",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Abendessen 50 € den Tag danach",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-pt-02",
+   "lang": "pt",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Lanche 8 € à hora do lanche",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "8"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-fr-01",
+   "lang": "fr",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Café 3 € l'heure du goûter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "3"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-de-02",
+   "lang": "de",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Hotel 90 € in der Nacht",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "90"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r8-cg-en-01",
+   "lang": "en",
+   "kind": "rate-unit-r8",
+   "split": "dev",
+   "text": "Lunch £15 the day after",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "15"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r8"
+   },
+   "note": "B097 ⑦ 第 8 轮修补（审查第七轮 major C）：冠词 + 小时 / 天（l'heure / la journée / à hora / o dia / el día / den Tag）后面不接日号、de / do / du + 名词、关系代词、之前 / 之后时是计价说法；德语 in der / für den / für die、缩写 hr / hrs / std / ltr / ph / per diem、西语 x 补进计价介词 × 计价单位 ⇒ 问一句（⛔ 永远不印单价）；冠词 + 时间在说哪天 ⇒ 照旧记那个数。 ⚠️ dev：写的人读过词表（第 8 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

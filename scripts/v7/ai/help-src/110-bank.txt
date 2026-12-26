@@ -1,0 +1,131 @@
+@ bank.overview | bank | bank | bank_income
+refs: bank-income, bank-ious, bank-vault, street.bank_summary, receipts.add_bank_entry_via_pay
+related: income.add, iou.add, vault.goals, num.iou_two_methods
+t: 钱庄：进账、借还、金库 || The Bank: income, IOUs and the vault
+kz: 钱庄是什么; 钱庄在哪; 钱庄有什么; 进账借还金库; 钱庄的钱算花销吗; 三个柜台; 怎么记借钱; 怎么记收入; 钱庄页
+ke: what is the bank; where is the bank; income IOUs vault; do bank entries count as spending; three counters; how to log a loan; how to log income; bank page
+p: short
+z: 钱庄在街尾，有三个柜台：进账（工资等收入）、借还（借出借入的欠条、AA、报销）和金库（存钱目标）。点街上的钱庄招牌，或设置里的「钱庄」进去。
+e: The Bank stands at the end of the street and has three counters: income (salary and so on), IOUs (loans lent and borrowed, AA splits, claims) and the vault (savings goals). Tap the Bank sign on the Street or Bank in Settings to enter.
+p: follows
+z: 这里的钱都不算花掉，也不进电力；但每记一笔照样有章。钱庄里的小票店是 Bank，不是哪家店。进账和借入在库里是负数，借出、还款、存入是正数。
+e: None of this money counts as spending or uses power, though each entry still earns a stamp. The shop on these receipts is the Bank, not one of your shops. Income and borrowing are stored as negative amounts, while lending, repaying and deposits are positive.
+p: change
+z: 也可以不进钱庄页：跟掌柜说「工资 3200」「借给阿明 50」，或在记账页选进账、借出、借入、还款，一样会记进钱庄。
+e: You can also skip the Bank pages: tell the Keeper "salary 3200" or "lent Ming 50", or pick income, lent, borrowed or repaid on the pay page, and it's recorded in the Bank the same way.
+
+@ income.add | bank | bank | sheet_income_add
+refs: income.add, income-add, income.add_repeat_monthly, income.view_month, income.next_payday, num.income_month_total, num.next_payday
+related: vault.goals, bank.overview, power.set
+t: 记一笔进账（工资等） || Logging income (salary and so on)
+kz: 记进账; 怎么记工资; 记收入; 工资怎么记; 进账柜台; 每月工资自动记; 固定进账; 下次发工资; 本月进账; 利息怎么记; 卖东西收入
+ke: log income; how to log salary; record income; salary entry; income counter; monthly salary automatic; fixed income; next payday; income this month; interest; sold something
+p: short
+z: 钱庄的进账柜台点「记一笔进账」，选来源（工资、转账、利息、卖东西、其他），填金额，日期在最近 7 天里选。也可以对掌柜说「工资 3200」。进账不算花掉，也不进电力。
+e: At the Bank's income counter tap Log income, choose a source (Salary, Transfer, Interest, Sold something, Other), enter the amount, and pick a date within the last 7 days. You can also tell the Keeper "salary 3200". Income isn't spending and doesn't touch power.
+p: follows
+z: 想让它每月自动记：在弹层里打开「每月 N 号重复」，它会变成一条固定进账，到日子自动打一张，掌柜还会提一句电力建议。来源是工资的进账，还会触发「发工资后自动存进金库」。进账页写的「下次发工资」取最近的一条工资类固定进账。掌柜联网时，能把这页填好、「每月重复」打开（你按「记上」才记），也能只设固定进账、这一笔先不记（摆一张确认小票，第一张到日子才自动进）；同一来源、同一天不会加两条。
+e: To record it automatically each month, switch on "repeat monthly on the Nth" in the sheet: it becomes a fixed income that prints on its day, and the Keeper offers a power suggestion. Income from Salary also triggers "auto-save to the vault after payday". The next payday shown is the nearest fixed salary income. Online, the Keeper can fill this sheet in with repeat monthly on (you tap Log), or set up just the fixed income on a slip so the first one comes in on its day; never two for one source and day.
+p: why
+z: 「本期进账」只算这一期里的进账行，不含退款、还款和从金库取出的钱。记错了：在搜索里找到那一笔，点进小票页，改金额、时间、备注，或点底下的「删除」；也可以跟联网的掌柜说「妈妈转的那笔是 250」，它摆的确认小票你按「好」才改。来源和谁给的改不了。删工资不会带走它当时触发的自动存，要一起退就在回执里撤销那条进账。
+e: This period's income only counts income rows dated within the period, and leaves out refunds, repayments and money taken out of the vault. To fix one logged by mistake, find it in Search, open its receipt page and change the amount, time or note, or tap Delete at the bottom; or tell the Keeper online ("Mum's transfer was 250"), and its slip changes nothing until you tap OK. The source and who paid can't be changed. Deleting a salary doesn't take back the auto-save it triggered, so undo that income entry in History to reverse both.
+
+@ vault.goals | bank | bank | bank_vault
+refs: bank-vault, vault-new-goal, vault-save-withdraw, vault.add_goal, vault.save, vault.withdraw, vault.view_progress, vault.edit_goal, vault.delete_goal, vault.archive_goal, income.payday_auto_save, income.payday_arrived_standalone
+related: income.add, rewards.seals, bank.overview
+t: 金库：存钱目标 || The vault: savings goals
+kz: 金库; 存钱目标; 怎么存钱; 新建目标; 往金库存; 从金库取; 存到了; 目标进度; 改目标; 删除目标; 金库怎么用; 自动存
+ke: vault; savings goal; how to save; new goal; save to vault; take out of vault; goal reached; goal progress; edit a goal; delete a goal; auto-save
+kz: 存满了; 目标存满; 存够了会怎样; 存超过目标
+ke: goal is full; save more than the goal
+p: short
+z: 金库柜台右上点 ＋ 开一个目标：写存来做什么、要存多少，可选截止日，也可以打开「发工资后自动存」。存钱用「往金库存」，要用时用「取出来」；每存一次或取一次都打一张小票，也有章。
+e: At the vault counter tap ＋ to start a goal: say what it's for and how much, optionally a date, and you can switch on "auto-save after payday". Use Save to vault to put money in and Take out to use it; each deposit or withdrawal prints a receipt and earns a stamp.
+p: follows
+z: 金库不存余额，每个目标已存的钱就是它所有存取小票的和。存进去的钱不算花掉、不算收入，取出来也一样。每个目标显示已存、还差、按现在的速度还要几个月（用最近三个月的净存额）、20 格的进度，有截止日的还写要赶上要再多存多少。
+e: The vault stores no balance; what a goal holds is the sum of its deposits and withdrawals. Money put in isn't spending or income, and neither is money taken out. Each goal shows what's saved, what's left, how many months at the current pace (from the net saved over the last three months), a 20-segment bar, and, with a date, how much more you'd need to catch up.
+p: why
+z: 可以存超过目标；第一次存够就标成完成，那一期的月结单盖「存到了」章。取钱不能超过这个目标已存的数，取出来也不会撤销「存到了」。「发工资后自动存」：每笔工资进账（补记的、同月第二笔也算）都会给同币种、没存满的目标存「自动存的数」和「还差的数」里小的那个。
+e: You can save past the target. The first time it's reached the goal is marked done and that period's statement gets a Saved stamp. You can't take out more than the goal holds, and taking money out doesn't undo Saved. With auto-save, every salary entry (backdated ones and a second one in the same month too) puts the smaller of the auto-save amount and what's still missing into each unfinished goal in the same currency.
+p: change
+z: 目标建好以后，界面里没有改目标和删目标的入口，也不能归档；掌柜联网时能改目标、删目标（删了存着的钱照样算在金库里）。存错了的一笔：打开那一笔的小票页改金额或删掉，掌柜联网时也能在聊天里改、删；目标里的钱不能变成负数。改小或删掉一笔存钱后不够数了，「存到了」会摘掉、发工资后接着自动存；已经打出来的月结单上的章不动。
+e: Once a goal is created the app has no way to edit, delete or archive it; with the Keeper online it can edit or delete a goal (the money saved still counts in the vault). For a deposit or withdrawal made by mistake, open its receipt page and change the amount or delete it, or ask the Keeper online in the chat; a goal can't go below zero. If lowering or deleting a deposit leaves the goal short, Saved comes off and payday auto-save resumes; a statement already printed keeps its stamp.
+
+@ iou.add | bank | bank | bank_ious
+refs: iou.add, iou-add, bank-ious, iou.view_lists, query.filter_kind_settle
+related: iou.settle, aa.split, claims.paid, num.iou_two_methods
+t: 记一张欠条：借出和借入 || Logging an IOU: lent and borrowed
+kz: 借钱怎么记; 记欠条; 借出; 借入; 借给阿明 50; 谁欠我钱; 我欠谁钱; 欠条列表; 借还柜台; 新欠条; 别人欠我; 阿明欠我; 借给阿明; 记欠条; 谁欠我
+ke: how to log a loan; log an IOU; lent; borrowed; lent Ming 50; who owes me; who do I owe; IOU list; IOU counter; new IOU; owed to me; Sam owes me; record that Sam owes me; log a loan to a friend
+p: short
+z: 钱庄的借还柜台右上点 ＋ 记一张欠条，选「借出」或「借入」，写是谁，填金额和为什么（可不填）。也可以对掌柜说「借给阿明 50」。借出的钱算「别人欠我」，借入的算「我欠别人」。
+e: At the Bank's IOU counter tap ＋ for a new IOU, choose Lent or Borrowed, give a name, amount and what for (optional). You can also tell the Keeper "lent Ming 50". Money you lent is owed to you, and money you borrowed is what you owe.
+p: follows
+z: 欠条不算花掉，也不进电力，没写名字时默认记成「别人」。借还页只列还没结清、还有剩余的欠条，分「别人欠我」「我欠别人」，另有本期「收回来的」。「别人欠我」里还有 AA 里别人的份额和等报销的垫付。钱庄里手记的欠条用主币种；外币的欠条跟掌柜说一句带上币种（「借给阿明 50 欧元」）。
+e: An IOU isn't spending and doesn't use power; with no name it's logged as someone. The IOU page lists only IOUs that aren't settled and still have something left, split into owed to me and I owe, plus what came back this period. Owed to me also includes others' shares of AA splits and claims waiting to be paid. IOUs added at the Bank use your main currency; for one in another currency, tell the Keeper and name it ("lent Ming 50 euros").
+
+@ iou.settle | bank | bank | bank_ious
+refs: iou.settle, iou.repayment_via_receipt_draft, iou-detail-settle, iou.edit_amount, iou.delete, iou.nudge, iou.keeper_bulk_settle, iou.settle_all_gate_a
+related: iou.add, num.iou_two_methods, history.undo
+t: 收到了、还了、部分还、改金额、删欠条、催一下 || Receiving, repaying, partial payments, editing, deleting and nudging an IOU
+kz: 收到钱了; 还了钱; 部分还; 还了一半; 先还小王 100; 欠条相抵; 抵掉; 欠条改金额; 删欠条; 催一下; 催债; 欠条图; 结清欠条; 怎么还钱; 收回欠款; 提醒朋友还钱; 催朋友; 阿明还我; 朋友还钱了; 还我 24
+ke: received the money; repaid; partial payment; paid half; edit IOU amount; delete IOU; nudge; remind someone; IOU card; settle an IOU; how to repay; get money back; remind a friend to pay; nudge; send a reminder about the money; Ming paid me back; Sam paid me back
+kz: 还多了; 多还了
+ke: paid back too much; repaid more than owed
+p: short
+z: 点开借还页里的一张欠条：别人欠你的点「收到了」，你欠别人的点「还了」，也可以「收了一部分」「还了一部分」，收到多少记多少，剩下的接着挂。还清时这张欠条和它所有的还款一起盖上结清。
+e: Open an IOU on the Bank's IOU page: tap Received if someone owes you, Paid back if you owe them, or Partly paid for part of it; whatever you enter is recorded and the rest stays outstanding. When it's cleared, the IOU and all its repayments are marked settled together.
+p: follows
+z: 掌柜联网时跟它说「先还小王 100」（没联网时它会说要联网），它会打开那张欠条、把数填好，你按「还了」才记；一次还清也一样。收或还的数不能超过剩下的。改金额不会打小票，也不能低于已经还的数（正好等于就直接结清）；报销单和已经结清的不能改。删欠条会连同只挂在它上面的还款一起删。这些都能在回执里撤销。
+e: With the Keeper online, say "pay Wang back 100" and it opens that IOU with the amount filled in; nothing is recorded until you tap Paid back, even when you pay it all. What you receive or repay can't exceed what's left. Editing the amount prints no receipt and can't go below what's already repaid (equal to it settles the IOU), and claims and settled IOUs can't be edited. Deleting an IOU also deletes the repayments that were attached only to it. All of this can be undone from History.
+p: change
+z: 「催一下 · 发欠条图」会做一张欠条的图加一句话（谁、多少、哪顿、编号）让你自己去发，不会写任何记录。在记账页直接记「还了」「收到」时，会去找同人、同币种、剩余够的最新一张去结，找不到就记成一行独立的还款，账上按先借先还分摊。点「收到了」「还了」记的是按下那一刻；要改日子，打开那一笔的小票页，点 TIME 的「改」。
+e: Nudge · send IOU card makes a picture of the IOU with a line of text (who, how much, which meal, number) for you to send yourself, and writes no record. When you log a repayment or money received on the pay page, the app looks for the latest IOU with the same person and currency and enough left to settle; if there isn't one it records a standalone repayment row, counted first-lent-first-repaid. Received and Paid back are recorded at the moment you tap; to change the date, open that payment's receipt page and tap edit on TIME.
+p: why
+z: 没有「按人一次结清」的按钮：每张欠条要一张一张收或还。两个方向也不相抵：你欠小李的和小李欠你的，各点各的「还了」「收到了」。别人欠你的钱记在这里不算花销，所以「收到了」也不算收入，只是把欠条结掉。记错的一笔还款：打开那一笔的小票页改金额或删掉，掌柜联网时也能在聊天里改、删；不能改得比欠的多，原来已经还清的欠条改小或删掉还款后会重新挂回去，「还剩」照实算。
+e: There's no button to settle everything with one person at once; IOUs are collected or repaid one at a time, and the two directions are never netted: what you owe Li and what Li owes you are each settled on their own IOU. Money others owe you isn't spending here, and marking it received isn't income either; it just settles the IOU. To fix a repayment logged wrong, change or delete it on its receipt page, or ask the Keeper online; it can't come to more than is owed, and a settled IOU goes back with what's still owed if its repayment is lowered or deleted.
+
+@ claims.paid | bank | bank | bank_ious
+refs: claims.paid, claims.dropped, claim-reimburse, claims.mark, num.claim_shortfall, num.claims_outstanding
+related: stickers.claim, iou.add
+t: 报销到账，或者不报了 || A claim paid back, or dropped
+kz: 报销到账; 公司报销; 实收不一样; 报销少收了; 不报了; 报销怎么结; 报销差额; 待报销; 报销金额不同
+ke: claim paid; company reimbursed me; received a different amount; claim paid short; not claiming; settle a claim; claim shortfall; waiting for reimbursement
+p: short
+z: 垫付的小票贴了「报销」后，会挂在钱庄借还柜台的「公司 · 报销」一行。到账了点它，选「全额到账」或「实收不一样」，记下一笔绿色的回款并把这一条结清。不报了就点「不报了 · 全记回原店」。
+e: Once a receipt has the Claim sticker it sits in the Bank's IOU counter as a "Company · claim" line. When the money arrives, tap it and choose the full amount or a different amount; a green repayment is recorded and the claim is settled. If you won't claim it, choose "not claiming · back to the shop".
+p: follows
+z: 实收比垫的少，差额会回到原来那家店、记在原来的日期上；实收 0 就全额回店。实收不能超过垫付，也不能是负数。「不报了」会把小票变回普通小票，按原日期重新算进花销和电力；到账以后不能再点。每一步都能在回执里撤销。
+e: If you receive less than you paid, the shortfall goes back to the original shop on the original date, and receiving nothing puts the whole amount back. The amount can't exceed what you paid or be negative. Dropping it turns the receipt back into an ordinary one, counted again in spending and power on its original date; after it's paid it can no longer be dropped. Each step can be undone from History.
+
+@ aa.split | bank | bank | bank_ious
+refs: entry-aa-split, aa.create_payer_me, aa.create_someone_else_paid, aa.sticker_only, aa.source_edit_delete, receipts.add_aa_spend, num.aa_shares, aa.legacy_helpers, receipts.split_debt_maintenance_1_0
+related: iou.add, stickers.overview, receipt.delete
+t: AA 分账：怎么记、欠条怎么来 || Splitting a bill (AA): how it's logged
+kz: AA 怎么记; AA 分账; 平分账单; 4 个人 AA; 别人付的 AA; 小李付的我欠他; AA 零头; AA 欠条; AA 一顿饭; AA 贴纸; 分摊; 删了 AA 小票
+ke: how to log AA; split a bill; split evenly; split between 4; someone else paid; AA remainder; AA IOUs; split a meal; AA sticker; delete AA receipt
+p: short
+z: AA 要从掌柜一句话（「4 个人 AA 96 镑」）或钱庄借还柜台 ＋ 里的「AA 一顿饭」进入，手动进店页上没有 AA 开关。填人数（2 到 50 人）、平分或自定你的那份。
+e: Start an AA split from a Keeper sentence ("4 people split £96") or from ＋ at the Bank's IOU counter, then Split a meal; the manual shop page has no split switch. Enter the number of people (2 to 50) and split evenly or set your own share.
+p: follows
+z: 你付的：你的那份记成店里的一张普通小票（算花销），其余每人各记一张借出欠条；平分的零头归你。别人付的：你的那份进店，再记一张你欠付款人的欠条，平分的零头归付款人。伴行的欠条不发章。掌柜联网时，别人付的也能跟它说（「四个人 AA，小李付的，我欠他 24」；没联网时这句它会说要联网），草稿卡上的钮是「记上」不是「付款」；只说了你的那份、没说一共和几个人，就只记你的那份和那一张欠条。
+e: If you paid, your share is logged as an ordinary shop receipt (it counts as spending) and each other person gets a lent IOU; any remainder from an even split is yours. If someone else paid, your share goes to the shop and you record an IOU you owe the payer, and the remainder goes to the payer. The companion IOUs earn no stamps. The Keeper takes this too when online ("Li paid, I owe him 24"): the card says Log, not Pay, and if you only give your share, only that and its IOU are logged.
+p: change
+z: 给一张已有的小票贴「AA」贴纸，只是做个记号，不会生成欠条也不改金额。你付的 AA 小票事后改金额，欠条不会重算；别人付的，改你的那份（在小票页上改、跟掌柜说都一样），你欠付款人的那张欠条跟着改成同一个数：已经还过一部分的，新的数不能比已还的少（正好等于就直接结清）；已经还清的改大了，多的算还欠着。删掉 AA 里你的那份（在小票页删、跟掌柜说都一样），一笔还款都没有的欠条跟着一起删，还过钱的（收了一部分的、结清的）留着。
+e: Putting the AA sticker on an existing receipt is only a marker; it makes no IOUs and doesn't change the amount. If you paid, changing the receipt's amount later doesn't recalculate the IOUs; if someone else paid, changing your share (on the receipt page or via the Keeper) changes the IOU you owe the payer to match: a partly repaid one can't go below what's repaid (exactly that settles it), and raising a settled one reopens it. Deleting your share, on the receipt page or via the Keeper, also deletes its IOUs with no repayment yet; partly repaid or settled ones stay.
+p: why
+z: AA 的币种记下以后也改不了，欠条和你的那份是同一个币种；手动记的 AA 用主币种，外币的 AA 跟掌柜说一句带上币种。没有单独的 AA 小结页：AA 的欠条在钱庄 · 借还里，AA 的小票在搜索里按「AA」标记筛。
+e: An AA split's currency can't be changed once it's logged, and its IOUs share your share's currency; a split you enter by hand uses your main currency, so for one in another currency tell the Keeper and name the currency. There's no separate AA summary: its IOUs are on the Bank's IOU page, and Search's Split mark lists the split receipts.
+
+@ vault.auto_save | bank | bank | sheet_new_goal
+refs: income.payday_auto_save, income.payday_arrived_standalone, num.vault_auto_save_total, num.payday_power_suggestion
+related: vault.goals, income.add
+t: 发工资后自动存进金库 || Auto-saving to the vault after payday
+kz: 自动存; 发工资后自动存; 工资自动存金库; 金库自动存; 自动存没触发; 为什么钱自动进了金库; 能手动触发自动存吗; 利息自动存吗; 自动存多少
+ke: auto-save; save after payday; salary auto-saved to vault; vault auto-save; auto-save didn't happen; why did money move to the vault; trigger auto-save manually; does interest auto-save; auto-save amount
+p: short
+z: 给金库目标打开「发工资后自动存」并填一个每月的数，之后每记一笔来源是「工资」的进账，就自动往这个目标存一笔，每存一次打一张小票。
+e: Switch on "auto-save after payday" for a vault goal and give a monthly amount, and from then on each income entry from Salary automatically puts that amount into the goal, printing a receipt each time.
+p: follows
+z: 自动存的是「设的数」和「还差的数」里小的那个，目标已存满就不存；补记的工资、同一个月里的第二笔工资都会再触发一次。只有来源是工资的进账会触发，利息、转账不会；也没有单独的「现在就存」按钮。
+e: It saves the smaller of the amount you set and what's still missing, and nothing once the goal is full; a backdated salary or a second one in the same month triggers it again. Only income from Salary triggers it, not interest or transfers, and there's no separate "save now" button.

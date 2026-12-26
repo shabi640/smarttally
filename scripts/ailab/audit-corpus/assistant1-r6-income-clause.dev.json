@@ -1,0 +1,759 @@
+{
+ "_comment": "assistant-1 第 6 轮修补（2026-10-20）· ① 收入形状只在同一个说法里算：领工资之后付账单 / 买东西 ⇒ 支出；数在收入小句里 / 同位语 ⇒ 收入（六语）。期望按设计落点写。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r6-exp-fr-01",
+   "lang": "fr",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "On m'a viré le salaire, puis j'ai payé le plombier 120 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-es-01",
+   "lang": "es",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Me pagaron el lunes y me compré unas zapatillas de 70 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-de-01",
+   "lang": "de",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mir wurde das Gehalt überwiesen, danach hab ich 60 € fürs Tanken ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-pt-01",
+   "lang": "pt",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Pagaram-me o subsídio e gastei 30 € no jantar",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-zh-01",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "工资打给我了，然后交了 300 的电费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-01",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "The landlord paid us a visit about the £60 cleaning fee",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-02",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "My boss paid me a compliment, so I treated myself to a £12 lunch",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-03",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I was paid at 9am, so I paid the £60 water bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-04",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I was paid, so I splurged £200 on new shoes",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-05",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "We were paid today; grabbed a £5 coffee to celebrate",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-06",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "My customer paid me last week and I spent £90 on a new keyboard",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-fr-02",
+   "lang": "fr",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mon employeur m'a versé la prime, alors j'ai réglé la facture de gaz de 64 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-es-02",
+   "lang": "es",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mi jefe me ha pagado las horas extra, pero pagué la multa de 40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-pt-02",
+   "lang": "pt",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "O patrão transferiu-me o salário, depois paguei a fatura da internet, 35 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-de-02",
+   "lang": "de",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mein Chef hat mir den Lohn gezahlt, aber die Handyrechnung über 29 € hab ich bezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-zh-02",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "老板把工资转给我了，所以我交了 450 的房租",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-07",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I was paid this afternoon so I paid off the £70 parking fine",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-08",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "So I was paid at last, then I bought a £25 jumper",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-09",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "We were paid on Friday and then we paid the £300 electricity bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-en-10",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I was paid and immediately covered the £55 phone bill",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-zh-03",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "老板把工资打给我了我马上付了2000的房租账单",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-zh-04",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "公司把工资打过来了我交了 300 的电费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-zh-05",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "我妈把生活费转给我了我交了 1200 的房租",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-exp-zh-06",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "房客把房租转给我了我交了 80 的物业费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-01",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "My employer paid my October salary, £2,300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-02",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I've just been paid for the job: £450",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-es-01",
+   "lang": "es",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "La empresa me ha pagado el bonus, 500 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-03",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I was paid £300 for the gig, so I'm happy",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-fr-01",
+   "lang": "fr",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Le client m'a payé 450 €, du coup je suis content",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-es-02",
+   "lang": "es",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Me han pagado 300 € por la traducción, así que genial",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-pt-01",
+   "lang": "pt",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Pagaram-me 200 € pelo trabalho, e estou contente",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-de-01",
+   "lang": "de",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Der Kunde hat mir 300 € überwiesen, und ich bin froh",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-zh-01",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "客户把 2000 的尾款打给我了，然后我请大家吃了顿饭",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-04",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Yesterday I was paid £120 for tutoring",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-fr-02",
+   "lang": "fr",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mon client m'a viré 380 € pour le site, enfin !",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-es-03",
+   "lang": "es",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mi cliente me ha transferido 640 € por el proyecto, por fin",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-pt-02",
+   "lang": "pt",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "O cliente pagou-me 520 € pelas fotos, finalmente",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-de-02",
+   "lang": "de",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mir wurden heute 900 € Honorar überwiesen, endlich",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-05",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "My tenant paid the October rent, £780, then texted me",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-zh-02",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "房客把这个月的房租 3200 转给我了，然后去上班了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-06",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Mum transferred me £60 for my birthday, so sweet",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-07",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "I was paid £95 for the shift and then went home",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-en-08",
+   "lang": "en",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Dad wired me £150, the car insurance bill is covered now",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-fr-03",
+   "lang": "fr",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "Ma sœur m'a versé 50 € pour sa part de la facture d'eau, merci à elle",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-zh-03",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "客户付了我 3000 的尾款",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-zh-04",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "房客把这个月房租转给我了 2600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r6-inc-zh-05",
+   "lang": "zh",
+   "kind": "income-clause-r6",
+   "split": "dev",
+   "text": "公司把工资打过来了 8000，我去交了房租",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "income"
+    },
+    "split": "dev",
+    "kind": "income-clause-r6"
+   },
+   "note": "B097 ① 第 6 轮修补（审查第五轮 blocker）：收入形状与「收款人是我」只在同一个说法（自己带数的单元：标点 / 连词 / 句中第一人称切开，只有一个数的同位语片并回前一个单元）里算 —— 前一个小句说工资到了、金额在后一个小句里是我付出去的 ⇒ 照旧一笔支出；数在收入那个小句里 / 同位语 ⇒ 照旧拒成收入。 ⚠️ dev：写的人读过词表（第 6 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

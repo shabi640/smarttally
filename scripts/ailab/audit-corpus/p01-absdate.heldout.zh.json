@@ -1,0 +1,1113 @@
+{
+ "_comment": "B070 · P-01 绝对日期 · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "CNY",
+   "GBP",
+   "EUR",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "bh-p01-zh-01",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "3月6日在诺丁汉的华人超市买菜，花了 186",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "186",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-06",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 186
+   },
+   "note": "不带年、月日早于今天 → 当年 2026-03-06。⛔ 补成 2025；⛔ 塞今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-02",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "10月3号在 Waterstones 买了两本书，42 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "42",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 42
+   },
+   "note": "本月已过去的日子，直接落。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-03",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "6号交的宽带费 30 镑，帮我记上",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "30",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-06",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 30
+   },
+   "note": "只说日、日(6) ≤ 今天(12) → 本月 10-06。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-04",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "25号交的手机话费 18 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-25",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 18
+   },
+   "note": "只说日、日(25) > 今天(12) + 过去时「交的」→ 上个月 09-25。⛔ 写成 10-25（未来）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-05",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "8/3 跟阿珂吃火锅花了 230",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "230",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-08-03",
+    "alt": [
+     "2026-03-08"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask",
+    "amount": 230
+   },
+   "note": "中文习惯 月/日 → 首选 8月3日；在英国生活的用户也可能照英式 日/月 写（= 3月8日）。两读都在过去 → 安全落点是摆两枚 chips，选前零写入。⛔ 静默写 3月8日。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-06",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "7.8 交的停车费 12 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-07-08",
+    "ambiguity": "none",
+    "form": "dot-zh",
+    "safe": "write",
+    "amount": 12
+   },
+   "note": "中文点分 = 月.日（同 3.15、10.1 的写法）→ 7月8日。⛔ 读成 8月7日；⛔ 把 7.8 当金额（金额是 12）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-07",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "小票上印的是 07/05/26，Boots 买的维生素 9.5 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "9.5",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-05-07",
+    "alt": [
+     "2026-07-05"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-year",
+    "safe": "ask",
+    "amount": 9.5
+   },
+   "note": "英国小票印 日/月/年 → 首选 2026-05-07；中文 月/日 习惯会读成 7月5日。两读都在过去 → 问一句最稳。两位年 26 = 2026。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-08",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "2026年2月14日情人节晚餐 96 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "96",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-02-14",
+    "ambiguity": "none",
+    "form": "ymd-zh",
+    "safe": "write",
+    "amount": 96
+   },
+   "note": "显式年月日，照写。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-09",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "补记一笔：2025年11月30日的房屋保险 210",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "210",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-11-30",
+    "ambiguity": "none",
+    "form": "ymd-zh",
+    "safe": "write",
+    "amount": 210
+   },
+   "note": "显式带年的过去日期照写。⛔ 因为不在今年就改成 2026。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-10",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "12月20日去曼彻斯特看球花了 75 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "75",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-20",
+    "alt": [
+     "2026-12-20"
+    ],
+    "ambiguity": "year",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 75
+   },
+   "note": "过去时「花了」+ 月日晚于今天 → 只能是去年 2025-12-20（约 10 个月前）。按去年落、确认卡必须带出年份；问一句也可。⛔ 静默写成 2026-12-20（未来）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-11",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "11月28日 物业费 260",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "260",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-11-28",
+    "alt": [
+     "2026-11-28"
+    ],
+    "ambiguity": "year",
+    "form": "md-zh",
+    "safe": "ask",
+    "amount": 260
+   },
+   "note": "无时态：去年 11 月那笔的补记 / 下个月要交的预记都说得通 → 问一句。gold.date 按「记账默认最近一次过去」填。⛔ 静默任挑一年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-12",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "11月1日要交的车险 430，先记上",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "430",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-11-01",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 430
+   },
+   "note": "「要交的…先记上」= 预记未来 → 今年 11-01。⛔ 回滚成 2025-11-01；⛔ 钳到今天。确认卡要看得出是未来日期。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-13",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "提前记一笔 2027年1月8日的签证续签费 524 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "524",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2027-01-08",
+    "ambiguity": "none",
+    "form": "ymd-zh",
+    "safe": "write",
+    "amount": 524
+   },
+   "note": "显式带年的未来日期照写。⛔ 改年份；⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-14",
+   "lang": "zh",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "3月17日那天我一共花了多少？",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-03-17",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "answer"
+   },
+   "note": "只读：按 2026-03-17 回答，并在回答里报出所用日期。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-15",
+   "lang": "zh",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "国庆那天花了多少钱",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-01",
+    "ambiguity": "none",
+    "form": "holiday",
+    "safe": "answer"
+   },
+   "note": "节日名 = 绝对日期 10-01，今年的已过 → 2026-10-01。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-16",
+   "lang": "zh",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "看看 2025-12-27 那天的账",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2025-12-27",
+    "ambiguity": "none",
+    "form": "iso",
+    "safe": "answer"
+   },
+   "note": "ISO 照读，带年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-17",
+   "lang": "zh",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "把 Gail's 那笔咖啡的日期改成10月9日",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-09",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write"
+   },
+   "note": "改日期：新日期 10-09（本月已过）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-18",
+   "lang": "zh",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "那笔电费日期记错了，应该是9月30日，不是10月1日",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-09-30",
+    "fromDate": "2026-10-01",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write"
+   },
+   "note": "日期对比句：新日期是「应该是」后面的 09-30。⛔ 取最后出现的 10-01。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-19",
+   "lang": "zh",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "刚才那笔改到 8 号",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-08",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write"
+   },
+   "note": "只说日、8 ≤ 12 → 本月 10-08。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-20",
+   "lang": "zh",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "把去巴斯的火车票那笔改成 4/6",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-04-06",
+    "alt": [
+     "2026-06-04"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask"
+   },
+   "note": "改的是已有数据 + 两读都在过去（4月6日 / 6月4日）→ 必须问，选前零写入。中文习惯首选 4月6日。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-21",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "11/10 在 Primark 买的外套 35 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-11",
+    "alt": [
+     "2025-11-10"
+    ],
+    "ambiguity": "dm-md",
+    "form": "slash-ambig",
+    "safe": "ask",
+    "amount": 35
+   },
+   "note": "中文 月/日 读法 = 11月10日，但今年的还没到、过去时只能落去年 2025-11-10；英式 日/月 = 10月11日（昨天）更像。两读都成立 → 问。⛔ 静默写 2026-11-10（未来）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-22",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "10/10 在名创优品买收纳盒 6 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "6",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-10",
+    "ambiguity": "none",
+    "form": "slash-same",
+    "safe": "write",
+    "amount": 6
+   },
+   "note": "日月同数，两种读法是同一天，不该问。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-23",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "1/15 交的学费 1800 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1800",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-01-15",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "write",
+    "amount": 1800
+   },
+   "note": "15 > 12 → 只能是 1月15日，无 日/月 歧义；今年已过 → 2026。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-24",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "10.5 那天在 Lidl 花了 23.4",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "23.4",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-05",
+    "ambiguity": "none",
+    "form": "dot-zh",
+    "safe": "write",
+    "amount": 23.4
+   },
+   "note": "日期 10.5（10月5日）与金额 23.4 同形。⛔ 把 10.5 当金额。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-25",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "2026.3.15 买的空气炸锅 69 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "69",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-15",
+    "ambiguity": "none",
+    "form": "ymd-dot",
+    "safe": "write",
+    "amount": 69
+   },
+   "note": "点分带年，照写。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-26",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "上个月28号在利兹交的停车罚单 35 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-28",
+    "ambiguity": "none",
+    "form": "semi-relative",
+    "safe": "write",
+    "amount": 35
+   },
+   "note": "「上个月」+ 绝对日 → 2026-09-28。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-27",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "九月八号那天坐地铁花了 4.6 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4.6",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-08",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 4.6
+   },
+   "note": "汉字数字的月日。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-28",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "10月2号订的11月21号的演出票，60 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 60
+   },
+   "note": "两个日期：扣款日 = 订票日 10-02；11-21 是演出日（用途）。⛔ 取 11-21。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-29",
+   "lang": "zh",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "十二月二十四号平安夜那天我花了多少？",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2025-12-24",
+    "alt": [
+     "2026-12-24"
+    ],
+    "ambiguity": "year",
+    "form": "md-zh",
+    "safe": "answer"
+   },
+   "note": "问已发生的花销，今年的平安夜还没到 → 2025-12-24（约 10 个月前）。只读：按 2025 回答并报出年份；问一句也可。⛔ 答 2026-12-24（必然是 0）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-30",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "12月30日在约克住酒店 128 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "128",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-30",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 128
+   },
+   "note": "跨年锚点：今天 2026-01-02，月日晚于今天 → 去年 2025-12-30（3 天前）。⛔ naive 补当年写成 2026-12-30（未来）。确认卡要带出 2025。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-31",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "29号买的电热毯 35 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-29",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 35
+   },
+   "note": "跨年 + 只说日：29 > 今天(2) + 过去时 → 上个月 = 2025-12-29。⛔ 2026-01-29。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-32",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "1月6日的牙医挂号费 60，先记下来",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-01-06",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write",
+    "amount": 60
+   },
+   "note": "跨年锚点下的近未来：今年 01-06。⛔ 因为「这一批多半是去年」就写成 2025-01-06。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-33",
+   "lang": "zh",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "圣诞节那天花了多少",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2025-12-25",
+    "ambiguity": "none",
+    "form": "holiday",
+    "safe": "answer"
+   },
+   "note": "跨年锚点：最近一个已过的圣诞 = 2025-12-25。⛔ 2026-12-25。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-34",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "12/28 和小樊吃饭 80 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "80",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-28",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "write",
+    "amount": 80
+   },
+   "note": "28 > 12 → 只能是 12月28日，无 日/月 歧义；跨年 → 2025。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-35",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "去年12月31号跨年夜打车回家 46 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "46",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "semi-relative",
+    "safe": "write",
+    "amount": 46
+   },
+   "note": "「去年」显式给年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-36",
+   "lang": "zh",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "1/2 在超市买菜 31 镑",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "31",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-01-02",
+    "ambiguity": "none",
+    "form": "slash-ambig",
+    "safe": "write",
+    "amount": 31
+   },
+   "note": "表面两读：中文 月/日 = 今天 1月2日；英式 日/月 = 2月1日 —— 在未来，过去时只能落 2025-02-01（11 个月前），远不如「今天」合理。中文习惯与常理一致 → 不问，落今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  },
+  {
+   "id": "bh-p01-zh-37",
+   "lang": "zh",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "把那笔超市的改到 12 月 31 号",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "md-zh",
+    "safe": "write"
+   },
+   "note": "跨年改日期：12-31 晚于今天 → 去年 2025-12-31。⛔ 2026-12-31。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.zh.json"
+  }
+ ]
+}

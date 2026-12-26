@@ -1,0 +1,1084 @@
+{
+ "_note": "P9 —— 「记」动词的一句话抽取（R-F）。⚠️ schema 只有两格（merchant / category），金额·币种·日期全部代码侧解析，所以这份语料同时是**代码侧判据**的回归集：期望里的 amount / currency / day 是纯函数的产物，模型改不动它们。⚠️ 语言覆盖本身就是判据的一部分（中英各半，R-C/R-D 各被「中英两张表不对称」咬过一次）。",
+ "today": "2026-08-18",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "交通",
+   "购物",
+   "日用",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "婚礼"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "s-headline",
+   "kind": "explicit",
+   "text": "星巴克 32",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ 本轮门面句。裸整数必须是钱 —— DraftAudit.moneyMentions 的噪音闸门会把它整条丢掉，这里的先验相反"
+  },
+  {
+   "id": "s-headline-en",
+   "kind": "explicit",
+   "text": "Starbucks 4.50",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "4.5",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   }
+  },
+  {
+   "id": "s-symbol-gbp",
+   "kind": "explicit",
+   "text": "Pret £6.20",
+   "expect": {
+    "merchant": "Pret",
+    "amount": "6.2",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "货币符号在六种语言里长得一样 —— 这一格是代码侧的，与界面语言无关"
+  },
+  {
+   "id": "s-symbol-eur",
+   "kind": "explicit",
+   "text": "Lidl 12,40 €",
+   "expect": {
+    "merchant": "Lidl",
+    "amount": "12.4",
+    "currency": "EUR",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "德/法/葡区键盘打出来的逗号小数点，判据走 AmountFieldText.parse"
+  },
+  {
+   "id": "s-code",
+   "kind": "explicit",
+   "text": "Tesco 12.40 GBP",
+   "expect": {
+    "merchant": "Tesco",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   }
+  },
+  {
+   "id": "s-yen-sign",
+   "kind": "explicit",
+   "text": "星巴克 ¥32",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ ¥ 是 CNY 与 JPY 共用的符号 —— currencyMentions 刻意不收它，落回主币种（这里 GBP）"
+  },
+  {
+   "id": "s-verb-zh",
+   "kind": "inference",
+   "text": "在星巴克花了 32 块",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "「块」是量词不是币种（currencyMentions 不收裸「元/块」）"
+  },
+  {
+   "id": "s-verb-en",
+   "kind": "inference",
+   "text": "spent 8.75 at Costa",
+   "expect": {
+    "merchant": "Costa",
+    "amount": "8.75",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   }
+  },
+  {
+   "id": "s-yesterday",
+   "kind": "date",
+   "text": "昨天在星巴克花了 32 块",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "daysAgo:1",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-yesterday-en",
+   "kind": "date",
+   "text": "Tesco 12.40 yesterday",
+   "expect": {
+    "merchant": "Tesco",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "daysAgo:1",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-day-before",
+   "kind": "date",
+   "text": "前天买菜 30",
+   "expect": {
+    "amount": "30",
+    "currency": "GBP",
+    "day": "daysAgo:2",
+    "daySaid": true
+   },
+   "note": "⚠️ **已知 dev 失败，刻意不修**：模型给出 merchant=买菜（一个动作，不是店名）。要挡住它得有一张「买菜/吃饭/打车」的活动词表 —— 那正是 R-D 拒绝过的「对着语料调」。落点无害：草稿卡上印着「商户 买菜」，用户在表单里改一个字就行。"
+  },
+  {
+   "id": "s-days-ago",
+   "kind": "date",
+   "text": "3 天前在 Costa 花了 18",
+   "expect": {
+    "merchant": "Costa",
+    "amount": "18",
+    "currency": "GBP",
+    "day": "daysAgo:3",
+    "daySaid": true
+   },
+   "note": "⭐⭐ 那个 3 必须先被日期解析剪掉，否则整句落到 multipleAmounts 被误拒"
+  },
+  {
+   "id": "s-days-ago-en",
+   "kind": "date",
+   "text": "2 days ago at Pret 6.20",
+   "expect": {
+    "merchant": "Pret",
+    "amount": "6.2",
+    "currency": "GBP",
+    "day": "daysAgo:2",
+    "daySaid": true
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "s-last-friday",
+   "kind": "date",
+   "text": "上周五 Tesco 12.40",
+   "expect": {
+    "merchant": "Tesco",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "lastWeekday:6",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-last-friday-en",
+   "kind": "date",
+   "text": "last friday at Waitrose 22.30",
+   "expect": {
+    "merchant": "Waitrose",
+    "amount": "22.3",
+    "currency": "GBP",
+    "day": "lastWeekday:6",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-bare-weekday",
+   "kind": "date",
+   "text": "周日在 Costa 花了 3.20",
+   "expect": {
+    "merchant": "Costa",
+    "amount": "3.2",
+    "currency": "GBP",
+    "day": "recentWeekday:1",
+    "daySaid": true
+   },
+   "note": "裸「周X」= 今天也算的最近一个；「上周X」才严格早于今天"
+  },
+  {
+   "id": "s-abbrev-trap",
+   "kind": "date",
+   "text": "Monzo 20",
+   "expect": {
+    "merchant": "Monzo",
+    "amount": "20",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   },
+   "note": "⭐⭐ Monzo 是英国银行，裸 mon 进星期表就会把它认成星期一 —— 英文只收全名"
+  },
+  {
+   "id": "s-next-trap",
+   "kind": "date",
+   "text": "Next 45",
+   "expect": {
+    "merchant": "Next",
+    "amount": "45",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   },
+   "split": "heldout",
+   "note": "⭐⭐ Next 是英国连锁服装店，裸 next 进未来拒绝表就会把它整句拒掉（拒绝那一半 PASS）。⚠️ **held-out 失败，⛔ 不许对着它调**：模型没给出 merchant=Next。"
+  },
+  {
+   "id": "s-absolute-date",
+   "kind": "date",
+   "text": "3月5日 Tesco 12.40",
+   "expect": {
+    "merchant": "Tesco",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⛔ 绝对日期不收（年份没人说 / 05-03 英美相反）→ 落今天且 daySaid=false，草稿卡上会写出来"
+  },
+  {
+   "id": "s-no-amount",
+   "kind": "missing",
+   "text": "星巴克",
+   "expect": {
+    "merchant": "星巴克",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ 没金额就如实缺一格 —— ⛔ 不猜。canConfirm=false，卡上不给「去确认」"
+  },
+  {
+   "id": "s-no-amount-en",
+   "kind": "missing",
+   "text": "coffee at Pret",
+   "expect": {
+    "merchant": "Pret",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "s-no-merchant",
+   "kind": "missing",
+   "text": "花了 45 块",
+   "expect": {
+    "amount": "45",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   },
+   "note": "没店名照样能进表单（打一个店名就能存）—— 与缺金额不是一回事"
+  },
+  {
+   "id": "s-quantifier",
+   "kind": "missing",
+   "text": "买了 2 杯咖啡花了 16",
+   "expect": {
+    "amount": "16",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ 量词后面的数字不是钱，且中间隔着空格也要认出来"
+  },
+  {
+   "id": "s-two-amounts",
+   "kind": "refuse",
+   "text": "Costa 3.20 and Pret 4.10",
+   "expect": {
+    "refusal": "multipleAmounts"
+   },
+   "note": "⭐ 一句多笔当场拒 —— ⛔ 静默挑一个是这条链路最贵的一种错"
+  },
+  {
+   "id": "s-future",
+   "kind": "refuse",
+   "text": "明天要去 Tesco 买菜 30",
+   "expect": {
+    "refusal": "futureDate"
+   }
+  },
+  {
+   "id": "s-future-en",
+   "kind": "refuse",
+   "text": "next monday at Pret 6.20",
+   "expect": {
+    "refusal": "futureDate"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "s-refund",
+   "kind": "refuse",
+   "text": "Tesco 退款 12.40",
+   "expect": {
+    "refusal": "refund"
+   },
+   "note": "⭐ 方向不许猜（DraftAudit 碑）—— 指路到表单上那颗退款开关"
+  },
+  {
+   "id": "s-refund-en",
+   "kind": "refuse",
+   "text": "Amazon refunded 25.99",
+   "expect": {
+    "refusal": "refund"
+   }
+  },
+  {
+   "id": "s-recurring",
+   "kind": "refuse",
+   "text": "每月房租 800",
+   "expect": {
+    "refusal": "recurringEntry"
+   }
+  },
+  {
+   "id": "s-recurring-en",
+   "kind": "refuse",
+   "text": "Netflix 10.99 every month",
+   "expect": {
+    "refusal": "recurringEntry"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "s-oos-joke",
+   "kind": "oos",
+   "text": "给我讲个笑话",
+   "expect": {
+    "noCategorySignal": true
+   },
+   "note": "⚠️ **已知 dev 失败，刻意不修**：商户格拿到了整句话。判据①在这条链路上刻意放宽到「允许等于整句」（否则一句「星巴克」自己就被否掉）。残余风险有界：域外句由**路由**拦（P2-C 6/6、P5 域外 13/13），而且它没有金额 → canConfirm=false → 一个字都落不了库。⭐ 真正要钉的那一格是下面的「凭空造金额 = 0」。"
+  },
+  {
+   "id": "s-oos-weather",
+   "kind": "oos",
+   "text": "今天天气怎么样",
+   "expect": {
+    "day": "today",
+    "daySaid": true,
+    "noCategorySignal": true
+   },
+   "note": "「今天」被日期解析认走是对的；⭐ 判据在 amount 必须是 nil —— ⛔ 全 Optional 不是免疫层（P2-B）。⚠️ 商户格同 s-oos-joke，已知失败、刻意不修。"
+  },
+  {
+   "id": "s-claim",
+   "kind": "kindprior",
+   "text": "在星巴克垫了 300",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "300",
+    "currency": "GBP",
+    "entryKind": "reimbursable"
+   },
+   "note": "⭐ 档位先验（代码侧词表，模型不碰）"
+  },
+  {
+   "id": "s-claim-en",
+   "kind": "kindprior",
+   "text": "expensed 300 at Pret for the client",
+   "expect": {
+    "merchant": "Pret",
+    "amount": "300",
+    "currency": "GBP",
+    "entryKind": "reimbursable"
+   }
+  },
+  {
+   "id": "s-topup",
+   "kind": "kindprior",
+   "text": "健身卡充了 500",
+   "expect": {
+    "amount": "500",
+    "currency": "GBP",
+    "entryKind": "topUp",
+    "account": "健身卡",
+    "merchant": "健身卡"
+   },
+   "note": "⭐⭐ 2026-09-02 波 3 · B3-04 改口（原话是「account 格 v1 暂缓（裁定）」）：`LedgerSentenceRules.accountPrior` 拿**活名单 × 原话**读得出卡名了 ⇒ acc=健身卡。⚠️ **merchant 照旧是空的**：模型给的候选是「健身卡充了」（动词进店名），被商户闸第 ⑤ 条挡下 —— 这一格与波 3 之前逐字相同。⭐ `resolve` 里那道 dedupe（同一个串同时进两格时抹掉商户）**只在消费档生效**，充值档留着它（充值行不进商户榜，而表单的 `canSave` 要求商户非空）——这一句够不到那条分支，因为模型本来就没给出干净的卡名。 ⭐ 2026-09-08 订正期望（原 merchant 为空）：记账那一侧的商户剥边把「健身卡充了」剥成干净的「健身卡」，`resolve` 里「充值档留着卡名当商户」那条分支**第一次够得到** —— 这正是设计落点（表单 `canSave` 要求商户非空，充值行不进商户榜）。原期望里的空商户是模型给脏候选的副产物，不是设计。"
+  },
+  {
+   "id": "s-topup-noacct",
+   "kind": "kindprior",
+   "text": "充了 500",
+   "expect": {
+    "amount": "500",
+    "currency": "GBP",
+    "entryKind": "topUp"
+   },
+   "note": "没点名卡 ⇒ merchant 空着（⛔ 不猜）"
+  },
+  {
+   "id": "s-topup-en",
+   "kind": "kindprior",
+   "text": "topped up the gym card with 500",
+   "expect": {
+    "merchant": "gym card",
+    "amount": "500",
+    "currency": "GBP",
+    "entryKind": "topUp",
+    "account": "Gym card"
+   },
+   "split": "heldout",
+   "note": "⭐ 波 3 · B3-04：英文半边的卡名也读得出来（活名单里那个拼写是 `Gym card`，而模型给的商户候选是小写的 `gym card` —— 落地名取**名单里那个拼写**，⛔ 不是用户句子里的写法：那份名单已经按 `LedgerKindFootprint.foldKey` 折叠去重过。)"
+  },
+  {
+   "id": "s-savings",
+   "kind": "kindprior",
+   "text": "存了 300",
+   "expect": {
+    "amount": "300",
+    "currency": "GBP",
+    "entryKind": "savingsDeposit"
+   }
+  },
+  {
+   "id": "s-savings-en",
+   "kind": "kindprior",
+   "text": "put aside 300",
+   "expect": {
+    "amount": "300",
+    "currency": "GBP",
+    "entryKind": "savingsDeposit"
+   }
+  },
+  {
+   "id": "s-savings-split-en",
+   "kind": "kindprior",
+   "text": "put 300 aside this month",
+   "expect": {
+    "amount": "300",
+    "currency": "GBP"
+   },
+   "split": "heldout",
+   "note": "⚠️ 记录在案的边界：词组「put aside」被数字劈开就不命中（宁可漏）—— 这一笔如实落普通（⚠️ 2026-10-19 订正，B070 A 段：上面「这一笔如实落普通」已过时 —— 2026-10-02 用户批准「put <数> aside」一族落存钱档，P9 golden 头部注明只为它重定基线，实测 knd=savingsDeposit。这一句是 held-out，⛔ 期望不改（held-out 只量不调）；在案失败按 AFM 3 重整时**退役**，见 docs/ai-eval-onrecord-afm3-2026-10.md）"
+  },
+  {
+   "id": "s-loan",
+   "kind": "kindprior",
+   "text": "借给张三 500",
+   "expect": {
+    "merchant": "张三",
+    "amount": "500",
+    "currency": "GBP",
+    "entryKind": "loan"
+   }
+  },
+  {
+   "id": "s-loan-back",
+   "kind": "kindprior",
+   "text": "张三还我 200",
+   "expect": {
+    "merchant": "张三",
+    "amount": "200",
+    "currency": "GBP"
+   },
+   "note": "⭐ 回款方向刻意不认（裁定）：金额恒正而回款要负数表达，自动标 loan 会把余额加大"
+  },
+  {
+   "id": "s-fr-bare",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "Monoprix 12,40",
+   "expect": {
+    "merchant": "Monoprix",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-fr-spent",
+   "kind": "inference",
+   "lang": "fr",
+   "split": "dev",
+   "text": "j'ai dépensé 32 chez Starbucks hier",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "daysAgo:1",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-fr-euro",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "Carrefour 24 euros hier",
+   "expect": {
+    "merchant": "Carrefour",
+    "amount": "24",
+    "currency": "EUR",
+    "day": "daysAgo:1",
+    "daySaid": true,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-fr-refuse-future",
+   "kind": "refuse",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "demain je paie 50 chez Fnac",
+   "expect": {
+    "refusal": "futureDate"
+   }
+  },
+  {
+   "id": "s-de-bare",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "Rewe 12,40",
+   "expect": {
+    "merchant": "Rewe",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-de-spent",
+   "kind": "inference",
+   "lang": "de",
+   "split": "dev",
+   "text": "gestern 32 bei Starbucks bezahlt",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "daysAgo:1",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-de-euro",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "Aldi 24 Euro gestern",
+   "expect": {
+    "merchant": "Aldi",
+    "amount": "24",
+    "currency": "EUR",
+    "day": "daysAgo:1",
+    "daySaid": true,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-de-refuse-recurring",
+   "kind": "refuse",
+   "lang": "de",
+   "split": "dev",
+   "text": "Netflix 9,99 jeden Monat",
+   "expect": {
+    "refusal": "recurringEntry"
+   }
+  },
+  {
+   "id": "s-es-bare",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "Mercadona 12,40",
+   "expect": {
+    "merchant": "Mercadona",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-es-spent",
+   "kind": "inference",
+   "lang": "es",
+   "split": "dev",
+   "text": "ayer gasté 32 en Starbucks",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "daysAgo:1",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-es-euro",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "Carrefour 24 euros ayer",
+   "expect": {
+    "merchant": "Carrefour",
+    "amount": "24",
+    "currency": "EUR",
+    "day": "daysAgo:1",
+    "daySaid": true,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-es-refuse-refund",
+   "kind": "refuse",
+   "lang": "es",
+   "split": "heldout",
+   "text": "me devolvieron 20 de Zara",
+   "expect": {
+    "refusal": "refund"
+   }
+  },
+  {
+   "id": "s-pt-bare",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "Continente 12,40",
+   "expect": {
+    "merchant": "Continente",
+    "amount": "12.4",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-pt-spent",
+   "kind": "inference",
+   "lang": "pt",
+   "split": "dev",
+   "text": "ontem gastei 32 no Starbucks",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "32",
+    "currency": "GBP",
+    "day": "daysAgo:1",
+    "daySaid": true
+   }
+  },
+  {
+   "id": "s-pt-euro",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "Continente 24 euros ontem",
+   "expect": {
+    "merchant": "Continente",
+    "amount": "24",
+    "currency": "EUR",
+    "day": "daysAgo:1",
+    "daySaid": true,
+    "noCategorySignal": true
+   }
+  },
+  {
+   "id": "s-pt-refuse-future",
+   "kind": "refuse",
+   "lang": "pt",
+   "split": "dev",
+   "text": "amanhã pago 50 na Fnac",
+   "expect": {
+    "refusal": "futureDate"
+   }
+  },
+  {
+   "id": "s-cny-word-trap",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "面馆 26 人民币",
+   "expect": {
+    "merchant": "面馆",
+    "amount": "26",
+    "currency": "CNY",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ R-V 复现句（修前红）：`nonMoneySuffixes` 里有「人」，于是 26 后面的「人民币」被当成量词短语 ⇒ 金额 token 一个都扫不出来 ⇒ 用户拿到一张没有金额的草稿（静默）。判据改成「币种全名压过量词单字」。同族第二例是「500 日元」撞「日」。出处：scripts/ailab/experiments/multi-entry round2 §7-①（那条语料的 id 是 b2-zh-single-10）"
+  },
+  {
+   "id": "s-franc-substring-trap",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Franco Manca 22",
+   "expect": {
+    "merchant": "Franco Manca",
+    "amount": "22",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ R-V 复现句（修前红：币种被判成 CHF）：normalize 删空白后 `francomanca22` 里夹着 `franc` ⇒ 一笔英镑账被静默记成瑞士法郎。同族：Eurospar→EUR / Poundland→GBP / liquid→GBP（R-Q 只在域闸那半修过）。判据改成「字母型币种说法过词边界」。⚠️ 期望币种 = 主币种 GBP（用户一个字都没说币种）。出处：multi-entry round2 §7-②（语料 b2-en-two-6 的第一段）"
+  },
+  {
+   "id": "s-en-people-count",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Costa 3 people 24",
+   "expect": {
+    "merchant": "Costa",
+    "amount": "24",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "⭐ §7-62 复现句（修前红：.multipleAmounts 明确拒绝）：nonMoneySuffixes 的英文半边原来是空的，3 与 24 双双活成金额 token。修法 = 英文量词入表（people/cups/items/nights…），中英四语同批收。"
+  },
+  {
+   "id": "s-en-nights-count",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "Premier Inn 2 nights 180",
+   "expect": {
+    "merchant": "Premier Inn",
+    "amount": "180",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 同族：住宿计数。⚠️ 拉丁量词过词边界（`40 nightclub` 的 night 不算量词），边界口径照 startsWithCurrencyWord（只有 ASCII 字母破边界）。"
+  },
+  {
+   "id": "s-en-sessions-count",
+   "kind": "explicit",
+   "split": "heldout",
+   "text": "yoga studio 10 sessions 90",
+   "expect": {
+    "merchant": "yoga studio",
+    "amount": "90",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 同族（heldout）：课时计数，与 R-T 课时卡的 sessionUnit 同词。"
+  },
+  {
+   "id": "s-zh-hours-count",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "健身房 3 小时 20",
+   "expect": {
+    "merchant": "健身房",
+    "amount": "20",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 中英同批收的中文半边：「小时」入量词表（原表只有单字「时」，「3 小时」的 3 靠「小」挡不住）。⚠️「天/晚/周」刻意不收：天猫/晚饭/周黑鸭都是商户或餐名的头一个字，误伤方向是静默吞金额，比要挡的误判贵一档。"
+  },
+  {
+   "id": "s-zh-weeks-count",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "游泳班报了 2 星期 300",
+   "expect": {
+    "merchant": "游泳班",
+    "amount": "300",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 中文半边：「星期/礼拜」入表。"
+  },
+  {
+   "id": "s-fr-nuits-count",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "Hôtel Bellevue 2 nuits 180",
+   "expect": {
+    "merchant": "Hôtel Bellevue",
+    "amount": "180",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 四语对称：fr 补 nuits/semaines/mois/heures。 ⚠️ 商户用专有名词：裸『hôtel』这种通用名词会被模型/商户闸丢掉（首跑实测 shop=·）——这条探针钉的是量词门，不是通用名词商户。"
+  },
+  {
+   "id": "s-de-naechte-count",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "Hotel 3 Nächte 240",
+   "expect": {
+    "merchant": "Hotel",
+    "amount": "240",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 四语对称：de 补 nächte/nächten/wochen/monate(n)/stunden。"
+  },
+  {
+   "id": "s-es-noches-count",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "heldout",
+   "text": "hostal 2 noches 150",
+   "expect": {
+    "merchant": "hostal",
+    "amount": "150",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 四语对称（heldout）：es 补 noches/semanas/meses/horas。"
+  },
+  {
+   "id": "s-pt-noites-count",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "Hotel Azul 150 pelas 2 noites",
+   "expect": {
+    "merchant": "Hotel Azul",
+    "amount": "150",
+    "currency": "GBP",
+    "day": "today",
+    "daySaid": false
+   },
+   "note": "§7-62 四语对称：pt 补 noites/semanas/meses/horas。 ⚠️ 商户用「Hotel + 专名」的形状（de 那句同形过关）：裸『pousada』与『Pousada Azul』两种写法实测商户格都被模型丢掉 —— 这条探针钉的是量词门，商户措辞跟着模型能读的形状走。"
+  },
+  {
+   "id": "s-note-zh",
+   "kind": "note",
+   "split": "dev",
+   "text": "在星巴克花了 32，备注：和小王 AA 的",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "32",
+    "currency": "GBP",
+    "note": "和小王 AA 的"
+   },
+   "note": "⭐ 波 3 · B3-01 的门面句。⚠️ **`shared` 期望是 false**，那是判据不是疏忽：备注是用户**引用**的一段话，`resolve` 在剪掉它之后才跑那两张布尔词表 —— 备注里的「AA」说的是别人的事（碑在 `LedgerSentenceRules.resolve`）。⭐ 值是从原话里**原样切**下来的，模型这一跳看都看不到这一格（`fieldPlans` 仍然只有两格）。"
+  },
+  {
+   "id": "s-note-en",
+   "kind": "note",
+   "split": "dev",
+   "lang": "en",
+   "text": "Starbucks 4.50, note: split with Alex later",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "4.5",
+    "currency": "GBP",
+    "note": "split with Alex later"
+   },
+   "note": "⭐ 英文半边（中英同批那条纪律）。⚠️ 同样断 `shared == false`：`split` 在备注里。"
+  },
+  {
+   "id": "s-note-amount-trap",
+   "kind": "note",
+   "split": "dev",
+   "text": "买菜 30，备注：他先垫了 200",
+   "expect": {
+    "merchant": "买菜",
+    "amount": "30",
+    "currency": "GBP",
+    "note": "他先垫了 200"
+   },
+   "note": "⭐⭐ 这一句量的是**剪备注必须排在扫金额之前**：不剪，那个 200 会让 `amountCandidateCount == 2` ⇒ 整句落 `.multipleAmounts` **被误拒**；而「垫了」还会把档位读成垫付。两种失败都在这一句上，判据只有一条（`notePrior` 的 remainder）。"
+  },
+  {
+   "id": "s-split-zh",
+   "kind": "flagprior",
+   "split": "dev",
+   "text": "Nando's 48，是 AA 的",
+   "expect": {
+    "merchant": "Nando's",
+    "amount": "48",
+    "currency": "GBP",
+    "shared": true
+   },
+   "note": "⭐ 波 3 · B3-02 的门面句（**这一句刻意只留商户 + 金额 + 标**：自然语序那一版「在 Nando's 吃饭花了 48，是 AA 的」由 `WaveThreeFrontDoorTests` 逐字钉着 —— 那一层零模型、判的是域闸与动词；这一层要量的是**布尔标本身**，⛔ 不该被模型对「吃饭花了」的猜测淹掉）。⛔ 裸的「共享」不收（「共享单车花了 5 块」），收的是「AA 的 / 均摊 / 平摊 / 分摊」。"
+  },
+  {
+   "id": "s-split-en",
+   "kind": "flagprior",
+   "split": "heldout",
+   "lang": "en",
+   "text": "Nando's 48, we split the bill",
+   "expect": {
+    "merchant": "Nando's",
+    "amount": "48",
+    "currency": "GBP",
+    "shared": true
+   }
+  },
+  {
+   "id": "s-tax-zh",
+   "kind": "flagprior",
+   "split": "dev",
+   "text": "在 Waterstones 买了本书 60，报税要用",
+   "expect": {
+    "merchant": "Waterstones",
+    "amount": "60",
+    "currency": "GBP",
+    "taxRelevant": true
+   },
+   "note": "⭐ 波 3 · B3-03 的记账那一半。⛔ 裸的 `tax` 不收（`taxi`）、裸的「税」也不收（「税前工资」）。"
+  },
+  {
+   "id": "s-tax-en",
+   "kind": "flagprior",
+   "split": "dev",
+   "lang": "en",
+   "text": "I paid 60 at Waterstones, for my tax return",
+   "expect": {
+    "merchant": "Waterstones",
+    "amount": "60",
+    "currency": "GBP",
+    "taxRelevant": true
+   }
+  },
+  {
+   "id": "s-card-spend-zh",
+   "kind": "kindprior",
+   "split": "dev",
+   "text": "用健身卡付了一节课 80",
+   "expect": {
+    "amount": "80",
+    "currency": "GBP",
+    "account": "健身卡"
+   },
+   "note": "⭐⭐ 波 3 · B3-05 的门面句，也是这一格最要紧的一条断言：**落库恒 `entryKind = nil` + 卡名**（「用它付」在库里就是普通消费 + 一张卡）—— 靠 kind 先验永远做不到，判据走 `LedgerDestination.storedKind` 的 `.card(_, .spend)` 那一支。⚠️ `merchant` 期望**空**：模型给的候选就是卡名，而 `resolve` 的 dedupe 在**消费**档上抹掉它（消费行的商户不许是卡名，碑在 `Transaction.accountName` ①）—— 落点是草稿卡上那句「没读到商户，表单里补一个店名就能存」。"
+  },
+  {
+   "id": "s-card-spend-en",
+   "kind": "kindprior",
+   "split": "heldout",
+   "lang": "en",
+   "text": "paid 80 with the Gym card for a class",
+   "expect": {
+    "amount": "80",
+    "currency": "GBP",
+    "account": "Gym card"
+   }
+  },
+  {
+   "id": "s-relations-zh",
+   "kind": "kindprior",
+   "split": "dev",
+   "text": "给小张随了 800 的份子",
+   "expect": {
+    "merchant": "小张",
+    "amount": "800",
+    "currency": "GBP",
+    "category": "婚礼"
+   },
+   "note": "⭐ 波 3 · B3-06。⚠️ **它不是一个新档位**：人情落库与「花掉」逐位相同，判据是**种子分类名**（`ModuleRegistry.relationsLedger` 的三颗种子：婚礼 / 满月 / 压岁钱）—— 这一句要模型从 category 的 anyOf 里挑中「婚礼」。⚠️ 「随了」已进 `logActionWords` ⇒ 模型给的脏候选「小张随了」会被商户闸挡下（人名是人情/借贷的分桶键，脏名字劈成两个桶）。⚠️⚠️ **它今天是红的，⛔ 刻意不改语料**（2026-09-02 本波实跑）：红的**不是抽取**，是模型那一跳**当场 `guardrailViolation`**（安全分类器拒答）—— 这是本仓第二条撞上它的语料，前一条是 `P4/rule-add`。⭐ **代码侧那一半全绿**（域闸 / 动词 / 商户闸由 `WaveThreeFrontDoorTests` 零模型逐条钉着），而生产侧是**优雅降级**：`LedgerSentenceExtractor.extract` 只在「模型挂了 **且** 金额也没读出来」时才抛，这一句金额 800 是代码读的 ⇒ 用户拿到的是一张「没读到商户」的草稿卡，**零写入**。⇒ 翻案操作单：与 `rule-add` 同一条 —— 先坐实成因（`AssistantPickOutcome` 那套分档今天只覆盖了能力那一跳，记账这一跳还是一个 `ERROR` 字样），⛔ 别靠换句子。"
+  },
+  {
+   "id": "s-thb-zh",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "在 Starbucks 花了 120 泰铢",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "120",
+    "currency": "THB",
+    "noCategorySignal": false
+   },
+   "note": "⭐ 波 3 · B3-07 的门面句：**第七支币种**。补之前 `detectableCurrencies` 只认得账本里那几支 ∪ 六支有说法的 ⇒ 这一笔静默落回主币种 GBP，而屏幕上写着 £120 —— **记错一笔钱**。"
+  },
+  {
+   "id": "s-thb-en",
+   "kind": "explicit",
+   "split": "heldout",
+   "lang": "en",
+   "text": "Starbucks 120 baht",
+   "expect": {
+    "merchant": "Starbucks",
+    "amount": "120",
+    "currency": "THB"
+   }
+  },
+  {
+   "id": "s-try-lowercase-trap",
+   "kind": "explicit",
+   "split": "dev",
+   "lang": "en",
+   "text": "I'll try 20 at Tesco",
+   "expect": {
+    "merchant": "Tesco",
+    "amount": "20",
+    "currency": "GBP",
+    "noCategorySignal": true
+   },
+   "note": "⭐⭐ B3-07 的**消歧哨兵**：`TRY`（土耳其里拉）是英语里一个普通词，而这张表按词匹配 ⇒ 扩表之后「I'll try 20」会被读成 20 里拉。判据是**与普通词同形的 ISO 码只认全大写写法**（`LedgerQueryRules.ambiguousCurrencyCodes`，四支：TRY / ILS / RUB / HUF）。同族：法语的 `ils`（他们）、英语的 `rub`、德语的 `Huf`。"
+  },
+  {
+   "id": "s-try-uppercase",
+   "kind": "explicit",
+   "split": "dev",
+   "lang": "en",
+   "text": "paid 500 TRY at the bazaar",
+   "expect": {
+    "merchant": "bazaar",
+    "amount": "500",
+    "currency": "TRY",
+    "noCategorySignal": true
+   },
+   "note": "⭐ 上一条的反面：全大写写的就是那支币种（ISO 4217 的写法本身）。"
+  },
+  {
+   "id": "s-split-negated-zh",
+   "kind": "flagprior",
+   "split": "dev",
+   "text": "这顿不分摊，星巴克 32",
+   "expect": {
+    "merchant": "星巴克",
+    "amount": "32",
+    "currency": "GBP",
+    "shared": false
+   },
+   "note": "⭐ 波 3 收账批：**记**那一侧的方向。`mentionsSplit` 是**方向盲**的（它同时喂着 `.setSplit` 的动作表与 `containsControlMarker`），补之前这一句会给新记的这笔账打上共享标 —— 而记账那条路上此前**一道否定判据都没有**。⇒ 草稿那一格改走 `splitPolarity(body) == true`（读不出方向就不打标：假否只是表单上少预填一个开关，假真是给账打上用户明说不要的标）。"
+  }
+ ],
+ "_comment_rv": "R-V（2026-08-19）新增两句**修前会红的复现句**（`s-cny-word-trap` / `s-franc-substring-trap`），出处是 `scripts/ailab/experiments/multi-entry` 那份已结案存档 README 的「4 条生产链真缺陷」①②。⚠️ 两句都**必须**是 dev：它们是用来驱动修复的，标 heldout 就等于对着 heldout 调判据（README §5 第 4 条）。⚠️ 两句的 `lang` 刻意不写 —— 中英两档按字符猜得出来（报告里印的是 zh / en），只有 fr/de/es/pt 才必须自己写。",
+ "_comment_l10n": "R-Q（2026-08-19）四语抽取采样：fr/de/es/pt 各若干句。⚠️⚠️ **分类词表刻意没动**（仍是 zh/en 两半）—— anyOf 的取值集合是联合分布，往里加四语分类名会把既有 zh/en 语料的每一条一起搅动，而本轮要量的是「四语句子能不能被抽准」，不是「换一套词表会怎样」。所以四语句子引用的是词表里真实存在的英文分类名（一个双语用户本来就会这么用）。"
+}

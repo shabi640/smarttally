@@ -1,0 +1,117 @@
+import Foundation
+import CryptoKit
+import Testing
+
+@Suite("Canonical ailab P1–P10（显式手工启用）", .serialized,
+       .enabled(if: ProcessInfo.processInfo.environment["PAYLOG_AILAB_SIM"] == "1",
+                "需要独立分配的构建/模型窗口；普通测试零调用"))
+struct CanonicalAilabTests {
+    private func hash(_ bytes: Data) -> String {
+        SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+    }
+
+    @Test("唯一canonical runner；保留真实退出/正文/golden比较")
+    func runCanonical() async throws {
+        let fm = FileManager.default
+        let process = ProcessInfo.processInfo
+        let runID = try #require(process.environment["PAYLOG_AILAB_RUN_ID"])
+        try #require(!runID.isEmpty && runID.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" })
+        let document = try #require(fm.urls(for: .documentDirectory, in: .userDomainMask).first)
+        let payload = document.appendingPathComponent("PayLogAilabSimulator").appendingPathComponent(runID)
+        let request = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: payload.appendingPathComponent("request.json"))) as? [String: Any])
+        try #require(request["run_id"] as? String == runID)
+        let compiled = try JSONDecoder().decode([String: String].self,
+            from: try #require(Data(base64Encoded: "__COMPILED_SOURCE_JSON_BASE64__")))
+        try #require(request["source_sha256"] as? [String: String] == compiled)
+        // External test source paths cannot establish the canonical repository root.
+        var sourceRoot = URL(fileURLWithPath: AILabRunner.canonicalSourceFile)
+        for _ in 0..<4 { sourceRoot.deleteLastPathComponent() }
+        sourceRoot = sourceRoot.resolvingSymlinksInPath()
+        try #require(request["source_root"] as? String == sourceRoot.path)
+        var actualSources: [String: String] = [:]
+        for (relative, expected) in compiled {
+            let actual = hash(try Data(contentsOf: sourceRoot.appendingPathComponent(relative)))
+            try #require(actual == expected)
+            actualSources[relative] = actual
+        }
+        let inputPrefix = "scripts/ailab/"
+        let compiledInputs = Dictionary(uniqueKeysWithValues: compiled.compactMap { path, value -> (String, String)? in
+            guard path.hasPrefix(inputPrefix + "corpus/") || path.hasPrefix(inputPrefix + "golden/") else { return nil }
+            return (String(path.dropFirst(inputPrefix.count)), value)
+        })
+        try #require(compiledInputs.count == 18)
+        try #require(request["inputs_sha256"] as? [String: String] == compiledInputs)
+        for (relative, expected) in compiledInputs {
+            try #require(!relative.hasPrefix("/") && !relative.split(separator: "/").contains(".."))
+            try #require(hash(try Data(contentsOf: payload.appendingPathComponent(relative))) == expected)
+        }
+        let host = try #require(request["host"] as? [String: Any])
+        try #require(Bundle.main.bundleIdentifier == host["bundle_id"] as? String)
+        try #require(hash(try Data(contentsOf: try #require(Bundle.main.executableURL))) == host["executable_sha256"] as? String)
+        let metadataObject = try #require(request["metadata"] as? [String: String])
+        let metadata = try JSONDecoder().decode(LabHostMetadata.self,
+            from: JSONSerialization.data(withJSONObject: metadataObject))
+        try #require(!metadata.sdkVersion.isEmpty && !metadata.swiftVersion.isEmpty && metadata.architecture == "arm64")
+        let arguments = try #require(request["arguments"] as? [String])
+        try #require(!arguments.contains("--update-golden") && !arguments.contains("--root") && !arguments.contains("--backend"))
+        try #require(String(reflecting: CanonicalAilabTests.self) == "PayLogAilabSimulatorTests.CanonicalAilabTests")
+        let output = payload.appendingPathComponent("output")
+        try #require(!fm.fileExists(atPath: output.path))
+        try fm.createDirectory(at: output, withIntermediateDirectories: false)
+        var report: [String: Any] = [
+            "backend": "ios-simulator", "run_id": runID,
+            "test_module_type": String(reflecting: CanonicalAilabTests.self),
+            "actual_source_sha256": actualSources,
+            "actual_input_sha256": compiledInputs,
+            "runtime": process.operatingSystemVersionString,
+            "time_zone": TimeZone.current.identifier,
+            "locale": Locale.current.identifier,
+            "locale_policy": "observed; not claimed forced",
+            "arguments": arguments
+        ]
+        if process.environment["PAYLOG_AILAB_PREFLIGHT"] == "1" {
+            // No environment capture, probe, smoke, or model invocation in this branch.
+            report["preflight_only"] = true
+            report["model_requests"] = 0
+            report["ordered_ids"] = [String]()
+        } else {
+            let outcome = await AILabRunner.run(arguments: arguments, defaultRoot: payload, metadata: metadata)
+            report["runner_status"] = Int(outcome.status)
+            report["ordered_ids"] = outcome.results.map(\.id)
+            report["bodies"] = Dictionary(uniqueKeysWithValues: outcome.results.map { ($0.id, $0.body) })
+            report["titles"] = Dictionary(uniqueKeysWithValues: outcome.results.map { ($0.id, $0.title) })
+            report["notes"] = Dictionary(uniqueKeysWithValues: outcome.results.map { ($0.id, $0.notes) })
+            report["comparisons"] = outcome.comparisons.mapValues { cmp in
+                ["matched": cmp.matched, "missing_golden": cmp.missingGolden,
+                 "diffs": cmp.diffs.map { ["line": $0.0, "golden": $0.1, "actual": $0.2] }] as [String: Any]
+            }
+            if let env = outcome.environment {
+                report["environment_stamp"] = env.stampLines
+                let recorded = ISO8601DateFormatter.dateOnly.string(from: Date())
+                for result in outcome.results {
+                    try Data(Golden.render(result, env: env, recorded: recorded).utf8)
+                        .write(to: output.appendingPathComponent(result.id + ".txt"), options: .withoutOverwriting)
+                }
+            }
+        }
+        let data = try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: output.appendingPathComponent("report.json"), options: .withoutOverwriting)
+        Attachment.record(data, named: "canonical-ailab-report.json")
+        if report["preflight_only"] as? Bool != true {
+            #expect(report["runner_status"] as? Int == 0, "原runner非零不能因宿主测试返回而变绿")
+            let ids = try #require(report["ordered_ids"] as? [String])
+            var only: String?
+            var iterator = arguments.makeIterator()
+            while let argument = iterator.next() {
+                if argument == "--only" { only = iterator.next() }
+            }
+            let expected = only.map { [$0] } ?? (1...10).map { "P\($0)" }
+            #expect(ids == expected, "局部/缺失/重复/乱序不能冒充完整十项")
+            if arguments.contains("--check") {
+                let comparisons = try #require(report["comparisons"] as? [String: [String: Any]])
+                #expect(Set(comparisons.keys) == Set(expected), "每项必须有原Golden比较")
+                #expect(comparisons.values.allSatisfy { ($0["matched"] as? Bool) == true && ($0["missing_golden"] as? Bool) == false }, "原Golden逐行比较必须全匹配")
+            }
+        }
+    }
+}

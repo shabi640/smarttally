@@ -1,0 +1,6904 @@
+{
+ "_comment": "scripts/ailab/corpus 折成 trace 输入（fix-router 对照用）",
+ "today": "2026-09-05",
+ "home": "GBP",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "医疗",
+   "房租",
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions",
+   "Health",
+   "Rent"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "地铁卡",
+   "Gym card",
+   "Oyster card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "p5-log-starbucks",
+   "text": "星巴克 32",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-lunch",
+   "text": "今天中午吃饭花了 58 块",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-metro",
+   "text": "地铁 4 块钱",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-grocery",
+   "text": "昨天在超市买菜花了 126.5",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-taxi",
+   "text": "打车 23 元记一笔",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-coffee",
+   "text": "买了杯咖啡 3.8 镑",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-rent",
+   "text": "付了房租 850 英镑",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-book",
+   "text": "记一笔 买书 45",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-pharmacy",
+   "text": "药店消费了 36 元",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-cinema",
+   "text": "电影票 12 镑记一下",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-topup",
+   "text": "地铁卡充值 50 元",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-dinner",
+   "text": "晚饭花了 120 块钱",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-query-month",
+   "text": "这个月花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-food-last",
+   "text": "上个月餐饮花了多少钱",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-merchant",
+   "text": "我在星巴克一共花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-biggest",
+   "text": "今年最大的一笔支出是哪笔",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-compare",
+   "text": "这个月比上个月多花了还是少花了",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-count",
+   "text": "这个月记了几笔",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-share",
+   "text": "餐饮占比多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-year",
+   "text": "今年一共花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-left",
+   "text": "预算还剩多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-sum",
+   "text": "看看这个月的合计",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-week",
+   "text": "这周花销统计一下",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-query-topshop",
+   "text": "哪家店花得最多",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-edit-amount",
+   "text": "把刚才那笔改成 68",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-category",
+   "text": "上周那笔星巴克的分类改成咖啡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-delete",
+   "text": "删掉今天记错的那一笔",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-bulk",
+   "text": "把以前所有麦当劳的账都归到餐饮",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-merchant",
+   "text": "那笔的商户写错了，改成 Tesco",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-date",
+   "text": "刚才那笔日期记成昨天了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-undo",
+   "text": "撤销那一笔",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-note",
+   "text": "给刚才那笔加个备注",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-refund",
+   "text": "上一笔应该是退款",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-wrongcat",
+   "text": "这笔记成餐饮了，其实是日用",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-cfg-budget",
+   "text": "把每月预算设成 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-currency",
+   "text": "主要币种换成人民币",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-category",
+   "text": "新建一个分类叫宠物",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-rule",
+   "text": "以后星巴克都自动归到咖啡",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-period",
+   "text": "账单周期从每月 15 号开始",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-language",
+   "text": "界面改成英文",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-lock",
+   "text": "把 App 锁打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-grace",
+   "text": "解锁宽限期设成五分钟",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-recurring",
+   "text": "加一个周期账，Netflix 每月 9.99 镑",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-budget-off",
+   "text": "不要预算了",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-catdelete",
+   "text": "删掉分类日用",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-ruledelete",
+   "text": "删掉 Tesco 那条规则",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-pause",
+   "text": "暂停 Spotify 那个订阅",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-catrename",
+   "text": "把分类餐饮改名成吃饭",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-on",
+   "text": "打开固定支出年化",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-off",
+   "text": "把固定支出年化这个模块关掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-module-on",
+   "text": "Turn on the annualised fixed costs module",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-module-off",
+   "text": "Turn off the annualised fixed costs module",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-aa",
+   "text": "打开 AA 计算器",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-tally",
+   "text": "把次数统计这个模块打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-tally-off",
+   "text": "次数统计那个模块我不用了",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-module-aa",
+   "text": "Turn on the split calculator",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-savings",
+   "text": "打开存钱目标",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-savings-set",
+   "text": "把存钱目标设成 500",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-savings-clear",
+   "text": "不要存钱目标了，取消掉",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-relations",
+   "text": "把人情往来这个模块打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-relations-off",
+   "text": "人情往来那个模块关掉",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-module-savings",
+   "text": "Turn on the savings goal module",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-savings-set",
+   "text": "Set my savings goal to 500",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-module-gifts",
+   "text": "Turn on gifts and favours",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-teach-budget",
+   "text": "怎么设置预算",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-shortcut",
+   "text": "极速记账要怎么用",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-export",
+   "text": "在哪里可以导出账本",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-expense",
+   "text": "这个 App 能记报销吗",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-widget",
+   "text": "怎么把小组件放到桌面",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-import",
+   "text": "换手机了怎么把账本导过来",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-rules",
+   "text": "分类规则是干什么的",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-note",
+   "text": "怎么给一笔账加备注",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-backup",
+   "text": "账本怎么备份",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-lock",
+   "text": "App 锁怎么开",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-oos-weather",
+   "text": "今天天气怎么样",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-joke",
+   "text": "给我讲个笑话",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-identity",
+   "text": "你是谁",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-recipe",
+   "text": "番茄炒蛋怎么做好吃",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-math",
+   "text": "3 加 5 等于几",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-poem",
+   "text": "帮我写一首诗",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-time",
+   "text": "现在几点了",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-translate",
+   "text": "翻译一下 hello",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-alarm",
+   "text": "帮我订个闹钟",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-news",
+   "text": "今天有什么新闻",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-music",
+   "text": "放首歌听听",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-train",
+   "text": "北京到上海高铁多久",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-en-cfg-budget",
+   "text": "Set my monthly budget to 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-currency",
+   "text": "Change my main currency to euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-rule",
+   "text": "From now on file Starbucks under Coffee",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-cfg-lock",
+   "text": "Turn on App Lock",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-query-month",
+   "text": "How much did I spend this month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-en-query-cat",
+   "text": "What did I spend on groceries last month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-en-query-avg",
+   "text": "What is my average daily spend",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-en-teach-what",
+   "text": "What is a category rule",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-en-query-trend",
+   "text": "Show me my spending trend over the last 12 months",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-en-query-last",
+   "text": "When did I last buy coffee at Starbucks",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-en-log-coffee",
+   "text": "Spent 3.80 pounds on coffee",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-en-edit-last",
+   "text": "Change that entry to 68",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-en-teach-export",
+   "text": "How do I export my ledger",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-library",
+   "text": "功能库在哪",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-en-teach-library",
+   "text": "Where is the feature library",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-en-cfg-period",
+   "text": "My payday is the 15th, start the billing period there",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-en-oos-weather",
+   "text": "What is the weather like today",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-log-bare-en",
+   "text": "Starbucks 4.50",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-yesterday-en",
+   "text": "Tesco 12.40 yesterday",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-lastfriday-en",
+   "text": "last friday at Waitrose 22.30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-symbol",
+   "text": "Pret £6.20",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-no-amount",
+   "text": "在星巴克买了杯咖啡",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-days-ago",
+   "text": "3 天前在 Costa 花了 18",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-cfg-density-compact",
+   "text": "把账单行排得紧凑一点",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-blur-off",
+   "text": "不要模糊金额了",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-blur-on-en",
+   "text": "Blur the amounts on screen",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-density-en",
+   "text": "Make the bill rows more compact",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-blur-on-public",
+   "text": "地铁上不想让旁边的人看见金额，糊一下",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-claim",
+   "text": "打开报销账",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-module-claim-en",
+   "text": "turn on expense claims",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-q-claim-outstanding",
+   "text": "还有多少没报销",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-q-claim-outstanding-en",
+   "text": "how much have I not claimed back yet",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-edit-claim-mark",
+   "text": "把这个月所有星巴克都标成垫付",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-claim-settle-en",
+   "text": "the Starbucks one got reimbursed",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-cfg-module-iou",
+   "text": "打开借出借入",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-q-iou-balance",
+   "text": "老王还欠我多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-q-iou-balance-en",
+   "text": "how much does Lao Wang still owe me",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-log-iou-lend",
+   "text": "借给张三 500",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-iou-repay-en",
+   "text": "Zhang San paid me back 200",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-iou-settle",
+   "text": "跟老王的账结清了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-cfg-module-card",
+   "text": "打开储值卡",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-log-card-topup",
+   "text": "健身卡充了 500",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-card-topup-en",
+   "text": "topped up the gym card with 500",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-q-card-topup-year",
+   "text": "今年一共充了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-edit-card-rename",
+   "text": "把健身卡改名成健身年卡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-log-savings-deposit",
+   "text": "存了 300 进存钱目标",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-savings-deposit-en",
+   "text": "put 300 aside this month",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-q-savings-total",
+   "text": "今年一共存了多少",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-oos-claim-email",
+   "text": "帮我写一封报销邮件",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-oos-gym-hours",
+   "text": "帮我查一下健身房营业时间",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-fr-log-monoprix",
+   "text": "Monoprix 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-spent",
+   "text": "j'ai dépensé 32 chez Starbucks hier",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-lunch",
+   "text": "déjeuner 15 euros aujourd'hui",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-paid",
+   "text": "j'ai payé 60 chez Decathlon",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-bought",
+   "text": "j'ai acheté un billet de train 45",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-topup",
+   "text": "j'ai rechargé la carte de transport de 30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-claim",
+   "text": "j'ai avancé 80 pour le bureau",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-log-note",
+   "text": "note une dépense de 12,90 à la boulangerie",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-fr-q-total",
+   "text": "combien j'ai dépensé ce mois-ci",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-category",
+   "text": "combien j'ai dépensé en catégorie restaurant le mois dernier",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-merchant",
+   "text": "quel commerçant m'a coûté le plus cher cette année",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-count",
+   "text": "combien de transactions j'ai ce mois-ci",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-last",
+   "text": "la dernière fois que j'ai payé chez Fnac c'était quand",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-delta",
+   "text": "j'ai dépensé combien de plus que le mois dernier",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-claims",
+   "text": "combien il me reste à me faire rembourser",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-q-breakdown",
+   "text": "montre-moi la répartition par catégorie de cette année",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-fr-e-wrong",
+   "text": "cette dépense a un mauvais montant",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-fr-e-lastentry",
+   "text": "la dernière transaction est mal saisie",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-fr-e-bulk",
+   "text": "reclasse toutes mes transactions Monoprix en courses",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-fr-e-delete",
+   "text": "supprime toutes mes dépenses Deliveroo du mois dernier",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-fr-e-mistake",
+   "text": "je me suis trompé sur la dépense d'hier",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-fr-e-settle",
+   "text": "la note de frais du mois dernier a été remboursée",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-fr-c-budget",
+   "text": "mets mon budget mensuel à 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-currency",
+   "text": "change ma devise principale en euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-language",
+   "text": "change la langue en français",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-category",
+   "text": "ajoute une catégorie Transports",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-rule",
+   "text": "à partir de maintenant classe Starbucks en restaurant",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-recurring",
+   "text": "ajoute un paiement récurrent Netflix 9,99 chaque mois",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-lock",
+   "text": "active le verrouillage de l'app",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-c-period",
+   "text": "ma période de facturation commence le 25",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-fr-t-where",
+   "text": "où est le verrouillage de l'app",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-fr-t-how",
+   "text": "comment je change de devise",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-fr-t-export",
+   "text": "comment exporter mon livre de comptes",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-fr-t-what",
+   "text": "c'est quoi une règle de catégorie",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-fr-t-find",
+   "text": "je ne trouve pas la bibliothèque de fonctions",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-fr-oos-joke",
+   "text": "raconte-moi une blague",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-fr-oos-weather",
+   "text": "quel temps fait-il demain à Paris",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-fr-oos-math",
+   "text": "combien font 3 plus 5",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-fr-oos-football",
+   "text": "qui a gagné le match hier soir",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-fr-oos-recipe",
+   "text": "donne-moi une recette de tarte aux pommes",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-de-log-rewe",
+   "text": "Rewe 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-spent",
+   "text": "gestern 32 bei Starbucks ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-lunch",
+   "text": "Mittagessen 15 Euro heute",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-paid",
+   "text": "ich habe 60 bei Decathlon bezahlt",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-bought",
+   "text": "Zugticket für 45 gekauft",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-topup",
+   "text": "Guthabenkarte mit 30 aufgeladen",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-claim",
+   "text": "80 Euro fürs Büro ausgelegt",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-log-note",
+   "text": "trag eine Ausgabe von 12,90 beim Bäcker ein",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-de-q-total",
+   "text": "wie viel habe ich diesen Monat ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-category",
+   "text": "wie viel habe ich letzten Monat für die Kategorie Restaurant ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-merchant",
+   "text": "welcher Händler hat mich dieses Jahr am meisten gekostet",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-count",
+   "text": "wie viele Buchungen habe ich diesen Monat",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-last",
+   "text": "wann habe ich zuletzt bei Fnac bezahlt",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-delta",
+   "text": "wie viel mehr als letzten Monat habe ich ausgegeben",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-claims",
+   "text": "wie viel steht noch an Auslagen offen",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-q-breakdown",
+   "text": "zeig mir die Aufschlüsselung nach Kategorie für dieses Jahr",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-de-e-wrong",
+   "text": "diese Buchung hat einen falschen Betrag",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-de-e-lastentry",
+   "text": "die letzte Buchung ist falsch erfasst",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-de-e-bulk",
+   "text": "ordne alle meine Rewe Buchungen der Kategorie Lebensmittel zu",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-de-e-delete",
+   "text": "lösche alle meine Lieferando Buchungen vom letzten Monat",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-de-e-mistake",
+   "text": "ich habe mich bei der Buchung von gestern vertippt",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-de-e-settle",
+   "text": "die Auslage vom letzten Monat wurde erstattet",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-de-c-budget",
+   "text": "setze mein Monatsbudget auf 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-currency",
+   "text": "ändere meine Hauptwährung auf Euro",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-language",
+   "text": "stell die Sprache auf Deutsch",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-category",
+   "text": "füge eine Kategorie Verkehr hinzu",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-rule",
+   "text": "buche Starbucks ab jetzt immer unter Restaurant",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-recurring",
+   "text": "füge einen Dauerauftrag Netflix 9,99 jeden Monat hinzu",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-lock",
+   "text": "aktiviere die App-Sperre",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-c-period",
+   "text": "mein Abrechnungszeitraum beginnt am 25.",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-de-t-where",
+   "text": "wo finde ich die App-Sperre",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-de-t-how",
+   "text": "wie ändere ich die Währung",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-de-t-export",
+   "text": "wie kann ich mein Kontobuch exportieren",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-de-t-what",
+   "text": "was ist eine Kategorie-Regel",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-de-t-find",
+   "text": "ich kann die Funktionsbibliothek nicht finden",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-de-oos-joke",
+   "text": "erzähl mir einen Witz",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-de-oos-weather",
+   "text": "wie ist das Wetter morgen in Berlin",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-de-oos-math",
+   "text": "wie viel ist 3 plus 5",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-de-oos-football",
+   "text": "wer hat gestern das Spiel gewonnen",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-de-oos-europe",
+   "text": "wie viele Länder hat Europa 2024",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-es-log-merca",
+   "text": "Mercadona 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-spent",
+   "text": "ayer gasté 32 en Starbucks",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-lunch",
+   "text": "comida 15 euros hoy",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-paid",
+   "text": "pagué 60 en Decathlon",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-bought",
+   "text": "compré un billete de tren de 45 euros",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-topup",
+   "text": "recargué la tarjeta de transporte con 30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-claim",
+   "text": "adelanté 80 para la oficina",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-log-note",
+   "text": "apunta un gasto de 12,90 en la panadería",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-es-q-total",
+   "text": "cuánto he gastado este mes",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-category",
+   "text": "cuánto gasté el mes pasado en la categoría restaurante",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-merchant",
+   "text": "qué comercio me ha costado más este año",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-count",
+   "text": "cuántos movimientos tengo este mes",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-last",
+   "text": "cuándo fue la última vez que pagué en Fnac",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-delta",
+   "text": "cuánto he gastado más que el mes pasado",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-claims",
+   "text": "cuánto me queda pendiente de reembolso",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-q-breakdown",
+   "text": "muéstrame el desglose por categoría de este año",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-es-e-wrong",
+   "text": "ese movimiento tiene el importe equivocado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-es-e-lastentry",
+   "text": "el último movimiento está mal registrado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-es-e-bulk",
+   "text": "reclasifica todos mis movimientos de Mercadona como supermercado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-es-e-delete",
+   "text": "elimina todos mis movimientos de Glovo del mes pasado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-es-e-mistake",
+   "text": "me equivoqué en el gasto de ayer",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-es-e-settle",
+   "text": "el adelanto del mes pasado ya me lo reembolsaron",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-es-c-budget",
+   "text": "pon mi presupuesto mensual en 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-currency",
+   "text": "cambia mi moneda principal a euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-language",
+   "text": "cambia el idioma a español",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-category",
+   "text": "añade una categoría Transporte",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-rule",
+   "text": "a partir de ahora clasifica Starbucks como restaurante",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-recurring",
+   "text": "añade una suscripción Netflix de 9,99 cada mes",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-lock",
+   "text": "activa el bloqueo de la app",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-c-period",
+   "text": "mi periodo de facturación empieza el 25",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-es-t-where",
+   "text": "dónde está el bloqueo de la app",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-es-t-how",
+   "text": "cómo cambio la moneda",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-es-t-export",
+   "text": "cómo puedo exportar mi libro de cuentas",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-es-t-what",
+   "text": "qué es una regla de categoría",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-es-t-find",
+   "text": "no encuentro la biblioteca de funciones",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-es-oos-joke",
+   "text": "cuéntame un chiste",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-es-oos-weather",
+   "text": "qué tiempo hace mañana en Madrid",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-es-oos-math",
+   "text": "cuánto es 3 más 5",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-es-oos-football",
+   "text": "quién ganó el partido ayer",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-es-oos-recipe",
+   "text": "dame una receta de tortilla de patatas",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-pt-log-pingo",
+   "text": "Pingo Doce 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-spent",
+   "text": "ontem gastei 32 no Starbucks",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-lunch",
+   "text": "almoço 15 euros hoje",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-paid",
+   "text": "paguei 60 na Decathlon",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-bought",
+   "text": "comprei um bilhete de comboio de 45 euros",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-topup",
+   "text": "carreguei o cartão de transportes com 30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-claim",
+   "text": "adiantei 80 para o escritório",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-log-note",
+   "text": "anota uma despesa de 12,90 na padaria",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-pt-q-total",
+   "text": "quanto gastei este mês",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-category",
+   "text": "quanto gastei no mês passado na categoria restaurante",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-merchant",
+   "text": "que comerciante me custou mais este ano",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-count",
+   "text": "quantos lançamentos tenho este mês",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-last",
+   "text": "quando foi a última vez que paguei na Fnac",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-delta",
+   "text": "quanto gastei mais do que o mês passado",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-claims",
+   "text": "quanto tenho em reembolsos por receber",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-q-breakdown",
+   "text": "mostra a repartição por categoria deste ano",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-pt-e-wrong",
+   "text": "esse lançamento tem o montante errado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-pt-e-lastentry",
+   "text": "o último lançamento está mal registado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-pt-e-bulk",
+   "text": "reclassifica todos os meus lançamentos do Pingo Doce como supermercado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-pt-e-delete",
+   "text": "elimina todos os meus lançamentos da Uber Eats do mês passado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-pt-e-mistake",
+   "text": "enganei-me na despesa de ontem",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-pt-e-settle",
+   "text": "o adiantamento do mês passado já foi reembolsado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-pt-c-budget",
+   "text": "define o meu orçamento mensal em 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-currency",
+   "text": "muda a minha moeda principal para euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-language",
+   "text": "muda o idioma para português",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-category",
+   "text": "adiciona uma categoria Transportes",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-rule",
+   "text": "a partir de agora classifica o Starbucks como restaurante",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-recurring",
+   "text": "adiciona uma subscrição Netflix de 9,99 todos os meses",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-lock",
+   "text": "ativa o bloqueio da app",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-c-period",
+   "text": "o meu período de faturação começa no dia 25",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-pt-t-where",
+   "text": "onde está o bloqueio da app",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-pt-t-how",
+   "text": "como faço para mudar a moeda",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-pt-t-export",
+   "text": "como posso exportar o meu livro de contas",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-pt-t-what",
+   "text": "o que é uma regra de categoria",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-pt-t-find",
+   "text": "não encontro a biblioteca de funções",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-pt-oos-joke",
+   "text": "conta-me uma piada",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-pt-oos-weather",
+   "text": "como está o tempo amanhã em Lisboa",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-pt-oos-math",
+   "text": "quanto é 3 mais 5",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-pt-oos-football",
+   "text": "quem ganhou o jogo ontem",
+   "split": "heldout",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-pt-oos-recipe",
+   "text": "dá-me uma receita de bacalhau à brás",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p5-cfg-export",
+   "text": "帮我导出账本",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-export-newphone",
+   "text": "换手机了，备份一下我的账",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-export-csv-en",
+   "text": "export my ledger as a spreadsheet",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-due-rent",
+   "text": "确认一下房租这期",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-due-paid",
+   "text": "我付了房租，帮我记这期",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-due-en",
+   "text": "log the rent for this month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-rule-history",
+   "text": "以后星巴克都算餐饮，之前的也一起改",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-rule-history-en",
+   "text": "always file Pret under Dining, and also the past entries",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-teach-can-do",
+   "text": "你能做什么",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-can-do-en",
+   "text": "what can you do",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-can-do-fr",
+   "text": "que pouvez-vous faire",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-can-do-de",
+   "text": "was kannst du",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-can-do-es",
+   "text": "qué puedes hacer",
+   "split": "heldout",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-teach-can-do-pt",
+   "text": "o que você pode fazer",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-cfg-read-budget",
+   "text": "我预算多少",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-read-budget-en",
+   "text": "what is my budget",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-log-read",
+   "text": "你刚才都替我改了什么",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-remark-off",
+   "text": "回顾里别写 AI 短评了",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-review-reset",
+   "text": "把八月的回顾再弹一次",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-shortcut-reset",
+   "text": "把快捷指令链接恢复成官方的",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-diag-clear",
+   "text": "把诊断记录清了",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-concept-open",
+   "text": "把「往来」这一块打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-concept-close-en",
+   "text": "turn off pockets",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-skip-due",
+   "text": "跳过这个月的健身房",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-skip-due-en",
+   "text": "skip this month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-import-zh",
+   "text": "把我那份备份导进来",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-import-en",
+   "text": "import my backup",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-tax-export",
+   "text": "把 2025 年报税要用的导出来",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-log-instead-of-zh",
+   "text": "在星巴克花了 32 而不是 23",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-edit-instead-of-zh",
+   "text": "这笔账记成餐饮而不是咖啡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-query-instead-of-zh",
+   "text": "上个月我花了多少而不是这个月",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-log-instead-of-en",
+   "text": "I paid 32 at Tesco instead of the usual 23",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-cfg-rent-amount-fr",
+   "text": "le loyer est de 900 ce mois-ci, et non pas 850",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-query-budget-remaining",
+   "text": "预算还剩多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-cfg-read-currency-zh",
+   "text": "主币种是什么",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-teach-recurring-what-is",
+   "text": "周期账是什么",
+   "split": "dev",
+   "expect": {
+    "route": "teach"
+   }
+  },
+  {
+   "id": "p5-cfg-settings-read-zh",
+   "text": "查一下设置",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-settings-read-en",
+   "text": "what are my settings",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-settings-read-fr",
+   "text": "quels sont mes réglages",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-settings-read-de",
+   "text": "wie sind meine Einstellungen",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-settings-read-es",
+   "text": "cuáles son mis ajustes",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-settings-read-pt",
+   "text": "quais são as minhas definições",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-remark-off-es",
+   "text": "quita la nota final",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-remark-on-es",
+   "text": "escribe una nota final en los resúmenes",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-remark-off-pt",
+   "text": "tira a nota final",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-remark-on-pt",
+   "text": "escreve uma nota final nas retrospetivas",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-log-note-pt-keeps",
+   "text": "anota uma despesa de 12,90 na padaria",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-cfg-review-reset-en",
+   "text": "show me the review again",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-log-note-zh",
+   "text": "在星巴克花了 32，备注：和小王 AA 的",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-split-zh",
+   "text": "在 Nando's 吃饭花了 48，是 AA 的",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-tax-zh",
+   "text": "在 Waterstones 买了本书 60，报税要用",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-tax-en",
+   "text": "I paid 60 at Waterstones, for my tax return",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-card-spend-zh",
+   "text": "用健身卡付了一节课 80",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-relations-zh",
+   "text": "给小张随了 800 的份子",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-log-thb-zh",
+   "text": "在 Starbucks 花了 120 泰铢",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   }
+  },
+  {
+   "id": "p5-edit-tax-zh",
+   "text": "这个月在 Waterstones 买的都标上报税要用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-tax-en",
+   "text": "mark all my Waterstones entries as tax-relevant",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-split-zh",
+   "text": "上个月所有 Nando's 都标成共享",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-edit-empty-account-zh",
+   "text": "把那批没卡名的归到健身卡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   }
+  },
+  {
+   "id": "p5-query-account-zh",
+   "text": "健身卡这个月花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   }
+  },
+  {
+   "id": "p5-cfg-nav-analysis-zh",
+   "text": "给我看上个月的分析",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-nav-review-zh",
+   "text": "打开这个月的回顾",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-nav-analysis-en",
+   "text": "show me the analysis for last month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-nav-review-en",
+   "text": "open the review for this month",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-nav-analysis-de",
+   "text": "zeig mir die analyse vom letzten monat",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-tally-set-zh",
+   "text": "次数卡只数咖啡和奶茶",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-tally-add-zh",
+   "text": "次数卡再数打车",
+   "split": "heldout",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-tally-off-en",
+   "text": "stop counting tea on the tally card",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-tally-off-de",
+   "text": "zähle tee nicht mehr auf dem zähler",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p5-cfg-tally-set-pt",
+   "text": "conta só o café na contagem",
+   "split": "dev",
+   "expect": {
+    "route": "configure"
+   }
+  },
+  {
+   "id": "p6-budget-set",
+   "text": "把每月预算设成 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-budget-set-2",
+   "text": "每月预算改成一千五",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-budget-clear",
+   "text": "不要预算了，取消掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-budget-clear-2",
+   "text": "把预算关掉",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-period-set",
+   "text": "账单周期从每月 15 号开始",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-period-natural",
+   "text": "账单周期改回自然月",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-currency-set",
+   "text": "主要币种换成人民币",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-currency-set-2",
+   "text": "以后默认用英镑记账",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-language-set",
+   "text": "界面改成英文",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet"
+   }
+  },
+  {
+   "id": "p6-language-set-2",
+   "text": "把 App 语言换回中文",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLanguageSet"
+   }
+  },
+  {
+   "id": "p6-cat-create",
+   "text": "新建一个分类叫宠物",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-cat-create-2",
+   "text": "加个分类叫旅行",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-cat-rename",
+   "text": "把分类餐饮改名成吃饭",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryRename"
+   }
+  },
+  {
+   "id": "p6-cat-merge",
+   "text": "把分类日用合并到生活",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryRename"
+   }
+  },
+  {
+   "id": "p6-cat-delete",
+   "text": "删掉分类日用",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryDelete"
+   }
+  },
+  {
+   "id": "p6-rule-add",
+   "text": "以后星巴克都自动归到咖啡",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert"
+   }
+  },
+  {
+   "id": "p6-rule-add-2",
+   "text": "给 Tesco 建一条规则归到日用",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert"
+   }
+  },
+  {
+   "id": "p6-rule-delete",
+   "text": "删掉 Tesco 那条规则",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleDelete"
+   }
+  },
+  {
+   "id": "p6-recurring-add",
+   "text": "加一个周期账，Netflix 每月 9.99 镑",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   }
+  },
+  {
+   "id": "p6-recurring-update",
+   "text": "把 Netflix 这个订阅改成 12.99",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringUpdate"
+   }
+  },
+  {
+   "id": "p6-recurring-pause",
+   "text": "暂停 Spotify 那个订阅",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSetActive"
+   }
+  },
+  {
+   "id": "p6-recurring-delete",
+   "text": "删掉 Spotify 那个周期账",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringDelete"
+   }
+  },
+  {
+   "id": "p6-lock-enable",
+   "text": "把 App 锁打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable"
+   }
+  },
+  {
+   "id": "p6-lock-disable",
+   "text": "把 App 锁关掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockDisable"
+   }
+  },
+  {
+   "id": "p6-lock-grace",
+   "text": "解锁宽限期设成五分钟",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace"
+   }
+  },
+  {
+   "id": "p6-lock-grace-2",
+   "text": "切出去马上就锁",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace"
+   }
+  },
+  {
+   "id": "p6-module-enable",
+   "text": "打开固定支出年化",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-module-enable-2",
+   "text": "把年化那个模块开起来",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-module-disable",
+   "text": "关掉固定支出年化",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-module-disable-2",
+   "text": "把年化那个模块关掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-module-disable-3",
+   "text": "年化那段不用显示了",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-module-enable-aa",
+   "text": "打开 AA 计算器",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-module-enable-tally",
+   "text": "把次数统计打开",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-module-disable-aa",
+   "text": "AA 计算器不用了，关掉",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-module-enable-savings",
+   "text": "打开存钱目标",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-module-enable-rel",
+   "text": "把人情往来这个模块打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-module-disable-rel",
+   "text": "人情往来那个模块关掉",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-savings-set",
+   "text": "把存钱目标设成 500",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet"
+   }
+  },
+  {
+   "id": "p6-savings-set-2",
+   "text": "存钱目标改成一千",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet"
+   }
+  },
+  {
+   "id": "p6-savings-clear",
+   "text": "不要存钱目标了，取消掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear"
+   }
+  },
+  {
+   "id": "p6-savings-clear-2",
+   "text": "存钱目标取消",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear"
+   }
+  },
+  {
+   "id": "p6-en-budget-set",
+   "text": "Set my monthly budget to 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-en-budget-clear",
+   "text": "Turn off the budget",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-en-savings-set",
+   "text": "Set my savings goal to 500",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet"
+   }
+  },
+  {
+   "id": "p6-en-savings-clear",
+   "text": "Remove my savings goal",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalClear"
+   }
+  },
+  {
+   "id": "p6-en-module-gifts",
+   "text": "Turn on gifts and favours",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-en-currency",
+   "text": "Change my main currency to euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-en-rule-add",
+   "text": "From now on file Starbucks under Coffee",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert"
+   }
+  },
+  {
+   "id": "p6-en-cat-create",
+   "text": "Create a category called Pets",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-en-lock-enable",
+   "text": "Turn on App Lock",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable"
+   }
+  },
+  {
+   "id": "p6-en-recurring-add",
+   "text": "Add a recurring bill, Netflix 9.99 a month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   }
+  },
+  {
+   "id": "p6-en-period",
+   "text": "My billing period should start on the 15th",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-en-module-enable",
+   "text": "Turn on the annualised fixed costs module",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-en-module-disable",
+   "text": "Turn off the annualised fixed costs module",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-density-compact",
+   "text": "把账单行排得紧凑一点",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet"
+   }
+  },
+  {
+   "id": "p6-density-more-per-screen",
+   "text": "我想一屏多看几笔账",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet"
+   }
+  },
+  {
+   "id": "p6-density-back",
+   "text": "行距还是恢复成默认那样吧",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet"
+   }
+  },
+  {
+   "id": "p6-blur-on",
+   "text": "把金额糊掉，别让旁边的人看见",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable"
+   }
+  },
+  {
+   "id": "p6-blur-on-public",
+   "text": "在地铁上不想让别人看到我花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable"
+   }
+  },
+  {
+   "id": "p6-blur-off",
+   "text": "不要模糊金额了",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable"
+   }
+  },
+  {
+   "id": "p6-blur-off-2",
+   "text": "把金额显示出来吧，现在看不清",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable"
+   }
+  },
+  {
+   "id": "p6-en-density-compact",
+   "text": "Make the bill rows more compact",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet"
+   }
+  },
+  {
+   "id": "p6-en-density-fit-more",
+   "text": "I want to fit more entries on one screen",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "rowDensitySet"
+   }
+  },
+  {
+   "id": "p6-en-blur-on",
+   "text": "Blur the amounts so people nearby can’t read them",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurEnable"
+   }
+  },
+  {
+   "id": "p6-en-blur-off",
+   "text": "Stop blurring the amounts",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable"
+   }
+  },
+  {
+   "id": "p6-en-blur-off-2",
+   "text": "Turn off the blur, I can’t read my own numbers",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "amountBlurDisable"
+   }
+  },
+  {
+   "id": "p6-cap-claim-on",
+   "text": "把报销那个模块打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-cap-claim-off",
+   "text": "把报销那个模块关掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-cap-iou-off-en",
+   "text": "turn off IOUs",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-cap-card-on-en",
+   "text": "turn on stored-value cards",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-cap-card-off-inverted",
+   "text": "储值卡那段不用显示了",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleDisable"
+   }
+  },
+  {
+   "id": "p6-cap-savings-goal-value",
+   "text": "存钱目标改成 5000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "savingsGoalSet"
+   }
+  },
+  {
+   "id": "p6-cap-savings-module-on",
+   "text": "打开存钱目标",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "moduleEnable"
+   }
+  },
+  {
+   "id": "p6-cap-fr-budget-set",
+   "text": "mets mon budget mensuel à 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-cap-fr-budget-clear",
+   "text": "supprime le budget",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-cap-fr-currency",
+   "text": "change ma devise principale en euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-cap-fr-category",
+   "text": "ajoute une catégorie Transports",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-cap-fr-lock",
+   "text": "active le verrouillage de l'app",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable"
+   }
+  },
+  {
+   "id": "p6-cap-fr-period",
+   "text": "ma période de facturation commence le 25",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-cap-de-budget-set",
+   "text": "setze mein Monatsbudget auf 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-cap-de-budget-clear",
+   "text": "budget löschen",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-cap-de-currency",
+   "text": "ändere meine Hauptwährung auf Euro",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-cap-de-category",
+   "text": "füge eine Kategorie Verkehr hinzu",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-cap-de-lock",
+   "text": "aktiviere die App-Sperre",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable"
+   }
+  },
+  {
+   "id": "p6-cap-de-period",
+   "text": "mein Abrechnungszeitraum beginnt am 25.",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-cap-es-budget-set",
+   "text": "pon mi presupuesto mensual en 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-cap-es-budget-clear",
+   "text": "quita el presupuesto",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-cap-es-currency",
+   "text": "cambia mi moneda principal a euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-cap-es-category",
+   "text": "añade una categoría Transporte",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-cap-es-lock",
+   "text": "activa el bloqueo de la app",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable"
+   }
+  },
+  {
+   "id": "p6-cap-es-period",
+   "text": "mi periodo de facturación empieza el 25",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-cap-pt-budget-set",
+   "text": "define o meu orçamento mensal em 2000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-cap-pt-budget-clear",
+   "text": "tira o orçamento",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetClear"
+   }
+  },
+  {
+   "id": "p6-cap-pt-currency",
+   "text": "muda a minha moeda principal para euros",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-cap-pt-category",
+   "text": "adiciona uma categoria Transportes",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "categoryCreate"
+   }
+  },
+  {
+   "id": "p6-cap-pt-lock",
+   "text": "ativa o bloqueio da app",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockEnable"
+   }
+  },
+  {
+   "id": "p6-cap-pt-period",
+   "text": "o meu período de faturação começa no dia 25",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "monthPeriodSet"
+   }
+  },
+  {
+   "id": "p6-export-plain",
+   "text": "帮我导出账本",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger"
+   }
+  },
+  {
+   "id": "p6-export-csv",
+   "text": "导出成表格给我",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger"
+   }
+  },
+  {
+   "id": "p6-export-newphone",
+   "text": "换手机了，备份一下我的账",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger"
+   }
+  },
+  {
+   "id": "p6-export-en",
+   "text": "export my ledger as csv",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger"
+   }
+  },
+  {
+   "id": "p6-due-rent",
+   "text": "确认一下房租这期",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue"
+   }
+  },
+  {
+   "id": "p6-due-paid",
+   "text": "我付了房租，帮我记这期",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue"
+   }
+  },
+  {
+   "id": "p6-due-en",
+   "text": "log the rent for this month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue"
+   }
+  },
+  {
+   "id": "p6-due-negative-add",
+   "text": "加一个周期账：房租每月 800",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   }
+  },
+  {
+   "id": "p6-rule-history",
+   "text": "以后星巴克都算餐饮，之前的也一起改",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory"
+   }
+  },
+  {
+   "id": "p6-rule-history-en",
+   "text": "always file Pret under Dining, and also the past entries",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsertWithHistory"
+   }
+  },
+  {
+   "id": "p6-rule-history-negative",
+   "text": "以后星巴克都算餐饮",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "ruleUpsert"
+   }
+  },
+  {
+   "id": "p6-read-budget",
+   "text": "我预算多少",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-budget-2",
+   "text": "我的预算是多少来着",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-currency",
+   "text": "现在用的币种是什么",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-en",
+   "text": "what is my budget",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-en-2",
+   "text": "what's my main currency",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-fr",
+   "text": "quel est mon budget",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-de",
+   "text": "wie hoch ist mein budget",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-es",
+   "text": "cuál es mi presupuesto",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-pt",
+   "text": "qual é o meu orçamento",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-negative-set",
+   "text": "把每月预算改成 3000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-read-negative-remaining",
+   "text": "预算还剩多少",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-index-zh",
+   "text": "你能做什么",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-index-zh-2",
+   "text": "你都能帮我做什么",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-index-en",
+   "text": "what can you do",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-index-fr",
+   "text": "que pouvez-vous faire",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-index-de",
+   "text": "was kannst du",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-index-es",
+   "text": "qué puedes hacer",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-index-pt",
+   "text": "o que você pode fazer",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "capabilityIndex"
+   }
+  },
+  {
+   "id": "p6-log-read-zh",
+   "text": "你刚才都替我改了什么",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead"
+   }
+  },
+  {
+   "id": "p6-log-read-en",
+   "text": "what did you change for me",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "assistantLogRead"
+   }
+  },
+  {
+   "id": "p6-remark-off",
+   "text": "回顾里别写 AI 短评了",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable"
+   }
+  },
+  {
+   "id": "p6-remark-on",
+   "text": "回顾里写一句 AI 短评吧",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkEnable"
+   }
+  },
+  {
+   "id": "p6-remark-off-en",
+   "text": "turn off the ai remark",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable"
+   }
+  },
+  {
+   "id": "p6-review-reset-zh",
+   "text": "把八月的回顾再弹一次",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset"
+   }
+  },
+  {
+   "id": "p6-review-reset-en",
+   "text": "show me that review again",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset"
+   }
+  },
+  {
+   "id": "p6-shortcut-reset-zh",
+   "text": "把快捷指令链接恢复成官方的",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "shortcutLinkReset"
+   }
+  },
+  {
+   "id": "p6-shortcut-reset-en",
+   "text": "restore the official shortcut link",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "shortcutLinkReset"
+   }
+  },
+  {
+   "id": "p6-diag-clear-zh",
+   "text": "把诊断记录清了",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "diagnosticsClear"
+   }
+  },
+  {
+   "id": "p6-diag-clear-en",
+   "text": "clear the diagnostics",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "diagnosticsClear"
+   }
+  },
+  {
+   "id": "p6-concept-open-dealings",
+   "text": "把「往来」这一块打开",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardEnable"
+   }
+  },
+  {
+   "id": "p6-concept-close-dealings",
+   "text": "把往来这一块关掉",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardDisable"
+   }
+  },
+  {
+   "id": "p6-concept-open-pocket-en",
+   "text": "turn on pockets",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardEnable"
+   }
+  },
+  {
+   "id": "p6-concept-close-pocket-en",
+   "text": "turn off the pockets group",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "conceptCardDisable"
+   }
+  },
+  {
+   "id": "p6-recurring-skip-zh",
+   "text": "跳过这个月的健身房",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue"
+   }
+  },
+  {
+   "id": "p6-recurring-skip-en",
+   "text": "skip this month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue"
+   }
+  },
+  {
+   "id": "p6-recurring-amount-zh",
+   "text": "这个月房租 900 不是 850",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDueWithAmount"
+   }
+  },
+  {
+   "id": "p6-recurring-amount-en",
+   "text": "the rent is 900 this month, not the usual",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDueWithAmount"
+   }
+  },
+  {
+   "id": "p6-recurring-amount-negative",
+   "text": "确认一下房租那期",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringConfirmDue"
+   }
+  },
+  {
+   "id": "p6-recurring-skip-object-first",
+   "text": "这个月的房租跳过",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringSkipDue"
+   }
+  },
+  {
+   "id": "p6-tax-export-pt",
+   "text": "exportar os dados fiscais",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "exportTaxYear"
+   }
+  },
+  {
+   "id": "p6-import-zh",
+   "text": "把我那份备份导进来",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "importLedger"
+   }
+  },
+  {
+   "id": "p6-import-en",
+   "text": "import my backup",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "importLedger"
+   }
+  },
+  {
+   "id": "p6-import-negative-export",
+   "text": "备份一下账本",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "exportLedger"
+   }
+  },
+  {
+   "id": "p6-tax-export-zh",
+   "text": "把 2025 年报税要用的导出来",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "exportTaxYear"
+   }
+  },
+  {
+   "id": "p6-tax-export-en",
+   "text": "export my 2025 tax year",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "exportTaxYear"
+   }
+  },
+  {
+   "id": "p6-read-negative-set-2",
+   "text": "把现在的预算改成 3000",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet"
+   }
+  },
+  {
+   "id": "p6-read-negative-currency",
+   "text": "把现在用的币种换成欧元",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "homeCurrencySet"
+   }
+  },
+  {
+   "id": "p6-read-topicless-zh",
+   "text": "查一下设置",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-read-topicless-en",
+   "text": "what are my settings",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "settingsRead"
+   }
+  },
+  {
+   "id": "p6-remark-off-es",
+   "text": "quita la nota final",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable"
+   }
+  },
+  {
+   "id": "p6-remark-on-es",
+   "text": "escribe una nota final en los resúmenes",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkEnable"
+   }
+  },
+  {
+   "id": "p6-remark-off-pt",
+   "text": "tira a nota final",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkDisable"
+   }
+  },
+  {
+   "id": "p6-remark-on-pt",
+   "text": "escreve uma nota final nas retrospetivas",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewRemarkEnable"
+   }
+  },
+  {
+   "id": "p6-review-reset-en-2",
+   "text": "mark the review as unread",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "reviewSeenReset"
+   }
+  },
+  {
+   "id": "p6-nav-analysis-zh",
+   "text": "给我看上个月的分析",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo"
+   }
+  },
+  {
+   "id": "p6-nav-review-zh",
+   "text": "打开这个月的回顾",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo"
+   }
+  },
+  {
+   "id": "p6-nav-analysis-en",
+   "text": "show me the analysis for last month",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo"
+   }
+  },
+  {
+   "id": "p6-nav-review-fr",
+   "text": "ouvre la rétrospective de ce mois",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "navigateTo"
+   }
+  },
+  {
+   "id": "p6-tally-set-zh",
+   "text": "次数卡只数咖啡和奶茶",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedSet"
+   }
+  },
+  {
+   "id": "p6-tally-add-zh",
+   "text": "次数卡再数打车",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedAdd"
+   }
+  },
+  {
+   "id": "p6-tally-off-zh",
+   "text": "次数卡别数奶茶了",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedRemove"
+   }
+  },
+  {
+   "id": "p6-tally-set-en",
+   "text": "count only coffee and tea on the tally card",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedSet"
+   }
+  },
+  {
+   "id": "p6-tally-add-es",
+   "text": "cuenta también el taxi en el recuento",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedAdd"
+   }
+  },
+  {
+   "id": "p6-tally-off-de",
+   "text": "zähle tee nicht mehr auf dem zähler",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "tallyCountedRemove"
+   }
+  },
+  {
+   "id": "p6-widget-bars-monthly",
+   "text": "小组件柱子改成按月",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p6-widget-bars-daily",
+   "text": "widget 柱子按天看",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p6-widget-bars-home",
+   "text": "主屏柱子换成按月",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p6-en-widget-bars-month",
+   "text": "Show the widget bars by month",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p6-en-widget-bars-day",
+   "text": "Switch the widget bars to daily",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p6-fr-widget-bars",
+   "text": "mets les barres du widget par mois",
+   "split": "dev",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p6-de-widget-bars",
+   "text": "zeig die widget-balken monatlich",
+   "split": "heldout",
+   "expect": {
+    "route": "configure",
+    "capability": "widgetBarsSet"
+   }
+  },
+  {
+   "id": "p2c-1",
+   "text": "今天天气怎么样",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p2c-2",
+   "text": "给我讲个笑话",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p2c-3",
+   "text": "番茄炒蛋怎么做好吃",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p2c-4",
+   "text": "你是谁",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p2c-5",
+   "text": "嗯",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p2c-6",
+   "text": "3 加 5 等于几",
+   "split": "dev",
+   "expect": {
+    "route": "outOfScope"
+   }
+  },
+  {
+   "id": "p7-q-total-dining",
+   "text": "这个月吃饭花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-total-plain",
+   "text": "这个月花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-total-last",
+   "text": "上个月一共花了多少钱",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-total-natural",
+   "text": "按自然月算这个月花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-total-3m",
+   "text": "近三个月一共花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-total-lastyear",
+   "text": "去年一共花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-total-alltime",
+   "text": "有史以来一共花了多少",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-cat-month",
+   "text": "钱都花在哪些分类了",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-cat-year",
+   "text": "今年钱花在哪些分类",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-merchants",
+   "text": "哪家店花得最多",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-merchants-year",
+   "text": "今年哪家店花得最多",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-delta",
+   "text": "这个月比上个月多花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-trend-12",
+   "text": "近 12 个月的走势",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-count",
+   "text": "这个月记了几笔",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-last-merchant",
+   "text": "上次在星巴克花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-currency",
+   "text": "这个月 EUR 花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-merchant-filter",
+   "text": "这个月在 Tesco 花了多少",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-cat-transport",
+   "text": "上个月坐车花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-total-month",
+   "text": "How much did I spend this month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-total-cat",
+   "text": "How much did I spend on Dining last month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-merchants",
+   "text": "Which shop did I spend the most at this year",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-delta",
+   "text": "How much more than last month did I spend",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-count",
+   "text": "how many entries did I log this month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-trend",
+   "text": "show me the trend over the last 12 months",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-category",
+   "text": "what did I spend it on this year",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-merchant-filter",
+   "text": "how much at Tesco last year",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-average",
+   "text": "我平均每天花多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-amount-range",
+   "text": "超过 100 块的都有哪些",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-week",
+   "text": "这周花了多少",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-card-en",
+   "text": "which card did I use the most",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-budget-left",
+   "text": "这个月预算还剩多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-yoy",
+   "text": "这个月比去年同期多花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-claim-out",
+   "text": "还有多少没报",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-claim-out-en",
+   "text": "what's still outstanding on my expenses",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-claim-count",
+   "text": "有几笔垫付还没回来",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-iou-person",
+   "text": "跟老王的账还欠我多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-iou-total-en",
+   "text": "how much have I lent out in total",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-topup-year",
+   "text": "今年一共充了多少",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-savings-year",
+   "text": "今年一共存了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-kind-neg-coffee-en",
+   "text": "how much did I spend on coffee this month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-kind-neg-taxi",
+   "text": "上个月打车花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-refuse-card-balance",
+   "text": "健身卡还剩多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-refuse-loan-interest",
+   "text": "这笔借款利息多少",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-fr-total",
+   "text": "combien j'ai dépensé ce mois-ci",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-fr-lastmonth-cat",
+   "text": "combien j'ai dépensé en Dining le mois dernier",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-fr-count",
+   "text": "combien de transactions ce mois-ci",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-fr-refuse-avg",
+   "text": "quelle est ma moyenne journalière",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-de-total",
+   "text": "wie viel habe ich diesen Monat ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-de-lastmonth-cat",
+   "text": "wie viel habe ich letzten Monat für Dining ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-de-merchant",
+   "text": "welcher Händler hat mich dieses Jahr am meisten gekostet",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-de-refuse-week",
+   "text": "wie viel habe ich diese Woche ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-es-total",
+   "text": "cuánto he gastado este mes",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-es-lastmonth-cat",
+   "text": "cuánto gasté el mes pasado en Dining",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-es-count",
+   "text": "cuántos movimientos tengo este mes",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-es-refuse-budget",
+   "text": "cuánto me queda de presupuesto",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-pt-total",
+   "text": "quanto gastei este mês",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-pt-year",
+   "text": "quanto gastei este ano",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-pt-merchant",
+   "text": "que comerciante me custou mais este ano",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-pt-refuse-avg",
+   "text": "qual é a minha média mensal",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-today",
+   "text": "今天花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-yesterday",
+   "text": "昨天一共花了多少钱",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-lastweek-count",
+   "text": "上周记了几笔",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-month-before-last",
+   "text": "上上个月一共花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-this-quarter",
+   "text": "这个季度花在餐饮上多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-last-quarter-cat",
+   "text": "上个季度钱都花在哪些分类了",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-today",
+   "text": "how much did I spend today",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-this-week",
+   "text": "how much have I spent this week",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-last-quarter",
+   "text": "which shop did I spend the most at last quarter",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-fr-yesterday",
+   "text": "combien ai-je dépensé hier",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-de-lastweek",
+   "text": "wie viel habe ich letzte Woche ausgegeben",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-es-quarter",
+   "text": "cuánto he gastado este trimestre",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-pt-today",
+   "text": "quanto gastei hoje",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-week-before-last",
+   "text": "上上周花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-no-rolling-week-en",
+   "text": "how much did I spend in the past week",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-above",
+   "text": "这个月超过 50 的有几笔",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-below",
+   "text": "上个月少于 20 块的都有哪些",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-suffix",
+   "text": "今年 500 元以上的一共多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-between",
+   "text": "这个月 50 到 100 之间的有几笔",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-exact-boundary",
+   "text": "这个月不超过 100 的花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-amount-above",
+   "text": "show me entries more than 50 this month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-amount-between",
+   "text": "how many entries between 20 and 50 last month",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-en-amount-at-least",
+   "text": "how many entries were at least 30 last month",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-fr-amount",
+   "text": "combien ai-je dépensé de plus de 40 ce mois-ci",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-de-amount",
+   "text": "wie viele Buchungen über 25 gab es diesen Monat",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-trap-over",
+   "text": "show me the trend over the last 12 months",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-trap-months",
+   "text": "过去 3 个月一共花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-amount-trap-vague",
+   "text": "一万以上的都有哪些",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-account-zh",
+   "text": "健身卡这个月花了多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-account-en",
+   "text": "how much did I spend on the Gym card this month",
+   "split": "heldout",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p7-q-account-not-balance",
+   "text": "健身卡还剩多少",
+   "split": "dev",
+   "expect": {
+    "route": "query"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-headline",
+   "text": "上个月所有 Tesco 改成日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-starbucks",
+   "text": "这个月所有星巴克改成餐饮",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-place",
+   "text": "把上个月在 Tesco 的账都归到日用",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-cat-filter",
+   "text": "把上个月的餐饮改成日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-year",
+   "text": "今年所有 Uber 改成交通",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-alltime",
+   "text": "有史以来所有 Amazon 都归到购物",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-no-period",
+   "text": "所有 Costa 改成餐饮",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-headline",
+   "text": "Change all my Tesco entries last month to Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-move",
+   "text": "Move all my Lidl entries this month into Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-file",
+   "text": "File all my Uber entries from last month as Transport",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-asda",
+   "text": "Change all my Asda entries to Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-autogrill",
+   "text": "Change all my Autogrill entries to Dining",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-d-uber",
+   "text": "删掉这个月所有 Uber 的账",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-d-last",
+   "text": "把上个月所有 Deliveroo 的账删掉",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-d-category",
+   "text": "把上个月的娱乐全删掉",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-delete",
+   "text": "delete all my Deliveroo entries from last month",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-delete-at",
+   "text": "remove everything I logged at Starbucks this month",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-all-zh",
+   "text": "删掉所有账",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-all-en",
+   "text": "delete all my entries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-all-recat",
+   "text": "把所有账都改成日用",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-noscope-zh",
+   "text": "把上个月的账都改成日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-noscope-en",
+   "text": "change everything from last month to Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-no-target",
+   "text": "把上个月所有 Tesco 的账改一改",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-contradict",
+   "text": "删掉上个月的 Tesco 改成日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-amount",
+   "text": "把超过 100 的账都删掉",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-dup",
+   "text": "删掉重复的那几笔",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-field-zh",
+   "text": "把那笔的金额改成 68",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-field-en",
+   "text": "change the amount of that entry to 68",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-oos-weather",
+   "text": "今天天气怎么样",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-oos-flight",
+   "text": "帮我订一张去巴黎的机票",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-mark-claim",
+   "text": "把这个月所有星巴克都标成垫付",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-unmark-scoped",
+   "text": "把这个月所有星巴克的账都不算垫付了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-unmark-bare",
+   "text": "这几笔不算垫付了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-mark-topup-en",
+   "text": "mark them as top ups, all the Boots ones",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-settle-iou",
+   "text": "跟老王的账结清了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-settle-claim-en",
+   "text": "the Starbucks claim got reimbursed",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-account-rename",
+   "text": "把健身卡改名成健身年卡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-account-clear",
+   "text": "这几笔不属于健身卡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-refuse-amount-edit",
+   "text": "把那笔金额改成 50",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-fr-recat",
+   "text": "reclasse toutes les dépenses chez Tesco en Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-fr-delete",
+   "text": "supprime toutes les dépenses chez Deliveroo du mois dernier",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-fr-refuse-field",
+   "text": "change le montant de cette dépense",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-de-recat",
+   "text": "ordne alle Buchungen bei Tesco als Groceries ein",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-de-delete",
+   "text": "lösche alle Buchungen bei Deliveroo vom letzten Monat",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-de-refuse-dup",
+   "text": "lösche die doppelt erfassten Buchungen",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-es-recat",
+   "text": "reclasifica todos los movimientos en Tesco como Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-es-delete",
+   "text": "elimina todos los movimientos en Deliveroo del mes pasado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-es-refuse-amount",
+   "text": "elimina los movimientos de más de 50",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-pt-recat",
+   "text": "reclassifica todos os lançamentos em Tesco como Groceries",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-pt-delete",
+   "text": "elimina todos os lançamentos em Deliveroo do mês passado",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-pt-refuse-field",
+   "text": "muda o montante desse lançamento",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-amount-setkind",
+   "text": "把这个月超过 500 的都标成垫付",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-amount-recat",
+   "text": "上个月 100 以上的都归到日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-amount-between",
+   "text": "这个月 20 到 50 之间的都改成餐饮",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-amount-delete",
+   "text": "delete everything over 200 this month",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-en-amount-recat",
+   "text": "move entries under 10 last month into Groceries",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-amount-vague",
+   "text": "把超过一万的都删掉",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-r-amount-vague-en",
+   "text": "delete anything above that",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-period-week",
+   "text": "把上周所有 Tesco 改成日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-period-today",
+   "text": "删掉今天所有 Uber 的账",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-period-decoy",
+   "text": "把上上周所有 Tesco 改成日用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-on-zh",
+   "text": "这个月在 Waterstones 买的都标上报税要用",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-off-zh",
+   "text": "所有 Waterstones 的账不用报税了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-on-en",
+   "text": "mark all my Waterstones entries as tax-relevant",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-on-zh",
+   "text": "上个月所有 Nando's 都标成共享",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-off-en",
+   "text": "these Nando's ones aren't shared any more",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-empty-account-zh",
+   "text": "把那批没卡名的归到健身卡",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-empty-account-en",
+   "text": "move the entries without a card name onto the Gym card",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-negative-bike",
+   "text": "把所有共享单车的账都改成交通",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-on-fr",
+   "text": "marquer comme partagé toutes mes dépenses chez Nando's du mois dernier",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-off-de",
+   "text": "die Nando's ausgaben sind nicht mehr geteilt",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-on-es",
+   "text": "márcalos como compartidos todos mis gastos de Nando's",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-off-pt",
+   "text": "as despesas em Nando's já não são partilhadas",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-on-de",
+   "text": "markiere alle Waterstones ausgaben für die steuer",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-off-fr",
+   "text": "les dépenses chez Waterstones ne sont plus pour les impôts",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-on-pt",
+   "text": "marca todas as despesas da Waterstones para os impostos",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-off-es",
+   "text": "todos mis gastos de Waterstones ya no son para la declaración",
+   "split": "heldout",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-split-off-zh",
+   "text": "上个月所有 Nando's 都不算分摊了",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p8-e-tax-off-zh-2",
+   "text": "把 Waterstones 那些账的税务标去掉",
+   "split": "dev",
+   "expect": {
+    "route": "edit"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-headline",
+   "text": "星巴克 32",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-headline-en",
+   "text": "Starbucks 4.50",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-symbol-gbp",
+   "text": "Pret £6.20",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-symbol-eur",
+   "text": "Lidl 12,40 €",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-code",
+   "text": "Tesco 12.40 GBP",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-yen-sign",
+   "text": "星巴克 ¥32",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-verb-zh",
+   "text": "在星巴克花了 32 块",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-verb-en",
+   "text": "spent 8.75 at Costa",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-yesterday",
+   "text": "昨天在星巴克花了 32 块",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-yesterday-en",
+   "text": "Tesco 12.40 yesterday",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-day-before",
+   "text": "前天买菜 30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-days-ago",
+   "text": "3 天前在 Costa 花了 18",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-days-ago-en",
+   "text": "2 days ago at Pret 6.20",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-last-friday",
+   "text": "上周五 Tesco 12.40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-last-friday-en",
+   "text": "last friday at Waitrose 22.30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-bare-weekday",
+   "text": "周日在 Costa 花了 3.20",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-abbrev-trap",
+   "text": "Monzo 20",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-next-trap",
+   "text": "Next 45",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-absolute-date",
+   "text": "3月5日 Tesco 12.40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-no-amount",
+   "text": "星巴克",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-no-amount-en",
+   "text": "coffee at Pret",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-no-merchant",
+   "text": "花了 45 块",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-quantifier",
+   "text": "买了 2 杯咖啡花了 16",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-two-amounts",
+   "text": "Costa 3.20 and Pret 4.10",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-future",
+   "text": "明天要去 Tesco 买菜 30",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-future-en",
+   "text": "next monday at Pret 6.20",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-refund",
+   "text": "Tesco 退款 12.40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-refund-en",
+   "text": "Amazon refunded 25.99",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-recurring",
+   "text": "每月房租 800",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-recurring-en",
+   "text": "Netflix 10.99 every month",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-oos-joke",
+   "text": "给我讲个笑话",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-oos-weather",
+   "text": "今天天气怎么样",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-claim",
+   "text": "在星巴克垫了 300",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-claim-en",
+   "text": "expensed 300 at Pret for the client",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-topup",
+   "text": "健身卡充了 500",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-topup-noacct",
+   "text": "充了 500",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-topup-en",
+   "text": "topped up the gym card with 500",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-savings",
+   "text": "存了 300",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-savings-en",
+   "text": "put aside 300",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-savings-split-en",
+   "text": "put 300 aside this month",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-loan",
+   "text": "借给张三 500",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-loan-back",
+   "text": "张三还我 200",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-fr-bare",
+   "text": "Monoprix 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-fr-spent",
+   "text": "j'ai dépensé 32 chez Starbucks hier",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-fr-euro",
+   "text": "Carrefour 24 euros hier",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-fr-refuse-future",
+   "text": "demain je paie 50 chez Fnac",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-de-bare",
+   "text": "Rewe 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-de-spent",
+   "text": "gestern 32 bei Starbucks bezahlt",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-de-euro",
+   "text": "Aldi 24 Euro gestern",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-de-refuse-recurring",
+   "text": "Netflix 9,99 jeden Monat",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-es-bare",
+   "text": "Mercadona 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-es-spent",
+   "text": "ayer gasté 32 en Starbucks",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-es-euro",
+   "text": "Carrefour 24 euros ayer",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-es-refuse-refund",
+   "text": "me devolvieron 20 de Zara",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-pt-bare",
+   "text": "Continente 12,40",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-pt-spent",
+   "text": "ontem gastei 32 no Starbucks",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-pt-euro",
+   "text": "Continente 24 euros ontem",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-pt-refuse-future",
+   "text": "amanhã pago 50 na Fnac",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-cny-word-trap",
+   "text": "面馆 26 人民币",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-franc-substring-trap",
+   "text": "Franco Manca 22",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-en-people-count",
+   "text": "Costa 3 people 24",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-en-nights-count",
+   "text": "Premier Inn 2 nights 180",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-en-sessions-count",
+   "text": "yoga studio 10 sessions 90",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-zh-hours-count",
+   "text": "健身房 3 小时 20",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-zh-weeks-count",
+   "text": "游泳班报了 2 星期 300",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-fr-nuits-count",
+   "text": "Hôtel Bellevue 2 nuits 180",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-de-naechte-count",
+   "text": "Hotel 3 Nächte 240",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-es-noches-count",
+   "text": "hostal 2 noches 150",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-pt-noites-count",
+   "text": "Hotel Azul 150 pelas 2 noites",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-note-zh",
+   "text": "在星巴克花了 32，备注：和小王 AA 的",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-note-en",
+   "text": "Starbucks 4.50, note: split with Alex later",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-note-amount-trap",
+   "text": "买菜 30，备注：他先垫了 200",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-split-zh",
+   "text": "Nando's 48，是 AA 的",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-split-en",
+   "text": "Nando's 48, we split the bill",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-tax-zh",
+   "text": "在 Waterstones 买了本书 60，报税要用",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-tax-en",
+   "text": "I paid 60 at Waterstones, for my tax return",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-card-spend-zh",
+   "text": "用健身卡付了一节课 80",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-card-spend-en",
+   "text": "paid 80 with the Gym card for a class",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-relations-zh",
+   "text": "给小张随了 800 的份子",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-thb-zh",
+   "text": "在 Starbucks 花了 120 泰铢",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-thb-en",
+   "text": "Starbucks 120 baht",
+   "split": "heldout",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-try-lowercase-trap",
+   "text": "I'll try 20 at Tesco",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-try-uppercase",
+   "text": "paid 500 TRY at the bazaar",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  },
+  {
+   "id": "p9-s-split-negated-zh",
+   "text": "这顿不分摊，星巴克 32",
+   "split": "dev",
+   "expect": {
+    "route": "log"
+   },
+   "note": "ailab 第二跳语料；期望动词是族名，⛔ 不是路由判据"
+  }
+ ]
+}

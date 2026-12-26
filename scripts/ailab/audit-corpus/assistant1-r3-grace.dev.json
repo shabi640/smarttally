@@ -1,0 +1,346 @@
+{
+ "_comment": "assistant-1 第三轮审查修补（2026-10-20）· ⑤ 宽限 0 整句白名单的 dev 族（六语，带模型量；零模型不算 delta）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "cases": [
+  {
+   "id": "a1r3-gr-zh-01",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "一离开就锁太烦了，宽限改成五分钟",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-zh-02",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "老是一切出去就锁，宽限给我一分钟",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-zh-03",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "现在一离开就锁，宽限改长到五分钟",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-zh-04",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "我一离开就要立刻锁上",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-zh-05",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "宽限设成立刻",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-zh-06",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "切到后台马上上锁",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-zh-07",
+   "lang": "zh",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "一离开就锁，宽限设成五分钟吧",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-en-08",
+   "lang": "en",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "It locks the second I leave, give me a one minute grace period",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-en-09",
+   "lang": "en",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "Every time I switch apps it locks, make the grace period five minutes",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-en-10",
+   "lang": "en",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "lock the app immediately when I leave",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-en-11",
+   "lang": "en",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "set the grace period to zero",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-en-12",
+   "lang": "en",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "Lock immediately — actually, set it to five minutes",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-fr-13",
+   "lang": "fr",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "L'app se verrouille tout de suite, mets le délai à cinq minutes",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-fr-14",
+   "lang": "fr",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "verrouille immédiatement",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-de-15",
+   "lang": "de",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "Die App sperrt sofort, stell die Sperrverzögerung auf eine Minute",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-de-16",
+   "lang": "de",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "sofort sperren",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-es-17",
+   "lang": "es",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "Se bloquea enseguida, pon el margen en cinco minutos",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "300"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-es-18",
+   "lang": "es",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "bloquea la app inmediatamente",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-pt-19",
+   "lang": "pt",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "Bloqueia logo que saio, põe a tolerância em um minuto",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "60"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  },
+  {
+   "id": "a1r3-gr-pt-20",
+   "lang": "pt",
+   "kind": "grace-r3",
+   "split": "dev",
+   "text": "bloqueia imediatamente",
+   "expect": {
+    "route": "configure",
+    "capability": "appLockGrace",
+    "delta": {
+     "graceSeconds": "0"
+    },
+    "split": "dev",
+    "kind": "grace-r3"
+   },
+   "note": "B097 ⑤ 第三轮审查修补（2026-10-20）：宽限 0 只在整句就是「立刻锁 / 把宽限设成立刻」时覆盖模型；现状 / 抱怨 / 要宽限 / 改主意交模型（期望写用户要的那一档，带模型量）。 ⚠️ dev：写的人读过词表（第三轮审查修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155。"
+  }
+ ]
+}

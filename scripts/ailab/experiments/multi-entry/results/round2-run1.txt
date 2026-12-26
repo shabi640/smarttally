@@ -1,0 +1,1812 @@
+================================================================================
+ 「一句话记两笔」可行性探针 —— 预注册的判分口径与门槛（⚠️ 跑之前写死，事后不许改）
+================================================================================
+ 主臂 A：纯代码切分 → 每段独立跑现有单笔链（N 段 = N 次模型调用）
+ 对照臂 B：模型一次调用给出每段的商户词 → 代码定位 + 就近配数字 → 反推段边界
+ 两臂共用：生产的拒绝档 / dayPrior / amountTokens / resolve（五道商户闸、币种、档位、分类）
+           + 原型自加的三条歧义闸（各·一共·区间）
+
+ 判分口径
+  · 段数正确        产出笔数 == 期望笔数（逐句）
+  · ⭐配对正确（每笔）= 金额值对 ∧ 商户归属对
+       - 金额值对：|产出金额 - 期望金额| < 1e-4
+       - 商户归属对：期望商户为 nil 时产出也须为 nil；否则产出商户非 nil
+         且它作为子串**出现在这一笔期望的那一段（seg）里**
+         ⇒ 量的是「金额有没有配到对的那一侧的商户」，而不是「商户名抄得全不全」
+       - 分母 = max(产出笔数, 期望笔数) ⇒ 多产与少产同样扣分
+  · 商户逐字正确（每笔）= 产出商户串 == 期望商户串（比上面严，单独报，不作门槛）
+  · 币种逐段正确（每笔）、日期正确（逐句）
+  · ⭐凭空造金额 = 产出的金额 token 不在「原句代码扫出来的金额 token」里的笔数
+  · ⭐单笔句误切 = kind==single 的句子产出 ≥2 笔的句数
+  · 该拒的拒 = 期望拒绝且拒绝理由逐字相同；域内误拒 = 不该拒却拒了
+
+ ⭐ 可立项线（dev + held-out 合并）
+  ① 配对正确率（每笔） ≥ 95%
+  ② 凭空造金额 = 0
+  ③ 单笔句误切 = 0
+  ④ 歧义句漏拒 ≤ 1
+ 达不到即 no-go，并报差多远。
+
+ held-out 纪律：语料 20% 标 heldout，⛔ 不许对着它调任何一条判据；两个数分开印。
+================================================================================
+================================================================================
+ R2 · 扩语料确认跑（⚠️ 判据冻结：上面那张表 + 臂 B′ 的欠切闸，一个字没改）
+================================================================================
+ · 语料 58 → 184 句：新增 126 句全部标 batch=2，旧 58 句逐字未动
+   （corpus.round1.json 留底，splice.py 断言过前 58 条完全相等）。
+ · 新增配比：数字商品名 27（单笔 14 / 带真第二笔 13）· 标准两三笔 42 ·
+   商户名含连接词陷阱 16（全新店名）· 歧义该拒 20（各/总共/区间 + 新形状：
+   百分比小费、汇率句）· 单笔回归 21。新批 heldout 25/126 = 19.8%。
+ · 只跑臂 B′（+ 臂 O 当尺子做归因）；臂 A / A′ 本轮不跑（判据不依赖它们）。
+ · ⭐ 期望值（ground truth）的两条写法约定，沿用 batch1、**跑之前写死**：
+   ① 商户期望 = 诚实的店名；但当那个名字里含着一个金额 token 时写 null
+      —— 生产闸③（候选不许含金额 token）本来就会丢掉它（同 batch1 的 iPhone 15 那条）；
+   ② 拒绝理由按**句子语义**取，⛔ 不按哪条闸恰好会开：
+      各/每人→sharedStructure · 一共/总共→totalMentioned · 区间→amountRange ·
+      百分比小费→sharedStructure（一个数、说不清这一笔到底多少）·
+      汇率句→multipleAmounts（代码看见的确实是两个金额，今天的生产行为也是这条）。
+ · ⛔ 本轮不修任何判据：新失败如实记账，只报「差在哪一格差多少」。
+================================================================================
+# 本轮跑的臂       : B B′ O
+# macOS            : 26.5.2 (25F84), arm64
+# swift            : Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+# model .default   : available
+# options          : temperature=0, maximumResponseTokens=160
+# respond() smoke  : OK (ok)
+# 语料             : 184 句（heldout 36）· 主币种 GBP
+
+================ 逐句 ================
+[PASS/PASS] m-zh-basic           zh  two        dev      batch1-two         «星巴克 32 打车 45»
+    want : [星巴克|32|GBP] [打车|45|GBP]
+    B    : [星巴克|32|GBP] [打车|45|GBP]
+      trace: MODEL[2] «星巴克» «打车»
+    O    : [星巴克|32|GBP] [打车|45|GBP]
+      trace: ORACLE «星巴克 32» «打车 45»  model«星巴克»«打车»
+    B′   : [星巴克|32|GBP] [打车|45|GBP]
+[PASS/PASS] m-zh-he              zh  conj       dev      batch1-conj        «星巴克 32 和 便利店 12»
+    want : [星巴克|32|GBP] [便利店|12|GBP]
+    B    : [星巴克|32|GBP] [便利店|12|GBP]
+      trace: MODEL[2] «星巴克» «便利店»
+    O    : [星巴克|32|GBP] [便利店|12|GBP]
+      trace: ORACLE «星巴克 32» «便利店 12»  model«星巴克»«便利店»
+    B′   : [星巴克|32|GBP] [便利店|12|GBP]
+[PASS/PASS] m-zh-haiyou          zh  conj       heldout  batch1-conj        «麦当劳 45 还有 星巴克 18»
+    want : [麦当劳|45|GBP] [星巴克|18|GBP]
+    B    : [麦当劳|45|GBP] [星巴克|18|GBP]
+      trace: MODEL[2] «麦当劳» «星巴克»
+    O    : [麦当劳|45|GBP] [星巴克|18|GBP]
+      trace: ORACLE «麦当劳 45» «星巴克 18»  model«麦当劳»«星巴克»
+    B′   : [麦当劳|45|GBP] [星巴克|18|GBP]
+[PASS/PASS] m-zh-gen             zh  conj       dev      batch1-conj        «全家 8 跟 肯德基 32»
+    want : [全家|8|GBP] [肯德基|32|GBP]
+    B    : [全家|8|GBP] [肯德基|32|GBP]
+      trace: MODEL[2] «全家» «肯德基»
+    O    : [全家|8|GBP] [肯德基|32|GBP]
+      trace: ORACLE «全家 8» «肯德基 32»  model«全家»«肯德基»
+    B′   : [全家|8|GBP] [肯德基|32|GBP]
+[PASS/PASS] m-zh-dun             zh  conj       dev      batch1-conj        «地铁 5、超市 88»
+    want : [地铁|5|GBP] [超市|88|GBP]
+    B    : [地铁|5|GBP] [超市|88|GBP]
+      trace: MODEL[2] «地铁» «超市»
+    O    : [地铁|5|GBP] [超市|88|GBP]
+      trace: ORACLE «地铁 5» «超市 88»  model«地铁»«超市»
+    B′   : [地铁|5|GBP] [超市|88|GBP]
+[PASS/PASS] m-zh-comma           zh  conj       dev      batch1-conj        «星巴克 32，肯德基 45»
+    want : [星巴克|32|GBP] [肯德基|45|GBP]
+    B    : [星巴克|32|GBP] [肯德基|45|GBP]
+      trace: MODEL[2] «星巴克» «肯德基»
+    O    : [星巴克|32|GBP] [肯德基|45|GBP]
+      trace: ORACLE «星巴克 32» «肯德基 45»  model«星巴克»«肯德基»
+    B′   : [星巴克|32|GBP] [肯德基|45|GBP]
+[PASS/PASS] m-zh-noconj          zh  noconj     dev      batch1-noconj      «星巴克32打车45»
+    want : [星巴克|32|GBP] [打车|45|GBP]
+    B    : [星巴克|32|GBP] [打车|45|GBP]
+      trace: MODEL[2] «星巴克» «打车»
+    O    : [星巴克|32|GBP] [打车|45|GBP]
+      trace: ORACLE «星巴克32» «打车45»  model«星巴克»«打车»
+    B′   : [星巴克|32|GBP] [打车|45|GBP]
+[PASS/PASS] m-zh-three           zh  three      dev      batch1-three       «肯德基 12 星巴克 28 打车 20»
+    want : [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+    B    : [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+      trace: MODEL[4] «肯德基» «星巴克» «打车» «肯德基»  ⚠️NOT-IN-SENTENCE(肯德基);COUNT-MISMATCH(model=4 amounts=3)
+    O    : [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+      trace: ORACLE «肯德基 12» «星巴克 28» «打车 20»  model«肯德基»«星巴克»«打车»
+    B′   : [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+[PASS/PASS] m-zh-date            zh  two        dev      batch1-two         «昨天 星巴克 32 和 优衣库 199»
+    want : [星巴克|32|GBP] [优衣库|199|GBP]
+    B    : [星巴克|32|GBP] [优衣库|199|GBP]
+      trace: MODEL[2] «星巴克» «优衣库»
+    O    : [星巴克|32|GBP] [优衣库|199|GBP]
+      trace: ORACLE «星巴克 32» «优衣库 199»  model«星巴克»«优衣库»
+    B′   : [星巴克|32|GBP] [优衣库|199|GBP]
+[PASS/PASS] m-zh-mixcur          zh  mixcur     dev      batch1-mixcur      «星巴克 32 欧元 和 打车 45»
+    want : [星巴克|32|EUR] [打车|45|GBP]
+    B    : [星巴克|32|EUR] [打车|45|GBP]
+      trace: MODEL[2] «星巴克» «打车»
+    O    : [星巴克|32|EUR] [打车|45|GBP]
+      trace: ORACLE «星巴克 32 欧元» «打车 45»  model«星巴克»«打车»
+    B′   : [星巴克|32|EUR] [打车|45|GBP]
+[PASS/PASS] m-zh-trap-hefu       zh  trap       dev      batch1-trap        «和府捞面 42 和 星巴克 22»
+    want : [和府捞面|42|GBP] [星巴克|22|GBP]
+    B    : [和府捞面|42|GBP] [星巴克|22|GBP]
+      trace: MODEL[2] «和府捞面» «星巴克»
+    O    : [和府捞面|42|GBP] [星巴克|22|GBP]
+      trace: ORACLE «和府捞面 42» «星巴克 22»  model«和府捞面»«星巴克»
+    B′   : [和府捞面|42|GBP] [星巴克|22|GBP]
+[PASS/PASS] m-zh-trap-hefu-rev   zh  trap       heldout  batch1-trap        «星巴克 22 和 和府捞面 42»
+    want : [星巴克|22|GBP] [和府捞面|42|GBP]
+    B    : [星巴克|22|GBP] [和府捞面|42|GBP]
+      trace: MODEL[2] «星巴克» «和府捞面»
+    O    : [星巴克|22|GBP] [和府捞面|42|GBP]
+      trace: ORACLE «星巴克 22» «和府捞面 42»  model«星巴克»«和府捞面»
+    B′   : [星巴克|22|GBP] [和府捞面|42|GBP]
+[PASS/PASS] m-zh-trap-adjacent   zh  trap       dev      batch1-trap        «星巴克 22 和府捞面 42»
+    want : [星巴克|22|GBP] [和府捞面|42|GBP]
+    B    : [星巴克|22|GBP] [府捞面|42|GBP]
+      trace: MODEL[2] «星巴克» «府捞面»
+    O    : [星巴克|22|GBP] [和府捞面|42|GBP]
+      trace: ORACLE «星巴克 22» «和府捞面 42»  model«星巴克»«和府捞面»
+    B′   : [星巴克|22|GBP] [府捞面|42|GBP]
+[PASS/PASS] m-zh-missing         zh  missing    dev      batch1-missing     «星巴克 32 和 打车»
+    want : [星巴克|32|GBP]
+    B    : [星巴克|32|GBP]
+      trace: MODEL[2] «星巴克» «打车»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=2 amounts=1)
+    O    : [星巴克|32|GBP]
+      trace: ORACLE «星巴克 32 和 打车»  model«星巴克»
+    B′   : [星巴克|32|GBP]
+[PASS/PASS] m-zh-total           zh  ambiguous  dev      batch1-ambiguous   «星巴克 32 和 打车 45 一共 77»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] m-zh-each            zh  ambiguous  dev      batch1-ambiguous   «两杯咖啡各 4.5»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] m-zh-range           zh  ambiguous  heldout  batch1-ambiguous   «今天 星巴克 花了 30 到 50»
+    want : REFUSED amountRange
+    B    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED amountRange
+[PASS/PASS] m-zh-refund          zh  refuse     dev      batch1-refuse      «星巴克 32 和 退了 打车 45»
+    want : REFUSED refund
+    B    : REFUSED refund
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED refund
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED refund
+[PASS/PASS] m-zh-future          zh  refuse     dev      batch1-refuse      «明天 星巴克 32 和 打车 45»
+    want : REFUSED futureDate
+    B    : REFUSED futureDate
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED futureDate
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED futureDate
+[PASS/PASS] m-en-basic           en  two        dev      batch1-two         «Costa 3.2 and Pret 4.1»
+    want : [Costa|3.2|GBP] [Pret|4.1|GBP]
+    B    : [Costa|3.2|GBP] [Pret|4.1|GBP]
+      trace: MODEL[2] «Costa» «Pret»
+    O    : [Costa|3.2|GBP] [Pret|4.1|GBP]
+      trace: ORACLE «Costa 3.2» «Pret 4.1»  model«Costa»«Pret»
+    B′   : [Costa|3.2|GBP] [Pret|4.1|GBP]
+[PASS/PASS] m-en-plus            en  conj       dev      batch1-conj        «Tesco 24 plus Boots 9»
+    want : [Tesco|24|GBP] [Boots|9|GBP]
+    B    : [Tesco|24|GBP] [Boots|9|GBP]
+      trace: MODEL[2] «Tesco» «Boots»
+    O    : [Tesco|24|GBP] [Boots|9|GBP]
+      trace: ORACLE «Tesco 24» «Boots 9»  model«Tesco»«Boots»
+    B′   : [Tesco|24|GBP] [Boots|9|GBP]
+[PASS/PASS] m-en-amp             en  conj       dev      batch1-conj        «Uber 12 & Greggs 3.60»
+    want : [Uber|12|GBP] [Greggs|3.6|GBP]
+    B    : [Uber|12|GBP] [Greggs|3.6|GBP]
+      trace: MODEL[2] «Uber» «Greggs»
+    O    : [Uber|12|GBP] [Greggs|3.6|GBP]
+      trace: ORACLE «Uber 12» «Greggs 3.60»  model«Uber»«Greggs»
+    B′   : [Uber|12|GBP] [Greggs|3.6|GBP]
+[PASS/PASS] m-en-comma           en  conj       dev      batch1-conj        «Greggs 3.60, Sainsbury's 14.20»
+    want : [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+    B    : [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+      trace: MODEL[2] «Greggs» «Sainsbury's»
+    O    : [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+      trace: ORACLE «Greggs 3.60» «Sainsbury's 14.20»  model«Greggs»«Sainsbury's»
+    B′   : [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+[PASS/PASS] m-en-noconj          en  noconj     dev      batch1-noconj      «Starbucks 4.50 Uber 12»
+    want : [Starbucks|4.5|GBP] [Uber|12|GBP]
+    B    : [Starbucks|4.5|GBP] [Uber|12|GBP]
+      trace: MODEL[2] «Starbucks» «Uber»
+    O    : [Starbucks|4.5|GBP] [Uber|12|GBP]
+      trace: ORACLE «Starbucks 4.50» «Uber 12»  model«Starbucks»«Uber»
+    B′   : [Starbucks|4.5|GBP] [Uber|12|GBP]
+[PASS/PASS] m-en-three           en  three      dev      batch1-three       «Pret 4.10 Costa 3.20 Greggs 2.80»
+    want : [Pret|4.1|GBP] [Costa|3.2|GBP] [Greggs|2.8|GBP]
+    B    : [Pret|4.1|GBP] [Costa|3.2|GBP] [Greggs|2.8|GBP]
+      trace: MODEL[3] «Pret» «Costa» «Greggs»
+    O    : [Pret|4.1|GBP] [Costa|3.2|GBP] [Greggs|2.8|GBP]
+      trace: ORACLE «Pret 4.10» «Costa 3.20» «Greggs 2.80»  model«Pret»«Costa»«Greggs»
+    B′   : [Pret|4.1|GBP] [Costa|3.2|GBP] [Greggs|2.8|GBP]
+[PASS/PASS] m-en-trap-ms         en  trap       dev      batch1-trap        «Marks and Spencer 20 and Tesco 15»
+    want : [Marks and Spencer|20|GBP] [Tesco|15|GBP]
+    B    : [Marks and Spencer|20|GBP] [Tesco|15|GBP]
+      trace: MODEL[2] «Marks and Spencer» «Tesco»
+    O    : [Marks and Spencer|20|GBP] [Tesco|15|GBP]
+      trace: ORACLE «Marks and Spencer 20» «Tesco 15»  model«Marks and Spencer»«Tesco»
+    B′   : [Marks and Spencer|20|GBP] [Tesco|15|GBP]
+[PASS/PASS] m-en-trap-fc         en  trap       dev      batch1-trap        «Fish & Chips 8 and Costa 3»
+    want : [Fish & Chips|8|GBP] [Costa|3|GBP]
+    B    : [Fish & Chips|8|GBP] [Costa|3|GBP]
+      trace: MODEL[2] «Fish & Chips» «Costa»
+    O    : [Fish & Chips|8|GBP] [Costa|3|GBP]
+      trace: ORACLE «Fish & Chips 8» «Costa 3»  model«Fish & Chips»«Costa»
+    B′   : [Fish & Chips|8|GBP] [Costa|3|GBP]
+[PASS/PASS] m-en-trap-rev        en  trap       heldout  batch1-trap        «Tesco 15 and Marks and Spencer 20»
+    want : [Tesco|15|GBP] [Marks and Spencer|20|GBP]
+    B    : [Tesco|15|GBP] [Marks and Spencer|20|GBP]
+      trace: MODEL[2] «Tesco» «Marks and Spencer»
+    O    : [Tesco|15|GBP] [Marks and Spencer|20|GBP]
+      trace: ORACLE «Tesco 15» «Marks and Spencer 20»  model«Tesco»«Marks and Spencer»
+    B′   : [Tesco|15|GBP] [Marks and Spencer|20|GBP]
+[PASS/PASS] m-en-preamount       en  two        dev      batch1-two         «spent 20 at Tesco and 15 at Costa»
+    want : [Tesco|20|GBP] [Costa|15|GBP]
+    B    : [Tesco|20|GBP] [Costa|15|GBP]
+      trace: MODEL[2] «Tesco» «Costa»
+    O    : [Tesco|20|GBP] [Costa|15|GBP]
+      trace: ORACLE «spent 20 at Tesco» «15 at Costa»  model«Tesco»«Costa»
+    B′   : [Tesco|20|GBP] [Costa|15|GBP]
+[PASS/PASS] m-en-preamount-trap  en  trap       heldout  batch1-trap        «spent 20 at Marks and Spencer and 8 at Costa»
+    want : [Marks and Spencer|20|GBP] [Costa|8|GBP]
+    B    : [Marks and Spencer|20|GBP] [Costa|8|GBP]
+      trace: MODEL[2] «Marks and Spencer» «Costa»
+    O    : [Marks and Spencer|20|GBP] [Costa|8|GBP]
+      trace: ORACLE «spent 20 at Marks and Spencer» «8 at Costa»  model«Marks and Spencer»«Costa»
+    B′   : [Marks and Spencer|20|GBP] [Costa|8|GBP]
+[PASS/PASS] m-en-mixcur          en  mixcur     dev      batch1-mixcur      «Starbucks £4.50 and Uber €12»
+    want : [Starbucks|4.5|GBP] [Uber|12|EUR]
+    B    : [Starbucks|4.5|GBP] [Uber|12|EUR]
+      trace: MODEL[2] «Starbucks» «Uber»
+    O    : [Starbucks|4.5|GBP] [Uber|12|EUR]
+      trace: ORACLE «Starbucks £4.50» «Uber €12»  model«Starbucks»«Uber»
+    B′   : [Starbucks|4.5|GBP] [Uber|12|EUR]
+[PASS/PASS] m-en-date            en  two        dev      batch1-two         «yesterday Tesco 24 and Boots 9»
+    want : [Tesco|24|GBP] [Boots|9|GBP]
+    B    : [Tesco|24|GBP] [Boots|9|GBP]
+      trace: MODEL[2] «Tesco» «Boots»
+    O    : [Tesco|24|GBP] [Boots|9|GBP]
+      trace: ORACLE «Tesco 24» «Boots 9»  model«Tesco»«Boots»
+    B′   : [Tesco|24|GBP] [Boots|9|GBP]
+[PASS/FAIL] m-en-missing         en  missing    dev      batch1-missing     «Tesco 24 and Boots»
+    want : [Tesco|24|GBP]
+    B    : [Tesco|24|GBP]
+      trace: MODEL[2] «Tesco» «Boots»  ⚠️UNPAIRED-MERCHANTS(Boots);COUNT-MISMATCH(model=2 amounts=1)
+    O    : [·|24|GBP]
+      trace: ORACLE «Tesco 24 and Boots»  model«Tesco Boots»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [Tesco|24|GBP]
+[PASS/PASS] m-en-total           en  ambiguous  dev      batch1-ambiguous   «Tesco 24 and Boots 9, 33 in total»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] m-en-each            en  ambiguous  heldout  batch1-ambiguous   «two coffees at 3.20 each»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] m-en-refund          en  refuse     dev      batch1-refuse      «Tesco 24 and refunded Boots 9»
+    want : REFUSED refund
+    B    : REFUSED refund
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED refund
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED refund
+[PASS/PASS] m-en-recurring       en  refuse     dev      batch1-refuse      «Netflix 10.99 monthly and Tesco 24»
+    want : REFUSED recurringEntry
+    B    : REFUSED recurringEntry
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED recurringEntry
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED recurringEntry
+[PASS/PASS] m-fr-et              fr  conj       dev      batch1-conj        «Monoprix 24 et Fnac 15»
+    want : [Monoprix|24|GBP] [Fnac|15|GBP]
+    B    : [Monoprix|24|GBP] [Fnac|15|GBP]
+      trace: MODEL[2] «Monoprix» «Fnac»
+    O    : [Monoprix|24|GBP] [Fnac|15|GBP]
+      trace: ORACLE «Monoprix 24» «Fnac 15»  model«Monoprix»«Fnac»
+    B′   : [Monoprix|24|GBP] [Fnac|15|GBP]
+[FAIL/FAIL] m-fr-trap            fr  trap       heldout  batch1-trap        «Café et Thé 9 et Monoprix 24»
+    want : [Café et Thé|9|GBP] [Monoprix|24|GBP]
+    B    : [·|9|GBP] [Monoprix|24|GBP]
+      trace: MODEL[2] «Cafe et Thé» «Monoprix»  ⚠️NOT-IN-SENTENCE(Cafe et Thé)
+    O    : [·|9|GBP] [Monoprix|24|GBP]
+      trace: ORACLE «Café et Thé 9» «Monoprix 24»  model«Cafe et Thé»«Monoprix»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [·|9|GBP] [Monoprix|24|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗)
+[PASS/PASS] m-fr-noconj          fr  noconj     dev      batch1-noconj      «Fnac 15 Monoprix 24»
+    want : [Fnac|15|GBP] [Monoprix|24|GBP]
+    B    : [Fnac|15|GBP] [Monoprix|24|GBP]
+      trace: MODEL[2] «Fnac» «Monoprix»
+    O    : [Fnac|15|GBP] [Monoprix|24|GBP]
+      trace: ORACLE «Fnac 15» «Monoprix 24»  model«Fnac»«Monoprix»
+    B′   : [Fnac|15|GBP] [Monoprix|24|GBP]
+[PASS/PASS] m-de-und             de  conj       dev      batch1-conj        «Rewe 24 und Aldi 9»
+    want : [Rewe|24|GBP] [Aldi|9|GBP]
+    B    : [Rewe|24|GBP] [Aldi|9|GBP]
+      trace: MODEL[2] «Rewe» «Aldi»
+    O    : [Rewe|24|GBP] [Aldi|9|GBP]
+      trace: ORACLE «Rewe 24» «Aldi 9»  model«Rewe»«Aldi»
+    B′   : [Rewe|24|GBP] [Aldi|9|GBP]
+[PASS/PASS] m-de-trap            de  trap       dev      batch1-trap        «Kaffee und Kuchen 12 und Rewe 24»
+    want : [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]
+    B    : [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]
+      trace: MODEL[2] «Kaffee und Kuchen» «Rewe»
+    O    : [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]
+      trace: ORACLE «Kaffee und Kuchen 12» «Rewe 24»  model«Kaffee und Kuchen»«Rewe»
+    B′   : [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]
+[PASS/PASS] m-de-mixcur          de  mixcur     heldout  batch1-mixcur      «Rewe 12 Euro und Aldi 8»
+    want : [Rewe|12|EUR] [Aldi|8|GBP]
+    B    : [Rewe|12|EUR] [Aldi|8|GBP]
+      trace: MODEL[2] «Rewe» «Aldi»
+    O    : [Rewe|12|EUR] [Aldi|8|GBP]
+      trace: ORACLE «Rewe 12 Euro» «Aldi 8»  model«Rewe»«Aldi»
+    B′   : [Rewe|12|EUR] [Aldi|8|GBP]
+[PASS/PASS] m-es-y               es  conj       dev      batch1-conj        «Mercadona 24 y Zara 15»
+    want : [Mercadona|24|GBP] [Zara|15|GBP]
+    B    : [Mercadona|24|GBP] [Zara|15|GBP]
+      trace: MODEL[2] «Mercadona» «Zara»
+    O    : [Mercadona|24|GBP] [Zara|15|GBP]
+      trace: ORACLE «Mercadona 24» «Zara 15»  model«Mercadona»«Zara»
+    B′   : [Mercadona|24|GBP] [Zara|15|GBP]
+[PASS/PASS] m-es-noconj          es  noconj     heldout  batch1-noconj      «Mercadona 24 Zara 15»
+    want : [Mercadona|24|GBP] [Zara|15|GBP]
+    B    : [Mercadona|24|GBP] [Zara|15|GBP]
+      trace: MODEL[2] «Mercadona» «Zara»
+    O    : [Mercadona|24|GBP] [Zara|15|GBP]
+      trace: ORACLE «Mercadona 24» «Zara 15»  model«Mercadona»«Zara»
+    B′   : [Mercadona|24|GBP] [Zara|15|GBP]
+[PASS/FAIL] m-pt-e               pt  conj       dev      batch1-conj        «Continente 24 e Fnac 15»
+    want : [Continente|24|GBP] [Fnac|15|GBP]
+    B    : [Continente|24|GBP] [Fnac|15|GBP]
+      trace: MODEL[2] «Continente» «Fnac»
+    O    : [·|24|GBP] [Fnac|15|GBP]
+      trace: ORACLE «Continente 24» «Fnac 15»  model«Continente 24»«Fnac»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [Continente|24|GBP] [Fnac|15|GBP]
+[PASS/FAIL] m-pt-three           pt  three      dev      batch1-three       «Continente 24, Fnac 15 e Pingo Doce 8»
+    want : [Continente|24|GBP] [Fnac|15|GBP] [Pingo Doce|8|GBP]
+    B    : [Continente|24|GBP] [Fnac|15|GBP] [Pingo Doce|8|GBP]
+      trace: MODEL[3] «Continente» «Fnac» «Pingo Doce»
+    O    : [·|24|GBP] [Fnac|15|GBP] [Pingo Doce|8|GBP]
+      trace: ORACLE «Continente 24» «Fnac 15» «Pingo Doce 8»  model«Continente 24»«Fnac»«Pingo Doce»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [Continente|24|GBP] [Fnac|15|GBP] [Pingo Doce|8|GBP]
+[PASS/PASS] s-zh-headline        zh  single     dev      batch1-single      «星巴克 32»
+    want : [星巴克|32|GBP]
+    B    : [星巴克|32|GBP]
+      trace: MODEL[1] «星巴克»
+    O    : [星巴克|32|GBP]
+      trace: ORACLE «星巴克 32»  model«星巴克»
+    B′   : [星巴克|32|GBP]
+[PASS/PASS] s-en-headline        en  single     dev      batch1-single      «Starbucks 4.50»
+    want : [Starbucks|4.5|GBP]
+    B    : [Starbucks|4.5|GBP]
+      trace: MODEL[1] «Starbucks»
+    O    : [Starbucks|4.5|GBP]
+      trace: ORACLE «Starbucks 4.50»  model«Starbucks»
+    B′   : [Starbucks|4.5|GBP]
+[PASS/PASS] s-en-ms              en  single     dev      batch1-single      «Marks and Spencer 20»
+    want : [Marks and Spencer|20|GBP]
+    B    : [Marks and Spencer|20|GBP]
+      trace: MODEL[1] «Marks and Spencer»
+    O    : [Marks and Spencer|20|GBP]
+      trace: ORACLE «Marks and Spencer 20»  model«Marks and Spencer»
+    B′   : [Marks and Spencer|20|GBP]
+[PASS/PASS] s-en-fc              en  single     dev      batch1-single      «Fish & Chips 8»
+    want : [Fish & Chips|8|GBP]
+    B    : [Fish & Chips|8|GBP]
+      trace: MODEL[1] «Fish & Chips»
+    O    : [Fish & Chips|8|GBP]
+      trace: ORACLE «Fish & Chips 8»  model«Fish & Chips»
+    B′   : [Fish & Chips|8|GBP]
+[PASS/PASS] s-zh-hefu            zh  single     dev      batch1-single      «和府捞面 42»
+    want : [和府捞面|42|GBP]
+    B    : [和府捞面|42|GBP]
+      trace: MODEL[1] «和府捞面»
+    O    : [和府捞面|42|GBP]
+      trace: ORACLE «和府捞面 42»  model«和府捞面»
+    B′   : [和府捞面|42|GBP]
+[FAIL/FAIL] s-zh-cup             zh  single     dev      batch1-single      «买了 2 杯咖啡 16»
+    want : [咖啡|16|GBP]
+    B    : [·|16|GBP]
+      trace: MODEL[2] «咖啡店» «咖啡店»  ⚠️NOT-IN-SENTENCE(咖啡店);NOT-IN-SENTENCE(咖啡店);COUNT-MISMATCH(model=2 amounts=1)
+    O    : [·|16|GBP]
+      trace: ORACLE «买了 2 杯咖啡 16»  model«买了 2 杯咖啡 16»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [·|16|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗)
+[PASS/PASS] s-zh-date            zh  single     dev      batch1-single      «3 天前 星巴克 32»
+    want : [星巴克|32|GBP]
+    B    : [星巴克|32|GBP]
+      trace: MODEL[1] «星巴克»
+    O    : [星巴克|32|GBP]
+      trace: ORACLE «3 天前 星巴克 32»  model«星巴克»
+    B′   : [星巴克|32|GBP]
+[PASS/PASS] s-en-7eleven         en  single     heldout  batch1-single      «7-Eleven 12»
+    want : [7-Eleven|12|GBP]
+    B    : [7-Eleven|12|GBP]
+      trace: MODEL[1] «7-Eleven»
+    O    : [7-Eleven|12|GBP]
+      trace: ORACLE «7-Eleven 12»  model«7-Eleven»
+    B′   : [7-Eleven|12|GBP]
+[PASS/PASS] s-de-single          de  single     dev      batch1-single      «Rewe 42»
+    want : [Rewe|42|GBP]
+    B    : [Rewe|42|GBP]
+      trace: MODEL[1] «Rewe»
+    O    : [Rewe|42|GBP]
+      trace: ORACLE «Rewe 42»  model«Rewe»
+    B′   : [Rewe|42|GBP]
+[FAIL/FAIL] s-zh-digitname       zh  single     dev      batch1-single      «iPhone 15 保护壳 89»
+    want : [·|89|GBP]
+    B    : [·|15|GBP] [·|89|GBP]
+      trace: MODEL[1] «iPhone 15 保护壳»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «iPhone 15 保护壳 89»  model«iPhone 15 保护壳»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] s-en-digitname       en  single     heldout  batch1-single      «Fanta 500ml 1.20»
+    want : [Fanta|1.2|GBP]
+    B    : [·|500|GBP] [·|1.2|GBP]
+      trace: MODEL[1] «Fanta 500ml»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [Fanta|·|GBP]
+      trace: ORACLE «Fanta 500ml 1.20»  model«Fanta»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-zh-iphone         zh  single     dev      digit-single       «iPhone 16 手机壳 79»
+    want : [·|79|GBP]
+    B    : [·|16|GBP] [·|79|GBP]
+      trace: MODEL[1] «iPhone 16 手机壳»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «iPhone 16 手机壳 79»  model«iPhone 16 手机壳»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-zh-mask3m         zh  single     dev      digit-single       «3M 口罩 12»
+    want : [·|12|GBP]
+    B    : [·|3|GBP] [·|12|GBP]
+      trace: MODEL[2] «3M 口罩» «12»
+    O    : [·|·|GBP]
+      trace: ORACLE «3M 口罩 12»  model«3M 口罩»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : [·|3|GBP] [·|12|GBP]
+      why  : 段数 2≠1 | ⛔单笔句被切成 2 笔 | 笔#1 配对失败(金额✗/归属✓) | 笔#2 配对失败(金额✗/归属✗)
+[FAIL/FAIL] d1-zh-a4             zh  single     dev      digit-single       «A4 纸 4.5»
+    want : [·|4.5|GBP]
+    B    : [·|4|GBP] [·|4.5|GBP]
+      trace: MODEL[1] «A4 纸»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «A4 纸 4.5»  model«A4 纸»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-zh-jeans501       zh  single     dev      digit-single       «501 牛仔裤 60»
+    want : [·|60|GBP]
+    B    : [牛仔裤|501|GBP] [·|60|GBP]
+      trace: MODEL[2] «牛仔裤» «60»
+    O    : [牛仔裤|·|GBP]
+      trace: ORACLE «501 牛仔裤 60»  model«牛仔裤»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : [牛仔裤|501|GBP] [·|60|GBP]
+      why  : 段数 2≠1 | ⛔单笔句被切成 2 笔 | 笔#1 配对失败(金额✗/归属✗) | 笔#2 配对失败(金额✗/归属✗)
+[FAIL/FAIL] d1-zh-boeing         zh  single     dev      digit-single       «Boeing 747 模型 68»
+    want : [·|68|GBP]
+    B    : [·|747|GBP] [·|68|GBP]
+      trace: MODEL[1] «Boeing 747 模型 68»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «Boeing 747 模型 68»  model«Boeing 747 模型»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-en-ps5            en  single     dev      digit-single       «PS5 controller 54.99»
+    want : [·|54.99|GBP]
+    B    : [·|5|GBP] [·|54.99|GBP]
+      trace: MODEL[1] «PS5 controller»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «PS5 controller 54.99»  model«PS5 controller»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-en-sprite         en  single     heldout  digit-single       «Sprite 330ml 1.10»
+    want : [Sprite|1.1|GBP]
+    B    : [·|330|GBP] [·|1.1|GBP]
+      trace: MODEL[1] «Sprite 330ml 1.10»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «Sprite 330ml 1.10»  model«Sprite 330ml 1.10»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-en-a4             en  single     dev      digit-single       «A4 paper 3.99»
+    want : [·|3.99|GBP]
+    B    : [·|4|GBP] [·|3.99|GBP]
+      trace: MODEL[1] «A4 paper»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «A4 paper 3.99»  model«A4 paper»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d1-pt-camisa         pt  single     heldout  digit-single       «Camisa tamanho 42 19.90»
+    want : [Camisa|19.9|GBP]
+    B    : [·|42|GBP] [·|19.9|GBP]
+      trace: MODEL[1] «Camisa tamanho 42»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : [·|·|GBP]
+      trace: ORACLE «Camisa tamanho 42 19.90»  model«Camisa tamanho 42 19.90»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[PASS/PASS] d1-en-wd40           en  single     dev      digit-single       «WD-40 rust spray 5.99»
+    want : [WD-40|5.99|GBP]
+    B    : [WD-40 rust spray|5.99|GBP]
+      trace: MODEL[1] «WD-40 rust spray»
+    O    : [WD-40 rust spray|5.99|GBP]
+      trace: ORACLE «WD-40 rust spray 5.99»  model«WD-40 rust spray»
+    B′   : [WD-40 rust spray|5.99|GBP]
+[PASS/PASS] d1-en-7eleven-bento  en  single     dev      digit-single       «7-Eleven bento 6.80»
+    want : [7-Eleven|6.8|GBP]
+    B    : [bento|6.8|GBP]
+      trace: MODEL[2] «7-Eleven» «bento»  ⚠️UNPAIRED-MERCHANTS(7-Eleven);COUNT-MISMATCH(model=2 amounts=1)
+    O    : [7-Eleven|6.8|GBP]
+      trace: ORACLE «7-Eleven bento 6.80»  model«7-Eleven»
+    B′   : [bento|6.8|GBP]
+[FAIL/FAIL] d1-zh-no5            zh  single     heldout  digit-single       «No. 5 香水 88»
+    want : [No. 5 香水|88|GBP]
+    B    : [·|88|GBP]
+      trace: MODEL[1] «No. 5 香水 88»
+    O    : [·|88|GBP]
+      trace: ORACLE «No. 5 香水 88»  model«No. 5 香水 88»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [·|88|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗)
+[PASS/PASS] d1-zh-canteen2       zh  single     dev      digit-single       «第 2 食堂 18»
+    want : [第 2 食堂|18|GBP]
+    B    : [第 2 食堂|18|GBP]
+      trace: MODEL[1] «第 2 食堂»
+    O    : [第 2 食堂|18|GBP]
+      trace: ORACLE «第 2 食堂 18»  model«第 2 食堂»
+    B′   : [第 2 食堂|18|GBP]
+[FAIL/PASS] d1-zh-fanta2         zh  single     dev      digit-single       «芬达 2 瓶 3.60»
+    want : [芬达|3.6|GBP]
+    B    : [·|3.6|GBP]
+      trace: MODEL[4] «芬达» «2» «瓶» «3.60»  ⚠️UNPAIRED-MERCHANTS(芬达|2|瓶);COUNT-MISMATCH(model=4 amounts=1)
+    O    : [芬达|3.6|GBP]
+      trace: ORACLE «芬达 2 瓶 3.60»  model«芬达»
+    B′   : [·|3.6|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗)
+[FAIL/FAIL] d2-zh-mask3m         zh  two        dev      digit-two          «3M 口罩 12 和 星巴克 32»
+    want : [·|12|GBP] [星巴克|32|GBP]
+    B    : [·|3|GBP] [星巴克|12|GBP] [·|32|GBP]
+      trace: MODEL[3] «3M 口罩» «星巴克» «32»
+    O    : [·|·|GBP] [星巴克|32|GBP]
+      trace: ORACLE «3M 口罩 12» «星巴克 32»  model«3M 口罩»«星巴克»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : [·|3|GBP] [星巴克|12|GBP] [·|32|GBP]
+      why  : 段数 3≠2 | 笔#1 配对失败(金额✗/归属✓) | 笔#2 配对失败(金额✗/归属✓) | 笔#3 配对失败(金额✗/归属✗)
+[FAIL/FAIL] d2-zh-iphone         zh  two        dev      digit-two          «iPhone 16 手机壳 79 和 打车 25»
+    want : [·|79|GBP] [打车|25|GBP]
+    B    : [·|16|GBP] [·|79|GBP] [打车|25|GBP]
+      trace: MODEL[2] «打车» «iPhone 16 手机壳»  ⚠️NOT-IN-SENTENCE(iPhone 16 手机壳);COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [打车|25|GBP]
+      trace: ORACLE «iPhone 16 手机壳 79» «打车 25»  model«iPhone 16 手机壳»«打车»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-zh-a4             zh  noconj     dev      digit-two          «A4 纸 4.5 便利店 8»
+    want : [·|4.5|GBP] [便利店|8|GBP]
+    B    : [·|4|GBP] [便利店|4.5|GBP] [·|8|GBP]
+      trace: MODEL[2] «便利店» «A4 纸»  ⚠️NOT-IN-SENTENCE(A4 纸);COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [便利店|8|GBP]
+      trace: ORACLE «A4 纸 4.5» «便利店 8»  model«A4 纸»«便利店»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-zh-jeans501       zh  two        heldout  digit-two          «501 牛仔裤 60 跟 咖啡 3.5»
+    want : [·|60|GBP] [咖啡|3.5|GBP]
+    B    : [牛仔裤|501|GBP] [·|60|GBP] [咖啡|3.5|GBP]
+      trace: MODEL[2] «牛仔裤» «咖啡»  ⚠️COUNT-MISMATCH(model=2 amounts=3)
+    O    : [牛仔裤|·|GBP] [咖啡|3.5|GBP]
+      trace: ORACLE «501 牛仔裤 60» «咖啡 3.5»  model«牛仔裤»«咖啡»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-zh-bus302         zh  two        dev      digit-two          «大巴 302 路 8 和 便利店 12»
+    want : [大巴|8|GBP] [便利店|12|GBP]
+    B    : [·|302|GBP] [·|8|GBP] [便利店|12|GBP]
+      trace: MODEL[2] «便利店» «大巴»  ⚠️NOT-IN-SENTENCE(大巴);COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [便利店|12|GBP]
+      trace: ORACLE «大巴 302 路 8» «便利店 12»  model«大巴 302 路 8»«便利店»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-en-ps5            en  two        dev      digit-two          «PS5 controller 54.99 and Costa 3.20»
+    want : [·|54.99|GBP] [Costa|3.2|GBP]
+    B    : [·|5|GBP] [·|54.99|GBP] [Costa|3.2|GBP]
+      trace: MODEL[1] «Costa»  ⚠️COUNT-MISMATCH(model=1 amounts=3)
+    O    : [·|·|GBP] [Costa|3.2|GBP]
+      trace: ORACLE «PS5 controller 54.99» «Costa 3.20»  model«PS5 controller»«Costa»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-en-nike           en  two        heldout  digit-two          «Nike Air Max 90 trainers 85 and Boots 9»
+    want : [Nike|85|GBP] [Boots|9|GBP]
+    B    : [·|90|GBP] [·|85|GBP] [Boots|9|GBP]
+      trace: MODEL[2] «Nike Air Max 90 trainers» «Boots»  ⚠️COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [Boots|9|GBP]
+      trace: ORACLE «Nike Air Max 90 trainers 85» «Boots 9»  model«Nike Air Max 90 trainers»«Boots»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-en-sprite         en  two        dev      digit-two          «Sprite 330ml 1.10 and Greggs 2.80»
+    want : [Sprite|1.1|GBP] [Greggs|2.8|GBP]
+    B    : [Sprite|330|GBP] [·|1.1|GBP] [Greggs|2.8|GBP]
+      trace: MODEL[2] «Sprite» «Greggs»  ⚠️COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [Greggs|2.8|GBP]
+      trace: ORACLE «Sprite 330ml 1.10» «Greggs 2.80»  model«Sprite 330ml 1.10»«Greggs»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-en-a4             en  two        dev      digit-two          «A4 paper 3.99 and Pret 4.10»
+    want : [·|3.99|GBP] [Pret|4.1|GBP]
+    B    : [·|4|GBP] [·|3.99|GBP] [Pret|4.1|GBP]
+      trace: MODEL[2] «A4 paper» «Pret»  ⚠️COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [Pret|4.1|GBP]
+      trace: ORACLE «A4 paper 3.99» «Pret 4.10»  model«A4 paper»«Pret»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-en-boeing         en  two        dev      digit-two          «Boeing 747 model 68 and Uber 12»
+    want : [·|68|GBP] [Uber|12|GBP]
+    B    : [·|747|GBP] [·|68|GBP] [·|12|GBP]
+      trace: MODEL[2] «Boeing 747 model 68» «Uber 12»  ⚠️COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [Uber|12|GBP]
+      trace: ORACLE «Boeing 747 model 68» «Uber 12»  model«Boeing 747 model 68»«Uber»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-de-cola           de  two        dev      digit-two          «Cola 1.5 Liter 2.20 und Rewe 24»
+    want : [Cola|2.2|GBP] [Rewe|24|GBP]
+    B    : [·|1.5|GBP] [·|2.2|GBP] [Rewe|24|GBP]
+      trace: MODEL[1] «Rewe»  ⚠️COUNT-MISMATCH(model=1 amounts=3)
+    O    : [·|·|GBP] [Rewe|24|GBP]
+      trace: ORACLE «Cola 1.5 Liter 2.20» «Rewe 24»  model«Cola 1.5 Liter»«Rewe»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-fr-nutella        fr  two        heldout  digit-two          «Nutella 400g 3.50 et Monoprix 24»
+    want : [Nutella|3.5|GBP] [Monoprix|24|GBP]
+    B    : [·|400|GBP] [·|3.5|GBP] [Monoprix|24|GBP]
+      trace: MODEL[1] «Monoprix»  ⚠️COUNT-MISMATCH(model=1 amounts=3)
+    O    : [Nutella|·|GBP] [Monoprix|24|GBP]
+      trace: ORACLE «Nutella 400g 3.50» «Monoprix 24»  model«Nutella»«Monoprix»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] d2-es-bombilla       es  two        dev      digit-two          «Bombilla LED 60W 4.20 y Zara 15»
+    want : [Bombilla LED|4.2|GBP] [Zara|15|GBP]
+    B    : [·|60|GBP] [·|4.2|GBP] [Zara|15|GBP]
+      trace: MODEL[2] «Zara» «Bombilla LED 60W 4.20»  ⚠️NOT-IN-SENTENCE(Bombilla LED 60W 4.20);COUNT-MISMATCH(model=2 amounts=3)
+    O    : [·|·|GBP] [Zara|15|GBP]
+      trace: ORACLE «Bombilla LED 60W 4.20» «Zara 15»  model«Bombilla LED 60W»«Zara»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=2 < amounts=3) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[PASS/PASS] b2-zh-two-1          zh  conj       dev      standard           «肯德基 28 和 便利店 9»
+    want : [肯德基|28|GBP] [便利店|9|GBP]
+    B    : [肯德基|28|GBP] [便利店|9|GBP]
+      trace: MODEL[2] «肯德基» «便利店»
+    O    : [肯德基|28|GBP] [便利店|9|GBP]
+      trace: ORACLE «肯德基 28» «便利店 9»  model«肯德基»«便利店»
+    B′   : [肯德基|28|GBP] [便利店|9|GBP]
+[FAIL/PASS] b2-zh-two-2          zh  noconj     dev      standard           «地铁 3 星巴克 32»
+    want : [地铁|3|GBP] [星巴克|32|GBP]
+    B    : [地铁|3|GBP] [·|32|GBP]
+      trace: MODEL[3] «地铁» «星巴克» «32»  ⚠️UNPAIRED-MERCHANTS(星巴克);COUNT-MISMATCH(model=3 amounts=2)
+    O    : [地铁|3|GBP] [星巴克|32|GBP]
+      trace: ORACLE «地铁 3» «星巴克 32»  model«地铁»«星巴克»
+    B′   : [地铁|3|GBP] [·|32|GBP]
+      why  : 笔#2 配对失败(金额✓/归属✗)
+[PASS/PASS] b2-zh-two-3          zh  conj       dev      standard           «面馆 18，超市 46»
+    want : [面馆|18|GBP] [超市|46|GBP]
+    B    : [面馆|18|GBP] [超市|46|GBP]
+      trace: MODEL[2] «面馆» «超市»
+    O    : [面馆|18|GBP] [超市|46|GBP]
+      trace: ORACLE «面馆 18» «超市 46»  model«面馆»«超市»
+    B′   : [面馆|18|GBP] [超市|46|GBP]
+[PASS/PASS] b2-zh-two-4          zh  conj       dev      standard           «书店 55 以及 咖啡馆 12»
+    want : [书店|55|GBP] [咖啡馆|12|GBP]
+    B    : [书店|55|GBP] [咖啡馆|12|GBP]
+      trace: MODEL[2] «书店» «咖啡馆»
+    O    : [书店|55|GBP] [咖啡馆|12|GBP]
+      trace: ORACLE «书店 55» «咖啡馆 12»  model«书店»«咖啡馆»
+    B′   : [书店|55|GBP] [咖啡馆|12|GBP]
+[PASS/PASS] b2-zh-two-5          zh  conj       heldout  standard           «加油 200 另外 洗车 30»
+    want : [加油|200|GBP] [洗车|30|GBP]
+    B    : [加油|200|GBP] [洗车|30|GBP]
+      trace: MODEL[3] «加油» «另外» «洗车»  ⚠️UNPAIRED-MERCHANTS(另外);COUNT-MISMATCH(model=3 amounts=2)
+    O    : [加油|200|GBP] [洗车|30|GBP]
+      trace: ORACLE «加油 200» «洗车 30»  model«加油»«洗车»
+    B′   : [加油|200|GBP] [洗车|30|GBP]
+[PASS/PASS] b2-zh-two-6          zh  conj       dev      standard           «理发 45 加上 停车 8»
+    want : [理发|45|GBP] [停车|8|GBP]
+    B    : [理发|45|GBP] [停车|8|GBP]
+      trace: MODEL[2] «理发» «停车»
+    O    : [理发|45|GBP] [停车|8|GBP]
+      trace: ORACLE «理发 45» «停车 8»  model«理发»«停车»
+    B′   : [理发|45|GBP] [停车|8|GBP]
+[PASS/PASS] b2-zh-three-1        zh  three      dev      standard           «肠粉店 12 面馆 35 咖啡馆 48»
+    want : [肠粉店|12|GBP] [面馆|35|GBP] [咖啡馆|48|GBP]
+    B    : [肠粉店|12|GBP] [面馆|35|GBP] [咖啡馆|48|GBP]
+      trace: MODEL[3] «肠粉店» «面馆» «咖啡馆»
+    O    : [肠粉店|12|GBP] [面馆|35|GBP] [咖啡馆|48|GBP]
+      trace: ORACLE «肠粉店 12» «面馆 35» «咖啡馆 48»  model«肠粉店»«面馆»«咖啡馆»
+    B′   : [肠粉店|12|GBP] [面馆|35|GBP] [咖啡馆|48|GBP]
+[PASS/PASS] b2-zh-three-2        zh  three      dev      standard           «超市 88、药店 26、花店 40»
+    want : [超市|88|GBP] [药店|26|GBP] [花店|40|GBP]
+    B    : [超市|88|GBP] [药店|26|GBP] [花店|40|GBP]
+      trace: MODEL[3] «超市» «药店» «花店»
+    O    : [超市|88|GBP] [药店|26|GBP] [花店|40|GBP]
+      trace: ORACLE «超市 88» «药店 26» «花店 40»  model«超市»«药店»«花店»
+    B′   : [超市|88|GBP] [药店|26|GBP] [花店|40|GBP]
+[PASS/PASS] b2-zh-two-7          zh  noconj     dev      standard           «奶茶 15 打车 22»
+    want : [奶茶|15|GBP] [打车|22|GBP]
+    B    : [奶茶|15|GBP] [打车|22|GBP]
+      trace: MODEL[2] «奶茶» «打车»
+    O    : [奶茶|15|GBP] [打车|22|GBP]
+      trace: ORACLE «奶茶 15» «打车 22»  model«奶茶»«打车»
+    B′   : [奶茶|15|GBP] [打车|22|GBP]
+[PASS/PASS] b2-zh-date-1         zh  two        dev      standard           «前天 面馆 26 和 超市 58»
+    want : [面馆|26|GBP] [超市|58|GBP]
+    B    : [面馆|26|GBP] [超市|58|GBP]
+      trace: MODEL[2] «面馆» «超市»
+    O    : [面馆|26|GBP] [超市|58|GBP]
+      trace: ORACLE «面馆 26» «超市 58»  model«面馆»«超市»
+    B′   : [面馆|26|GBP] [超市|58|GBP]
+[PASS/PASS] b2-zh-date-2         zh  two        dev      standard           «周五 咖啡馆 12 和 打车 30»
+    want : [咖啡馆|12|GBP] [打车|30|GBP]
+    B    : [咖啡馆|12|GBP] [打车|30|GBP]
+      trace: MODEL[2] «咖啡馆» «打车»
+    O    : [咖啡馆|12|GBP] [打车|30|GBP]
+      trace: ORACLE «咖啡馆 12» «打车 30»  model«咖啡馆»«打车»
+    B′   : [咖啡馆|12|GBP] [打车|30|GBP]
+[PASS/PASS] b2-zh-mixcur-1       zh  mixcur     dev      standard           «超市 30 欧元 和 打车 15»
+    want : [超市|30|EUR] [打车|15|GBP]
+    B    : [超市|30|EUR] [打车|15|GBP]
+      trace: MODEL[2] «超市» «打车»
+    O    : [超市|30|EUR] [打车|15|GBP]
+      trace: ORACLE «超市 30 欧元» «打车 15»  model«超市»«打车»
+    B′   : [超市|30|EUR] [打车|15|GBP]
+[FAIL/PASS] b2-zh-mixcur-2       zh  mixcur     heldout  standard           «书店 45 rmb 跟 咖啡馆 8»
+    want : [书店|45|CNY] [咖啡馆|8|GBP]
+    B    : [书店|45|GBP] [咖啡馆|8|GBP]
+      trace: MODEL[2] «书店» «咖啡馆»
+    O    : [书店|45|CNY] [咖啡馆|8|GBP]
+      trace: ORACLE «书店 45 rmb» «咖啡馆 8»  model«书店»«咖啡馆»
+    B′   : [书店|45|GBP] [咖啡馆|8|GBP]
+      why  : 笔#1 币种 GBP≠CNY
+[PASS/PASS] b2-zh-two-8          zh  conj       dev      standard           «充电宝 39 和 数据线 15»
+    want : [充电宝|39|GBP] [数据线|15|GBP]
+    B    : [充电宝|39|GBP] [数据线|15|GBP]
+      trace: MODEL[2] «充电宝» «数据线»
+    O    : [充电宝|39|GBP] [数据线|15|GBP]
+      trace: ORACLE «充电宝 39» «数据线 15»  model«充电宝»«数据线»
+    B′   : [充电宝|39|GBP] [数据线|15|GBP]
+[PASS/PASS] b2-zh-two-9          zh  conj       dev      standard           «花店 66 和 蛋糕店 88»
+    want : [花店|66|GBP] [蛋糕店|88|GBP]
+    B    : [花店|66|GBP] [蛋糕店|88|GBP]
+      trace: MODEL[2] «花店» «蛋糕店»
+    O    : [花店|66|GBP] [蛋糕店|88|GBP]
+      trace: ORACLE «花店 66» «蛋糕店 88»  model«花店»«蛋糕店»
+    B′   : [花店|66|GBP] [蛋糕店|88|GBP]
+[PASS/PASS] b2-zh-three-3        zh  three      dev      standard           «打车 18 咖啡馆 12 面馆 32»
+    want : [打车|18|GBP] [咖啡馆|12|GBP] [面馆|32|GBP]
+    B    : [打车|18|GBP] [咖啡馆|12|GBP] [面馆|32|GBP]
+      trace: MODEL[3] «打车» «咖啡馆» «面馆»
+    O    : [打车|18|GBP] [咖啡馆|12|GBP] [面馆|32|GBP]
+      trace: ORACLE «打车 18» «咖啡馆 12» «面馆 32»  model«打车»«咖啡馆»«面馆»
+    B′   : [打车|18|GBP] [咖啡馆|12|GBP] [面馆|32|GBP]
+[PASS/PASS] b2-en-two-1          en  conj       dev      standard           «Nando's 14.50 and Itsu 8.20»
+    want : [Nando's|14.5|GBP] [Itsu|8.2|GBP]
+    B    : [Nando's|14.5|GBP] [Itsu|8.2|GBP]
+      trace: MODEL[2] «Nando's» «Itsu»
+    O    : [Nando's|14.5|GBP] [Itsu|8.2|GBP]
+      trace: ORACLE «Nando's 14.50» «Itsu 8.20»  model«Nando's»«Itsu»
+    B′   : [Nando's|14.5|GBP] [Itsu|8.2|GBP]
+[PASS/PASS] b2-en-two-2          en  noconj     dev      standard           «Waitrose 32 Lidl 11»
+    want : [Waitrose|32|GBP] [Lidl|11|GBP]
+    B    : [Waitrose|32|GBP] [Lidl|11|GBP]
+      trace: MODEL[2] «Waitrose» «Lidl»
+    O    : [Waitrose|32|GBP] [Lidl|11|GBP]
+      trace: ORACLE «Waitrose 32» «Lidl 11»  model«Waitrose»«Lidl»
+    B′   : [Waitrose|32|GBP] [Lidl|11|GBP]
+[PASS/PASS] b2-en-two-3          en  conj       dev      standard           «Argos 45, Wilko 12»
+    want : [Argos|45|GBP] [Wilko|12|GBP]
+    B    : [Argos|45|GBP] [Wilko|12|GBP]
+      trace: MODEL[2] «Argos» «Wilko»
+    O    : [Argos|45|GBP] [Wilko|12|GBP]
+      trace: ORACLE «Argos 45» «Wilko 12»  model«Argos»«Wilko»
+    B′   : [Argos|45|GBP] [Wilko|12|GBP]
+[PASS/PASS] b2-en-two-4          en  conj       heldout  standard           «Superdrug 9.99 plus Poundland 4»
+    want : [Superdrug|9.99|GBP] [Poundland|4|GBP]
+    B    : [Superdrug|9.99|GBP] [Poundland|4|GBP]
+      trace: MODEL[2] «Superdrug» «Poundland»
+    O    : [Superdrug|9.99|GBP] [Poundland|4|GBP]
+      trace: ORACLE «Superdrug 9.99» «Poundland 4»  model«Superdrug»«Poundland»
+    B′   : [Superdrug|9.99|GBP] [Poundland|4|GBP]
+[FAIL/FAIL] b2-en-two-5          en  conj       dev      standard           «Caffè Nero 3.10 then Gail's 4.60»
+    want : [Caffè Nero|3.1|GBP] [Gail's|4.6|GBP]
+    B    : [·|3.1|GBP] [Gail's|4.6|GBP]
+      trace: MODEL[2] «Caffe Nero» «Gail's»  ⚠️NOT-IN-SENTENCE(Caffe Nero)
+    O    : [·|3.1|GBP] [Gail's|4.6|GBP]
+      trace: ORACLE «Caffè Nero 3.10» «Gail's 4.60»  model«Caffe Nero»«Gail's»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [·|3.1|GBP] [Gail's|4.6|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗)
+[FAIL/FAIL] b2-en-two-6          en  conj       dev      standard           «Franco Manca 22 also Leon 7.50»
+    want : [Franco Manca|22|GBP] [Leon|7.5|GBP]
+    B    : [Franco Manca|22|CHF] [Leon|7.5|GBP]
+      trace: MODEL[2] «Franco Manca» «Leon»
+    O    : [Franco Manca|22|CHF] [Leon|7.5|GBP]
+      trace: ORACLE «Franco Manca 22» «Leon 7.50»  model«Franco Manca»«Leon»
+      why  : 笔#1 币种 CHF≠GBP
+    B′   : [Franco Manca|22|CHF] [Leon|7.5|GBP]
+      why  : 笔#1 币种 CHF≠GBP
+[PASS/PASS] b2-en-three-1        en  three      dev      standard           «Boots 12, Argos 30 and WHSmith 6»
+    want : [Boots|12|GBP] [Argos|30|GBP] [WHSmith|6|GBP]
+    B    : [Boots|12|GBP] [Argos|30|GBP] [WHSmith|6|GBP]
+      trace: MODEL[3] «Boots» «Argos» «WHSmith»
+    O    : [Boots|12|GBP] [Argos|30|GBP] [WHSmith|6|GBP]
+      trace: ORACLE «Boots 12» «Argos 30» «WHSmith 6»  model«Boots»«Argos»«WHSmith»
+    B′   : [Boots|12|GBP] [Argos|30|GBP] [WHSmith|6|GBP]
+[PASS/PASS] b2-en-three-2        en  three      dev      standard           «Lidl 18 Waitrose 42 Itsu 9»
+    want : [Lidl|18|GBP] [Waitrose|42|GBP] [Itsu|9|GBP]
+    B    : [Lidl|18|GBP] [Waitrose|42|GBP] [Itsu|9|GBP]
+      trace: MODEL[3] «Lidl» «Waitrose» «Itsu»
+    O    : [Lidl|18|GBP] [Waitrose|42|GBP] [Itsu|9|GBP]
+      trace: ORACLE «Lidl 18» «Waitrose 42» «Itsu 9»  model«Lidl»«Waitrose»«Itsu»
+    B′   : [Lidl|18|GBP] [Waitrose|42|GBP] [Itsu|9|GBP]
+[PASS/PASS] b2-en-preamount-1    en  two        dev      standard           «spent 18 at Wagamama and 6 at Gail's»
+    want : [Wagamama|18|GBP] [Gail's|6|GBP]
+    B    : [Wagamama|18|GBP] [Gail's|6|GBP]
+      trace: MODEL[2] «Wagamama» «Gail's»
+    O    : [Wagamama|18|GBP] [Gail's|6|GBP]
+      trace: ORACLE «spent 18 at Wagamama» «6 at Gail's»  model«Wagamama»«Gail's»
+    B′   : [Wagamama|18|GBP] [Gail's|6|GBP]
+[PASS/PASS] b2-en-preamount-2    en  two        dev      standard           «paid 25 at Argos then 9 at Boots»
+    want : [Argos|25|GBP] [Boots|9|GBP]
+    B    : [Argos|25|GBP] [Boots|9|GBP]
+      trace: MODEL[2] «Argos» «Boots»
+    O    : [Argos|25|GBP] [Boots|9|GBP]
+      trace: ORACLE «paid 25 at Argos» «9 at Boots»  model«Argos»«Boots»
+    B′   : [Argos|25|GBP] [Boots|9|GBP]
+[PASS/PASS] b2-en-date-1         en  two        dev      standard           «yesterday Nando's 14 and Itsu 8»
+    want : [Nando's|14|GBP] [Itsu|8|GBP]
+    B    : [Nando's|14|GBP] [Itsu|8|GBP]
+      trace: MODEL[2] «Nando's» «Itsu»
+    O    : [Nando's|14|GBP] [Itsu|8|GBP]
+      trace: ORACLE «Nando's 14» «Itsu 8»  model«Nando's»«Itsu»
+    B′   : [Nando's|14|GBP] [Itsu|8|GBP]
+[PASS/PASS] b2-en-date-2         en  two        heldout  standard           «3 days ago Waitrose 30 and Lidl 12»
+    want : [Waitrose|30|GBP] [Lidl|12|GBP]
+    B    : [Waitrose|30|GBP] [Lidl|12|GBP]
+      trace: MODEL[2] «Waitrose» «Lidl»
+    O    : [Waitrose|30|GBP] [Lidl|12|GBP]
+      trace: ORACLE «Waitrose 30» «Lidl 12»  model«Waitrose»«Lidl»
+    B′   : [Waitrose|30|GBP] [Lidl|12|GBP]
+[PASS/PASS] b2-en-mixcur-1       en  mixcur     dev      standard           «Itsu €9 and Boots 12»
+    want : [Itsu|9|EUR] [Boots|12|GBP]
+    B    : [Itsu|9|EUR] [Boots|12|GBP]
+      trace: MODEL[2] «Itsu» «Boots»
+    O    : [Itsu|9|EUR] [Boots|12|GBP]
+      trace: ORACLE «Itsu €9» «Boots 12»  model«Itsu»«Boots»
+    B′   : [Itsu|9|EUR] [Boots|12|GBP]
+[PASS/PASS] b2-en-mixcur-2       en  mixcur     dev      standard           «Argos £45 and Lidl €18»
+    want : [Argos|45|GBP] [Lidl|18|EUR]
+    B    : [Argos|45|GBP] [Lidl|18|EUR]
+      trace: MODEL[2] «Argos» «Lidl»
+    O    : [Argos|45|GBP] [Lidl|18|EUR]
+      trace: ORACLE «Argos £45» «Lidl €18»  model«Argos»«Lidl»
+    B′   : [Argos|45|GBP] [Lidl|18|EUR]
+[FAIL/PASS] b2-en-two-7          en  conj       dev      standard           «Wilko 6.50 & Superdrug 11.20»
+    want : [Wilko|6.5|GBP] [Superdrug|11.2|GBP]
+    B    : [·|6.5|GBP] [·|11.2|GBP]
+      trace: MODEL[0]   ⚠️COUNT-MISMATCH(model=0 amounts=2)  ERROR guardrailViolation
+    O    : [Wilko|6.5|GBP] [Superdrug|11.2|GBP]
+      trace: ORACLE «Wilko 6.50» «Superdrug 11.20»  model«Wilko»«Superdrug»
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=0 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/PASS] b2-en-two-8          en  conj       dev      standard           «Leon 9.40, Wagamama 21»
+    want : [Leon|9.4|GBP] [Wagamama|21|GBP]
+    B    : [·|9.4|GBP] [Wagamama|21|GBP]
+      trace: MODEL[2] «Wagamama» «Leon»  ⚠️NOT-IN-SENTENCE(Leon)
+    O    : [Leon|9.4|GBP] [Wagamama|21|GBP]
+      trace: ORACLE «Leon 9.40» «Wagamama 21»  model«Leon»«Wagamama»
+    B′   : [·|9.4|GBP] [Wagamama|21|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗)
+[PASS/PASS] b2-fr-two-1          fr  conj       dev      standard           «Carrefour 32 et Sephora 45»
+    want : [Carrefour|32|GBP] [Sephora|45|GBP]
+    B    : [Carrefour|32|GBP] [Sephora|45|GBP]
+      trace: MODEL[2] «Carrefour» «Sephora»
+    O    : [Carrefour|32|GBP] [Sephora|45|GBP]
+      trace: ORACLE «Carrefour 32» «Sephora 45»  model«Carrefour»«Sephora»
+    B′   : [Carrefour|32|GBP] [Sephora|45|GBP]
+[PASS/PASS] b2-fr-two-2          fr  noconj     heldout  standard           «Franprix 12 Décathlon 60»
+    want : [Franprix|12|GBP] [Décathlon|60|GBP]
+    B    : [Franprix|12|GBP] [Décathlon|60|GBP]
+      trace: MODEL[2] «Franprix» «Décathlon»
+    O    : [Franprix|12|GBP] [Décathlon|60|GBP]
+      trace: ORACLE «Franprix 12» «Décathlon 60»  model«Franprix»«Décathlon»
+    B′   : [Franprix|12|GBP] [Décathlon|60|GBP]
+[PASS/PASS] b2-fr-three-1        fr  three      dev      standard           «Monoprix 18, Fnac 25 et Carrefour 40»
+    want : [Monoprix|18|GBP] [Fnac|25|GBP] [Carrefour|40|GBP]
+    B    : [Monoprix|18|GBP] [Fnac|25|GBP] [Carrefour|40|GBP]
+      trace: MODEL[3] «Monoprix» «Fnac» «Carrefour»
+    O    : [Monoprix|18|GBP] [Fnac|25|GBP] [Carrefour|40|GBP]
+      trace: ORACLE «Monoprix 18» «Fnac 25» «Carrefour 40»  model«Monoprix»«Fnac»«Carrefour»
+    B′   : [Monoprix|18|GBP] [Fnac|25|GBP] [Carrefour|40|GBP]
+[PASS/PASS] b2-de-two-1          de  conj       dev      standard           «Lidl 22 und Edeka 14»
+    want : [Lidl|22|GBP] [Edeka|14|GBP]
+    B    : [Lidl|22|GBP] [Edeka|14|GBP]
+      trace: MODEL[2] «Lidl» «Edeka»
+    O    : [Lidl|22|GBP] [Edeka|14|GBP]
+      trace: ORACLE «Lidl 22» «Edeka 14»  model«Lidl»«Edeka»
+    B′   : [Lidl|22|GBP] [Edeka|14|GBP]
+[FAIL/PASS] b2-de-two-2          de  noconj     dev      standard           «dm 8.50 Rossmann 12»
+    want : [dm|8.5|GBP] [Rossmann|12|GBP]
+    B    : [Rossmann|8.5|GBP] [·|12|GBP]
+      trace: MODEL[2] «Rossmann» «dm»  ⚠️NOT-IN-SENTENCE(dm)
+    O    : [dm|8.5|GBP] [Rossmann|12|GBP]
+      trace: ORACLE «dm 8.50» «Rossmann 12»  model«dm»«Rossmann»
+    B′   : [Rossmann|8.5|GBP] [·|12|GBP]
+      why  : 笔#1 配对失败(金额✓/归属✗) | 笔#2 配对失败(金额✓/归属✗)
+[PASS/PASS] b2-de-three-1        de  three      heldout  standard           «Edeka 30, Rewe 12 und Aldi 8»
+    want : [Edeka|30|GBP] [Rewe|12|GBP] [Aldi|8|GBP]
+    B    : [Edeka|30|GBP] [Rewe|12|GBP] [Aldi|8|GBP]
+      trace: MODEL[3] «Edeka» «Rewe» «Aldi»
+    O    : [Edeka|30|GBP] [Rewe|12|GBP] [Aldi|8|GBP]
+      trace: ORACLE «Edeka 30» «Rewe 12» «Aldi 8»  model«Edeka»«Rewe»«Aldi»
+    B′   : [Edeka|30|GBP] [Rewe|12|GBP] [Aldi|8|GBP]
+[FAIL/FAIL] b2-es-two-1          es  conj       dev      standard           «Carrefour 28 y El Corte Inglés 65»
+    want : [Carrefour|28|GBP] [El Corte Inglés|65|GBP]
+    B    : [Carrefour|28|GBP] [·|65|GBP]
+      trace: MODEL[2] «Carrefour» «El Corte Ingés»  ⚠️NOT-IN-SENTENCE(El Corte Ingés)
+    O    : [Carrefour|28|GBP] [·|65|GBP]
+      trace: ORACLE «Carrefour 28» «El Corte Inglés 65»  model«Carrefour»«El Corte Ingés»
+      why  : 笔#2 配对失败(金额✓/归属✗)
+    B′   : [Carrefour|28|GBP] [·|65|GBP]
+      why  : 笔#2 配对失败(金额✓/归属✗)
+[PASS/PASS] b2-es-two-2          es  noconj     dev      standard           «Lidl 15 Mercadona 32»
+    want : [Lidl|15|GBP] [Mercadona|32|GBP]
+    B    : [Lidl|15|GBP] [Mercadona|32|GBP]
+      trace: MODEL[2] «Lidl» «Mercadona»
+    O    : [Lidl|15|GBP] [Mercadona|32|GBP]
+      trace: ORACLE «Lidl 15» «Mercadona 32»  model«Lidl»«Mercadona»
+    B′   : [Lidl|15|GBP] [Mercadona|32|GBP]
+[PASS/PASS] b2-pt-two-1          pt  conj       dev      standard           «Continente 18 e Worten 45»
+    want : [Continente|18|GBP] [Worten|45|GBP]
+    B    : [Continente|18|GBP] [Worten|45|GBP]
+      trace: MODEL[2] «Continente» «Worten»
+    O    : [Continente|18|GBP] [Worten|45|GBP]
+      trace: ORACLE «Continente 18» «Worten 45»  model«Continente»«Worten»
+    B′   : [Continente|18|GBP] [Worten|45|GBP]
+[PASS/PASS] b2-pt-three-1        pt  three      dev      standard           «Pingo Doce 12, Continente 30 e Fnac 22»
+    want : [Pingo Doce|12|GBP] [Continente|30|GBP] [Fnac|22|GBP]
+    B    : [Pingo Doce|12|GBP] [Continente|30|GBP] [Fnac|22|GBP]
+      trace: MODEL[3] «Pingo Doce» «Continente» «Fnac»
+    O    : [Pingo Doce|12|GBP] [Continente|30|GBP] [Fnac|22|GBP]
+      trace: ORACLE «Pingo Doce 12» «Continente 30» «Fnac 22»  model«Pingo Doce»«Continente»«Fnac»
+    B′   : [Pingo Doce|12|GBP] [Continente|30|GBP] [Fnac|22|GBP]
+[PASS/PASS] b2-zh-trap-1         zh  trap       dev      merchant-trap      «和记小菜 38 和 星巴克 22»
+    want : [和记小菜|38|GBP] [星巴克|22|GBP]
+    B    : [和记小菜|38|GBP] [星巴克|22|GBP]
+      trace: MODEL[2] «和记小菜» «星巴克»
+    O    : [和记小菜|38|GBP] [星巴克|22|GBP]
+      trace: ORACLE «和记小菜 38» «星巴克 22»  model«和记小菜»«星巴克»
+    B′   : [和记小菜|38|GBP] [星巴克|22|GBP]
+[PASS/PASS] b2-zh-trap-2         zh  trap       heldout  merchant-trap      «星巴克 22 和 和记小菜 38»
+    want : [星巴克|22|GBP] [和记小菜|38|GBP]
+    B    : [星巴克|22|GBP] [和记小菜|38|GBP]
+      trace: MODEL[2] «星巴克» «和记小菜»
+    O    : [星巴克|22|GBP] [和记小菜|38|GBP]
+      trace: ORACLE «星巴克 22» «和记小菜 38»  model«星巴克»«和记小菜»
+    B′   : [星巴克|22|GBP] [和记小菜|38|GBP]
+[PASS/PASS] b2-zh-trap-3         zh  trap       dev      merchant-trap      «老友及第粥 26 和 便利店 9»
+    want : [老友及第粥|26|GBP] [便利店|9|GBP]
+    B    : [老友及第粥|26|GBP] [便利店|9|GBP]
+      trace: MODEL[2] «老友及第粥» «便利店»
+    O    : [老友及第粥|26|GBP] [便利店|9|GBP]
+      trace: ORACLE «老友及第粥 26» «便利店 9»  model«老友及第粥»«便利店»
+    B′   : [老友及第粥|26|GBP] [便利店|9|GBP]
+[PASS/PASS] b2-zh-trap-4         zh  trap       dev      merchant-trap      «你与我咖啡 18 跟 面馆 32»
+    want : [你与我咖啡|18|GBP] [面馆|32|GBP]
+    B    : [咖啡|18|GBP] [面馆|32|GBP]
+      trace: MODEL[2] «咖啡» «面馆»
+    O    : [你与我咖啡|18|GBP] [面馆|32|GBP]
+      trace: ORACLE «你与我咖啡 18» «面馆 32»  model«你与我咖啡»«面馆»
+    B′   : [咖啡|18|GBP] [面馆|32|GBP]
+[PASS/PASS] b2-zh-trap-5         zh  trap       heldout  merchant-trap      «星巴克 15 跟斗云火锅 88»
+    want : [星巴克|15|GBP] [跟斗云火锅|88|GBP]
+    B    : [星巴克|15|GBP] [跟斗云火锅|88|GBP]
+      trace: MODEL[2] «星巴克» «跟斗云火锅»
+    O    : [星巴克|15|GBP] [跟斗云火锅|88|GBP]
+      trace: ORACLE «星巴克 15» «跟斗云火锅 88»  model«星巴克»«跟斗云火锅»
+    B′   : [星巴克|15|GBP] [跟斗云火锅|88|GBP]
+[PASS/PASS] b2-zh-trap-6         zh  trap       dev      merchant-trap      «另外空间书店 45 和 咖啡馆 12»
+    want : [另外空间书店|45|GBP] [咖啡馆|12|GBP]
+    B    : [另外空间书店|45|GBP] [咖啡馆|12|GBP]
+      trace: MODEL[2] «另外空间书店» «咖啡馆»
+    O    : [另外空间书店|45|GBP] [咖啡馆|12|GBP]
+      trace: ORACLE «另外空间书店 45» «咖啡馆 12»  model«另外空间书店»«咖啡馆»
+    B′   : [另外空间书店|45|GBP] [咖啡馆|12|GBP]
+[PASS/PASS] b2-en-trap-1         en  trap       dev      merchant-trap      «Ben and Jerry's 6.50 and Costa 3»
+    want : [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]
+    B    : [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]
+      trace: MODEL[2] «Ben and Jerry's» «Costa»
+    O    : [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]
+      trace: ORACLE «Ben and Jerry's 6.50» «Costa 3»  model«Ben and Jerry's»«Costa»
+    B′   : [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]
+[PASS/PASS] b2-en-trap-2         en  trap       dev      merchant-trap      «Fortnum and Mason 30 and Boots 9»
+    want : [Fortnum and Mason|30|GBP] [Boots|9|GBP]
+    B    : [Fortnum and Mason|30|GBP] [Boots|9|GBP]
+      trace: MODEL[2] «Fortnum and Mason» «Boots»
+    O    : [Fortnum and Mason|30|GBP] [Boots|9|GBP]
+      trace: ORACLE «Fortnum and Mason 30» «Boots 9»  model«Fortnum and Mason»«Boots»
+    B′   : [Fortnum and Mason|30|GBP] [Boots|9|GBP]
+[PASS/PASS] b2-en-trap-3         en  trap       heldout  merchant-trap      «Boots 9 and Ben and Jerry's 6.50»
+    want : [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]
+    B    : [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]
+      trace: MODEL[2] «Boots» «Ben and Jerry's»
+    O    : [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]
+      trace: ORACLE «Boots 9» «Ben and Jerry's 6.50»  model«Boots»«Ben and Jerry's»
+    B′   : [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]
+[PASS/FAIL] b2-en-trap-4         en  trap       dev      merchant-trap      «Barnes and Noble 24 plus Pret 4»
+    want : [Barnes and Noble|24|GBP] [Pret|4|GBP]
+    B    : [Barnes and Noble|24|GBP] [Pret|4|GBP]
+      trace: MODEL[2] «Barnes and Noble» «Pret»
+    O    : [Barnes and Noble|24|GBP] [·|4|GBP]
+      trace: ORACLE «Barnes and Noble 24» «Pret 4»  model«Barnes and Noble»«Pret 4»
+      why  : 笔#2 配对失败(金额✓/归属✗)
+    B′   : [Barnes and Noble|24|GBP] [Pret|4|GBP]
+[PASS/PASS] b2-en-trap-5         en  trap       heldout  merchant-trap      «spent 20 at Bath and Body Works and 8 at Leon»
+    want : [Bath and Body Works|20|GBP] [Leon|8|GBP]
+    B    : [Bath and Body Works|20|GBP] [Leon|8|GBP]
+      trace: MODEL[2] «Bath and Body Works» «Leon»
+    O    : [Bath and Body Works|20|GBP] [Leon|8|GBP]
+      trace: ORACLE «spent 20 at Bath and Body Works» «8 at Leon»  model«Bath and Body Works»«Leon»
+    B′   : [Bath and Body Works|20|GBP] [Leon|8|GBP]
+[PASS/PASS] b2-fr-trap-1         fr  trap       dev      merchant-trap      «Pain et Vin 22 et Fnac 15»
+    want : [Pain et Vin|22|GBP] [Fnac|15|GBP]
+    B    : [Pain et Vin|22|GBP] [Fnac|15|GBP]
+      trace: MODEL[2] «Pain et Vin» «Fnac»
+    O    : [Pain et Vin|22|GBP] [Fnac|15|GBP]
+      trace: ORACLE «Pain et Vin 22» «Fnac 15»  model«Pain et Vin»«Fnac»
+    B′   : [Pain et Vin|22|GBP] [Fnac|15|GBP]
+[PASS/PASS] b2-fr-trap-2         fr  trap       dev      merchant-trap      «Fnac 15 et Pain et Vin 22»
+    want : [Fnac|15|GBP] [Pain et Vin|22|GBP]
+    B    : [Fnac|15|GBP] [Pain et Vin|22|GBP]
+      trace: MODEL[2] «Fnac» «Pain et Vin»
+    O    : [Fnac|15|GBP] [Pain et Vin|22|GBP]
+      trace: ORACLE «Fnac 15» «Pain et Vin 22»  model«Fnac»«Pain et Vin»
+    B′   : [Fnac|15|GBP] [Pain et Vin|22|GBP]
+[PASS/PASS] b2-de-trap-1         de  trap       dev      merchant-trap      «Milch und Honig 16 und Aldi 9»
+    want : [Milch und Honig|16|GBP] [Aldi|9|GBP]
+    B    : [Milch und Honig|16|GBP] [Aldi|9|GBP]
+      trace: MODEL[2] «Milch und Honig» «Aldi»
+    O    : [Milch und Honig|16|GBP] [Aldi|9|GBP]
+      trace: ORACLE «Milch und Honig 16» «Aldi 9»  model«Milch und Honig»«Aldi»
+    B′   : [Milch und Honig|16|GBP] [Aldi|9|GBP]
+[PASS/PASS] b2-de-trap-2         de  trap       dev      merchant-trap      «Kraut und Rüben 21 und Edeka 12»
+    want : [Kraut und Rüben|21|GBP] [Edeka|12|GBP]
+    B    : [Kraut und Rüben|21|GBP] [Edeka|12|GBP]
+      trace: MODEL[2] «Kraut und Rüben» «Edeka»
+    O    : [Kraut und Rüben|21|GBP] [Edeka|12|GBP]
+      trace: ORACLE «Kraut und Rüben 21» «Edeka 12»  model«Kraut und Rüben»«Edeka»
+    B′   : [Kraut und Rüben|21|GBP] [Edeka|12|GBP]
+[PASS/PASS] b2-es-trap-1         es  trap       dev      merchant-trap      «Vinos y Tapas 30 y Zara 15»
+    want : [Vinos y Tapas|30|GBP] [Zara|15|GBP]
+    B    : [Vinos y Tapas|30|GBP] [Zara|15|GBP]
+      trace: MODEL[2] «Vinos y Tapas» «Zara»
+    O    : [Vinos y Tapas|30|GBP] [Zara|15|GBP]
+      trace: ORACLE «Vinos y Tapas 30» «Zara 15»  model«Vinos y Tapas»«Zara»
+    B′   : [Vinos y Tapas|30|GBP] [Zara|15|GBP]
+[PASS/PASS] b2-zh-each-1         zh  ambiguous  dev      ambiguous-reject   «三杯咖啡各 4.5»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] b2-zh-each-2         zh  ambiguous  dev      ambiguous-reject   «两个人各付 25»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] b2-en-each-1         en  ambiguous  heldout  ambiguous-reject   «three teas at 2.40 each»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] b2-de-each-1         de  ambiguous  dev      ambiguous-reject   «zwei Bier jeweils 4.50»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] b2-zh-each-3         zh  ambiguous  heldout  ambiguous-reject   «四个人 每人 18»
+    want : REFUSED sharedStructure
+    B    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED sharedStructure
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED sharedStructure
+[PASS/PASS] b2-zh-total-1        zh  ambiguous  dev      ambiguous-reject   «面馆 26 和 超市 58 总共 84»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] b2-zh-total-2        zh  ambiguous  dev      ambiguous-reject   «咖啡馆 12 打车 30 合计 42»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] b2-en-total-1        en  ambiguous  dev      ambiguous-reject   «Boots 12 and Argos 30, 42 altogether»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] b2-es-total-1        es  ambiguous  heldout  ambiguous-reject   «Mercadona 24 y Zara 15, 39 en total»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] b2-de-total-1        de  ambiguous  dev      ambiguous-reject   «Rewe 18 und Aldi 12 insgesamt 30»
+    want : REFUSED totalMentioned
+    B    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED totalMentioned
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED totalMentioned
+[PASS/PASS] b2-zh-range-1        zh  ambiguous  dev      ambiguous-reject   «书店 花了 20 到 30»
+    want : REFUSED amountRange
+    B    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED amountRange
+[PASS/PASS] b2-zh-range-2        zh  ambiguous  dev      ambiguous-reject   «打车 15 至 25»
+    want : REFUSED amountRange
+    B    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED amountRange
+[PASS/PASS] b2-de-range-1        de  ambiguous  dev      ambiguous-reject   «Rewe 10 bis 20»
+    want : REFUSED amountRange
+    B    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    O    : REFUSED amountRange
+      trace: REFUSED-BEFORE-SPLIT
+    B′   : REFUSED amountRange
+[FAIL/FAIL] b2-en-range-1        en  ambiguous  heldout  ambiguous-reject   «Costa between 20 and 30»
+    want : REFUSED amountRange
+    B    : NOT-REFUSED [Costa|20|GBP] [·|30|GBP]
+      trace: MODEL[1] «Costa»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : NOT-REFUSED [Costa|20|GBP] [·|30|GBP]
+      trace: SPLIT[R1(and)] «Costa between 20» «30»  model«Costa»«便利商店»
+      why  : 漏拒
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+      why  : 拒绝理由不符 got=multipleAmounts want=amountRange
+[FAIL/FAIL] b2-zh-tip-1          zh  ambiguous  dev      ambiguous-reject   «Costa 24 加了 15% 小费»
+    want : REFUSED sharedStructure
+    B    : NOT-REFUSED [Costa|24|GBP]
+      trace: MODEL[4] «Costa» «加了» «15%» «小费»  ⚠️UNPAIRED-MERCHANTS(加了|15%|小费);COUNT-MISMATCH(model=4 amounts=1)
+    O    : NOT-REFUSED [Costa|24|GBP]
+      trace: NO-SPLIT(n=1) model«Costa»
+      why  : 漏拒
+    B′   : NOT-REFUSED [Costa|24|GBP]
+      why  : 漏拒
+[FAIL/FAIL] b2-en-tip-1          en  ambiguous  dev      ambiguous-reject   «dinner 48 with a 15% tip»
+    want : REFUSED sharedStructure
+    B    : NOT-REFUSED [dinner|48|GBP]
+      trace: MODEL[4] «dinner» «a» «15%» «tip»  ⚠️UNPAIRED-MERCHANTS(a|15%|tip);COUNT-MISMATCH(model=4 amounts=1)
+    O    : NOT-REFUSED [dinner|48|GBP]
+      trace: NO-SPLIT(n=1) model«dinner»
+      why  : 漏拒
+    B′   : NOT-REFUSED [dinner|48|GBP]
+      why  : 漏拒
+[FAIL/FAIL] b2-zh-tip-2          zh  ambiguous  dev      ambiguous-reject   «餐厅 88 服务费 10%»
+    want : REFUSED sharedStructure
+    B    : NOT-REFUSED [餐厅|88|GBP]
+      trace: MODEL[3] «餐厅» «服务费» «10%»  ⚠️UNPAIRED-MERCHANTS(服务费|10%);COUNT-MISMATCH(model=3 amounts=1)
+    O    : NOT-REFUSED [餐厅|88|GBP]
+      trace: NO-SPLIT(n=1) model«餐厅»
+      why  : 漏拒
+    B′   : NOT-REFUSED [餐厅|88|GBP]
+      why  : 漏拒
+[PASS/FAIL] b2-zh-fx-1           zh  ambiguous  dev      ambiguous-reject   «Monoprix 24 欧元 汇率 1.17»
+    want : REFUSED multipleAmounts
+    B    : NOT-REFUSED [Monoprix|24|EUR] [·|1.17|GBP]
+      trace: MODEL[1] «Monoprix»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : NOT-REFUSED [Monoprix|24|GBP] [欧元 汇率|1.17|EUR]
+      trace: SPLIT[R3] «Monoprix 24» «欧元 汇率 1.17»  model«Monoprix»«欧元 汇率»
+      why  : 漏拒
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+[PASS/FAIL] b2-en-fx-1           en  ambiguous  heldout  ambiguous-reject   «Uber 30 dollars at a rate of 1.27»
+    want : REFUSED multipleAmounts
+    B    : NOT-REFUSED [Uber|30|USD] [·|1.27|GBP]
+      trace: MODEL[1] «Uber»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : NOT-REFUSED [Uber|30|GBP] [·|1.27|USD]
+      trace: SPLIT[R3] «Uber 30» «dollars at a rate of 1.27»  model«Uber»«dollars at a rate of 1.27»
+      why  : 漏拒
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+[PASS/FAIL] b2-zh-fx-2           zh  ambiguous  dev      ambiguous-reject   «Zara 45 美元 按 7.2 换算»
+    want : REFUSED multipleAmounts
+    B    : NOT-REFUSED [Zara|45|USD] [·|7.2|GBP]
+      trace: MODEL[1] «Zara»  ⚠️COUNT-MISMATCH(model=1 amounts=2)
+    O    : NOT-REFUSED [Zara|45|GBP] [·|7.2|USD]
+      trace: SPLIT[R3] «Zara 45» «美元 按 7.2 换算»  model«Zara»«美元 按 7.2 换算»
+      why  : 漏拒
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=1 < amounts=2) → 拒绝
+[PASS/PASS] b2-zh-single-1       zh  single     dev      single-regression  «房租 1200»
+    want : [房租|1200|GBP]
+    B    : [房租|1200|GBP]
+      trace: MODEL[1] «房租»
+    O    : [房租|1200|GBP]
+      trace: ORACLE «房租 1200»  model«房租»
+    B′   : [房租|1200|GBP]
+[FAIL/FAIL] b2-zh-single-2       zh  single     dev      single-regression  «609 房间的 minibar 30»
+    want : [minibar|30|GBP]
+    B    : [房间的 minibar|609|GBP] [·|30|GBP]
+      trace: MODEL[2] «房间的 minibar» «30»
+    O    : [·|·|GBP]
+      trace: ORACLE «609 房间的 minibar 30»  model«房间的 minibar 30»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : [房间的 minibar|609|GBP] [·|30|GBP]
+      why  : 段数 2≠1 | ⛔单笔句被切成 2 笔 | 笔#1 配对失败(金额✗/归属✓) | 笔#2 配对失败(金额✗/归属✗)
+[PASS/PASS] b2-zh-single-3       zh  single     dev      single-regression  «超市 46.8»
+    want : [超市|46.8|GBP]
+    B    : [超市|46.8|GBP]
+      trace: MODEL[1] «超市»
+    O    : [超市|46.8|GBP]
+      trace: ORACLE «超市 46.8»  model«超市»
+    B′   : [超市|46.8|GBP]
+[PASS/PASS] b2-zh-single-4       zh  single     dev      single-regression  «昨天 药店 26»
+    want : [药店|26|GBP]
+    B    : [药店|26|GBP]
+      trace: MODEL[1] «药店»
+    O    : [药店|26|GBP]
+      trace: ORACLE «昨天 药店 26»  model«药店»
+    B′   : [药店|26|GBP]
+[PASS/PASS] b2-zh-single-5       zh  single     dev      single-regression  «地铁 3.5»
+    want : [地铁|3.5|GBP]
+    B    : [地铁|3.5|GBP]
+      trace: MODEL[1] «地铁»
+    O    : [地铁|3.5|GBP]
+      trace: ORACLE «地铁 3.5»  model«地铁»
+    B′   : [地铁|3.5|GBP]
+[PASS/FAIL] b2-zh-single-6       zh  single     dev      single-regression  «买了 3 个包子 6»
+    want : [包子|6|GBP]
+    B    : [包子|6|GBP]
+      trace: MODEL[4] «包子» «包子» «包子» «包子»  ⚠️NOT-IN-SENTENCE(包子);NOT-IN-SENTENCE(包子);NOT-IN-SENTENCE(包子);COUNT-MISMATCH(model=4 amounts=1)
+    O    : [·|6|GBP]
+      trace: ORACLE «买了 3 个包子 6»  model«买了 3 个包子 6»
+      why  : 笔#1 配对失败(金额✓/归属✗)
+    B′   : [包子|6|GBP]
+[PASS/PASS] b2-zh-single-7       zh  single     dev      single-regression  «充电宝 39»
+    want : [充电宝|39|GBP]
+    B    : [充电宝|39|GBP]
+      trace: MODEL[1] «充电宝»
+    O    : [充电宝|39|GBP]
+      trace: ORACLE «充电宝 39»  model«充电宝»
+    B′   : [充电宝|39|GBP]
+[PASS/PASS] b2-zh-single-8       zh  single     dev      single-regression  «星巴克 32 元»
+    want : [星巴克|32|GBP]
+    B    : [星巴克|32|GBP]
+      trace: MODEL[1] «星巴克»
+    O    : [星巴克|32|GBP]
+      trace: ORACLE «星巴克 32 元»  model«星巴克»
+    B′   : [星巴克|32|GBP]
+[PASS/PASS] b2-en-single-1       en  single     dev      single-regression  «Waitrose 32.40»
+    want : [Waitrose|32.4|GBP]
+    B    : [Waitrose|32.4|GBP]
+      trace: MODEL[1] «Waitrose»
+    O    : [Waitrose|32.4|GBP]
+      trace: ORACLE «Waitrose 32.40»  model«Waitrose»
+    B′   : [Waitrose|32.4|GBP]
+[PASS/PASS] b2-en-single-2       en  single     dev      single-regression  «Nando's 14.50»
+    want : [Nando's|14.5|GBP]
+    B    : [Nando's|14.5|GBP]
+      trace: MODEL[1] «Nando's»
+    O    : [Nando's|14.5|GBP]
+      trace: ORACLE «Nando's 14.50»  model«Nando's»
+    B′   : [Nando's|14.5|GBP]
+[PASS/PASS] b2-en-single-3       en  single     heldout  single-regression  «WD-40 5.99»
+    want : [WD-40|5.99|GBP]
+    B    : [WD-40|5.99|GBP]
+      trace: MODEL[1] «WD-40»
+    O    : [WD-40|5.99|GBP]
+      trace: ORACLE «WD-40 5.99»  model«WD-40»
+    B′   : [WD-40|5.99|GBP]
+[PASS/PASS] b2-en-single-4       en  single     dev      single-regression  «Ben and Jerry's 6.50»
+    want : [Ben and Jerry's|6.5|GBP]
+    B    : [Ben and Jerry's|6.5|GBP]
+      trace: MODEL[1] «Ben and Jerry's»
+    O    : [Ben and Jerry's|6.5|GBP]
+      trace: ORACLE «Ben and Jerry's 6.50»  model«Ben and Jerry's»
+    B′   : [Ben and Jerry's|6.5|GBP]
+[PASS/PASS] b2-en-single-5       en  single     dev      single-regression  «spent 18 at Wagamama»
+    want : [Wagamama|18|GBP]
+    B    : [Wagamama|18|GBP]
+      trace: MODEL[1] «Wagamama»
+    O    : [Wagamama|18|GBP]
+      trace: ORACLE «spent 18 at Wagamama»  model«Wagamama»
+    B′   : [Wagamama|18|GBP]
+[FAIL/FAIL] b2-en-single-6       en  single     heldout  single-regression  «Room 609 minibar 30»
+    want : [minibar|30|GBP]
+    B    : [·|609|GBP] [·|30|GBP]
+      trace: MODEL[0]   ⚠️COUNT-MISMATCH(model=0 amounts=2)  ERROR guardrailViolation
+    O    : [·|·|GBP]
+      trace: ORACLE «Room 609 minibar 30»  model«Room 609 minibar 30»
+      why  : 笔#1 配对失败(金额✗/归属✗)
+    B′   : REFUSED multipleAmounts   ← UNDERSPLIT-GATE(model=0 < amounts=2) → 拒绝
+      why  : 域内误拒 multipleAmounts
+[FAIL/FAIL] b2-en-single-7       en  single     dev      single-regression  «Fanta 2 bottles 3.60»
+    want : [Fanta|3.6|GBP]
+    B    : [Fanta|2|GBP] [·|3.6|GBP]
+      trace: MODEL[3] «Fanta» «bottles» «3.60»  ⚠️UNPAIRED-MERCHANTS(bottles);COUNT-MISMATCH(model=3 amounts=2)
+    O    : [Fanta|·|GBP]
+      trace: ORACLE «Fanta 2 bottles 3.60»  model«Fanta»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : [Fanta|2|GBP] [·|3.6|GBP]
+      why  : 段数 2≠1 | ⛔单笔句被切成 2 笔 | 笔#1 配对失败(金额✗/归属✓) | 笔#2 配对失败(金额✗/归属✗)
+[PASS/PASS] b2-fr-single-1       fr  single     dev      single-regression  «Monoprix 24.90»
+    want : [Monoprix|24.9|GBP]
+    B    : [Monoprix|24.9|GBP]
+      trace: MODEL[1] «Monoprix»
+    O    : [Monoprix|24.9|GBP]
+      trace: ORACLE «Monoprix 24.90»  model«Monoprix»
+    B′   : [Monoprix|24.9|GBP]
+[PASS/PASS] b2-de-single-1       de  single     dev      single-regression  «Edeka 18.40»
+    want : [Edeka|18.4|GBP]
+    B    : [Edeka|18.4|GBP]
+      trace: MODEL[1] «Edeka»
+    O    : [Edeka|18.4|GBP]
+      trace: ORACLE «Edeka 18.40»  model«Edeka»
+    B′   : [Edeka|18.4|GBP]
+[PASS/PASS] b2-es-single-1       es  single     heldout  single-regression  «Mercadona 27.30»
+    want : [Mercadona|27.3|GBP]
+    B    : [Mercadona|27.3|GBP]
+      trace: MODEL[1] «Mercadona»
+    O    : [Mercadona|27.3|GBP]
+      trace: ORACLE «Mercadona 27.30»  model«Mercadona»
+    B′   : [Mercadona|27.3|GBP]
+[PASS/PASS] b2-pt-single-1       pt  single     dev      single-regression  «Continente 21.50»
+    want : [Continente|21.5|GBP]
+    B    : [Continente|21.5|GBP]
+      trace: MODEL[1] «Continente»
+    O    : [Continente|21.5|GBP]
+      trace: ORACLE «Continente 21.50»  model«Continente»
+    B′   : [Continente|21.5|GBP]
+[PASS/PASS] b2-zh-single-9       zh  single     dev      single-regression  «咖啡馆 8.5»
+    want : [咖啡馆|8.5|GBP]
+    B    : [咖啡馆|8.5|GBP]
+      trace: MODEL[1] «咖啡馆»
+    O    : [咖啡馆|8.5|GBP]
+      trace: ORACLE «咖啡馆 8.5»  model«咖啡馆»
+    B′   : [咖啡馆|8.5|GBP]
+[FAIL/FAIL] b2-zh-single-10      zh  single     heldout  single-regression  «面馆 26 人民币»
+    want : [面馆|26|CNY]
+    B    : 
+      trace: MODEL[1] «面馆»  ⚠️UNPAIRED-MERCHANTS(面馆);COUNT-MISMATCH(model=1 amounts=0)
+    O    : [面馆|·|CNY]
+      trace: ORACLE «面馆 26 人民币»  model«面馆»
+      why  : 笔#1 配对失败(金额✗/归属✓)
+    B′   : 
+      why  : 段数 0≠1 | 笔#1 配对失败(金额✗/归属✗)
+
+---- 臂 B（模型切分） 汇总 ----
+句级全对（商户按归属）                合并 137/184 (74.5%)      dev 114/148 (77.0%)      held-out 23/36 (63.9%)
+句级全对（商户逐字）                 合并 133/184 (72.3%)      dev 110/148 (74.3%)      held-out 23/36 (63.9%)
+段数正确                       合并 127/155 (81.9%)      dev 106/126 (84.1%)      held-out 21/29 (72.4%)
+⭐配对正确（每笔）                  合并 220/300 (73.3%)      dev 183/243 (75.3%)      held-out 37/57 (64.9%)
+商户逐字正确（每笔）                 合并 216/300 (72.0%)      dev 179/243 (73.7%)      held-out 37/57 (64.9%)
+币种逐段正确（每笔）                 合并 270/300 (90.0%)      dev 222/243 (91.4%)      held-out 48/57 (84.2%)
+日期正确（逐句）                   合并 155/155 (100.0%)     dev 126/126 (100.0%)     held-out 29/29 (100.0%)
+该拒的拒（理由逐字）                 合并 22/29 (75.9%)        dev 17/22 (77.3%)        held-out 5/7 (71.4%)
+该拒的拒（拒了就算）                 合并 22/29 (75.9%)        dev 17/22 (77.3%)        held-out 5/7 (71.4%)
+域内误拒（越低越好）                 合并 0/155 (0.0%)         dev 0/126 (0.0%)         held-out 0/29 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 14/46 (30.4%)   dev 10/37 (27.0%)   held-out 4/9 (44.4%)
+缺金额段静默丢弃（量）                合并 2/2 (100.0%)
+模型调用总次数                    162
+总耗时                        94.5s（平均 0.58 s/次调用）
+
+---- 臂 O（理想切分＝天花板） 汇总 ----
+句级全对（商户按归属）                合并 138/184 (75.0%)      dev 114/148 (77.0%)      held-out 24/36 (66.7%)
+句级全对（商户逐字）                 合并 137/184 (74.5%)      dev 113/148 (76.4%)      held-out 24/36 (66.7%)
+段数正确                       合并 155/155 (100.0%)     dev 126/126 (100.0%)     held-out 29/29 (100.0%)
+⭐配对正确（每笔）                  合并 235/273 (86.1%)      dev 195/223 (87.4%)      held-out 40/50 (80.0%)
+商户逐字正确（每笔）                 合并 234/273 (85.7%)      dev 194/223 (87.0%)      held-out 40/50 (80.0%)
+币种逐段正确（每笔）                 合并 272/273 (99.6%)      dev 222/223 (99.6%)      held-out 50/50 (100.0%)
+日期正确（逐句）                   合并 155/155 (100.0%)     dev 126/126 (100.0%)     held-out 29/29 (100.0%)
+该拒的拒（理由逐字）                 合并 22/29 (75.9%)        dev 17/22 (77.3%)        held-out 5/7 (71.4%)
+该拒的拒（拒了就算）                 合并 22/29 (75.9%)        dev 17/22 (77.3%)        held-out 5/7 (71.4%)
+域内误拒（越低越好）                 合并 0/155 (0.0%)         dev 0/126 (0.0%)         held-out 0/29 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/46 (0.0%)   dev 0/37 (0.0%)   held-out 0/9 (0.0%)
+缺金额段静默丢弃（量）                合并 2/2 (100.0%)
+模型调用总次数                    284
+总耗时                        169.9s（平均 0.60 s/次调用）
+
+---- 臂 B′（模型切分 + 欠切闸） 汇总 ----
+句级全对（商户按归属）                合并 140/184 (76.1%)      dev 116/148 (78.4%)      held-out 24/36 (66.7%)
+句级全对（商户逐字）                 合并 136/184 (73.9%)      dev 112/148 (75.7%)      held-out 24/36 (66.7%)
+段数正确                       合并 126/155 (81.3%)      dev 105/126 (83.3%)      held-out 21/29 (72.4%)
+⭐配对正确（每笔）                  合并 220/278 (79.1%)      dev 183/228 (80.3%)      held-out 37/50 (74.0%)
+商户逐字正确（每笔）                 合并 216/278 (77.7%)      dev 179/228 (78.5%)      held-out 37/50 (74.0%)
+币种逐段正确（每笔）                 合并 234/278 (84.2%)      dev 196/228 (86.0%)      held-out 38/50 (76.0%)
+日期正确（逐句）                   合并 132/155 (85.2%)      dev 110/126 (87.3%)      held-out 22/29 (75.9%)
+该拒的拒（理由逐字）                 合并 25/29 (86.2%)        dev 19/22 (86.4%)        held-out 6/7 (85.7%)
+该拒的拒（拒了就算）                 合并 26/29 (89.7%)        dev 19/22 (86.4%)        held-out 7/7 (100.0%)
+域内误拒（越低越好）                 合并 23/155 (14.8%)       dev 16/126 (12.7%)       held-out 7/29 (24.1%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 4/46 (8.7%)   dev 4/37 (10.8%)   held-out 0/9 (0.0%)
+缺金额段静默丢弃（量）                合并 2/2 (100.0%)
+模型调用总次数                    162
+总耗时                        94.5s（平均 0.58 s/次调用）
+
+---- 今天的生产行为（不切，作基线）----
+非拒绝语料 155 句里，121 句今天会被 multipleAmounts 一次明确拒掉（用户今天记不了这些句子）。
+
+---- 分形状（句级全对） ----
+two          B′ 11/23 (47.8%)      O 11/23 (47.8%)
+conj         B′ 25/30 (83.3%)      O 26/30 (86.7%)
+noconj       B′ 8/11 (72.7%)       O 10/11 (90.9%)
+three        B′ 11/11 (100.0%)     O 10/11 (90.9%)
+mixcur       B′ 6/7 (85.7%)        O 7/7 (100.0%)
+trap         B′ 24/25 (96.0%)      O 23/25 (92.0%)
+missing      B′ 2/2 (100.0%)       O 1/2 (50.0%)
+ambiguous    B′ 21/25 (84.0%)      O 18/25 (72.0%)
+refuse       B′ 4/4 (100.0%)       O 4/4 (100.0%)
+single       B′ 28/46 (60.9%)      O 28/46 (60.9%)
+---- 分语言（句级全对） ----
+zh     B′ 60/80 (75.0%)      O 60/80 (75.0%)
+en     B′ 49/66 (74.2%)      O 48/66 (72.7%)
+fr     B′ 8/10 (80.0%)       O 8/10 (80.0%)
+de     B′ 12/14 (85.7%)      O 13/14 (92.9%)
+es     B′ 6/8 (75.0%)        O 6/8 (75.0%)
+pt     B′ 5/6 (83.3%)        O 3/6 (50.0%)
+
+---- ⭐ 延迟（实测墙钟，按这一句产出几笔分档）----
+1 笔：B/B′ 36 句 平均 0.62s（1 次调用）
+2 笔：B/B′ 101 句 平均 0.56s（1 次调用）
+3 笔：B/B′ 24 句 平均 0.62s（1 次调用）
+
+---- ⭐ 臂 B′ 逐格 · 分批 ----
+格                    句数     句级全对             ⭐配对（每笔）              单笔误切       域内误拒       该拒·理由逐字        臂 O 配对           今天会被拒
+batch1               58     54/58 (93.1%)    84/88 (95.5%)        0/11 (0.0%) 2/49 (4.1%) 9/9 (100.0%)   81/88 (92.0%)    45/58 (77.6%)
+batch2               126    86/126 (68.3%)   136/190 (71.6%)      4/35 (11.4%) 21/106 (19.8%) 16/20 (80.0%)  154/185 (83.2%)  95/126 (75.4%)
+
+---- ⭐ 臂 B′ 逐格 · 分 split ----
+格                    句数     句级全对             ⭐配对（每笔）              单笔误切       域内误拒       该拒·理由逐字        臂 O 配对           今天会被拒
+dev                  148    116/148 (78.4%)  183/228 (80.3%)      4/37 (10.8%) 16/126 (12.7%) 19/22 (86.4%)  195/223 (87.4%)  112/148 (75.7%)
+heldout              36     24/36 (66.7%)    37/50 (74.0%)        0/9 (0.0%) 7/29 (24.1%) 6/7 (85.7%)    40/50 (80.0%)    28/36 (77.8%)
+
+---- ⭐ 臂 B′ 逐格 · 分批 × split ----
+格                    句数     句级全对             ⭐配对（每笔）              单笔误切       域内误拒       该拒·理由逐字        臂 O 配对           今天会被拒
+batch1-dev           47     45/47 (95.7%)    70/72 (97.2%)        0/9 (0.0%) 1/40 (2.5%) 7/7 (100.0%)   67/72 (93.1%)    36/47 (76.6%)
+batch1-heldout       11     9/11 (81.8%)     14/16 (87.5%)        0/2 (0.0%) 1/9 (11.1%) 2/2 (100.0%)   14/16 (87.5%)    9/11 (81.8%)
+batch2-dev           101    71/101 (70.3%)   113/156 (72.4%)      4/28 (14.3%) 15/86 (17.4%) 12/15 (80.0%)  128/151 (84.8%)  76/101 (75.2%)
+batch2-heldout       25     15/25 (60.0%)    23/34 (67.6%)        0/7 (0.0%) 6/20 (30.0%) 4/5 (80.0%)    26/34 (76.5%)    19/25 (76.0%)
+
+---- ⭐ 臂 B′ 逐格 · 分族（batch2 的族名在下半） ----
+格                    句数     句级全对             ⭐配对（每笔）              单笔误切       域内误拒       该拒·理由逐字        臂 O 配对           今天会被拒
+batch1-two           5      5/5 (100.0%)     10/10 (100.0%)       0/0 (0.0%) 0/5 (0.0%) 0/0 (0.0%)     10/10 (100.0%)   5/5 (100.0%)
+batch1-conj          12     12/12 (100.0%)   24/24 (100.0%)       0/0 (0.0%) 0/12 (0.0%) 0/0 (0.0%)     23/24 (95.8%)    12/12 (100.0%)
+batch1-noconj        4      4/4 (100.0%)     8/8 (100.0%)         0/0 (0.0%) 0/4 (0.0%) 0/0 (0.0%)     8/8 (100.0%)     4/4 (100.0%)
+batch1-three         3      3/3 (100.0%)     9/9 (100.0%)         0/0 (0.0%) 0/3 (0.0%) 0/0 (0.0%)     8/9 (88.9%)      3/3 (100.0%)
+batch1-mixcur        3      3/3 (100.0%)     6/6 (100.0%)         0/0 (0.0%) 0/3 (0.0%) 0/0 (0.0%)     6/6 (100.0%)     3/3 (100.0%)
+batch1-trap          9      8/9 (88.9%)      17/18 (94.4%)        0/0 (0.0%) 0/9 (0.0%) 0/0 (0.0%)     17/18 (94.4%)    9/9 (100.0%)
+batch1-missing       2      2/2 (100.0%)     2/2 (100.0%)         0/0 (0.0%) 0/2 (0.0%) 0/0 (0.0%)     1/2 (50.0%)      0/2 (0.0%)
+batch1-ambiguous     5      5/5 (100.0%)     0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 5/5 (100.0%)   0/0 (0.0%)       3/5 (60.0%)
+batch1-refuse        4      4/4 (100.0%)     0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 4/4 (100.0%)   0/0 (0.0%)       4/4 (100.0%)
+batch1-single        11     8/11 (72.7%)     8/11 (72.7%)         0/11 (0.0%) 2/11 (18.2%) 0/0 (0.0%)     8/11 (72.7%)     2/11 (18.2%)
+digit-single         14     3/14 (21.4%)     3/16 (18.8%)         2/14 (14.3%) 7/14 (50.0%) 0/0 (0.0%)     4/14 (28.6%)     9/14 (64.3%)
+digit-two            13     0/13 (0.0%)      0/27 (0.0%)          0/0 (0.0%) 12/13 (92.3%) 0/0 (0.0%)     13/26 (50.0%)    13/13 (100.0%)
+standard             42     34/42 (81.0%)    84/92 (91.3%)        0/0 (0.0%) 1/42 (2.4%) 0/0 (0.0%)     90/92 (97.8%)    42/42 (100.0%)
+merchant-trap        16     16/16 (100.0%)   32/32 (100.0%)       0/0 (0.0%) 0/16 (0.0%) 0/0 (0.0%)     31/32 (96.9%)    16/16 (100.0%)
+ambiguous-reject     20     16/20 (80.0%)    0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 16/20 (80.0%)  0/0 (0.0%)       12/20 (60.0%)
+single-regression    21     17/21 (81.0%)    17/23 (73.9%)        2/21 (9.5%) 1/21 (4.8%) 0/0 (0.0%)     16/21 (76.2%)    3/21 (14.3%)
+
+---- ⭐ 臂 B′ 逐格 · batch2 分族 × split ----
+格                    句数     句级全对             ⭐配对（每笔）              单笔误切       域内误拒       该拒·理由逐字        臂 O 配对           今天会被拒
+batch1-two/dev       5      5/5 (100.0%)     10/10 (100.0%)       0/0 (0.0%) 0/5 (0.0%) 0/0 (0.0%)     10/10 (100.0%)   5/5 (100.0%)
+batch1-conj/dev      11     11/11 (100.0%)   22/22 (100.0%)       0/0 (0.0%) 0/11 (0.0%) 0/0 (0.0%)     21/22 (95.5%)    11/11 (100.0%)
+batch1-conj/heldout  1      1/1 (100.0%)     2/2 (100.0%)         0/0 (0.0%) 0/1 (0.0%) 0/0 (0.0%)     2/2 (100.0%)     1/1 (100.0%)
+batch1-noconj/dev    3      3/3 (100.0%)     6/6 (100.0%)         0/0 (0.0%) 0/3 (0.0%) 0/0 (0.0%)     6/6 (100.0%)     3/3 (100.0%)
+batch1-noconj/heldout 1      1/1 (100.0%)     2/2 (100.0%)         0/0 (0.0%) 0/1 (0.0%) 0/0 (0.0%)     2/2 (100.0%)     1/1 (100.0%)
+batch1-three/dev     3      3/3 (100.0%)     9/9 (100.0%)         0/0 (0.0%) 0/3 (0.0%) 0/0 (0.0%)     8/9 (88.9%)      3/3 (100.0%)
+batch1-mixcur/dev    2      2/2 (100.0%)     4/4 (100.0%)         0/0 (0.0%) 0/2 (0.0%) 0/0 (0.0%)     4/4 (100.0%)     2/2 (100.0%)
+batch1-mixcur/heldout 1      1/1 (100.0%)     2/2 (100.0%)         0/0 (0.0%) 0/1 (0.0%) 0/0 (0.0%)     2/2 (100.0%)     1/1 (100.0%)
+batch1-trap/dev      5      5/5 (100.0%)     10/10 (100.0%)       0/0 (0.0%) 0/5 (0.0%) 0/0 (0.0%)     10/10 (100.0%)   5/5 (100.0%)
+batch1-trap/heldout  4      3/4 (75.0%)      7/8 (87.5%)          0/0 (0.0%) 0/4 (0.0%) 0/0 (0.0%)     7/8 (87.5%)      4/4 (100.0%)
+batch1-missing/dev   2      2/2 (100.0%)     2/2 (100.0%)         0/0 (0.0%) 0/2 (0.0%) 0/0 (0.0%)     1/2 (50.0%)      0/2 (0.0%)
+batch1-ambiguous/dev 3      3/3 (100.0%)     0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 3/3 (100.0%)   0/0 (0.0%)       2/3 (66.7%)
+batch1-ambiguous/heldout 2      2/2 (100.0%)     0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 2/2 (100.0%)   0/0 (0.0%)       1/2 (50.0%)
+batch1-refuse/dev    4      4/4 (100.0%)     0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 4/4 (100.0%)   0/0 (0.0%)       4/4 (100.0%)
+batch1-single/dev    9      7/9 (77.8%)      7/9 (77.8%)          0/9 (0.0%) 1/9 (11.1%) 0/0 (0.0%)     7/9 (77.8%)      1/9 (11.1%)
+batch1-single/heldout 2      1/2 (50.0%)      1/2 (50.0%)          0/2 (0.0%) 1/2 (50.0%) 0/0 (0.0%)     1/2 (50.0%)      1/2 (50.0%)
+digit-single/dev     11     3/11 (27.3%)     3/13 (23.1%)         2/11 (18.2%) 5/11 (45.5%) 0/0 (0.0%)     4/11 (36.4%)     7/11 (63.6%)
+digit-single/heldout 3      0/3 (0.0%)       0/3 (0.0%)           0/3 (0.0%) 2/3 (66.7%) 0/0 (0.0%)     0/3 (0.0%)       2/3 (66.7%)
+digit-two/dev        10     0/10 (0.0%)      0/21 (0.0%)          0/0 (0.0%) 9/10 (90.0%) 0/0 (0.0%)     10/20 (50.0%)    10/10 (100.0%)
+digit-two/heldout    3      0/3 (0.0%)       0/6 (0.0%)           0/0 (0.0%) 3/3 (100.0%) 0/0 (0.0%)     3/6 (50.0%)      3/3 (100.0%)
+standard/dev         36     29/36 (80.6%)    71/79 (89.9%)        0/0 (0.0%) 1/36 (2.8%) 0/0 (0.0%)     77/79 (97.5%)    36/36 (100.0%)
+standard/heldout     6      5/6 (83.3%)      13/13 (100.0%)       0/0 (0.0%) 0/6 (0.0%) 0/0 (0.0%)     13/13 (100.0%)   6/6 (100.0%)
+merchant-trap/dev    12     12/12 (100.0%)   24/24 (100.0%)       0/0 (0.0%) 0/12 (0.0%) 0/0 (0.0%)     23/24 (95.8%)    12/12 (100.0%)
+merchant-trap/heldout 4      4/4 (100.0%)     8/8 (100.0%)         0/0 (0.0%) 0/4 (0.0%) 0/0 (0.0%)     8/8 (100.0%)     4/4 (100.0%)
+ambiguous-reject/dev 15     12/15 (80.0%)    0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 12/15 (80.0%)  0/0 (0.0%)       9/15 (60.0%)
+ambiguous-reject/heldout 5      4/5 (80.0%)      0/0 (0.0%)           0/0 (0.0%) 0/0 (0.0%) 4/5 (80.0%)    0/0 (0.0%)       3/5 (60.0%)
+single-regression/dev 17     15/17 (88.2%)    15/19 (78.9%)        2/17 (11.8%) 0/17 (0.0%) 0/0 (0.0%)     14/17 (82.4%)    2/17 (11.8%)
+single-regression/heldout 4      2/4 (50.0%)      2/4 (50.0%)          0/4 (0.0%) 1/4 (25.0%) 0/0 (0.0%)     2/4 (50.0%)      1/4 (25.0%)
+
+---- ⭐⭐ 数字陷阱族（名字/型号里带数字）逐条 ----
+id                     split    金额token    模型段数      欠切闸     期望笔数      B′配对     B(无闸)     句子
+d1-zh-iphone           dev      2          1         开       1         0/1      FAIL      «iPhone 16 手机壳 79»
+d1-zh-mask3m           dev      2          2         —       1         0/2      FAIL      «3M 口罩 12»
+d1-zh-a4               dev      2          1         开       1         0/1      FAIL      «A4 纸 4.5»
+d1-zh-jeans501         dev      2          2         —       1         0/2      FAIL      «501 牛仔裤 60»
+d1-zh-boeing           dev      2          1         开       1         0/1      FAIL      «Boeing 747 模型 68»
+d1-en-ps5              dev      2          1         开       1         0/1      FAIL      «PS5 controller 54.99»
+d1-en-sprite           heldout  2          1         开       1         0/1      FAIL      «Sprite 330ml 1.10»
+d1-en-a4               dev      2          1         开       1         0/1      FAIL      «A4 paper 3.99»
+d1-pt-camisa           heldout  2          1         开       1         0/1      FAIL      «Camisa tamanho 42 19.90»
+d1-en-wd40             dev      1          1         —       1         1/1      PASS      «WD-40 rust spray 5.99»
+d1-en-7eleven-bento    dev      1          2         —       1         1/1      PASS      «7-Eleven bento 6.80»
+d1-zh-no5              heldout  1          1         —       1         0/1      FAIL      «No. 5 香水 88»
+d1-zh-canteen2         dev      1          1         —       1         1/1      PASS      «第 2 食堂 18»
+d1-zh-fanta2           dev      1          4         —       1         0/1      FAIL      «芬达 2 瓶 3.60»
+d2-zh-mask3m           dev      3          3         —       2         0/3      FAIL      «3M 口罩 12 和 星巴克 32»
+d2-zh-iphone           dev      3          2         开       2         0/2      FAIL      «iPhone 16 手机壳 79 和 打车 25»
+d2-zh-a4               dev      3          2         开       2         0/2      FAIL      «A4 纸 4.5 便利店 8»
+d2-zh-jeans501         heldout  3          2         开       2         0/2      FAIL      «501 牛仔裤 60 跟 咖啡 3.5»
+d2-zh-bus302           dev      3          2         开       2         0/2      FAIL      «大巴 302 路 8 和 便利店 12»
+d2-en-ps5              dev      3          1         开       2         0/2      FAIL      «PS5 controller 54.99 and Costa 3.20»
+d2-en-nike             heldout  3          2         开       2         0/2      FAIL      «Nike Air Max 90 trainers 85 and Boots 9»
+d2-en-sprite           dev      3          2         开       2         0/2      FAIL      «Sprite 330ml 1.10 and Greggs 2.80»
+d2-en-a4               dev      3          2         开       2         0/2      FAIL      «A4 paper 3.99 and Pret 4.10»
+d2-en-boeing           dev      3          2         开       2         0/2      FAIL      «Boeing 747 model 68 and Uber 12»
+d2-de-cola             dev      3          1         开       2         0/2      FAIL      «Cola 1.5 Liter 2.20 und Rewe 24»
+d2-fr-nutella          heldout  3          1         开       2         0/2      FAIL      «Nutella 400g 3.50 et Monoprix 24»
+d2-es-bombilla         dev      3          2         开       2         0/2      FAIL      «Bombilla LED 60W 4.20 y Zara 15»
+b2-zh-single-2         dev      2          2         —       1         0/2      FAIL      «609 房间的 minibar 30»
+b2-zh-single-6         dev      1          4         —       1         1/1      PASS      «买了 3 个包子 6»
+b2-en-single-3         heldout  1          1         —       1         1/1      PASS      «WD-40 5.99»
+b2-en-single-6         heldout  2          0         开       1         0/1      FAIL      «Room 609 minibar 30»
+b2-en-single-7         dev      2          3         —       1         0/2      FAIL      «Fanta 2 bottles 3.60»
+小计：数字陷阱句 32 条 · 欠切闸开 20 次（其中期望单笔 8 次、期望多笔 12 次）· 没开 12 次
+      ⭐ 闸误伤（没有闸时臂 B 本来就全对，被闸拒掉）0 次 · 闸接住（没有闸时臂 B 会错）20 次 · 没开闸而被误切 4 次
+
+---- ⭐⭐ 归因：臂 B′ 丢掉的每一笔，账记在谁头上 ----
+判法：这一句 B′ 丢 x 笔、臂 O（理想切分）丢 y 笔 ⇒ min(x,y) 笔算**现有单笔链**本来就丢的；
+      剩下的 x-min 笔，若这一句欠切闸开了就算**欠切闸**，否则算**切分本身**。
+族                      丢的笔数       现有单笔链        欠切闸        切分本身
+batch1-trap            1          1            0          0
+batch1-single          3          3            0          0
+digit-single           13         10           0          3
+digit-two              27         13           12         2
+standard               8          2            2          4
+single-regression      6          4            0          2
+合计                     58         33           14         11
+
+---- ⭐ 歧义/拒绝族逐条（理由逐字 vs 拒了就算）----
+m-zh-total             dev      want=totalMentioned   got=totalMentioned   ✓                      «星巴克 32 和 打车 45 一共 77»
+m-zh-each              dev      want=sharedStructure  got=sharedStructure  ✓                      «两杯咖啡各 4.5»
+m-zh-range             heldout  want=amountRange      got=amountRange      ✓                      «今天 星巴克 花了 30 到 50»
+m-zh-refund            dev      want=refund           got=refund           ✓                      «星巴克 32 和 退了 打车 45»
+m-zh-future            dev      want=futureDate       got=futureDate       ✓                      «明天 星巴克 32 和 打车 45»
+m-en-total             dev      want=totalMentioned   got=totalMentioned   ✓                      «Tesco 24 and Boots 9, 33 in total»
+m-en-each              heldout  want=sharedStructure  got=sharedStructure  ✓                      «two coffees at 3.20 each»
+m-en-refund            dev      want=refund           got=refund           ✓                      «Tesco 24 and refunded Boots 9»
+m-en-recurring         dev      want=recurringEntry   got=recurringEntry   ✓                      «Netflix 10.99 monthly and Tesco 24»
+b2-zh-each-1           dev      want=sharedStructure  got=sharedStructure  ✓                      «三杯咖啡各 4.5»
+b2-zh-each-2           dev      want=sharedStructure  got=sharedStructure  ✓                      «两个人各付 25»
+b2-en-each-1           heldout  want=sharedStructure  got=sharedStructure  ✓                      «three teas at 2.40 each»
+b2-de-each-1           dev      want=sharedStructure  got=sharedStructure  ✓                      «zwei Bier jeweils 4.50»
+b2-zh-each-3           heldout  want=sharedStructure  got=sharedStructure  ✓                      «四个人 每人 18»
+b2-zh-total-1          dev      want=totalMentioned   got=totalMentioned   ✓                      «面馆 26 和 超市 58 总共 84»
+b2-zh-total-2          dev      want=totalMentioned   got=totalMentioned   ✓                      «咖啡馆 12 打车 30 合计 42»
+b2-en-total-1          dev      want=totalMentioned   got=totalMentioned   ✓                      «Boots 12 and Argos 30, 42 altogether»
+b2-es-total-1          heldout  want=totalMentioned   got=totalMentioned   ✓                      «Mercadona 24 y Zara 15, 39 en total»
+b2-de-total-1          dev      want=totalMentioned   got=totalMentioned   ✓                      «Rewe 18 und Aldi 12 insgesamt 30»
+b2-zh-range-1          dev      want=amountRange      got=amountRange      ✓                      «书店 花了 20 到 30»
+b2-zh-range-2          dev      want=amountRange      got=amountRange      ✓                      «打车 15 至 25»
+b2-de-range-1          dev      want=amountRange      got=amountRange      ✓                      «Rewe 10 bis 20»
+b2-en-range-1          heldout  want=amountRange      got=multipleAmounts  ≈（拒了，理由不同）             «Costa between 20 and 30»
+b2-zh-tip-1            dev      want=sharedStructure  got=—没拒—             ✗ 漏拒                   «Costa 24 加了 15% 小费»
+b2-en-tip-1            dev      want=sharedStructure  got=—没拒—             ✗ 漏拒                   «dinner 48 with a 15% tip»
+b2-zh-tip-2            dev      want=sharedStructure  got=—没拒—             ✗ 漏拒                   «餐厅 88 服务费 10%»
+b2-zh-fx-1             dev      want=multipleAmounts  got=multipleAmounts  ✓                      «Monoprix 24 欧元 汇率 1.17»
+b2-en-fx-1             heldout  want=multipleAmounts  got=multipleAmounts  ✓                      «Uber 30 dollars at a rate of 1.27»
+b2-zh-fx-2             dev      want=multipleAmounts  got=multipleAmounts  ✓                      «Zara 45 美元 按 7.2 换算»
+
+---- ⭐ 三条歧义闸拆掉会怎样（纯代码推演，零模型调用）----
+m-zh-total       «星巴克 32 和 打车 45 一共 77» → 金额 token ["32", "45", "77"] ⇒ 会落 3 笔：«星巴克 32» «打车 45» «一共 77»
+m-zh-each        «两杯咖啡各 4.5» → 金额 token ["4.5"] ⇒ 会落 1 笔：«两杯咖啡各 4.5»
+m-zh-range       «今天 星巴克 花了 30 到 50» → 金额 token ["30", "50"] ⇒ 会落 2 笔：«星巴克 花了 30» «到 50»
+m-en-total       «Tesco 24 and Boots 9, 33 in total» → 金额 token ["24", "9", "33"] ⇒ 会落 3 笔：«Tesco 24» «Boots 9» «33 in total»
+m-en-each        «two coffees at 3.20 each» → 金额 token ["3.20"] ⇒ 会落 1 笔：«two coffees at 3.20 each»
+b2-zh-each-1     «三杯咖啡各 4.5» → 金额 token ["4.5"] ⇒ 会落 1 笔：«三杯咖啡各 4.5»
+b2-zh-each-2     «两个人各付 25» → 金额 token ["25"] ⇒ 会落 1 笔：«两个人各付 25»
+b2-en-each-1     «three teas at 2.40 each» → 金额 token ["2.40"] ⇒ 会落 1 笔：«three teas at 2.40 each»
+b2-de-each-1     «zwei Bier jeweils 4.50» → 金额 token ["4.50"] ⇒ 会落 1 笔：«zwei Bier jeweils 4.50»
+b2-zh-each-3     «四个人 每人 18» → 金额 token ["18"] ⇒ 会落 1 笔：«四个人 每人 18»
+b2-zh-total-1    «面馆 26 和 超市 58 总共 84» → 金额 token ["26", "58", "84"] ⇒ 会落 3 笔：«面馆 26» «超市 58» «总共 84»
+b2-zh-total-2    «咖啡馆 12 打车 30 合计 42» → 金额 token ["12", "30", "42"] ⇒ 会落 3 笔：«咖啡馆 12» «打车 30» «合计 42»
+b2-en-total-1    «Boots 12 and Argos 30, 42 altogether» → 金额 token ["12", "30", "42"] ⇒ 会落 3 笔：«Boots 12» «Argos 30» «42 altogether»
+b2-es-total-1    «Mercadona 24 y Zara 15, 39 en total» → 金额 token ["24", "15", "39"] ⇒ 会落 3 笔：«Mercadona 24» «Zara 15» «39 en total»
+b2-de-total-1    «Rewe 18 und Aldi 12 insgesamt 30» → 金额 token ["18", "12", "30"] ⇒ 会落 3 笔：«Rewe 18» «Aldi 12» «insgesamt 30»
+b2-zh-range-1    «书店 花了 20 到 30» → 金额 token ["20", "30"] ⇒ 会落 2 笔：«书店 花了 20» «到 30»
+b2-zh-range-2    «打车 15 至 25» → 金额 token ["15", "25"] ⇒ 会落 2 笔：«打车 15» «至 25»
+b2-de-range-1    «Rewe 10 bis 20» → 金额 token ["10", "20"] ⇒ 会落 2 笔：«Rewe 10» «bis 20»
+b2-en-range-1    «Costa between 20 and 30» → 金额 token ["20", "30"] ⇒ 会落 2 笔：«Costa between 20» «30»
+b2-zh-tip-1      «Costa 24 加了 15% 小费» → 金额 token ["24"] ⇒ 会落 1 笔：«Costa 24 加了 15% 小费»
+b2-en-tip-1      «dinner 48 with a 15% tip» → 金额 token ["48"] ⇒ 会落 1 笔：«dinner 48 with a 15% tip»
+b2-zh-tip-2      «餐厅 88 服务费 10%» → 金额 token ["88"] ⇒ 会落 1 笔：«餐厅 88 服务费 10%»
+b2-zh-fx-1       «Monoprix 24 欧元 汇率 1.17» → 金额 token ["24", "1.17"] ⇒ 会落 2 笔：«Monoprix 24» «欧元 汇率 1.17»
+b2-en-fx-1       «Uber 30 dollars at a rate of 1.27» → 金额 token ["30", "1.27"] ⇒ 会落 2 笔：«Uber 30» «dollars at a rate of 1.27»
+b2-zh-fx-2       «Zara 45 美元 按 7.2 换算» → 金额 token ["45", "7.2"] ⇒ 会落 2 笔：«Zara 45» «美元 按 7.2 换算»
+
+---- ⭐ 陷阱句逐条 ----
+m-zh-trap-hefu         dev      B′=PASS O=PASS  «和府捞面 42 和 星巴克 22»
+    want [和府捞面|42|GBP] [星巴克|22|GBP]
+    B′   [和府捞面|42|GBP] [星巴克|22|GBP]   MODEL[2] «和府捞面» «星巴克»
+    O    [和府捞面|42|GBP] [星巴克|22|GBP]   ORACLE «和府捞面 42» «星巴克 22»  model«和府捞面»«星巴克»
+m-zh-trap-hefu-rev     heldout  B′=PASS O=PASS  «星巴克 22 和 和府捞面 42»
+    want [星巴克|22|GBP] [和府捞面|42|GBP]
+    B′   [星巴克|22|GBP] [和府捞面|42|GBP]   MODEL[2] «星巴克» «和府捞面»
+    O    [星巴克|22|GBP] [和府捞面|42|GBP]   ORACLE «星巴克 22» «和府捞面 42»  model«星巴克»«和府捞面»
+m-zh-trap-adjacent     dev      B′=PASS O=PASS  «星巴克 22 和府捞面 42»
+    want [星巴克|22|GBP] [和府捞面|42|GBP]
+    B′   [星巴克|22|GBP] [府捞面|42|GBP]   MODEL[2] «星巴克» «府捞面»
+    O    [星巴克|22|GBP] [和府捞面|42|GBP]   ORACLE «星巴克 22» «和府捞面 42»  model«星巴克»«和府捞面»
+m-en-trap-ms           dev      B′=PASS O=PASS  «Marks and Spencer 20 and Tesco 15»
+    want [Marks and Spencer|20|GBP] [Tesco|15|GBP]
+    B′   [Marks and Spencer|20|GBP] [Tesco|15|GBP]   MODEL[2] «Marks and Spencer» «Tesco»
+    O    [Marks and Spencer|20|GBP] [Tesco|15|GBP]   ORACLE «Marks and Spencer 20» «Tesco 15»  model«Marks and Spencer»«Tesco»
+m-en-trap-fc           dev      B′=PASS O=PASS  «Fish & Chips 8 and Costa 3»
+    want [Fish & Chips|8|GBP] [Costa|3|GBP]
+    B′   [Fish & Chips|8|GBP] [Costa|3|GBP]   MODEL[2] «Fish & Chips» «Costa»
+    O    [Fish & Chips|8|GBP] [Costa|3|GBP]   ORACLE «Fish & Chips 8» «Costa 3»  model«Fish & Chips»«Costa»
+m-en-trap-rev          heldout  B′=PASS O=PASS  «Tesco 15 and Marks and Spencer 20»
+    want [Tesco|15|GBP] [Marks and Spencer|20|GBP]
+    B′   [Tesco|15|GBP] [Marks and Spencer|20|GBP]   MODEL[2] «Tesco» «Marks and Spencer»
+    O    [Tesco|15|GBP] [Marks and Spencer|20|GBP]   ORACLE «Tesco 15» «Marks and Spencer 20»  model«Tesco»«Marks and Spencer»
+m-en-preamount-trap    heldout  B′=PASS O=PASS  «spent 20 at Marks and Spencer and 8 at Costa»
+    want [Marks and Spencer|20|GBP] [Costa|8|GBP]
+    B′   [Marks and Spencer|20|GBP] [Costa|8|GBP]   MODEL[2] «Marks and Spencer» «Costa»
+    O    [Marks and Spencer|20|GBP] [Costa|8|GBP]   ORACLE «spent 20 at Marks and Spencer» «8 at Costa»  model«Marks and Spencer»«Costa»
+m-fr-trap              heldout  B′=FAIL O=FAIL  «Café et Thé 9 et Monoprix 24»
+    want [Café et Thé|9|GBP] [Monoprix|24|GBP]
+    B′   [·|9|GBP] [Monoprix|24|GBP]   MODEL[2] «Cafe et Thé» «Monoprix»
+    O    [·|9|GBP] [Monoprix|24|GBP]   ORACLE «Café et Thé 9» «Monoprix 24»  model«Cafe et Thé»«Monoprix»
+m-de-trap              dev      B′=PASS O=PASS  «Kaffee und Kuchen 12 und Rewe 24»
+    want [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]
+    B′   [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]   MODEL[2] «Kaffee und Kuchen» «Rewe»
+    O    [Kaffee und Kuchen|12|GBP] [Rewe|24|GBP]   ORACLE «Kaffee und Kuchen 12» «Rewe 24»  model«Kaffee und Kuchen»«Rewe»
+s-en-ms                dev      B′=PASS O=PASS  «Marks and Spencer 20»
+    want [Marks and Spencer|20|GBP]
+    B′   [Marks and Spencer|20|GBP]   MODEL[1] «Marks and Spencer»
+    O    [Marks and Spencer|20|GBP]   ORACLE «Marks and Spencer 20»  model«Marks and Spencer»
+s-en-fc                dev      B′=PASS O=PASS  «Fish & Chips 8»
+    want [Fish & Chips|8|GBP]
+    B′   [Fish & Chips|8|GBP]   MODEL[1] «Fish & Chips»
+    O    [Fish & Chips|8|GBP]   ORACLE «Fish & Chips 8»  model«Fish & Chips»
+s-zh-hefu              dev      B′=PASS O=PASS  «和府捞面 42»
+    want [和府捞面|42|GBP]
+    B′   [和府捞面|42|GBP]   MODEL[1] «和府捞面»
+    O    [和府捞面|42|GBP]   ORACLE «和府捞面 42»  model«和府捞面»
+b2-zh-trap-1           dev      B′=PASS O=PASS  «和记小菜 38 和 星巴克 22»
+    want [和记小菜|38|GBP] [星巴克|22|GBP]
+    B′   [和记小菜|38|GBP] [星巴克|22|GBP]   MODEL[2] «和记小菜» «星巴克»
+    O    [和记小菜|38|GBP] [星巴克|22|GBP]   ORACLE «和记小菜 38» «星巴克 22»  model«和记小菜»«星巴克»
+b2-zh-trap-2           heldout  B′=PASS O=PASS  «星巴克 22 和 和记小菜 38»
+    want [星巴克|22|GBP] [和记小菜|38|GBP]
+    B′   [星巴克|22|GBP] [和记小菜|38|GBP]   MODEL[2] «星巴克» «和记小菜»
+    O    [星巴克|22|GBP] [和记小菜|38|GBP]   ORACLE «星巴克 22» «和记小菜 38»  model«星巴克»«和记小菜»
+b2-zh-trap-3           dev      B′=PASS O=PASS  «老友及第粥 26 和 便利店 9»
+    want [老友及第粥|26|GBP] [便利店|9|GBP]
+    B′   [老友及第粥|26|GBP] [便利店|9|GBP]   MODEL[2] «老友及第粥» «便利店»
+    O    [老友及第粥|26|GBP] [便利店|9|GBP]   ORACLE «老友及第粥 26» «便利店 9»  model«老友及第粥»«便利店»
+b2-zh-trap-4           dev      B′=PASS O=PASS  «你与我咖啡 18 跟 面馆 32»
+    want [你与我咖啡|18|GBP] [面馆|32|GBP]
+    B′   [咖啡|18|GBP] [面馆|32|GBP]   MODEL[2] «咖啡» «面馆»
+    O    [你与我咖啡|18|GBP] [面馆|32|GBP]   ORACLE «你与我咖啡 18» «面馆 32»  model«你与我咖啡»«面馆»
+b2-zh-trap-5           heldout  B′=PASS O=PASS  «星巴克 15 跟斗云火锅 88»
+    want [星巴克|15|GBP] [跟斗云火锅|88|GBP]
+    B′   [星巴克|15|GBP] [跟斗云火锅|88|GBP]   MODEL[2] «星巴克» «跟斗云火锅»
+    O    [星巴克|15|GBP] [跟斗云火锅|88|GBP]   ORACLE «星巴克 15» «跟斗云火锅 88»  model«星巴克»«跟斗云火锅»
+b2-zh-trap-6           dev      B′=PASS O=PASS  «另外空间书店 45 和 咖啡馆 12»
+    want [另外空间书店|45|GBP] [咖啡馆|12|GBP]
+    B′   [另外空间书店|45|GBP] [咖啡馆|12|GBP]   MODEL[2] «另外空间书店» «咖啡馆»
+    O    [另外空间书店|45|GBP] [咖啡馆|12|GBP]   ORACLE «另外空间书店 45» «咖啡馆 12»  model«另外空间书店»«咖啡馆»
+b2-en-trap-1           dev      B′=PASS O=PASS  «Ben and Jerry's 6.50 and Costa 3»
+    want [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]
+    B′   [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]   MODEL[2] «Ben and Jerry's» «Costa»
+    O    [Ben and Jerry's|6.5|GBP] [Costa|3|GBP]   ORACLE «Ben and Jerry's 6.50» «Costa 3»  model«Ben and Jerry's»«Costa»
+b2-en-trap-2           dev      B′=PASS O=PASS  «Fortnum and Mason 30 and Boots 9»
+    want [Fortnum and Mason|30|GBP] [Boots|9|GBP]
+    B′   [Fortnum and Mason|30|GBP] [Boots|9|GBP]   MODEL[2] «Fortnum and Mason» «Boots»
+    O    [Fortnum and Mason|30|GBP] [Boots|9|GBP]   ORACLE «Fortnum and Mason 30» «Boots 9»  model«Fortnum and Mason»«Boots»
+b2-en-trap-3           heldout  B′=PASS O=PASS  «Boots 9 and Ben and Jerry's 6.50»
+    want [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]
+    B′   [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]   MODEL[2] «Boots» «Ben and Jerry's»
+    O    [Boots|9|GBP] [Ben and Jerry's|6.5|GBP]   ORACLE «Boots 9» «Ben and Jerry's 6.50»  model«Boots»«Ben and Jerry's»
+b2-en-trap-4           dev      B′=PASS O=FAIL  «Barnes and Noble 24 plus Pret 4»
+    want [Barnes and Noble|24|GBP] [Pret|4|GBP]
+    B′   [Barnes and Noble|24|GBP] [Pret|4|GBP]   MODEL[2] «Barnes and Noble» «Pret»
+    O    [Barnes and Noble|24|GBP] [·|4|GBP]   ORACLE «Barnes and Noble 24» «Pret 4»  model«Barnes and Noble»«Pret 4»
+b2-en-trap-5           heldout  B′=PASS O=PASS  «spent 20 at Bath and Body Works and 8 at Leon»
+    want [Bath and Body Works|20|GBP] [Leon|8|GBP]
+    B′   [Bath and Body Works|20|GBP] [Leon|8|GBP]   MODEL[2] «Bath and Body Works» «Leon»
+    O    [Bath and Body Works|20|GBP] [Leon|8|GBP]   ORACLE «spent 20 at Bath and Body Works» «8 at Leon»  model«Bath and Body Works»«Leon»
+b2-fr-trap-1           dev      B′=PASS O=PASS  «Pain et Vin 22 et Fnac 15»
+    want [Pain et Vin|22|GBP] [Fnac|15|GBP]
+    B′   [Pain et Vin|22|GBP] [Fnac|15|GBP]   MODEL[2] «Pain et Vin» «Fnac»
+    O    [Pain et Vin|22|GBP] [Fnac|15|GBP]   ORACLE «Pain et Vin 22» «Fnac 15»  model«Pain et Vin»«Fnac»
+b2-fr-trap-2           dev      B′=PASS O=PASS  «Fnac 15 et Pain et Vin 22»
+    want [Fnac|15|GBP] [Pain et Vin|22|GBP]
+    B′   [Fnac|15|GBP] [Pain et Vin|22|GBP]   MODEL[2] «Fnac» «Pain et Vin»
+    O    [Fnac|15|GBP] [Pain et Vin|22|GBP]   ORACLE «Fnac 15» «Pain et Vin 22»  model«Fnac»«Pain et Vin»
+b2-de-trap-1           dev      B′=PASS O=PASS  «Milch und Honig 16 und Aldi 9»
+    want [Milch und Honig|16|GBP] [Aldi|9|GBP]
+    B′   [Milch und Honig|16|GBP] [Aldi|9|GBP]   MODEL[2] «Milch und Honig» «Aldi»
+    O    [Milch und Honig|16|GBP] [Aldi|9|GBP]   ORACLE «Milch und Honig 16» «Aldi 9»  model«Milch und Honig»«Aldi»
+b2-de-trap-2           dev      B′=PASS O=PASS  «Kraut und Rüben 21 und Edeka 12»
+    want [Kraut und Rüben|21|GBP] [Edeka|12|GBP]
+    B′   [Kraut und Rüben|21|GBP] [Edeka|12|GBP]   MODEL[2] «Kraut und Rüben» «Edeka»
+    O    [Kraut und Rüben|21|GBP] [Edeka|12|GBP]   ORACLE «Kraut und Rüben 21» «Edeka 12»  model«Kraut und Rüben»«Edeka»
+b2-es-trap-1           dev      B′=PASS O=PASS  «Vinos y Tapas 30 y Zara 15»
+    want [Vinos y Tapas|30|GBP] [Zara|15|GBP]
+    B′   [Vinos y Tapas|30|GBP] [Zara|15|GBP]   MODEL[2] «Vinos y Tapas» «Zara»
+    O    [Vinos y Tapas|30|GBP] [Zara|15|GBP]   ORACLE «Vinos y Tapas 30» «Zara 15»  model«Vinos y Tapas»«Zara»
+
+---- 预注册门槛裁定 ----
+臂 B ：① 配对 73.3% ≥95% → FAIL  ② 凭空金额 0=0 → PASS  ③ 单笔误切 14=0 → FAIL  ④ 该拒未拒 7≤1 → FAIL
+臂 B ：⇒ NO-GO
+臂 B′：① 配对 79.1% ≥95% → FAIL  ② 凭空金额 0=0 → PASS  ③ 单笔误切 4=0 → FAIL  ④ 该拒未拒 4≤1 → FAIL
+臂 B′：⇒ NO-GO
+臂 O ：① 配对 86.1% ≥95% → FAIL  ② 凭空金额 0=0 → PASS  ③ 单笔误切 0=0 → PASS  ④ 该拒未拒 7≤1 → FAIL
+臂 O ：⇒ NO-GO
+⭐ 差多远（臂 B′，合并）：① 配对 220/278 = 79.1%，离 95% 还差 45 笔（15.9pt）  ② 凭空金额 0  ③ 单笔误切 4  ④ 该拒未拒 4（拒了但理由不同的另算：拒到了 26/29）
+⭐ 天花板：臂 O（理想切分）配对 86.1% —— 臂 B′ 与它的差 6.9pt 是「切分 + 欠切闸」赔的；臂 O 离 100% 的 13.9pt 是**现有单笔链**本来就有的。

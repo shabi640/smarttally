@@ -1,0 +1,70 @@
+@ bills.add | bills | bills | bills
+refs: bills.add, fixed-bills-list, fixed-bill-edit, bills.list_groups, bills.change_day, bills.annualized_total, bills.edit_amount, bills.edit_note_shop
+related: bills.auto_or_ask, bills.counts_in_power, bills.stop_resume_delete
+t: 固定账单：怎么加、怎么改 || Fixed bills: adding and editing
+kz: 固定账单; 怎么加固定账单; 房租怎么记; 订阅怎么记; 每月固定支出; 加一条账单; 每月几号扣; 改账单金额; 改账单日期; 每周账单; 年费; 固定支出; 暂停订阅; 哪些订阅还在跑; 订阅一年多少; 房租涨了怎么改
+ke: fixed bills; how to add a fixed bill; how to log rent; subscriptions; monthly fixed costs; add a bill; change bill amount; bill day; weekly bill; yearly fee; pause a subscription; which subscriptions are still running; rent went up
+p: short
+z: 房租、订阅这类每月固定的钱，加在设置 · 固定账单里：填名字、金额和每月几号（1 到 31，31 表示月底）。到了日子，App 会按那一天自动打出一张小票。
+e: Rent, subscriptions and other fixed monthly costs go in Settings · Fixed bills: enter a name, an amount and the day of the month (1 to 31, with 31 meaning month end). On that day the app prints a receipt for you.
+p: follows
+z: 新加的账单第一次是从明天起的第一个那个日子的早上 6 点，当天加不会当场打。固定账单只有「每月」一种，没有每周和每年。进账也可以设成每月固定的（比如工资），在同一个页面的「固定进账」里。
+e: A new bill is first due at 6 am on the next occurrence of its day starting tomorrow, so adding one today doesn't print anything straight away. Only monthly bills exist; there's no weekly or yearly option. Income can also be fixed monthly, like a salary, under Fixed income on the same page.
+p: change
+z: 可以改名字、金额、备注、店和每月几号：改金额、改店只影响以后打的小票，已经打出的不动；改日号时，如果下一张已排到以后的月份就在那个月改日，不然这一期照旧、下一期起按新日子。短月按月底算。每次改动都能在回执里撤销。
+e: You can change the name, amount, note, shop and day of the month. A new amount or shop only affects receipts printed afterwards; ones already printed don't change. When you change the day, if the next one is already scheduled for a later month it moves in that month, otherwise this period stays as it was and the new day applies from the next. Short months use the last day. Every change can be undone from History.
+
+@ bills.auto_or_ask | bills | bills | bills
+refs: bills.toggle_auto_ask_first, bills.auto_post_due, bills.due_notes, bills.post_this_one, bills.skip_this_period, fixed-bill-due, bills.keeper_post_due_bill, bills.posted_history
+related: bills.add, bills.reminder, bills.counts_in_power
+t: 「自动」和「先问我」账单有什么不同 || Auto and Ask me bills: what's the difference
+kz: 自动和先问我; 先问我是什么; 账单自动打小票; 电费每个月金额不一样怎么办; 账单到日子; 打这张; 这月没有; 跳过这个月; 账单跳过; 到日子了纸条; 说电费 68; 账单没打出来; 自动扣的账单什么时候出现; 房租小票日期是 1 号; 为什么账单没自动打; 房租一共记了几次
+ke: auto vs ask me; what is ask me; bill prints automatically; electricity bill varies; bill is due; post this one; skip this month; bill skipped; due note; say electricity 68; why didn't my bill print automatically; when does an automatic bill appear; why is the date the 1st
+p: short
+z: 「自动」的账单到日子就自动打出小票，金额用你设的那个。「先问我」的账单到日子时不打，街区上贴一张纸条，由你填这个月的金额，点「打这张」才记；这个月没有就点「这月没有 · 跳过」。
+e: An Auto bill prints its receipt by itself on the due day with the amount you set. An Ask me bill doesn't print; the Street shows a paper note and you enter this month's amount and tap Post this one, or tap "none this month · skip" if there isn't one.
+p: follows
+z: 自动打的小票，日期是到期日（不是你打开 App 的那天）；App 不在后台跑，要等你打开 App，才会补打已经到期的各期，每条账单一次最多补 120 期。「先问我」打出来的小票记今天，并前进到下一期。纸条上会写上回的金额、往前两回和平均，帮你填。
+e: An automatic receipt is dated the due day, not the day you opened the app. The app doesn't run in the background, so overdue periods are printed when you next open it, up to 120 periods per bill at a time. A receipt posted from an Ask me bill is dated today and moves the bill on a period. The note shows the last amount, the two before it and the average to help you fill it in.
+p: change
+z: 也可以跟掌柜说「电费 68」：掌柜在到日子的纸条里按名字找，找到才打，没到日子或停掉的不会打。跳过只在「先问我」到日子的弹层里有，自动的账单不能提前跳过。跳过这一期也记一条回执，在回执里能撤销，纸条会回来。
+e: You can also tell the Keeper "electricity 68": it looks for a due note by that name and only posts if it finds one, so a bill that isn't due yet or is stopped isn't posted. Skipping is only offered on the due sheet of an Ask me bill; an automatic bill can't be skipped in advance. A skip is recorded in History and can be undone there, which brings the note back.
+
+@ bills.counts_in_power | bills | bills | bills
+refs: bills.toggle_counts_in_power
+related: num.fixed_bills_in_totals, power.set, bills.add
+t: 账单算不算进电力 || Whether a bill counts in power
+kz: 账单算进电力; 算进电力开关; 房租算电力吗; 固定账单要不要扣电力; 电力包不包括账单; 账单进电力
+ke: bill counts in power; count in power switch; does rent use power; should fixed bills use power; power include bills
+p: short
+z: 每条固定账单有一个「算进电力」的开关，默认是关的：打出来的小票不占电力，电力只管日常开销。打开后，以后打出的小票会占用电力。
+e: Each fixed bill has a "count in power" switch, off by default: its receipts don't use power, so power only covers everyday spending. Turn it on and the receipts printed from then on use power.
+p: follows
+z: 只影响以后打的小票，已经打出的不动；进账不适用。账单小票不论开不开，都算在店面和月结单的合计里，开关只管电力和按店额度。
+e: It only affects receipts printed afterwards, and doesn't apply to income. Bill receipts count in the shop and statement totals whatever the switch says; it only decides whether they use up power.
+
+@ bills.stop_resume_delete | bills | bills | bills
+refs: bills.stop, bills.resume, bills.delete, fixed-bill-delete, bills.rename, bills.change_currency
+related: bills.add, history.undo
+t: 停掉、再开、删除一条账单 || Pausing, resuming or deleting a bill
+kz: 停掉账单; 取消订阅账单; 再开账单; 删除固定账单; 账单不要了; 暂停账单; 删了账单小票会没吗; 改账单币种; 账单改名; 币种改错了怎么办; 账单能改成欧元吗; 账单币种
+ke: stop a bill; cancel a subscription bill; resume a bill; delete a fixed bill; pause a bill; do receipts disappear when I delete a bill; change bill currency; rename a bill; change a bill currency; bill in euros; wrong bill currency
+p: short
+z: 不想再打某条账单：在这条账单上选「停掉」，它不再自动打、也不再问，已经打出的小票不动，留在「停掉的」那一组；想再用点「再开」。彻底不要就「删除」。
+e: To stop a bill, choose Stop on it: it stops printing and asking, receipts already printed stay, and it sits under the Stopped group until you resume it. To get rid of it completely, choose Delete.
+p: follows
+z: 删除只删日程，打过的小票都保留；撤销能把它原样恢复。再开时，停着期间错过的各期不补，下一张从明天起的第一个排期日开始。账单改名不会让「打过 N 张」归零。账单的币种在界面里改不了。
+e: Deleting only removes the schedule and every receipt it printed stays; undo restores it exactly. When you resume, the periods missed while stopped aren't made up and the next one is the first scheduled day from tomorrow. Renaming a bill doesn't reset its count of receipts printed, and a bill's currency can't be changed in the app.
+
+@ bills.reminder | shortcuts | shortcuts | bills
+refs: bills.due_reminder_notification, notifications.ask_first_bill_due
+related: bills.auto_or_ask, notifications.how
+t: 「先问我」账单的到期提醒 || The reminder for Ask me bills
+kz: 账单提醒; 账单到期通知; 先问我提醒; 账单通知几点; 账单到日子通知; 账单通知没响
+ke: bill reminder; bill due notification; ask me reminder; what time is the bill reminder; bill notification didn't ring
+p: short
+z: 「先问我」的支出账单，到期那天早上 9 点会有一条通知。自动的账单和进账不发通知。
+e: For an Ask me expense bill there's a notification at 9 am on the day it's due. Automatic bills and income don't send one.
+p: follows
+z: 通知只在你启动或回到 App 时重新排，所以改了账单后，要等下次打开 App 才会按新的排。通知里写的「上回」金额用的是账单上设的金额，不是上次真正打的那张。
+e: Notifications are only rescheduled when you launch or return to the app, so after editing a bill the new schedule applies from the next time you open it. The "last" amount in the notification is the amount set on the bill, not the receipt actually printed last time.

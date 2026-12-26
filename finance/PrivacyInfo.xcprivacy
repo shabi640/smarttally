@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  主 App（target `finance`）的隐私清单。上架硬性材料。
+
+  ⚠️ **本文件会被 Xcode 的 plist 编辑器整份重写，注释一律消失**（§7-5 的通则：
+     把只存在一份的知识挂在一个别人会自动重写的文件里，等于没写）。
+     ⇒ 逐项申报的理由在 `docs/v7/ai/PRIVACY-DRAFT.md` §3（v7 AI 接口批，单元 F1，2026-11-11）；
+       1.0 时期的出处 `scratchpad/launch/G1-privacy-manifest.md` 只管到 1.0。这里只留「防误删」的判据。
+  ⚠️ 本文件**会随 .app 一起交付给 Apple**（实测：产物里仍是 XML、注释原样在），
+     所以这里写的每句话都是提交材料的一部分 —— 别往里写猜的。
+  ⚠️ 本文件里的代码出处一律写「文件 + 符号名」，⛔ 不写行号。
+
+  四个键的结构与全部合法取值取自本机 Xcode 27 的
+  `DVTCorePlistStructDefs.xcplugindata`（类目 5 个、理由码 17 个；收集的数据类型、用途的取值也逐个对过）。
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+
+	<!--
+	  收集的数据：只发生在用户同意「掌柜联网」之后（同意卡 / 设置「掌柜联网」开关；不同意时掌柜用端侧模型，一个字不出设备）。
+	  同意之后，掌柜用到的内容经开发者自己的转发服务器交给 Anthropic 的 Claude；转发服务器不存内容，
+	  Anthropic 按它的政策留存（隐私中心写 30 天内删除）⇒ 按苹果「收集」的定义要申报。
+	  · OtherUserContent：用户对掌柜说的话、备注、欠条里对方的名字；
+	  · PurchaseHistory：小票的商家、金额、日期、店；
+	  · OtherFinancialInfo：合计、额度、电力、欠条、金库、进账、固定账单；
+	  · DeviceID：转发服务器存 App Attest 的 key id（防盗刷、限量）；
+	  · PreciseLocation：读取接口 `get_receipt` / `find_receipts` 给小票的地点名（`AssistantRow` 的 `place` 格，文字、不带经纬度）；
+	    地点名是一家店的名字，能指到那个地方，所以报「精确」（用户 2026-11-11 晚定）；
+	  · PaymentInfo：同上给小票的付款卡名（`card` 格；没有卡号）；
+	  · OtherUsageData：转发服务器为限量、预算、排错记的使用数据：按设备 / 按订阅记的每天请求数、token 数、花费，每笔订阅这一期的估算花费，
+	    运行日志里每次请求的时间、路径、状态、耗时、设备号与订阅号的哈希、token 数、花费（不含对话内容，不记 IP）。
+	  关联身份：Device ID、Purchase History、Other Usage Data 三项标「关联」（转发服务器长期存 App Attest 的 key id 与订阅的原始交易号，用户来信时能据订单号对上；
+	  用量记录按设备编号 / 订阅交易号存，日志里的设备号 / 订阅号哈希，服务器这一方也能对上）；
+	  其余四项不关联（无账号；发给 Anthropic 的请求不带设备标识）；全部不追踪、用途 App Functionality。
+	  App Store Connect 的隐私标签必须与这里一致。汇率请求（`ExchangeRateService` 的 `LiveExchangeRateFetcher`）只带一个币种码，不算收集。
+	-->
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherFinancialInfo</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePreciseLocation</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePaymentInfo</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUsageData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
+
+	<!--
+	  用到的 required-reason 类目：UserDefaults、File Timestamp、System Boot Time。
+	  ⚠️ File Timestamp 只因为关于页：`AboutInfo.swift` 的 `AboutInfo.builtDate` 读 App 可执行文件的
+	     `contentModificationDateKey`，算出「2026.11」「© 2026」只显示给用户 ⇒ DDA9.1。别的地方的 `FileManager` 用法
+	     （`Services/LedgerExport.swift` / `LedgerBackupLocation.swift`）不读时间戳。
+	  ⚠️ System Boot Time 只因为 `V7/Shell/StreetMaintenance.swift` 的 `StreetMaintenance.runIfNeeded`：
+	     用 `ProcessInfo.systemUptime` 量两趟维护之间隔了多久（节流），不出设备 ⇒ 35F9.1。
+	  ⚠️ 不加 DiskSpace：写文件前不查剩余空间。
+	-->
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<!-- App 自己容器里的偏好（`UserDefaults.standard` + `@AppStorage`）。 -->
+				<string>CA92.1</string>
+				<!-- 同一 App Group `group.personal.finance` 里的偏好
+				     （`Services/WidgetSnapshotStore.swift` 的 `WidgetSnapshotStore.read()` / `write(_:)`、
+				      `V7/Domain/Settings/StreetSettings.swift` 的 `StreetSettings.defaults`、
+				      `DraftHandoffRouter.swift` 的 `init(defaults:)` 默认参数、
+				      `Services/DisplayPreferences.swift` 的 `ApproxSymbol.suite` / `WidgetBarGranularity.suite`）。 -->
+				<string>1C8F.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>DDA9.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>35F9.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

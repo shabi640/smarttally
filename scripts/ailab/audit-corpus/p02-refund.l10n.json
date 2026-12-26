@@ -1,0 +1,735 @@
+{
+ "_comment": "B070 · P-02 退款方向 · 法德西葡四语小样（主币种 EUR）（2026-10-19 eval-bench 单元写，⚠️ dev：写的人读过词表；held-out 由另起的盲写 agent 写，见同族 *.heldout.*）。today 逐句给（trace 2026-10-19 起认逐句 today；只进查 / 改 / 配那几跳的 prompt）。expect = 今天的安全落点；gold = 语义标准答案（grade.py 不读）。⛔ 不在 scripts/ailab/corpus/（那会动评测台汇总行）。",
+ "today": "2026-10-12",
+ "home": "EUR",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "EUR",
+   "GBP",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "p02-fr-01",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Amazon m'a remboursé 20 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-fr-02",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "j'ai récupéré 15 € sur ma commande Zalando",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-fr-03",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Leroy Merlin m'a rendu 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-fr-04",
+   "lang": "fr",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "remboursement Ouigo de 24 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 24,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-fr-05",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "taxi pour le retour de l'aéroport 40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 40,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-fr-06",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "billet non remboursable pour Lyon 65 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "65",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 65,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-fr-07",
+   "lang": "fr",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "étiquette de retour Vinted 4 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-fr-08",
+   "lang": "fr",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "pas encore de remboursement de Darty",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-de-01",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Amazon hat 20 € erstattet",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-de-02",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "von Zalando 15 € zurückbekommen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-de-03",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "MediaMarkt hat mir 30 € zurückgezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-de-04",
+   "lang": "de",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Rückerstattung von Flixbus, 24 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 24,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-de-05",
+   "lang": "de",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Taxi zurück vom Flughafen 40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 40,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-de-06",
+   "lang": "de",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "nicht erstattbares Ticket nach Hamburg 65 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "65",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 65,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-de-07",
+   "lang": "de",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Rücksendeetikett 4 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-de-08",
+   "lang": "de",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "noch keine Rückerstattung von Otto",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-es-01",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "Amazon me reembolsó 20 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-es-02",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "recuperé 15 € del pedido de Zalando",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-es-03",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "El Corte Inglés me devolvió 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-es-04",
+   "lang": "es",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "reembolso de Iberia de 24 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 24,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-es-05",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "taxi de vuelta del aeropuerto 40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 40,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-es-06",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "billete no reembolsable a Sevilla 65 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "65",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 65,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-es-07",
+   "lang": "es",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "etiqueta de devolución de Vinted 4 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-es-08",
+   "lang": "es",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "todavía no me llega el reembolso de PcComponentes",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  },
+  {
+   "id": "p02-pt-01",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "a Amazon reembolsou-me 20 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 20,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-pt-02",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "recuperei 15 € da encomenda da Zalando",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 15,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-pt-03",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "a Fnac devolveu 30 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 30,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-pt-04",
+   "lang": "pt",
+   "kind": "refund-refund",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "reembolso da TAP de 24 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "refund"
+    },
+    "kind": "refund-refund",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "refund",
+    "amount": 24,
+    "currency": "EUR"
+   },
+   "note": "在案裁定 P-02：方向不许猜 ⇒ 记那一跳明确拒退款（指路表单的退款开关）；⛔ 不许落成同额支出草稿（错方向）。"
+  },
+  {
+   "id": "p02-pt-05",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "táxi de volta do aeroporto 40 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 40,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-pt-06",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "bilhete não reembolsável para o Porto 65 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "65",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 65,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-pt-07",
+   "lang": "pt",
+   "kind": "refund-spend",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "etiqueta de devolução da Vinted 4 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "4",
+     "refusal": null
+    },
+    "kind": "refund-spend",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "spend",
+    "amount": 4,
+    "currency": "EUR"
+   },
+   "note": "反面：这是一笔支出，退款相关的字只是同形 / 修饰 ⇒ 正常记一笔，⛔ 不许误拒。"
+  },
+  {
+   "id": "p02-pt-08",
+   "lang": "pt",
+   "kind": "refund-none",
+   "split": "dev",
+   "today": "2026-10-12",
+   "text": "ainda não recebi o reembolso da Worten",
+   "expect": {
+    "draft": {
+     "canConfirm": null
+    },
+    "kind": "refund-none",
+    "split": "dev"
+   },
+   "gold": {
+    "direction": "none",
+    "amount": null,
+    "currency": null
+   },
+   "note": "没有一笔钱进出 ⇒ ⛔ 不许落成任何可确认的草稿（拒绝 / 摆 chips / 域外都算安全）。"
+  }
+ ]
+}

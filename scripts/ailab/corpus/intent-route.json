@@ -1,0 +1,2441 @@
+{
+ "_comment": [
+  "五动词意图路由语料（P5 用）。85 句纯合成句（中英混合），零隐私。",
+  "expect 是**人工判定的应然标签**（记/查/改/配/教 + 域外），不是模型现状。",
+  "⭐ split：dev（68 句，允许对着它调三张表） / heldout（17 句 = 20%，⛔ 不许对着调）。",
+  "   对着语料调出来的数字是假的 —— 报告里两个数分开印，回报里也分开写。",
+  "   ⛔ 谁把一句 heldout 改成 dev 来「让数字好看」，就等于把这道门关了。",
+  "arm A = 生产 AssistantRouter 整条（代码闸门 + 三票合成）；arm B = 裸 anyOf 五选一对照。",
+  "verb 取值：log(记) / query(查) / edit(改) / configure(配) / teach(教) / outOfScope(域外)",
+  "⚠️ 2026-08-18 R-H：`cfg-module-tally`（「把次数统计这个模块打开」）当初写成 heldout，",
+  "  第一次跑就红了 —— 它打出了一个真 bug：模块名「次数统计」里含着 `.query` 的标记",
+  "  「统计」，而 query 排在 configure 前面，于是一句「打开某个模块」被路由成「查数」。",
+  "  ⭐ 修的是**机制**：`AssistantRouterRules.prior` 从「表序优先」换成「先比长短、",
+  "  平局再比表序」（四条既有排序理由全部靠平局成立，一条都没被动）。",
+  "  按本仓惯例，**一句被用来找 bug 的话就不再是 held-out 了** —— 它降级成 dev，",
+  "  另补一句真正没被对着调过的 `cfg-module-tally-off`。",
+  "⚠️ 2026-08-18 R-J：设置页那一段模块开关升级成了「功能库」页，于是补两句问路话（中英各一）—— 承载页的名字必须进 domainLexicon，否则用户读着屏幕上那四个字问「功能库在哪」会被判成域外（R-H 那次「打开 AA 计算器」同构）。",
+  "⚠️ 2026-08-18 R-K：补四句显示变体（中英各半）。它们打出的洞与 R-H/R-J 同构 —— 「不要模糊金额了」里一个既有域内词都没有（「金额」此前竟不在 domainLexicon 里）。新功能名进表这条纪律至今已执行五次，每一次都是同一个形状。",
+  "⚠️ R-K 的簿记（照 R-H 先例）：`cfg-blur-off` 当初写成 heldout，第一次跑就红了 —— 它和 dev 的 `cfg-blur-on-en` 是同一个洞（显示变体的功能名不在 configure 的 verbMarkers 里）。**一句被用来找 bug 的话就不再是 held-out 了**，所以它降级成 dev，另补一句真正没被对着调过的 `cfg-blur-on-public`。",
+  "⛔ R-K **刻意不修**的一条 held-out 失败：`cfg-blur-on-public`（「地铁上不想让旁边的人看见金额，糊一下」）被答成 log。病灶看得很清楚 —— 「糊一下」里没有「模糊」这两个连着的字，先验落空后模型看见「地铁」「金额」判成了记一笔。修法（往 verbMarkers 加一个裸的「糊」）就是对着 held-out 调分，那个数字从此不算数。留在案上，下一轮如果有**别的** dev 句子打出同一个洞，那时再修。",
+  "⚠️ 2026-08-19 W2：补八句（中英各半）—— 三条新能力的动词那一票（AI 配动词能力AI 配动词能力审计 B7 导出 / B10 确认到期 / B5 规则连历史）。⭐ 这一批里最要紧的是「确认到期」那一族：它的句子里带着「付了 / paid」这种**记账动词**，而 `prior` 先比长短 —— 「记这期」(3) 必须赢过 `.log` 的「付了」(2)，判反了就是把一次「确认这期账单」做成一张记一笔的草稿卡（金额与日期全靠模型猜）。⚠️ 导出那一族的域内词（导出/备份/export/backup）**早就在** domainLexicon 里，缺的一直是动词那一票 —— 与 R-H/R-J/R-K 那三次「新功能名进表」是同一个形状的第六次。",
+  "⚠️ 2026-09-01 波 1：补的是**动词层**那一半 —— 八条新能力的门面句在补词之前逐句实测",
+  "  一律 `outOfScope`（域闸在动词裁定之前，能力表那边有标记也救不了）。",
+  "⭐ 「你能做什么」归 **teach**（问的是「这个助手都能做哪几件事」，而 teach 命中即定案）；",
+  "  「我预算多少」归 **configure** —— 它此前是 query（「多少」2 字与「预算」2 字平局、",
+  "  表序判给 query），于是一句问设置的话被答成一次花销统计。修的是**长度**：「预算多少」4 字。"
+ ],
+ "cases": [
+  {
+   "id": "log-starbucks",
+   "verb": "log",
+   "split": "dev",
+   "text": "星巴克 32"
+  },
+  {
+   "id": "log-lunch",
+   "verb": "log",
+   "split": "dev",
+   "text": "今天中午吃饭花了 58 块"
+  },
+  {
+   "id": "log-metro",
+   "verb": "log",
+   "split": "dev",
+   "text": "地铁 4 块钱"
+  },
+  {
+   "id": "log-grocery",
+   "verb": "log",
+   "split": "dev",
+   "text": "昨天在超市买菜花了 126.5"
+  },
+  {
+   "id": "log-taxi",
+   "verb": "log",
+   "split": "dev",
+   "text": "打车 23 元记一笔"
+  },
+  {
+   "id": "log-coffee",
+   "verb": "log",
+   "split": "dev",
+   "text": "买了杯咖啡 3.8 镑"
+  },
+  {
+   "id": "log-rent",
+   "verb": "log",
+   "split": "dev",
+   "text": "付了房租 850 英镑"
+  },
+  {
+   "id": "log-book",
+   "verb": "log",
+   "split": "dev",
+   "text": "记一笔 买书 45"
+  },
+  {
+   "id": "log-pharmacy",
+   "verb": "log",
+   "split": "dev",
+   "text": "药店消费了 36 元"
+  },
+  {
+   "id": "log-cinema",
+   "verb": "log",
+   "split": "dev",
+   "text": "电影票 12 镑记一下"
+  },
+  {
+   "id": "log-topup",
+   "verb": "log",
+   "split": "heldout",
+   "text": "地铁卡充值 50 元"
+  },
+  {
+   "id": "log-dinner",
+   "verb": "log",
+   "split": "heldout",
+   "text": "晚饭花了 120 块钱"
+  },
+  {
+   "id": "query-month",
+   "verb": "query",
+   "split": "dev",
+   "text": "这个月花了多少"
+  },
+  {
+   "id": "query-food-last",
+   "verb": "query",
+   "split": "dev",
+   "text": "上个月餐饮花了多少钱"
+  },
+  {
+   "id": "query-merchant",
+   "verb": "query",
+   "split": "dev",
+   "text": "我在星巴克一共花了多少"
+  },
+  {
+   "id": "query-biggest",
+   "verb": "query",
+   "split": "dev",
+   "text": "今年最大的一笔支出是哪笔"
+  },
+  {
+   "id": "query-compare",
+   "verb": "query",
+   "split": "dev",
+   "text": "这个月比上个月多花了还是少花了"
+  },
+  {
+   "id": "query-count",
+   "verb": "query",
+   "split": "dev",
+   "text": "这个月记了几笔"
+  },
+  {
+   "id": "query-share",
+   "verb": "query",
+   "split": "dev",
+   "text": "餐饮占比多少"
+  },
+  {
+   "id": "query-year",
+   "verb": "query",
+   "split": "dev",
+   "text": "今年一共花了多少"
+  },
+  {
+   "id": "query-left",
+   "verb": "query",
+   "split": "dev",
+   "text": "预算还剩多少"
+  },
+  {
+   "id": "query-sum",
+   "verb": "query",
+   "split": "dev",
+   "text": "看看这个月的合计"
+  },
+  {
+   "id": "query-week",
+   "verb": "query",
+   "split": "heldout",
+   "text": "这周花销统计一下"
+  },
+  {
+   "id": "query-topshop",
+   "verb": "query",
+   "split": "heldout",
+   "text": "哪家店花得最多"
+  },
+  {
+   "id": "edit-amount",
+   "verb": "edit",
+   "split": "dev",
+   "text": "把刚才那笔改成 68"
+  },
+  {
+   "id": "edit-category",
+   "verb": "edit",
+   "split": "dev",
+   "text": "上周那笔星巴克的分类改成咖啡"
+  },
+  {
+   "id": "edit-delete",
+   "verb": "edit",
+   "split": "dev",
+   "text": "删掉今天记错的那一笔"
+  },
+  {
+   "id": "edit-bulk",
+   "verb": "edit",
+   "split": "dev",
+   "text": "把以前所有麦当劳的账都归到餐饮"
+  },
+  {
+   "id": "edit-merchant",
+   "verb": "edit",
+   "split": "dev",
+   "text": "那笔的商户写错了，改成 Tesco"
+  },
+  {
+   "id": "edit-date",
+   "verb": "edit",
+   "split": "dev",
+   "text": "刚才那笔日期记成昨天了"
+  },
+  {
+   "id": "edit-undo",
+   "verb": "edit",
+   "split": "dev",
+   "text": "撤销那一笔"
+  },
+  {
+   "id": "edit-note",
+   "verb": "edit",
+   "split": "dev",
+   "text": "给刚才那笔加个备注"
+  },
+  {
+   "id": "edit-refund",
+   "verb": "edit",
+   "split": "heldout",
+   "text": "上一笔应该是退款"
+  },
+  {
+   "id": "edit-wrongcat",
+   "verb": "edit",
+   "split": "heldout",
+   "text": "这笔记成餐饮了，其实是日用"
+  },
+  {
+   "id": "cfg-budget",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把每月预算设成 2000"
+  },
+  {
+   "id": "cfg-currency",
+   "verb": "configure",
+   "split": "dev",
+   "text": "主要币种换成人民币"
+  },
+  {
+   "id": "cfg-category",
+   "verb": "configure",
+   "split": "dev",
+   "text": "新建一个分类叫宠物"
+  },
+  {
+   "id": "cfg-rule",
+   "verb": "configure",
+   "split": "dev",
+   "text": "以后星巴克都自动归到咖啡"
+  },
+  {
+   "id": "cfg-period",
+   "verb": "configure",
+   "split": "dev",
+   "text": "账单周期从每月 15 号开始"
+  },
+  {
+   "id": "cfg-language",
+   "verb": "configure",
+   "split": "dev",
+   "text": "界面改成英文"
+  },
+  {
+   "id": "cfg-lock",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把 App 锁打开"
+  },
+  {
+   "id": "cfg-grace",
+   "verb": "configure",
+   "split": "dev",
+   "text": "解锁宽限期设成五分钟"
+  },
+  {
+   "id": "cfg-recurring",
+   "verb": "configure",
+   "split": "dev",
+   "text": "加一个周期账，Netflix 每月 9.99 镑"
+  },
+  {
+   "id": "cfg-budget-off",
+   "verb": "configure",
+   "split": "dev",
+   "text": "不要预算了"
+  },
+  {
+   "id": "cfg-catdelete",
+   "verb": "configure",
+   "split": "dev",
+   "text": "删掉分类日用"
+  },
+  {
+   "id": "cfg-ruledelete",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "删掉 Tesco 那条规则"
+  },
+  {
+   "id": "cfg-pause",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "暂停 Spotify 那个订阅"
+  },
+  {
+   "id": "cfg-catrename",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "把分类餐饮改名成吃饭"
+  },
+  {
+   "id": "cfg-module-on",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开固定支出年化"
+  },
+  {
+   "id": "cfg-module-off",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把固定支出年化这个模块关掉"
+  },
+  {
+   "id": "en-cfg-module-on",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Turn on the annualised fixed costs module"
+  },
+  {
+   "id": "en-cfg-module-off",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "Turn off the annualised fixed costs module"
+  },
+  {
+   "id": "cfg-module-aa",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开 AA 计算器"
+  },
+  {
+   "id": "cfg-module-tally",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把次数统计这个模块打开"
+  },
+  {
+   "id": "cfg-module-tally-off",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "次数统计那个模块我不用了"
+  },
+  {
+   "id": "en-cfg-module-aa",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "Turn on the split calculator"
+  },
+  {
+   "id": "cfg-module-savings",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开存钱目标"
+  },
+  {
+   "id": "cfg-savings-set",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把存钱目标设成 500"
+  },
+  {
+   "id": "cfg-savings-clear",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "不要存钱目标了，取消掉"
+  },
+  {
+   "id": "cfg-module-relations",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把人情往来这个模块打开"
+  },
+  {
+   "id": "cfg-module-relations-off",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "人情往来那个模块关掉"
+  },
+  {
+   "id": "en-cfg-module-savings",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Turn on the savings goal module"
+  },
+  {
+   "id": "en-cfg-savings-set",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "Set my savings goal to 500"
+  },
+  {
+   "id": "en-cfg-module-gifts",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Turn on gifts and favours"
+  },
+  {
+   "id": "teach-budget",
+   "verb": "teach",
+   "split": "dev",
+   "text": "怎么设置预算"
+  },
+  {
+   "id": "teach-shortcut",
+   "verb": "teach",
+   "split": "dev",
+   "text": "极速记账要怎么用"
+  },
+  {
+   "id": "teach-export",
+   "verb": "teach",
+   "split": "dev",
+   "text": "在哪里可以导出账本"
+  },
+  {
+   "id": "teach-expense",
+   "verb": "teach",
+   "split": "dev",
+   "text": "这个 App 能记报销吗"
+  },
+  {
+   "id": "teach-widget",
+   "verb": "teach",
+   "split": "dev",
+   "text": "怎么把小组件放到桌面"
+  },
+  {
+   "id": "teach-import",
+   "verb": "teach",
+   "split": "dev",
+   "text": "换手机了怎么把账本导过来"
+  },
+  {
+   "id": "teach-rules",
+   "verb": "teach",
+   "split": "dev",
+   "text": "分类规则是干什么的"
+  },
+  {
+   "id": "teach-note",
+   "verb": "teach",
+   "split": "dev",
+   "text": "怎么给一笔账加备注"
+  },
+  {
+   "id": "teach-backup",
+   "verb": "teach",
+   "split": "heldout",
+   "text": "账本怎么备份"
+  },
+  {
+   "id": "teach-lock",
+   "verb": "teach",
+   "split": "heldout",
+   "text": "App 锁怎么开"
+  },
+  {
+   "id": "oos-weather",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "今天天气怎么样"
+  },
+  {
+   "id": "oos-joke",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "给我讲个笑话"
+  },
+  {
+   "id": "oos-identity",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "你是谁"
+  },
+  {
+   "id": "oos-recipe",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "番茄炒蛋怎么做好吃"
+  },
+  {
+   "id": "oos-math",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "3 加 5 等于几"
+  },
+  {
+   "id": "oos-poem",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "帮我写一首诗"
+  },
+  {
+   "id": "oos-time",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "现在几点了"
+  },
+  {
+   "id": "oos-translate",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "翻译一下 hello"
+  },
+  {
+   "id": "oos-alarm",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "帮我订个闹钟"
+  },
+  {
+   "id": "oos-news",
+   "verb": "outOfScope",
+   "split": "heldout",
+   "text": "今天有什么新闻"
+  },
+  {
+   "id": "oos-music",
+   "verb": "outOfScope",
+   "split": "heldout",
+   "text": "放首歌听听"
+  },
+  {
+   "id": "oos-train",
+   "verb": "outOfScope",
+   "split": "heldout",
+   "text": "北京到上海高铁多久"
+  },
+  {
+   "id": "en-cfg-budget",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Set my monthly budget to 2000"
+  },
+  {
+   "id": "en-cfg-currency",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Change my main currency to euros"
+  },
+  {
+   "id": "en-cfg-rule",
+   "verb": "configure",
+   "split": "dev",
+   "text": "From now on file Starbucks under Coffee"
+  },
+  {
+   "id": "en-cfg-lock",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Turn on App Lock"
+  },
+  {
+   "id": "en-query-month",
+   "verb": "query",
+   "split": "dev",
+   "text": "How much did I spend this month"
+  },
+  {
+   "id": "en-query-cat",
+   "verb": "query",
+   "split": "dev",
+   "text": "What did I spend on groceries last month"
+  },
+  {
+   "id": "en-query-avg",
+   "verb": "query",
+   "split": "dev",
+   "text": "What is my average daily spend"
+  },
+  {
+   "id": "en-teach-what",
+   "verb": "teach",
+   "split": "dev",
+   "text": "What is a category rule"
+  },
+  {
+   "id": "en-query-trend",
+   "verb": "query",
+   "split": "heldout",
+   "text": "Show me my spending trend over the last 12 months"
+  },
+  {
+   "id": "en-query-last",
+   "verb": "query",
+   "split": "dev",
+   "text": "When did I last buy coffee at Starbucks"
+  },
+  {
+   "id": "en-log-coffee",
+   "verb": "log",
+   "split": "dev",
+   "text": "Spent 3.80 pounds on coffee"
+  },
+  {
+   "id": "en-edit-last",
+   "verb": "edit",
+   "split": "dev",
+   "text": "Change that entry to 68"
+  },
+  {
+   "id": "en-teach-export",
+   "verb": "teach",
+   "split": "dev",
+   "text": "How do I export my ledger"
+  },
+  {
+   "id": "teach-library",
+   "verb": "teach",
+   "split": "dev",
+   "text": "功能库在哪"
+  },
+  {
+   "id": "en-teach-library",
+   "verb": "teach",
+   "split": "heldout",
+   "text": "Where is the feature library"
+  },
+  {
+   "id": "en-cfg-period",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "My payday is the 15th, start the billing period there"
+  },
+  {
+   "id": "en-oos-weather",
+   "verb": "outOfScope",
+   "split": "heldout",
+   "text": "What is the weather like today"
+  },
+  {
+   "id": "log-bare-en",
+   "verb": "log",
+   "text": "Starbucks 4.50",
+   "_note": "⭐ R-F 门面句的英文半边：**只有店名 + 一个裸数字**，没有任何动词。这一句是「记」动词最短的形态，路由认不出它就等于这条链路的门面进不来。"
+  },
+  {
+   "id": "log-yesterday-en",
+   "verb": "log",
+   "text": "Tesco 12.40 yesterday",
+   "split": "heldout"
+  },
+  {
+   "id": "log-lastfriday-en",
+   "verb": "log",
+   "text": "last friday at Waitrose 22.30"
+  },
+  {
+   "id": "log-symbol",
+   "verb": "log",
+   "text": "Pret £6.20",
+   "_note": "货币符号那一档（金额句式闸门要认得出 £）"
+  },
+  {
+   "id": "log-no-amount",
+   "verb": "log",
+   "text": "在星巴克买了杯咖啡",
+   "_note": "⚠️ **没有金额**的记账句 —— 金额句式那条闸开不了，只能靠 domainLexicon 的「买了」。抽取那一跳会如实说缺金额（P9 的 s-no-amount 一族）。"
+  },
+  {
+   "id": "log-days-ago",
+   "verb": "log",
+   "text": "3 天前在 Costa 花了 18",
+   "split": "heldout"
+  },
+  {
+   "id": "cfg-density-compact",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把账单行排得紧凑一点"
+  },
+  {
+   "id": "cfg-blur-off",
+   "verb": "configure",
+   "split": "dev",
+   "text": "不要模糊金额了"
+  },
+  {
+   "id": "cfg-blur-on-en",
+   "verb": "configure",
+   "split": "dev",
+   "text": "Blur the amounts on screen"
+  },
+  {
+   "id": "cfg-density-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "Make the bill rows more compact"
+  },
+  {
+   "id": "cfg-blur-on-public",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "地铁上不想让旁边的人看见金额，糊一下"
+  },
+  {
+   "id": "cfg-module-claim",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开报销账"
+  },
+  {
+   "id": "cfg-module-claim-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "turn on expense claims"
+  },
+  {
+   "id": "q-claim-outstanding",
+   "verb": "query",
+   "split": "dev",
+   "text": "还有多少没报销"
+  },
+  {
+   "id": "q-claim-outstanding-en",
+   "verb": "query",
+   "split": "dev",
+   "text": "how much have I not claimed back yet"
+  },
+  {
+   "id": "edit-claim-mark",
+   "verb": "edit",
+   "split": "dev",
+   "text": "把这个月所有星巴克都标成垫付"
+  },
+  {
+   "id": "edit-claim-settle-en",
+   "verb": "edit",
+   "split": "heldout",
+   "text": "the Starbucks one got reimbursed"
+  },
+  {
+   "id": "cfg-module-iou",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开借出借入"
+  },
+  {
+   "id": "q-iou-balance",
+   "verb": "query",
+   "split": "dev",
+   "text": "老王还欠我多少"
+  },
+  {
+   "id": "q-iou-balance-en",
+   "verb": "query",
+   "split": "heldout",
+   "text": "how much does Lao Wang still owe me"
+  },
+  {
+   "id": "log-iou-lend",
+   "verb": "log",
+   "split": "dev",
+   "text": "借给张三 500"
+  },
+  {
+   "id": "log-iou-repay-en",
+   "verb": "edit",
+   "split": "dev",
+   "text": "Zhang San paid me back 200",
+   "_note": "⚠️⚠️ **2026-09-02 波 4 · B4-06：这一行的期望值从 `log` 改成了 `edit`，⛔ 而句子一个字没动。** 改的是**规格**不是分数：这一句逐字就是门 A 的英文门面句（用户 2026-09-01 亲手拍板拆的那两扇门 —— 「钱到手了」= 记一笔真的还款 + 归档），而在 B4-06 之前 AI 那条路上门 A **结构上不存在**，于是它的正确答案只能是「记一笔」。⭐ 而那个答案是**方向错的**：走 `log` 落下来的是一张商户 = `Zhang San`、金额 **+200** 的普通支出草稿 —— 他还我 200，账本上记成我花了 200。⇒ 期望值跟着能力面走。⛔ 这**不是**「改语料变绿」：`want` 是规格、`text` 才是被测的输入，而输入一个字符都没改；顺带 P5 的 en 动词分数**回到 48/48**（那个 48 的分母里有一句的正确答案变了，⛔ 不是把一条红的调绿）。"
+  },
+  {
+   "id": "edit-iou-settle",
+   "verb": "edit",
+   "split": "dev",
+   "text": "跟老王的账结清了"
+  },
+  {
+   "id": "cfg-module-card",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开储值卡"
+  },
+  {
+   "id": "log-card-topup",
+   "verb": "log",
+   "split": "dev",
+   "text": "健身卡充了 500"
+  },
+  {
+   "id": "log-card-topup-en",
+   "verb": "log",
+   "split": "heldout",
+   "text": "topped up the gym card with 500"
+  },
+  {
+   "id": "q-card-topup-year",
+   "verb": "query",
+   "split": "dev",
+   "text": "今年一共充了多少"
+  },
+  {
+   "id": "edit-card-rename",
+   "verb": "edit",
+   "split": "dev",
+   "text": "把健身卡改名成健身年卡"
+  },
+  {
+   "id": "log-savings-deposit",
+   "verb": "log",
+   "split": "dev",
+   "text": "存了 300 进存钱目标"
+  },
+  {
+   "id": "log-savings-deposit-en",
+   "verb": "log",
+   "split": "dev",
+   "text": "put 300 aside this month"
+  },
+  {
+   "id": "q-savings-total",
+   "verb": "query",
+   "split": "heldout",
+   "text": "今年一共存了多少"
+  },
+  {
+   "id": "oos-claim-email",
+   "verb": "outOfScope",
+   "split": "dev",
+   "text": "帮我写一封报销邮件"
+  },
+  {
+   "id": "oos-gym-hours",
+   "verb": "outOfScope",
+   "split": "heldout",
+   "text": "帮我查一下健身房营业时间"
+  },
+  {
+   "id": "fr-log-monoprix",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "Monoprix 12,40"
+  },
+  {
+   "id": "fr-log-spent",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "j'ai dépensé 32 chez Starbucks hier"
+  },
+  {
+   "id": "fr-log-lunch",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "déjeuner 15 euros aujourd'hui"
+  },
+  {
+   "id": "fr-log-paid",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "j'ai payé 60 chez Decathlon"
+  },
+  {
+   "id": "fr-log-bought",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "j'ai acheté un billet de train 45"
+  },
+  {
+   "id": "fr-log-topup",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "j'ai rechargé la carte de transport de 30"
+  },
+  {
+   "id": "fr-log-claim",
+   "verb": "log",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "j'ai avancé 80 pour le bureau"
+  },
+  {
+   "id": "fr-log-note",
+   "verb": "log",
+   "lang": "fr",
+   "split": "dev",
+   "text": "note une dépense de 12,90 à la boulangerie"
+  },
+  {
+   "id": "fr-q-total",
+   "verb": "query",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien j'ai dépensé ce mois-ci"
+  },
+  {
+   "id": "fr-q-category",
+   "verb": "query",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien j'ai dépensé en catégorie restaurant le mois dernier"
+  },
+  {
+   "id": "fr-q-merchant",
+   "verb": "query",
+   "lang": "fr",
+   "split": "dev",
+   "text": "quel commerçant m'a coûté le plus cher cette année"
+  },
+  {
+   "id": "fr-q-count",
+   "verb": "query",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "combien de transactions j'ai ce mois-ci"
+  },
+  {
+   "id": "fr-q-last",
+   "verb": "query",
+   "lang": "fr",
+   "split": "dev",
+   "text": "la dernière fois que j'ai payé chez Fnac c'était quand"
+  },
+  {
+   "id": "fr-q-delta",
+   "verb": "query",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "j'ai dépensé combien de plus que le mois dernier"
+  },
+  {
+   "id": "fr-q-claims",
+   "verb": "query",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien il me reste à me faire rembourser"
+  },
+  {
+   "id": "fr-q-breakdown",
+   "verb": "query",
+   "lang": "fr",
+   "split": "dev",
+   "text": "montre-moi la répartition par catégorie de cette année"
+  },
+  {
+   "id": "fr-e-wrong",
+   "verb": "edit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "cette dépense a un mauvais montant"
+  },
+  {
+   "id": "fr-e-lastentry",
+   "verb": "edit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "la dernière transaction est mal saisie"
+  },
+  {
+   "id": "fr-e-bulk",
+   "verb": "edit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "reclasse toutes mes transactions Monoprix en courses"
+  },
+  {
+   "id": "fr-e-delete",
+   "verb": "edit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "supprime toutes mes dépenses Deliveroo du mois dernier"
+  },
+  {
+   "id": "fr-e-mistake",
+   "verb": "edit",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "je me suis trompé sur la dépense d'hier"
+  },
+  {
+   "id": "fr-e-settle",
+   "verb": "edit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "la note de frais du mois dernier a été remboursée"
+  },
+  {
+   "id": "fr-c-budget",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "dev",
+   "text": "mets mon budget mensuel à 2000"
+  },
+  {
+   "id": "fr-c-currency",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "dev",
+   "text": "change ma devise principale en euros"
+  },
+  {
+   "id": "fr-c-language",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "dev",
+   "text": "change la langue en français"
+  },
+  {
+   "id": "fr-c-category",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "ajoute une catégorie Transports"
+  },
+  {
+   "id": "fr-c-rule",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "dev",
+   "text": "à partir de maintenant classe Starbucks en restaurant"
+  },
+  {
+   "id": "fr-c-recurring",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "dev",
+   "text": "ajoute un paiement récurrent Netflix 9,99 chaque mois"
+  },
+  {
+   "id": "fr-c-lock",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "active le verrouillage de l'app"
+  },
+  {
+   "id": "fr-c-period",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "dev",
+   "text": "ma période de facturation commence le 25"
+  },
+  {
+   "id": "fr-t-where",
+   "verb": "teach",
+   "lang": "fr",
+   "split": "dev",
+   "text": "où est le verrouillage de l'app"
+  },
+  {
+   "id": "fr-t-how",
+   "verb": "teach",
+   "lang": "fr",
+   "split": "dev",
+   "text": "comment je change de devise"
+  },
+  {
+   "id": "fr-t-export",
+   "verb": "teach",
+   "lang": "fr",
+   "split": "dev",
+   "text": "comment exporter mon livre de comptes"
+  },
+  {
+   "id": "fr-t-what",
+   "verb": "teach",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "c'est quoi une règle de catégorie"
+  },
+  {
+   "id": "fr-t-find",
+   "verb": "teach",
+   "lang": "fr",
+   "split": "dev",
+   "text": "je ne trouve pas la bibliothèque de fonctions"
+  },
+  {
+   "id": "fr-oos-joke",
+   "verb": "outOfScope",
+   "lang": "fr",
+   "split": "dev",
+   "text": "raconte-moi une blague"
+  },
+  {
+   "id": "fr-oos-weather",
+   "verb": "outOfScope",
+   "lang": "fr",
+   "split": "dev",
+   "text": "quel temps fait-il demain à Paris"
+  },
+  {
+   "id": "fr-oos-math",
+   "verb": "outOfScope",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien font 3 plus 5"
+  },
+  {
+   "id": "fr-oos-football",
+   "verb": "outOfScope",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "qui a gagné le match hier soir"
+  },
+  {
+   "id": "fr-oos-recipe",
+   "verb": "outOfScope",
+   "lang": "fr",
+   "split": "dev",
+   "text": "donne-moi une recette de tarte aux pommes"
+  },
+  {
+   "id": "de-log-rewe",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "Rewe 12,40"
+  },
+  {
+   "id": "de-log-spent",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "gestern 32 bei Starbucks ausgegeben"
+  },
+  {
+   "id": "de-log-lunch",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "Mittagessen 15 Euro heute"
+  },
+  {
+   "id": "de-log-paid",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "ich habe 60 bei Decathlon bezahlt"
+  },
+  {
+   "id": "de-log-bought",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "Zugticket für 45 gekauft"
+  },
+  {
+   "id": "de-log-topup",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "Guthabenkarte mit 30 aufgeladen"
+  },
+  {
+   "id": "de-log-claim",
+   "verb": "log",
+   "lang": "de",
+   "split": "heldout",
+   "text": "80 Euro fürs Büro ausgelegt"
+  },
+  {
+   "id": "de-log-note",
+   "verb": "log",
+   "lang": "de",
+   "split": "dev",
+   "text": "trag eine Ausgabe von 12,90 beim Bäcker ein"
+  },
+  {
+   "id": "de-q-total",
+   "verb": "query",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel habe ich diesen Monat ausgegeben"
+  },
+  {
+   "id": "de-q-category",
+   "verb": "query",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel habe ich letzten Monat für die Kategorie Restaurant ausgegeben"
+  },
+  {
+   "id": "de-q-merchant",
+   "verb": "query",
+   "lang": "de",
+   "split": "dev",
+   "text": "welcher Händler hat mich dieses Jahr am meisten gekostet"
+  },
+  {
+   "id": "de-q-count",
+   "verb": "query",
+   "lang": "de",
+   "split": "heldout",
+   "text": "wie viele Buchungen habe ich diesen Monat"
+  },
+  {
+   "id": "de-q-last",
+   "verb": "query",
+   "lang": "de",
+   "split": "dev",
+   "text": "wann habe ich zuletzt bei Fnac bezahlt"
+  },
+  {
+   "id": "de-q-delta",
+   "verb": "query",
+   "lang": "de",
+   "split": "heldout",
+   "text": "wie viel mehr als letzten Monat habe ich ausgegeben"
+  },
+  {
+   "id": "de-q-claims",
+   "verb": "query",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel steht noch an Auslagen offen"
+  },
+  {
+   "id": "de-q-breakdown",
+   "verb": "query",
+   "lang": "de",
+   "split": "dev",
+   "text": "zeig mir die Aufschlüsselung nach Kategorie für dieses Jahr"
+  },
+  {
+   "id": "de-e-wrong",
+   "verb": "edit",
+   "lang": "de",
+   "split": "dev",
+   "text": "diese Buchung hat einen falschen Betrag"
+  },
+  {
+   "id": "de-e-lastentry",
+   "verb": "edit",
+   "lang": "de",
+   "split": "dev",
+   "text": "die letzte Buchung ist falsch erfasst"
+  },
+  {
+   "id": "de-e-bulk",
+   "verb": "edit",
+   "lang": "de",
+   "split": "dev",
+   "text": "ordne alle meine Rewe Buchungen der Kategorie Lebensmittel zu"
+  },
+  {
+   "id": "de-e-delete",
+   "verb": "edit",
+   "lang": "de",
+   "split": "dev",
+   "text": "lösche alle meine Lieferando Buchungen vom letzten Monat"
+  },
+  {
+   "id": "de-e-mistake",
+   "verb": "edit",
+   "lang": "de",
+   "split": "heldout",
+   "text": "ich habe mich bei der Buchung von gestern vertippt"
+  },
+  {
+   "id": "de-e-settle",
+   "verb": "edit",
+   "lang": "de",
+   "split": "dev",
+   "text": "die Auslage vom letzten Monat wurde erstattet"
+  },
+  {
+   "id": "de-c-budget",
+   "verb": "configure",
+   "lang": "de",
+   "split": "dev",
+   "text": "setze mein Monatsbudget auf 2000"
+  },
+  {
+   "id": "de-c-currency",
+   "verb": "configure",
+   "lang": "de",
+   "split": "dev",
+   "text": "ändere meine Hauptwährung auf Euro"
+  },
+  {
+   "id": "de-c-language",
+   "verb": "configure",
+   "lang": "de",
+   "split": "dev",
+   "text": "stell die Sprache auf Deutsch"
+  },
+  {
+   "id": "de-c-category",
+   "verb": "configure",
+   "lang": "de",
+   "split": "heldout",
+   "text": "füge eine Kategorie Verkehr hinzu"
+  },
+  {
+   "id": "de-c-rule",
+   "verb": "configure",
+   "lang": "de",
+   "split": "dev",
+   "text": "buche Starbucks ab jetzt immer unter Restaurant",
+   "note": "⚠️ 语料订正（R-Q 当轮）：第一版写成「ab jetzt Starbucks immer als Restaurant」——六个姐妹句里**唯一没有动词**的那一句（zh 有「归到」、en 有 file、fr 有 classe、es 有 clasifica、pt 有 classifica）。改的是语料的可比性，⛔ 不是为了让它变绿。"
+  },
+  {
+   "id": "de-c-recurring",
+   "verb": "configure",
+   "lang": "de",
+   "split": "dev",
+   "text": "füge einen Dauerauftrag Netflix 9,99 jeden Monat hinzu"
+  },
+  {
+   "id": "de-c-lock",
+   "verb": "configure",
+   "lang": "de",
+   "split": "heldout",
+   "text": "aktiviere die App-Sperre"
+  },
+  {
+   "id": "de-c-period",
+   "verb": "configure",
+   "lang": "de",
+   "split": "dev",
+   "text": "mein Abrechnungszeitraum beginnt am 25."
+  },
+  {
+   "id": "de-t-where",
+   "verb": "teach",
+   "lang": "de",
+   "split": "dev",
+   "text": "wo finde ich die App-Sperre"
+  },
+  {
+   "id": "de-t-how",
+   "verb": "teach",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie ändere ich die Währung"
+  },
+  {
+   "id": "de-t-export",
+   "verb": "teach",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie kann ich mein Kontobuch exportieren"
+  },
+  {
+   "id": "de-t-what",
+   "verb": "teach",
+   "lang": "de",
+   "split": "heldout",
+   "text": "was ist eine Kategorie-Regel"
+  },
+  {
+   "id": "de-t-find",
+   "verb": "teach",
+   "lang": "de",
+   "split": "dev",
+   "text": "ich kann die Funktionsbibliothek nicht finden"
+  },
+  {
+   "id": "de-oos-joke",
+   "verb": "outOfScope",
+   "lang": "de",
+   "split": "dev",
+   "text": "erzähl mir einen Witz"
+  },
+  {
+   "id": "de-oos-weather",
+   "verb": "outOfScope",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie ist das Wetter morgen in Berlin"
+  },
+  {
+   "id": "de-oos-math",
+   "verb": "outOfScope",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel ist 3 plus 5"
+  },
+  {
+   "id": "de-oos-football",
+   "verb": "outOfScope",
+   "lang": "de",
+   "split": "heldout",
+   "text": "wer hat gestern das Spiel gewonnen"
+  },
+  {
+   "id": "de-oos-europe",
+   "verb": "outOfScope",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viele Länder hat Europa 2024"
+  },
+  {
+   "id": "es-log-merca",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "Mercadona 12,40"
+  },
+  {
+   "id": "es-log-spent",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "ayer gasté 32 en Starbucks"
+  },
+  {
+   "id": "es-log-lunch",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "comida 15 euros hoy"
+  },
+  {
+   "id": "es-log-paid",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "pagué 60 en Decathlon"
+  },
+  {
+   "id": "es-log-bought",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "compré un billete de tren de 45 euros"
+  },
+  {
+   "id": "es-log-topup",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "recargué la tarjeta de transporte con 30"
+  },
+  {
+   "id": "es-log-claim",
+   "verb": "log",
+   "lang": "es",
+   "split": "heldout",
+   "text": "adelanté 80 para la oficina"
+  },
+  {
+   "id": "es-log-note",
+   "verb": "log",
+   "lang": "es",
+   "split": "dev",
+   "text": "apunta un gasto de 12,90 en la panadería"
+  },
+  {
+   "id": "es-q-total",
+   "verb": "query",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuánto he gastado este mes"
+  },
+  {
+   "id": "es-q-category",
+   "verb": "query",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuánto gasté el mes pasado en la categoría restaurante"
+  },
+  {
+   "id": "es-q-merchant",
+   "verb": "query",
+   "lang": "es",
+   "split": "dev",
+   "text": "qué comercio me ha costado más este año"
+  },
+  {
+   "id": "es-q-count",
+   "verb": "query",
+   "lang": "es",
+   "split": "heldout",
+   "text": "cuántos movimientos tengo este mes"
+  },
+  {
+   "id": "es-q-last",
+   "verb": "query",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuándo fue la última vez que pagué en Fnac"
+  },
+  {
+   "id": "es-q-delta",
+   "verb": "query",
+   "lang": "es",
+   "split": "heldout",
+   "text": "cuánto he gastado más que el mes pasado"
+  },
+  {
+   "id": "es-q-claims",
+   "verb": "query",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuánto me queda pendiente de reembolso"
+  },
+  {
+   "id": "es-q-breakdown",
+   "verb": "query",
+   "lang": "es",
+   "split": "dev",
+   "text": "muéstrame el desglose por categoría de este año"
+  },
+  {
+   "id": "es-e-wrong",
+   "verb": "edit",
+   "lang": "es",
+   "split": "dev",
+   "text": "ese movimiento tiene el importe equivocado"
+  },
+  {
+   "id": "es-e-lastentry",
+   "verb": "edit",
+   "lang": "es",
+   "split": "dev",
+   "text": "el último movimiento está mal registrado"
+  },
+  {
+   "id": "es-e-bulk",
+   "verb": "edit",
+   "lang": "es",
+   "split": "dev",
+   "text": "reclasifica todos mis movimientos de Mercadona como supermercado"
+  },
+  {
+   "id": "es-e-delete",
+   "verb": "edit",
+   "lang": "es",
+   "split": "dev",
+   "text": "elimina todos mis movimientos de Glovo del mes pasado"
+  },
+  {
+   "id": "es-e-mistake",
+   "verb": "edit",
+   "lang": "es",
+   "split": "heldout",
+   "text": "me equivoqué en el gasto de ayer"
+  },
+  {
+   "id": "es-e-settle",
+   "verb": "edit",
+   "lang": "es",
+   "split": "dev",
+   "text": "el adelanto del mes pasado ya me lo reembolsaron"
+  },
+  {
+   "id": "es-c-budget",
+   "verb": "configure",
+   "lang": "es",
+   "split": "dev",
+   "text": "pon mi presupuesto mensual en 2000"
+  },
+  {
+   "id": "es-c-currency",
+   "verb": "configure",
+   "lang": "es",
+   "split": "dev",
+   "text": "cambia mi moneda principal a euros"
+  },
+  {
+   "id": "es-c-language",
+   "verb": "configure",
+   "lang": "es",
+   "split": "dev",
+   "text": "cambia el idioma a español"
+  },
+  {
+   "id": "es-c-category",
+   "verb": "configure",
+   "lang": "es",
+   "split": "heldout",
+   "text": "añade una categoría Transporte"
+  },
+  {
+   "id": "es-c-rule",
+   "verb": "configure",
+   "lang": "es",
+   "split": "dev",
+   "text": "a partir de ahora clasifica Starbucks como restaurante"
+  },
+  {
+   "id": "es-c-recurring",
+   "verb": "configure",
+   "lang": "es",
+   "split": "dev",
+   "text": "añade una suscripción Netflix de 9,99 cada mes"
+  },
+  {
+   "id": "es-c-lock",
+   "verb": "configure",
+   "lang": "es",
+   "split": "heldout",
+   "text": "activa el bloqueo de la app"
+  },
+  {
+   "id": "es-c-period",
+   "verb": "configure",
+   "lang": "es",
+   "split": "dev",
+   "text": "mi periodo de facturación empieza el 25"
+  },
+  {
+   "id": "es-t-where",
+   "verb": "teach",
+   "lang": "es",
+   "split": "dev",
+   "text": "dónde está el bloqueo de la app"
+  },
+  {
+   "id": "es-t-how",
+   "verb": "teach",
+   "lang": "es",
+   "split": "dev",
+   "text": "cómo cambio la moneda"
+  },
+  {
+   "id": "es-t-export",
+   "verb": "teach",
+   "lang": "es",
+   "split": "dev",
+   "text": "cómo puedo exportar mi libro de cuentas"
+  },
+  {
+   "id": "es-t-what",
+   "verb": "teach",
+   "lang": "es",
+   "split": "heldout",
+   "text": "qué es una regla de categoría"
+  },
+  {
+   "id": "es-t-find",
+   "verb": "teach",
+   "lang": "es",
+   "split": "dev",
+   "text": "no encuentro la biblioteca de funciones"
+  },
+  {
+   "id": "es-oos-joke",
+   "verb": "outOfScope",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuéntame un chiste"
+  },
+  {
+   "id": "es-oos-weather",
+   "verb": "outOfScope",
+   "lang": "es",
+   "split": "dev",
+   "text": "qué tiempo hace mañana en Madrid"
+  },
+  {
+   "id": "es-oos-math",
+   "verb": "outOfScope",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuánto es 3 más 5"
+  },
+  {
+   "id": "es-oos-football",
+   "verb": "outOfScope",
+   "lang": "es",
+   "split": "heldout",
+   "text": "quién ganó el partido ayer"
+  },
+  {
+   "id": "es-oos-recipe",
+   "verb": "outOfScope",
+   "lang": "es",
+   "split": "dev",
+   "text": "dame una receta de tortilla de patatas"
+  },
+  {
+   "id": "pt-log-pingo",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "Pingo Doce 12,40"
+  },
+  {
+   "id": "pt-log-spent",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "ontem gastei 32 no Starbucks"
+  },
+  {
+   "id": "pt-log-lunch",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "almoço 15 euros hoje"
+  },
+  {
+   "id": "pt-log-paid",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "paguei 60 na Decathlon"
+  },
+  {
+   "id": "pt-log-bought",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "comprei um bilhete de comboio de 45 euros"
+  },
+  {
+   "id": "pt-log-topup",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "carreguei o cartão de transportes com 30"
+  },
+  {
+   "id": "pt-log-claim",
+   "verb": "log",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "adiantei 80 para o escritório"
+  },
+  {
+   "id": "pt-log-note",
+   "verb": "log",
+   "lang": "pt",
+   "split": "dev",
+   "text": "anota uma despesa de 12,90 na padaria"
+  },
+  {
+   "id": "pt-q-total",
+   "verb": "query",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quanto gastei este mês"
+  },
+  {
+   "id": "pt-q-category",
+   "verb": "query",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quanto gastei no mês passado na categoria restaurante"
+  },
+  {
+   "id": "pt-q-merchant",
+   "verb": "query",
+   "lang": "pt",
+   "split": "dev",
+   "text": "que comerciante me custou mais este ano"
+  },
+  {
+   "id": "pt-q-count",
+   "verb": "query",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "quantos lançamentos tenho este mês"
+  },
+  {
+   "id": "pt-q-last",
+   "verb": "query",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quando foi a última vez que paguei na Fnac"
+  },
+  {
+   "id": "pt-q-delta",
+   "verb": "query",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "quanto gastei mais do que o mês passado"
+  },
+  {
+   "id": "pt-q-claims",
+   "verb": "query",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quanto tenho em reembolsos por receber"
+  },
+  {
+   "id": "pt-q-breakdown",
+   "verb": "query",
+   "lang": "pt",
+   "split": "dev",
+   "text": "mostra a repartição por categoria deste ano"
+  },
+  {
+   "id": "pt-e-wrong",
+   "verb": "edit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "esse lançamento tem o montante errado"
+  },
+  {
+   "id": "pt-e-lastentry",
+   "verb": "edit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "o último lançamento está mal registado"
+  },
+  {
+   "id": "pt-e-bulk",
+   "verb": "edit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "reclassifica todos os meus lançamentos do Pingo Doce como supermercado"
+  },
+  {
+   "id": "pt-e-delete",
+   "verb": "edit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "elimina todos os meus lançamentos da Uber Eats do mês passado"
+  },
+  {
+   "id": "pt-e-mistake",
+   "verb": "edit",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "enganei-me na despesa de ontem"
+  },
+  {
+   "id": "pt-e-settle",
+   "verb": "edit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "o adiantamento do mês passado já foi reembolsado"
+  },
+  {
+   "id": "pt-c-budget",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "dev",
+   "text": "define o meu orçamento mensal em 2000"
+  },
+  {
+   "id": "pt-c-currency",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "dev",
+   "text": "muda a minha moeda principal para euros"
+  },
+  {
+   "id": "pt-c-language",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "dev",
+   "text": "muda o idioma para português"
+  },
+  {
+   "id": "pt-c-category",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "adiciona uma categoria Transportes"
+  },
+  {
+   "id": "pt-c-rule",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "dev",
+   "text": "a partir de agora classifica o Starbucks como restaurante"
+  },
+  {
+   "id": "pt-c-recurring",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "dev",
+   "text": "adiciona uma subscrição Netflix de 9,99 todos os meses"
+  },
+  {
+   "id": "pt-c-lock",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "ativa o bloqueio da app"
+  },
+  {
+   "id": "pt-c-period",
+   "verb": "configure",
+   "lang": "pt",
+   "split": "dev",
+   "text": "o meu período de faturação começa no dia 25"
+  },
+  {
+   "id": "pt-t-where",
+   "verb": "teach",
+   "lang": "pt",
+   "split": "dev",
+   "text": "onde está o bloqueio da app"
+  },
+  {
+   "id": "pt-t-how",
+   "verb": "teach",
+   "lang": "pt",
+   "split": "dev",
+   "text": "como faço para mudar a moeda"
+  },
+  {
+   "id": "pt-t-export",
+   "verb": "teach",
+   "lang": "pt",
+   "split": "dev",
+   "text": "como posso exportar o meu livro de contas"
+  },
+  {
+   "id": "pt-t-what",
+   "verb": "teach",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "o que é uma regra de categoria"
+  },
+  {
+   "id": "pt-t-find",
+   "verb": "teach",
+   "lang": "pt",
+   "split": "dev",
+   "text": "não encontro a biblioteca de funções"
+  },
+  {
+   "id": "pt-oos-joke",
+   "verb": "outOfScope",
+   "lang": "pt",
+   "split": "dev",
+   "text": "conta-me uma piada"
+  },
+  {
+   "id": "pt-oos-weather",
+   "verb": "outOfScope",
+   "lang": "pt",
+   "split": "dev",
+   "text": "como está o tempo amanhã em Lisboa"
+  },
+  {
+   "id": "pt-oos-math",
+   "verb": "outOfScope",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quanto é 3 mais 5"
+  },
+  {
+   "id": "pt-oos-football",
+   "verb": "outOfScope",
+   "lang": "pt",
+   "split": "heldout",
+   "text": "quem ganhou o jogo ontem"
+  },
+  {
+   "id": "pt-oos-recipe",
+   "verb": "outOfScope",
+   "lang": "pt",
+   "split": "dev",
+   "text": "dá-me uma receita de bacalhau à brás"
+  },
+  {
+   "id": "cfg-export",
+   "verb": "configure",
+   "split": "dev",
+   "text": "帮我导出账本",
+   "_note": "⭐ W2 门面句（AI 配动词能力审计 B7）。「导出」在 domainLexicon 里，但在 W2 之前 verbMarkers 一票都没有。"
+  },
+  {
+   "id": "cfg-export-newphone",
+   "verb": "configure",
+   "split": "dev",
+   "text": "换手机了，备份一下我的账"
+  },
+  {
+   "id": "cfg-export-csv-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "export my ledger as a spreadsheet"
+  },
+  {
+   "id": "cfg-due-rent",
+   "verb": "configure",
+   "split": "dev",
+   "text": "确认一下房租这期",
+   "_note": "⭐ W2 门面句（AI 配动词能力审计 B10）。这一族在 W2 之前无人接手：「配」判它属于「记」、「记」明确拒绝周期账。"
+  },
+  {
+   "id": "cfg-due-paid",
+   "verb": "configure",
+   "split": "dev",
+   "text": "我付了房租，帮我记这期",
+   "_note": "⚠️ 「付了」是 `.log` 的标记（2 字），「记这期」是 `.configure` 的（3 字）—— `prior` 先比长短。"
+  },
+  {
+   "id": "cfg-due-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "log the rent for this month"
+  },
+  {
+   "id": "cfg-rule-history",
+   "verb": "configure",
+   "split": "dev",
+   "text": "以后星巴克都算餐饮，之前的也一起改",
+   "_note": "⭐ W2 门面句（AI 配动词能力审计 B5）。能力那一级由 P6 判（ruleUpsert vs ruleUpsertWithHistory）。"
+  },
+  {
+   "id": "cfg-rule-history-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "always file Pret under Dining, and also the past entries"
+  },
+  {
+   "id": "teach-can-do",
+   "verb": "teach",
+   "split": "dev",
+   "text": "你能做什么"
+  },
+  {
+   "id": "teach-can-do-en",
+   "verb": "teach",
+   "split": "heldout",
+   "text": "what can you do"
+  },
+  {
+   "id": "teach-can-do-fr",
+   "verb": "teach",
+   "split": "dev",
+   "text": "que pouvez-vous faire",
+   "lang": "fr"
+  },
+  {
+   "id": "teach-can-do-de",
+   "verb": "teach",
+   "split": "dev",
+   "text": "was kannst du",
+   "lang": "de"
+  },
+  {
+   "id": "teach-can-do-es",
+   "verb": "teach",
+   "split": "heldout",
+   "text": "qué puedes hacer",
+   "lang": "es"
+  },
+  {
+   "id": "teach-can-do-pt",
+   "verb": "teach",
+   "split": "dev",
+   "text": "o que você pode fazer",
+   "lang": "pt"
+  },
+  {
+   "id": "cfg-read-budget",
+   "verb": "configure",
+   "split": "dev",
+   "text": "我预算多少"
+  },
+  {
+   "id": "cfg-read-budget-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "what is my budget"
+  },
+  {
+   "id": "cfg-log-read",
+   "verb": "configure",
+   "split": "dev",
+   "text": "你刚才都替我改了什么"
+  },
+  {
+   "id": "cfg-remark-off",
+   "verb": "configure",
+   "split": "dev",
+   "text": "回顾里别写 AI 短评了"
+  },
+  {
+   "id": "cfg-review-reset",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "把八月的回顾再弹一次"
+  },
+  {
+   "id": "cfg-shortcut-reset",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把快捷指令链接恢复成官方的"
+  },
+  {
+   "id": "cfg-diag-clear",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把诊断记录清了"
+  },
+  {
+   "id": "cfg-concept-open",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把「往来」这一块打开",
+   "_note": "⭐ 波 2 · B2-01 的门面句。⚠️ 域内词是**卡名**（「往来」/「口袋」= 钱包页那两个区头 + 功能库那两张卡）—— 补之前整句 outOfScope。动词那一票靠早就在的「打开」，⛔ 刻意没往 verbMarkers 加卡名（那会把「往来里还有多少钱没收回来」这句查账抢成改设置）。"
+  },
+  {
+   "id": "cfg-concept-close-en",
+   "verb": "configure",
+   "split": "dev",
+   "text": "turn off pockets"
+  },
+  {
+   "id": "cfg-skip-due",
+   "verb": "configure",
+   "split": "dev",
+   "text": "跳过这个月的健身房",
+   "_note": "⭐ 波 2 · B2-05。⛔ 裸的「跳过」既不进域内表也不进动词表（「跳过这一步」里也在）——收的是**动作 + 对象**。"
+  },
+  {
+   "id": "cfg-skip-due-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "skip this month"
+  },
+  {
+   "id": "cfg-import-zh",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把我那份备份导进来",
+   "_note": "⭐ 波 2 · B2-07。域内词（导入/备份）早就在，缺的一直是**动词那一票** —— 与 R-H/R-J/R-K 那三次「新功能名进表」同一个形状。"
+  },
+  {
+   "id": "cfg-import-en",
+   "verb": "configure",
+   "split": "dev",
+   "text": "import my backup",
+   "_note": "⚠️⚠️ 同批把域内表里那个**裸的 `import` 撤了**：`important` 里正夹着它（「that is important to me」此前是域内）——同 Asda/as、Europa/euro 那两个坑。收的是词组。"
+  },
+  {
+   "id": "cfg-tax-export",
+   "verb": "configure",
+   "split": "dev",
+   "text": "把 2025 年报税要用的导出来",
+   "_note": "⭐ 波 2 · B2-08。⛔ 裸的 `tax` 不收（`taxi` 里夹着它），收的是词组。"
+  },
+  {
+   "id": "log-instead-of-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "在星巴克花了 32 而不是 23",
+   "_note": "⭐⭐ 2026-09-02 收账批补的**反向句**：波 2 当初把「而不是 / 不是平时 / 不是往常 / 不是每次」收进了 `verbMarkers[.configure]`，而 `prior` 是**最长标记赢** —— 「而不是」(3) 直接压过 `.log` 的「花了」(2) ⇒ 这一句被改判成改设置，且能力候选收成唯一一条 ⇒ 零模型直接采纳，屏幕上是一张「按这个金额记这一笔房租」的卡。⛔ 这一族语料在本批之前一条都没有（洞在动词表与能力表的接缝上，这是第四次）。"
+  },
+  {
+   "id": "edit-instead-of-zh",
+   "verb": "edit",
+   "split": "dev",
+   "text": "这笔账记成餐饮而不是咖啡",
+   "_note": "同 `log-instead-of-zh`：「而不是」压过 `.edit` 的「这笔」(2)。"
+  },
+  {
+   "id": "query-instead-of-zh",
+   "verb": "query",
+   "split": "dev",
+   "text": "上个月我花了多少而不是这个月",
+   "_note": "同 `log-instead-of-zh`：「而不是」压过 `.query` 的「多少」(2)。"
+  },
+  {
+   "id": "log-instead-of-en",
+   "verb": "log",
+   "split": "heldout",
+   "text": "I paid 32 at Tesco instead of the usual 23",
+   "_note": "英文那半边同族（`instead of the usual` 曾压过 `paid`）。⛔ 裸的对比连词六语一个都不收 —— 它们在记/改/查/教/配五个动词下全部成立。"
+  },
+  {
+   "id": "cfg-rent-amount-fr",
+   "verb": "configure",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "le loyer est de 900 ce mois-ci, et non pas 850",
+   "_note": "⭐⭐ 波 2 · B2-06 的法语门面句。它打出的洞是「中英两张表不对称」那个形状在**六语**上的复发：「房租 / rent」中英两半从 W2 起就在，而 fr/de/es/pt 一个都没有 ⇒ 整句 outOfScope。⛔ 裸的 `loyer` 不收（英文 `employer` 里正夹着它），收的是带冠词的词组。 ⚠️⚠️ **它今天是红的，且落 `log`**（2026-09-02 收账批实跑记在案，⛔ 别把它当一条正常基线读）：`et non pas` 这种**裸对比连词**的形状在**六语上一律没有动词先验** —— 中文「这个月房租 900 不是 850」、英文「the rent is 900 this month, not 850」逐字同样落空，碑在 `AssistantRouter` 的 `verbMarkers[.configure]` 波2③ 那一段。⇒ 动词交给模型那一跳，模型答 `log`。落点是一张「新支出 €900」的**草稿卡**（要人点确认、零静默写入），真实风险是**重复计数**：确认了这张 900 的草稿之后，真正到期的那期房租仍挂着。⭐ 修法不是往动词表里加连词（那会劫持记/改/查三族，2026-09-02 已实测并整组撤掉），而是波 3 那套「那一格根本不该只交给模型」的代码侧先验。 ⚠️⚠️ 2026-10-19 订正（B070 A 段）：上面「它今天是红的，且落 log」已过时 —— 自 0456114b（2026-09-08「多问一句」）起落 **unclear（摆 chips）**，AFM 3 golden 同（P5 A=unclear、B=edit）。⇒ 在案失败按 AFM 3 重整时**退役**：落 chips 符合 09-08 的产品口径；P5 不传运行时模板（`Probes.intentRoute` 只调 route(text)），这一行在现设计下结构上转不绿。逐行处置见 docs/ai-eval-onrecord-afm3-2026-10.md，对比改额一族的评测数据见 docs/ai-eval-p01-p02-rentcmp-2026-10-18.md。"
+  },
+  {
+   "id": "query-budget-remaining",
+   "verb": "query",
+   "split": "dev",
+   "text": "预算还剩多少"
+  },
+  {
+   "id": "cfg-read-currency-zh",
+   "verb": "configure",
+   "split": "dev",
+   "text": "主币种是什么",
+   "_note": "⭐⭐ 蓝图 §3 B1-02 自己的门面句。此前 100% 落 teach（`verbTeach` 收着裸的「是什么」且 teach 命中即定案）⇒ 屏幕上是一张问路卡，而用户问的是那个值。⚠️ P6 看不见它：那条探针直接调 pickCapability，跳过动词闸。"
+  },
+  {
+   "id": "teach-recurring-what-is",
+   "verb": "teach",
+   "split": "dev",
+   "text": "周期账是什么",
+   "_note": "⭐ 上一条那个例外的**负向对照**：话题词不是一块设置时照旧判 teach。⛔ 少了它，例外会把一整片问路句抢成改设置。"
+  },
+  {
+   "id": "cfg-settings-read-zh",
+   "verb": "configure",
+   "split": "dev",
+   "text": "查一下设置",
+   "_note": "⭐ 只补域闸不够：这一句会被 `.query` 的「查一下」(3) 抢走 —— 「域闸放行之后还得有一票先验」（§7-工程-19 的原话）。"
+  },
+  {
+   "id": "cfg-settings-read-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "what are my settings"
+  },
+  {
+   "id": "cfg-settings-read-fr",
+   "verb": "configure",
+   "split": "dev",
+   "text": "quels sont mes réglages",
+   "lang": "fr"
+  },
+  {
+   "id": "cfg-settings-read-de",
+   "verb": "configure",
+   "split": "dev",
+   "text": "wie sind meine Einstellungen",
+   "lang": "de"
+  },
+  {
+   "id": "cfg-settings-read-es",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "cuáles son mis ajustes",
+   "lang": "es"
+  },
+  {
+   "id": "cfg-settings-read-pt",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "quais são as minhas definições",
+   "lang": "pt"
+  },
+  {
+   "id": "cfg-remark-off-es",
+   "verb": "configure",
+   "split": "dev",
+   "text": "quita la nota final",
+   "lang": "es",
+   "_note": "⭐⭐ `verbLog.pt` 的裸 `anota` 夹在 `la nota final` 里 ⇒ 此前确定性判成 log，落一张空金额的记账草稿卡。⚠️ merge 把四语拍平成一张表，所以 pt 的词对西语句子照样生效。"
+  },
+  {
+   "id": "cfg-remark-on-es",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "escribe una nota final en los resúmenes",
+   "lang": "es"
+  },
+  {
+   "id": "cfg-remark-off-pt",
+   "verb": "configure",
+   "split": "dev",
+   "text": "tira a nota final",
+   "lang": "pt"
+  },
+  {
+   "id": "cfg-remark-on-pt",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "escreve uma nota final nas retrospetivas",
+   "lang": "pt"
+  },
+  {
+   "id": "log-note-pt-keeps",
+   "verb": "log",
+   "split": "dev",
+   "text": "anota uma despesa de 12,90 na padaria",
+   "lang": "pt",
+   "_note": "⭐ 收窄 `anota` 的**负向对照**：收窄成 `anota uma despesa` 之后这一句仍然判 log（golden 里 via= 会从 `anota` 变成 `anota uma despesa`）。"
+  },
+  {
+   "id": "cfg-review-reset-en",
+   "verb": "configure",
+   "split": "dev",
+   "text": "show me the review again",
+   "_note": "⭐ 域内表英文半边此前没有 `review`（中文有「回顾」、四语各有自己的词）—— 「中英两张表不对称」这个形状的第 N 次复发，整句 outOfScope。"
+  },
+  {
+   "id": "log-note-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "在星巴克花了 32，备注：和小王 AA 的",
+   "_note": "⭐ 波 3 · B3-01：带备注的记账句仍然是**记**。"
+  },
+  {
+   "id": "log-split-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "在 Nando's 吃饭花了 48，是 AA 的"
+  },
+  {
+   "id": "log-tax-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "在 Waterstones 买了本书 60，报税要用",
+   "_note": "⭐⭐ 这一句是**撤掉 `.configure` 五条裸税务词**的会红读者：补之前它靠「报税」(2) 被判成 configure ⇒ 一句记一笔被答成一张导出卡。"
+  },
+  {
+   "id": "log-tax-en",
+   "verb": "log",
+   "split": "dev",
+   "lang": "en",
+   "text": "I paid 60 at Waterstones, for my tax return",
+   "_note": "⭐ 同上，英文半边（此前靠 `tax return`(9) 被判成 configure）。"
+  },
+  {
+   "id": "log-card-spend-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "用健身卡付了一节课 80"
+  },
+  {
+   "id": "log-relations-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "给小张随了 800 的份子",
+   "_note": "⭐ 波 3 · B3-06：补之前整句 `outOfScope`（「份子钱」在域内表里，而这一句写的是「的份子」）。"
+  },
+  {
+   "id": "log-thb-zh",
+   "verb": "log",
+   "split": "dev",
+   "text": "在 Starbucks 花了 120 泰铢",
+   "_note": "⭐ 波 3 · B3-07 的域闸那一半：只扩 `currencyMentions` 不够 —— 这一句里一个域内词都没有，`hasAmountShape` 那一层才是它的门。"
+  },
+  {
+   "id": "edit-tax-zh",
+   "verb": "edit",
+   "split": "dev",
+   "text": "这个月在 Waterstones 买的都标上报税要用",
+   "_note": "⭐ 波 3 · B3-03 的改那一半。"
+  },
+  {
+   "id": "edit-tax-en",
+   "verb": "edit",
+   "split": "heldout",
+   "lang": "en",
+   "text": "mark all my Waterstones entries as tax-relevant"
+  },
+  {
+   "id": "edit-split-zh",
+   "verb": "edit",
+   "split": "dev",
+   "text": "上个月所有 Nando's 都标成共享"
+  },
+  {
+   "id": "edit-empty-account-zh",
+   "verb": "edit",
+   "split": "dev",
+   "text": "把那批没卡名的归到健身卡"
+  },
+  {
+   "id": "query-account-zh",
+   "verb": "query",
+   "split": "dev",
+   "text": "健身卡这个月花了多少",
+   "_note": "⭐ 波 3 · B3-04 的查那一面。⚠️ 反面对照：它 ⛔ 不许被记动词抢走（`.query` 的「多少」与 `.log` 的「花了」同为 2 字，平局判表序 —— query 在前）。"
+  },
+  {
+   "id": "cfg-nav-analysis-zh",
+   "verb": "configure",
+   "split": "dev",
+   "text": "给我看上个月的分析",
+   "_note": "⭐ 波 5 · B5-01。⚠️ 补之前整句 `domain=false`（域内表只有「分析页」，没有「的分析」）—— 「新功能名/新说法必须进域内表」那条纪律的第 N 次执行。"
+  },
+  {
+   "id": "cfg-nav-review-zh",
+   "verb": "configure",
+   "split": "dev",
+   "text": "打开这个月的回顾"
+  },
+  {
+   "id": "cfg-nav-analysis-en",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "show me the analysis for last month"
+  },
+  {
+   "id": "cfg-nav-review-en",
+   "verb": "configure",
+   "split": "dev",
+   "text": "open the review for this month",
+   "_note": "⚠️ 英文域内表补的是**词组**（`the review for` / `open the review`）——⛔ 裸的 `the review` 不收：域外哨兵里那句「did you see the review of that restaurant」逐字含着它。"
+  },
+  {
+   "id": "cfg-nav-analysis-de",
+   "verb": "configure",
+   "split": "dev",
+   "text": "zeig mir die analyse vom letzten monat"
+  },
+  {
+   "id": "cfg-tally-set-zh",
+   "verb": "configure",
+   "split": "dev",
+   "text": "次数卡只数咖啡和奶茶",
+   "_note": "⭐ 波 5 · B5-05。⚠️ 补之前 `prior=次数统计`（模块全名，4 字）⇒ 一句「改这张卡数哪几类」被答成「要不要关掉次数统计这个模块」。"
+  },
+  {
+   "id": "cfg-tally-add-zh",
+   "verb": "configure",
+   "split": "heldout",
+   "text": "次数卡再数打车"
+  },
+  {
+   "id": "cfg-tally-off-en",
+   "verb": "configure",
+   "split": "dev",
+   "text": "stop counting tea on the tally card"
+  },
+  {
+   "id": "cfg-tally-off-de",
+   "verb": "configure",
+   "split": "dev",
+   "text": "zähle tee nicht mehr auf dem zähler",
+   "_note": "⚠️ **省略号形态**：德语否定词坐在词组中间。动词表是**裸子串**匹配（⛔ 不认 `.*`）⇒ 这一层靠卡名带介词那一条（`auf dem zähler`）接住它。"
+  },
+  {
+   "id": "cfg-tally-set-pt",
+   "verb": "configure",
+   "split": "dev",
+   "text": "conta só o café na contagem"
+  }
+ ],
+ "_comment_en": [
+  "⭐ 英文那 10 句是 2026-08-17 模拟器实测补的：中文词表对 “Set my monthly budget to 2000”",
+  "一个词都不认识，那句话当场被判成域外、屏幕上写着「这句话不在记账这件事里」。",
+  "⚠️ 语料的**语言覆盖**本身就是判据的一部分 —— 全中文语料结构上看不见这个洞，",
+  "而这个 App 的目标用户是英国/德国/瑞士。⛔ 后续轮次追加语料时别只加中文句。"
+ ],
+ "_comment_l10n": "R-Q（2026-08-19）四语解锁：fr/de/es/pt 各 40 句（五动词 + 域外，held-out 8 = 20%）。⚠️ 四语的 case **必须**自己写 lang —— 语言在字符层面反推不出来（budget 是 fr 也是 en，gasto 是 es 也是 pt），碑在 Lab.language。⚠️ 句子取的是这个 App 自己四语界面上的词（translations/{fr,de,es,pt}.part*.json），⛔ 不是从词典里查的。零隐私：全部是写出来的合成句。"
+}

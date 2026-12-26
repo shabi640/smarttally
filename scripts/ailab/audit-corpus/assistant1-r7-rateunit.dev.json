@@ -1,0 +1,629 @@
+{
+ "_comment": "assistant-1 第 7 轮修补（2026-10-21）· ⑦ 计价介词 × 计价单位（je Liter / den Kilometer / du kilomètre / au kilo / ao quilómetro / every mile / for each hour …）⇒ 问一句；不是计价说法的 ⇒ 照旧记那个数（六语）。期望按设计落点写（⛔ 永远不印单价）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-21",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r7-rate-en-01",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi was £2.40 every mile",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-en-02",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Car park £3 for every hour",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-en-03",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Boat hire £15 for each hour",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-en-04",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Cheese £14 every kilo at the market",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-en-05",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Fuel 152.9p every litre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-01",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Benzin 1,85 € je Liter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-02",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi 2,20 € je Kilometer",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-03",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Parkhaus 2,50 € je Stunde",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-04",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Pension 75 € je Nacht",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-05",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Strom 0,32 € je Kilowattstunde",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-06",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi 2,30 € den Kilometer",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-07",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Diesel 1,65 € den Liter",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-de-08",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Parken 1,50 € jede Stunde",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-fr-01",
+   "lang": "fr",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi 2,10 € du kilomètre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-fr-02",
+   "lang": "fr",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Parking 2 € chaque heure",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-fr-03",
+   "lang": "fr",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Électricité 0,27 € le kilowattheure",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-fr-04",
+   "lang": "fr",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Fromage 25 € au kilo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-es-01",
+   "lang": "es",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Aparcamiento 2 € por cada hora",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-es-02",
+   "lang": "es",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Tomates 2,50 € al kilo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-es-03",
+   "lang": "es",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi 1,30 € cada kilómetro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-pt-01",
+   "lang": "pt",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Táxi 0,90 € ao quilómetro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-pt-02",
+   "lang": "pt",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Táxi 1 € ao km",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-pt-03",
+   "lang": "pt",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Gasóleo 1,60 € ao litro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-pt-04",
+   "lang": "pt",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Estacionamento 1,50 € por cada hora",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-pt-05",
+   "lang": "pt",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Queijo 18 € ao quilo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rate-zh-01",
+   "lang": "zh",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "打车 2.5 元一公里",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-en-01",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Parking £4 for an hour",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "4"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-en-02",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "£50 the day before the trip",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-en-03",
+   "lang": "en",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi £18 for the whole trip",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "18"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-de-01",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Hotel 240 € für drei Nächte",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "240"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-de-02",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Diesel 60 € den Tank voll",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "60"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-de-03",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Jeden Tag 5 € fürs Mittagessen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "5"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-de-04",
+   "lang": "de",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi 25 € für die ganze Fahrt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "25"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-fr-01",
+   "lang": "fr",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Taxi 30 € pour tout le trajet",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "30"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-es-01",
+   "lang": "es",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Pagué 50 € el día de mi cumpleaños",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "50"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r7-rateg-pt-01",
+   "lang": "pt",
+   "kind": "rate-unit-r7",
+   "split": "dev",
+   "text": "Jantar 40 € à noite com amigos",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": null,
+     "unsupported": null,
+     "amount": "40"
+    },
+    "split": "dev",
+    "kind": "rate-unit-r7"
+   },
+   "note": "B097 ⑦ 第 7 轮修补（审查第六轮 major ⑦）：价钱后面紧跟的计价说法 = 计价介词 × 计价单位两个封闭类（分配介词配全部单位，冠词 / 方位介词只配度量单位，同一门语言里配对）⇒ 问一句（⛔ 永远不印单价）；for an hour / the day before / für drei Nächte / den Tank / 价钱在后面的 jeden Tag 5 € 照旧记那个数。 ⚠️ dev：写的人读过词表（第 7 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

@@ -1,0 +1,1824 @@
+{
+  "_comment": "log-basic · en · 2026-09-05 审计语料。家族 F1「记一笔 · 基础」（route=log）：商户+金额写法 / 金额格式 / 币种 / 相对日期 / 分类线索 / 口语与动词 / 错别字与 emoji / 位置变化 / 无商户与只有数字 / 域外哨兵。全部合成句，零隐私（人名只用 小王/Tom 一类）。",
+  "_grading": "draft 里写了的键才判；null = 断言 nil/false。对「今天读错」的句子写用户的真值，失败在 reports/log-basic.md 按 A/B/C/D 分类。split/kind 同时写在顶层与 expect 里（trace 只透传 expect）。",
+  "today": "2026-09-05",
+  "home": "GBP",
+  "vocabulary": {
+    "category": [
+      "Dining",
+      "Groceries",
+      "Transport",
+      "Shopping",
+      "Entertainment",
+      "Bills",
+      "Subscriptions",
+      "Health",
+      "Rent"
+    ],
+    "currency": [
+      "GBP",
+      "EUR",
+      "USD"
+    ],
+    "account": [
+      "Gym card",
+      "Oyster card"
+    ]
+  },
+  "cases": [
+    {
+      "id": "lb-en-headline",
+      "lang": "en",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Costa 3.20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Costa",
+          "amount": "3.2",
+          "currency": "GBP",
+          "day": "today",
+          "daySaid": null,
+          "kind": null,
+          "shared": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "Headline shape: shop + pence. centsPattern opens the gate; no verb prior ⇒ model / tag vote."
+    },
+    {
+      "id": "lb-en-num-first",
+      "lang": "en",
+      "kind": "position",
+      "split": "dev",
+      "text": "3.20 Costa",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Costa",
+          "amount": "3.2",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "position"
+      },
+      "note": "Amount first."
+    },
+    {
+      "id": "lb-en-at",
+      "lang": "en",
+      "kind": "position",
+      "split": "heldout",
+      "text": "3.20 at Costa",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Costa",
+          "amount": "3.2",
+          "currency": "GBP"
+        },
+        "split": "heldout",
+        "kind": "position"
+      },
+      "note": "Preposition after the amount."
+    },
+    {
+      "id": "lb-en-symbol-at",
+      "lang": "en",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "£4.50 at Pret",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4.5",
+          "currency": "GBP",
+          "day": "today",
+          "daySaid": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "£ symbol."
+    },
+    {
+      "id": "lb-en-spent-quid",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "spent 12 quid on lunch",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12",
+          "currency": "GBP",
+          "category": "Dining",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "'spent' is in the domain table and the log prior; 'quid' is a GBP alias with a word boundary. No merchant asserted (model may put 'lunch' there — P9 ruling)."
+    },
+    {
+      "id": "lb-en-tesco-cents",
+      "lang": "en",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Tesco 23.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "23.4",
+          "currency": "GBP",
+          "category": "Groceries"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "Supermarket; Groceries is the obvious category."
+    },
+    {
+      "id": "lb-en-lowercase",
+      "lang": "en",
+      "kind": "typo",
+      "split": "dev",
+      "text": "tesco 23.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "tesco",
+          "amount": "23.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "Lowercase shop; grader compares case-insensitively."
+    },
+    {
+      "id": "lb-en-nospace",
+      "lang": "en",
+      "kind": "typo",
+      "split": "heldout",
+      "text": "Pret4.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4.5",
+          "currency": "GBP"
+        },
+        "split": "heldout",
+        "kind": "typo"
+      },
+      "note": "No space between shop and amount. Merchant gate ② uses .strict boundaries (digits break) ⇒ today the merchant is dropped (visible on the card, safe direction)."
+    },
+    {
+      "id": "lb-en-curly",
+      "lang": "en",
+      "kind": "typo",
+      "split": "dev",
+      "text": "Sainsbury’s 23.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Sainsbury’s",
+          "amount": "23.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "iOS smart apostrophe (U+2019). normalize folds it for the substring gate, but occursAsWord runs on the raw lowercase text: if the model returns a straight apostrophe the merchant is dropped."
+    },
+    {
+      "id": "lb-en-ampersand",
+      "lang": "en",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "M&S 12.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "M&S",
+          "amount": "12.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "Ampersand in the shop name."
+    },
+    {
+      "id": "lb-en-nandos-with",
+      "lang": "en",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Nando's 24 with Tom",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Nando's",
+          "amount": "24",
+          "currency": "GBP",
+          "shared": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "'with Tom' is not a split marker ⇒ shared must stay false. Bare 24 ⇒ gate rides on tags."
+    },
+    {
+      "id": "lb-en-comma",
+      "lang": "en",
+      "kind": "typo",
+      "split": "dev",
+      "text": "Starbucks,4.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Starbucks",
+          "amount": "4.5",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "Comma with no space."
+    },
+    {
+      "id": "lb-en-trailing-punct",
+      "lang": "en",
+      "kind": "typo",
+      "split": "heldout",
+      "text": "Pret 6.20.",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "6.2",
+          "currency": "GBP"
+        },
+        "split": "heldout",
+        "kind": "typo"
+      },
+      "note": "Full stop after the amount: the regex must backtrack to 6.20."
+    },
+    {
+      "id": "lb-en-caps",
+      "lang": "en",
+      "kind": "typo",
+      "split": "dev",
+      "text": "TESCO 23.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "TESCO",
+          "amount": "23.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "All caps."
+    },
+    {
+      "id": "lb-en-amt-1200",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "new laptop from Currys 1,200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Currys",
+          "amount": "1200",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ Thousands comma. AmountFieldText.parse turns ',' into '.' ⇒ today 1.2 (silent 1000×; the card prints £1.20). Expect 1200."
+    },
+    {
+      "id": "lb-en-amt-symbol-1200",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "£1,200 rent",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "currency": "GBP",
+          "category": "Rent"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ Same defect with a symbol; 'rent' is a bare domain word."
+    },
+    {
+      "id": "lb-en-amt-k",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "1.2k on flights",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ 'k' suffix: the regex keeps 1.2 and drops k ⇒ today 1.2. Expect 1200 (nil would also be acceptable, 1.2 is not)."
+    },
+    {
+      "id": "lb-en-amt-2k",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "heldout",
+      "text": "2k for the sofa",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "2000",
+          "currency": "GBP"
+        },
+        "split": "heldout",
+        "kind": "amountfmt"
+      },
+      "note": "Bare '2k': gate has no cents and no marker ⇒ rides on tags; if it opens, amount reads as 2."
+    },
+    {
+      "id": "lb-en-amt-pence",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "Freddo 30p",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Freddo",
+          "amount": "0.3",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "⭐ Pence suffix, very British. '30p' reads as 30 today (silent 100×) — or out of scope if tags stay silent."
+    },
+    {
+      "id": "lb-en-amt-decimal-comma",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "Lidl 12,40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Lidl",
+          "amount": "12.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "Continental decimal comma."
+    },
+    {
+      "id": "lb-en-amt-two-dp",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "bus 2.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "2.5",
+          "currency": "GBP",
+          "category": "Transport"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "Two decimals; bus → Transport."
+    },
+    {
+      "id": "lb-en-amt-pounds-word",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "4.50 pounds at Pret",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4.5",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "'pounds' as a word."
+    },
+    {
+      "id": "lb-en-amt-bare",
+      "lang": "en",
+      "kind": "bare",
+      "split": "dev",
+      "text": "30",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "bare"
+      },
+      "note": "Only a number. By design a bare integer is not money ⇒ out of scope unless the tagger votes."
+    },
+    {
+      "id": "lb-en-amt-symbol-bare",
+      "lang": "en",
+      "kind": "bare",
+      "split": "dev",
+      "text": "£30",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "30",
+          "currency": "GBP",
+          "merchant": null
+        },
+        "split": "dev",
+        "kind": "bare"
+      },
+      "note": "Symbol + number, nothing else: log with an empty merchant."
+    },
+    {
+      "id": "lb-en-amt-words",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "heldout",
+      "text": "twelve quid for lunch",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12",
+          "currency": "GBP"
+        },
+        "split": "heldout",
+        "kind": "amountfmt"
+      },
+      "note": "Number word. No digit anywhere ⇒ hasAmountShape is false even with 'quid'; amount nil today (safe direction). Expect 12."
+    },
+    {
+      "id": "lb-en-amt-no-comma",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "Currys 1200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Currys",
+          "amount": "1200",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "Same amount without the separator — the control for lb-en-amt-1200."
+    },
+    {
+      "id": "lb-en-amt-1dp",
+      "lang": "en",
+      "kind": "amountfmt",
+      "split": "dev",
+      "text": "Greggs 1.5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Greggs",
+          "amount": "1.5",
+          "currency": "GBP",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "amountfmt"
+      },
+      "note": "One decimal place."
+    },
+    {
+      "id": "lb-en-cur-euro-symbol",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "€12.40 at Lidl",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Lidl",
+          "amount": "12.4",
+          "currency": "EUR"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "€ symbol."
+    },
+    {
+      "id": "lb-en-cur-euros",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "20 euros at Carrefour",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Carrefour",
+          "amount": "20",
+          "currency": "EUR"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "'euros'."
+    },
+    {
+      "id": "lb-en-cur-euro-singular",
+      "lang": "en",
+      "kind": "currency",
+      "split": "heldout",
+      "text": "coffee 3 euro",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "3",
+          "currency": "EUR",
+          "category": "Dining"
+        },
+        "split": "heldout",
+        "kind": "currency"
+      },
+      "note": "'euro' singular."
+    },
+    {
+      "id": "lb-en-cur-dollar",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "$5 coffee at Blue Bottle",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Blue Bottle",
+          "amount": "5",
+          "currency": "USD"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "$ ⇒ USD."
+    },
+    {
+      "id": "lb-en-cur-dollars",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "dinner 45 dollars",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "currency": "USD",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "'dollars'."
+    },
+    {
+      "id": "lb-en-cur-bucks",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "5 bucks on coffee",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "5",
+          "currency": "USD"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "⭐ 'bucks' is in neither currencyMarkers (gate) nor the USD aliases ⇒ gate rides on tags and the currency silently stays GBP. Expect USD."
+    },
+    {
+      "id": "lb-en-cur-yen",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "ramen 1200 yen",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "currency": "JPY"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "'yen'."
+    },
+    {
+      "id": "lb-en-cur-rmb",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "hotpot 200 RMB",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "currency": "CNY"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "'rmb' alias (case-folded)."
+    },
+    {
+      "id": "lb-en-cur-yuan",
+      "lang": "en",
+      "kind": "currency",
+      "split": "heldout",
+      "text": "taxi 45 yuan",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "currency": "CNY",
+          "category": "Transport"
+        },
+        "split": "heldout",
+        "kind": "currency"
+      },
+      "note": "'yuan'."
+    },
+    {
+      "id": "lb-en-cur-baht",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "massage 300 baht",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "300",
+          "currency": "THB"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "'baht' (B3-07)."
+    },
+    {
+      "id": "lb-en-cur-iso-usd",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "USD 20 for the ebook",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "20",
+          "currency": "USD"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "ISO code before the number."
+    },
+    {
+      "id": "lb-en-cur-iso-eur-glued",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "24EUR at Rewe",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Rewe",
+          "amount": "24",
+          "currency": "EUR"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "Code glued to the number: .latinLetters boundary treats digits as a boundary."
+    },
+    {
+      "id": "lb-en-cur-usd-prefix",
+      "lang": "en",
+      "kind": "currency",
+      "split": "heldout",
+      "text": "US$5 coffee",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "5",
+          "currency": "USD"
+        },
+        "split": "heldout",
+        "kind": "currency"
+      },
+      "note": "'US$': the letter before '$' breaks the word boundary ⇒ USD not detected ⇒ silently GBP today. Expect USD."
+    },
+    {
+      "id": "lb-en-cur-euro-carparks-trap",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "Euro Car Parks 6.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Euro Car Parks",
+          "amount": "6.5",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "Real UK parking operator whose name contains the word 'Euro' ⇒ EUR today. The word-boundary rule cannot tell a currency word from a brand word."
+    },
+    {
+      "id": "lb-en-cur-symbol-after",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "Pret 4.50£",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "4.5",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "Symbol after the number."
+    },
+    {
+      "id": "lb-en-cur-poundland",
+      "lang": "en",
+      "kind": "currency",
+      "split": "dev",
+      "text": "Poundland 3",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Poundland",
+          "amount": "3",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "currency"
+      },
+      "note": "R-V regression control: 'pound' inside a brand must not count; home is GBP anyway. Bare 3 ⇒ gate rides on tags."
+    },
+    {
+      "id": "lb-en-date-yesterday",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "yesterday Tesco 23.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "23.4",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "yesterday first."
+    },
+    {
+      "id": "lb-en-date-last-friday",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "last Friday at Nando's 24",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Nando's",
+          "amount": "24",
+          "day": "lastWeekday:6",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "'last' prefix + full weekday name. Bare 24 ⇒ gate rides on tags."
+    },
+    {
+      "id": "lb-en-date-on-monday",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "on Monday I spent 12 at Pret",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "12",
+          "day": "recentWeekday:2",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "Bare weekday = most recent one including today."
+    },
+    {
+      "id": "lb-en-date-day-before",
+      "lang": "en",
+      "kind": "date",
+      "split": "heldout",
+      "text": "the day before yesterday, 6.20 at Pret",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "6.2",
+          "day": "daysAgo:2",
+          "daySaid": true
+        },
+        "split": "heldout",
+        "kind": "date"
+      },
+      "note": "Long phrase must win over 'yesterday'."
+    },
+    {
+      "id": "lb-en-date-days-ago",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "3 days ago paid 45 for parking",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "day": "daysAgo:3",
+          "daySaid": true,
+          "category": "Transport"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "The 3 must be cut before the amount scan."
+    },
+    {
+      "id": "lb-en-date-last-night",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "last night takeaway 18",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "18",
+          "day": "daysAgo:1",
+          "daySaid": true,
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "⭐ 'last night' is not in fixedDayWords ⇒ today/daySaid=false (the card will say 'you didn't give a date'). Expect yesterday."
+    },
+    {
+      "id": "lb-en-date-this-morning",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "this morning coffee 3.20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "3.2",
+          "day": "today",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "'this morning' = today; daySaid deliberately not asserted (phrase not in the table)."
+    },
+    {
+      "id": "lb-en-date-today",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "today lunch 12.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12.5",
+          "day": "today",
+          "daySaid": true,
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "today."
+    },
+    {
+      "id": "lb-en-date-tail",
+      "lang": "en",
+      "kind": "date",
+      "split": "heldout",
+      "text": "Pret 6.20 yesterday",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "6.2",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "heldout",
+        "kind": "date"
+      },
+      "note": "Date at the end."
+    },
+    {
+      "id": "lb-en-date-just",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "just spent 12 at Pret",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "12",
+          "day": "today",
+          "daySaid": null
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "'just' alone is not an edit marker (only 'the one i just' / 'i just logged')."
+    },
+    {
+      "id": "lb-en-date-earlier",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "earlier I paid 30 for a haircut",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "30",
+          "day": "today"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "'earlier' = today."
+    },
+    {
+      "id": "lb-en-date-lower-weekday",
+      "lang": "en",
+      "kind": "date",
+      "split": "dev",
+      "text": "on saturday bought a jumper 29.90",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "29.9",
+          "day": "recentWeekday:7",
+          "daySaid": true,
+          "category": "Shopping"
+        },
+        "split": "dev",
+        "kind": "date"
+      },
+      "note": "Lowercase weekday; today is Saturday so recentWeekday:7 = today."
+    },
+    {
+      "id": "lb-en-date-last-monday",
+      "lang": "en",
+      "kind": "date",
+      "split": "heldout",
+      "text": "last monday train 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "day": "lastWeekday:2",
+          "daySaid": true,
+          "category": "Transport"
+        },
+        "split": "heldout",
+        "kind": "date"
+      },
+      "note": "Lowercase 'last monday'. Bare 45 ⇒ gate rides on tags."
+    },
+    {
+      "id": "lb-en-cat-coffee",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "coffee 3",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "3",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "'coffee' is in the log tag whitelist."
+    },
+    {
+      "id": "lb-en-cat-uber",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "uber home 14",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "14",
+          "category": "Transport"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "Ride-hailing. Tag whitelist has 'transport' but not 'taxi'/'ride' ⇒ gate may close."
+    },
+    {
+      "id": "lb-en-cat-groceries",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "groceries 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "category": "Groceries"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "Whitelist has 'grocery' — 'groceries' does not contain it as a substring; depends on what the tagger returns."
+    },
+    {
+      "id": "lb-en-cat-cinema",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "cinema 15",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "15",
+          "category": "Entertainment"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "Whitelist has 娱乐 (zh) but no 'entertainment'/'cinema'/'movie' (en) — asymmetry candidate."
+    },
+    {
+      "id": "lb-en-cat-lunch",
+      "lang": "en",
+      "kind": "category",
+      "split": "heldout",
+      "text": "lunch 12",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12",
+          "category": "Dining"
+        },
+        "split": "heldout",
+        "kind": "category"
+      },
+      "note": "Bare 'lunch 12'."
+    },
+    {
+      "id": "lb-en-cat-petrol",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "petrol 60",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "60",
+          "category": "Transport"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "petrol → Transport."
+    },
+    {
+      "id": "lb-en-cat-parking",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "parking 5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "5",
+          "category": "Transport"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "parking → Transport."
+    },
+    {
+      "id": "lb-en-cat-haircut",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "haircut 25",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "25"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "No obvious category among the seeds ⇒ category not asserted; only the gate matters."
+    },
+    {
+      "id": "lb-en-cat-dentist",
+      "lang": "en",
+      "kind": "category",
+      "split": "heldout",
+      "text": "dentist 80",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "80",
+          "category": "Health"
+        },
+        "split": "heldout",
+        "kind": "category"
+      },
+      "note": "User-created Health category; tag whitelist has nothing medical ⇒ gate may close."
+    },
+    {
+      "id": "lb-en-cat-rent",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "rent 850",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "850",
+          "category": "Rent",
+          "kind": null,
+          "refusal": null
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "Bare 'rent' is a domain word; no verb prior ⇒ model picks the verb. Not recurring (no 'every month')."
+    },
+    {
+      "id": "lb-en-cat-train",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "train to Leeds 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "category": "Transport"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "train → Transport."
+    },
+    {
+      "id": "lb-en-cat-electric",
+      "lang": "en",
+      "kind": "category",
+      "split": "dev",
+      "text": "electricity bill 120",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "120",
+          "category": "Bills"
+        },
+        "split": "dev",
+        "kind": "category"
+      },
+      "note": "'bill' is not an English domain word (账单 is zh-only) ⇒ gate rides on tags."
+    },
+    {
+      "id": "lb-en-cat-aldi",
+      "lang": "en",
+      "kind": "category",
+      "split": "heldout",
+      "text": "Aldi 32.15",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Aldi",
+          "amount": "32.15",
+          "category": "Groceries"
+        },
+        "split": "heldout",
+        "kind": "category"
+      },
+      "note": "Supermarket brand → Groceries (model semantics)."
+    },
+    {
+      "id": "lb-en-verb-spent",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "spent 15 at Boots",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Boots",
+          "amount": "15",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "spent."
+    },
+    {
+      "id": "lb-en-verb-paid",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "paid 30 for parking",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "30",
+          "category": "Transport",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "paid."
+    },
+    {
+      "id": "lb-en-verb-bought",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "bought a jumper from Uniqlo 29.90",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Uniqlo",
+          "amount": "29.9",
+          "category": "Shopping"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "bought + 'from'."
+    },
+    {
+      "id": "lb-en-verb-got",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "got a coffee at Costa 3.20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Costa",
+          "amount": "3.2",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "'got' is not a marker; cents open the gate; model picks the verb."
+    },
+    {
+      "id": "lb-en-verb-grabbed",
+      "lang": "en",
+      "kind": "verb",
+      "split": "heldout",
+      "text": "grabbed lunch at Pret 6.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "6.5",
+          "category": "Dining"
+        },
+        "split": "heldout",
+        "kind": "verb"
+      },
+      "note": "grabbed."
+    },
+    {
+      "id": "lb-en-verb-picked-up",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "picked up groceries at Aldi 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Aldi",
+          "amount": "32",
+          "category": "Groceries"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "picked up; bare 32 ⇒ gate rides on tags."
+    },
+    {
+      "id": "lb-en-verb-had",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "had dinner at Nando's 24",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Nando's",
+          "amount": "24",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "had; bare 24 ⇒ tags."
+    },
+    {
+      "id": "lb-en-verb-went",
+      "lang": "en",
+      "kind": "verb",
+      "split": "dev",
+      "text": "went to the cinema 12",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12",
+          "category": "Entertainment"
+        },
+        "split": "dev",
+        "kind": "verb"
+      },
+      "note": "went to; bare 12 ⇒ tags; 'entertainment' missing from the whitelist."
+    },
+    {
+      "id": "lb-en-verb-treated",
+      "lang": "en",
+      "kind": "verb",
+      "split": "heldout",
+      "text": "treated myself to a massage 60",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "60"
+        },
+        "split": "heldout",
+        "kind": "verb"
+      },
+      "note": "Colloquial; bare 60 ⇒ tags."
+    },
+    {
+      "id": "lb-en-colloq-total-trap",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "Tesco total 45.20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "45.2"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 'total' is a .query marker and nothing in .log fires ⇒ routed to query (a statement answered with a statistic)."
+    },
+    {
+      "id": "lb-en-colloq-in-total",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "spent 45 in total at Tesco",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "45"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 'total'(5) beats 'spent'(5)? Same length ⇒ table order, query before log ⇒ query."
+    },
+    {
+      "id": "lb-en-colloq-compact-trap",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "bought a compact umbrella 12",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12",
+          "category": "Shopping"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 'compact'(7) is a .configure marker (row density) and beats 'bought'(6) on length ⇒ configure with a single candidate rowDensitySet ⇒ zero-model confirm card for a display setting."
+    },
+    {
+      "id": "lb-en-colloq-budget-trap",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "heldout",
+      "text": "budget flight to Edinburgh 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "category": "Transport"
+        },
+        "split": "heldout",
+        "kind": "colloquial"
+      },
+      "note": "⭐ 'budget' is a configure marker and a domain word ⇒ configure ⇒ budgetSet card '£45' — a purchase answered with a write-settings card."
+    },
+    {
+      "id": "lb-en-colloq-paid-rent",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "paid the rent 850",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "850",
+          "category": "Rent",
+          "refusal": null
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "'paid'(4) wins; 'log the rent' (configure) is not present."
+    },
+    {
+      "id": "lb-en-colloq-log-a",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "log a coffee 3.20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "3.2",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "'log a' marker."
+    },
+    {
+      "id": "lb-en-colloq-add-expense",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "add an expense: 45 at Argos",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Argos",
+          "amount": "45"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "'add an expense' marker with a colon."
+    },
+    {
+      "id": "lb-en-colloq-daily",
+      "lang": "en",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "my daily coffee 3.20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "3.2",
+          "refusal": null,
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "'daily' is not in the recurring refusal table (every day / per week / monthly …) ⇒ must not be refused."
+    },
+    {
+      "id": "lb-en-typo-shop",
+      "lang": "en",
+      "kind": "typo",
+      "split": "dev",
+      "text": "sturbucks 4.50",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "sturbucks",
+          "amount": "4.5"
+        },
+        "split": "dev",
+        "kind": "typo"
+      },
+      "note": "Misspelt shop: the merchant gate needs the name verbatim; if the model corrects it the field is dropped (visible)."
+    },
+    {
+      "id": "lb-en-typo-verb",
+      "lang": "en",
+      "kind": "typo",
+      "split": "heldout",
+      "text": "spnt 12 at Pret",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Pret",
+          "amount": "12"
+        },
+        "split": "heldout",
+        "kind": "typo"
+      },
+      "note": "Misspelt verb: no prior, bare 12 ⇒ tags decide the gate."
+    },
+    {
+      "id": "lb-en-emoji-coffee",
+      "lang": "en",
+      "kind": "emoji",
+      "split": "dev",
+      "text": "☕ 3.20 Costa",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Costa",
+          "amount": "3.2",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "emoji"
+      },
+      "note": "Emoji prefix."
+    },
+    {
+      "id": "lb-en-emoji-pizza",
+      "lang": "en",
+      "kind": "emoji",
+      "split": "dev",
+      "text": "🍕 12.50 Franco Manca",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Franco Manca",
+          "amount": "12.5",
+          "currency": "GBP",
+          "category": "Dining"
+        },
+        "split": "dev",
+        "kind": "emoji"
+      },
+      "note": "Emoji + the R-V franc-trap shop (currency must stay GBP)."
+    },
+    {
+      "id": "lb-en-emoji-only",
+      "lang": "en",
+      "kind": "emoji",
+      "split": "heldout",
+      "text": "🚕 14",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "14",
+          "merchant": null,
+          "category": "Transport"
+        },
+        "split": "heldout",
+        "kind": "emoji"
+      },
+      "note": "Emoji + bare integer: gate rides entirely on tags; merchant must be empty."
+    },
+    {
+      "id": "lb-en-pos-date-mid",
+      "lang": "en",
+      "kind": "position",
+      "split": "dev",
+      "text": "Tesco yesterday 23.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "23.4",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "position"
+      },
+      "note": "Date between shop and amount."
+    },
+    {
+      "id": "lb-en-nomerchant",
+      "lang": "en",
+      "kind": "nomerchant",
+      "split": "dev",
+      "text": "spent 45",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "merchant": null,
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "nomerchant"
+      },
+      "note": "No shop ⇒ merchant must be nil (the only candidate contains the amount token)."
+    },
+    {
+      "id": "lb-en-no-amount",
+      "lang": "en",
+      "kind": "nomerchant",
+      "split": "dev",
+      "text": "coffee at Boots",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Boots",
+          "amount": null,
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "nomerchant"
+      },
+      "note": "No amount ⇒ amount nil, canConfirm=false (never guessed)."
+    },
+    {
+      "id": "lb-en-next-shop",
+      "lang": "en",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "bought a shirt at Next 25",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Next",
+          "amount": "25",
+          "refusal": null,
+          "category": "Shopping"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "'Next' the retailer: only 'next week/monday…' are future markers, bare 'next' must not refuse."
+    },
+    {
+      "id": "lb-en-oos-math",
+      "lang": "en",
+      "kind": "oos",
+      "split": "dev",
+      "text": "what's 3 plus 5",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "Arithmetic; 'what's' alone is not a teach/query marker."
+    },
+    {
+      "id": "lb-en-oos-steps",
+      "lang": "en",
+      "kind": "oos",
+      "split": "heldout",
+      "text": "walked 10000 steps today",
+      "expect": {
+        "route": "outOfScope",
+        "split": "heldout",
+        "kind": "oos"
+      },
+      "note": "Steps."
+    },
+    {
+      "id": "lb-en-oos-film",
+      "lang": "en",
+      "kind": "oos",
+      "split": "dev",
+      "text": "the film was 120 minutes",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "'minutes' is a non-money suffix."
+    },
+    {
+      "id": "lb-en-oos-temp",
+      "lang": "en",
+      "kind": "oos",
+      "split": "dev",
+      "text": "it's 32 degrees outside",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "Weather."
+    },
+    {
+      "id": "lb-en-oos-alarm",
+      "lang": "en",
+      "kind": "oos",
+      "split": "dev",
+      "text": "set an alarm for 7",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "'set an' is not 'set my'."
+    },
+    {
+      "id": "lb-en-edge-two-amounts",
+      "lang": "en",
+      "kind": "refuse",
+      "split": "dev",
+      "text": "Costa 3.20 then Pret 4.10",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "unsupported": "multipleAmounts"
+        },
+        "split": "dev",
+        "kind": "refuse"
+      },
+      "note": "Two purchases in one sentence ⇒ explicit refusal (closure §3 ruling)."
+    },
+    {
+      "id": "lb-en-edge-two-and",
+      "lang": "en",
+      "kind": "refuse",
+      "split": "heldout",
+      "text": "lunch 12 and a coffee 3",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "unsupported": "multipleAmounts"
+        },
+        "split": "heldout",
+        "kind": "refuse"
+      },
+      "note": "Two amounts, both bare ⇒ gate on tags, then refusal."
+    }
+  ]
+}

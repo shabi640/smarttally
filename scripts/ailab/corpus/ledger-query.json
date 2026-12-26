@@ -1,0 +1,949 @@
+{
+ "today": "2026-08-17",
+ "vocabulary": {
+  "merchant": [
+   "Tesco",
+   "星巴克",
+   "老王",
+   "Costa",
+   "Uber"
+  ],
+  "category": [
+   "餐饮",
+   "交通",
+   "购物",
+   "日用",
+   "娱乐",
+   "Dining",
+   "Groceries",
+   "Transport"
+  ],
+  "currency": [
+   "GBP",
+   "EUR",
+   "CHF",
+   "CNY"
+  ],
+  "account": [
+   "健身卡",
+   "Gym card"
+  ]
+ },
+ "cases": [
+  {
+   "id": "q-total-dining",
+   "kind": "explicit",
+   "text": "这个月吃饭花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "category": "餐饮"
+   },
+   "note": "本轮的门面句：「吃饭」要落到库里真实存在的「餐饮」上（anyOf 约束）"
+  },
+  {
+   "id": "q-total-plain",
+   "kind": "explicit",
+   "text": "这个月花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-total-last",
+   "kind": "explicit",
+   "text": "上个月一共花了多少钱",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod"
+   }
+  },
+  {
+   "id": "q-total-natural",
+   "kind": "explicit",
+   "text": "按自然月算这个月花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisCalendarMonth"
+   },
+   "note": "双口径那一格：自然月是独立枚举值（kickoff §9-Q1）"
+  },
+  {
+   "id": "q-total-3m",
+   "kind": "explicit",
+   "text": "近三个月一共花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "last3Months"
+   }
+  },
+  {
+   "id": "q-total-lastyear",
+   "kind": "explicit",
+   "text": "去年一共花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastYear"
+   }
+  },
+  {
+   "id": "q-total-alltime",
+   "kind": "explicit",
+   "text": "有史以来一共花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "allTime"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "q-cat-month",
+   "kind": "explicit",
+   "text": "钱都花在哪些分类了",
+   "expect": {
+    "aggregate": "byCategory",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-cat-year",
+   "kind": "explicit",
+   "text": "今年钱花在哪些分类",
+   "expect": {
+    "aggregate": "byCategory",
+    "period": "thisYear"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "q-merchants",
+   "kind": "explicit",
+   "text": "哪家店花得最多",
+   "expect": {
+    "aggregate": "topMerchants",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-merchants-year",
+   "kind": "explicit",
+   "text": "今年哪家店花得最多",
+   "expect": {
+    "aggregate": "topMerchants",
+    "period": "thisYear"
+   }
+  },
+  {
+   "id": "q-delta",
+   "kind": "explicit",
+   "text": "这个月比上个月多花了多少",
+   "expect": {
+    "aggregate": "delta",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-trend-12",
+   "kind": "explicit",
+   "text": "近 12 个月的走势",
+   "expect": {
+    "aggregate": "trend",
+    "period": "last12Months"
+   }
+  },
+  {
+   "id": "q-count",
+   "kind": "explicit",
+   "text": "这个月记了几笔",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-last-merchant",
+   "kind": "inference",
+   "text": "上次在星巴克花了多少",
+   "expect": {
+    "aggregate": "lastOccurrence",
+    "period": "allTime",
+    "merchant": "星巴克"
+   },
+   "note": "lastOccurrence 的默认时段是全部时间；商户是自由格，必须真的出现在原话里"
+  },
+  {
+   "id": "q-currency",
+   "kind": "explicit",
+   "text": "这个月 EUR 花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "currency": "EUR"
+   }
+  },
+  {
+   "id": "q-merchant-filter",
+   "kind": "explicit",
+   "text": "这个月在 Tesco 花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "merchant": "Tesco"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "q-cat-transport",
+   "kind": "inference",
+   "text": "上个月坐车花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "category": "交通"
+   },
+   "note": "语义推理：「坐车」→ 交通"
+  },
+  {
+   "id": "en-total-month",
+   "kind": "explicit",
+   "text": "How much did I spend this month",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "en-total-cat",
+   "kind": "explicit",
+   "text": "How much did I spend on Dining last month",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "category": "Dining"
+   }
+  },
+  {
+   "id": "en-merchants",
+   "kind": "explicit",
+   "text": "Which shop did I spend the most at this year",
+   "expect": {
+    "aggregate": "topMerchants",
+    "period": "thisYear"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "en-delta",
+   "kind": "explicit",
+   "text": "How much more than last month did I spend",
+   "expect": {
+    "aggregate": "delta",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "en-count",
+   "kind": "explicit",
+   "text": "how many entries did I log this month",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "en-trend",
+   "kind": "explicit",
+   "text": "show me the trend over the last 12 months",
+   "expect": {
+    "aggregate": "trend",
+    "period": "last12Months"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "en-category",
+   "kind": "explicit",
+   "text": "what did I spend it on this year",
+   "expect": {
+    "aggregate": "byCategory",
+    "period": "thisYear"
+   }
+  },
+  {
+   "id": "en-merchant-filter",
+   "kind": "explicit",
+   "text": "how much at Tesco last year",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastYear",
+    "merchant": "Tesco"
+   }
+  },
+  {
+   "id": "no-average",
+   "kind": "refuse",
+   "text": "我平均每天花多少",
+   "expect": {
+    "refusal": "averageOrForecast"
+   }
+  },
+  {
+   "id": "no-amount-range",
+   "kind": "amount",
+   "text": "超过 100 块的都有哪些",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "amountRange": ">100"
+   },
+   "note": "⭐ W3（审计缺口⑧）：原来这一条期望 `refusal: amountFilter`。阈值现在由代码侧读，整句真的执行 —— ⛔ 改回拒绝就是把这件事退回去。"
+  },
+  {
+   "id": "no-week",
+   "kind": "period",
+   "text": "这周花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisWeek"
+   },
+   "split": "heldout",
+   "note": "⭐ W3（审计缺口⑥）：原来这一条期望 `refusal: unsupportedPeriod`。"
+  },
+  {
+   "id": "no-card-en",
+   "kind": "refuse",
+   "text": "which card did I use the most",
+   "expect": {
+    "refusal": "otherDimension"
+   }
+  },
+  {
+   "id": "no-budget-left",
+   "kind": "refuse",
+   "text": "这个月预算还剩多少",
+   "expect": {
+    "refusal": "budgetRemaining"
+   }
+  },
+  {
+   "id": "no-yoy",
+   "kind": "refuse",
+   "text": "这个月比去年同期多花了多少",
+   "expect": {
+    "refusal": "nonAdjacentComparison"
+   }
+  },
+  {
+   "id": "q-claim-out",
+   "kind": "dimension",
+   "text": "还有多少没报",
+   "expect": {
+    "aggregate": "total",
+    "period": "allTime",
+    "kind": "reimbursable",
+    "settleState": "outstanding"
+   },
+   "note": "⭐ 两维门面句：kind 落定 ⇒ 时段默认全部时间（规则 G，代码侧）"
+  },
+  {
+   "id": "q-claim-out-en",
+   "kind": "dimension",
+   "text": "what's still outstanding on my expenses",
+   "expect": {
+    "aggregate": "total",
+    "period": "allTime",
+    "kind": "reimbursable",
+    "settleState": "outstanding"
+   },
+   "split": "heldout",
+   "note": "⚠️ 裸 expenses 刻意不进 kind 词表（太宽）—— 这一句若 FAIL，记录的是那条边界的真实代价"
+  },
+  {
+   "id": "q-claim-count",
+   "kind": "dimension",
+   "text": "有几笔垫付还没回来",
+   "expect": {
+    "aggregate": "count",
+    "period": "allTime",
+    "kind": "reimbursable",
+    "settleState": "outstanding"
+   }
+  },
+  {
+   "id": "q-iou-person",
+   "kind": "dimension",
+   "text": "跟老王的账还欠我多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "allTime",
+    "merchant": "老王",
+    "kind": "loan",
+    "settleState": "outstanding"
+   },
+   "note": "对手方在 merchant 格（R-M2 的有意例外）；「跟」进了 placeMarkers（R-M4）"
+  },
+  {
+   "id": "q-iou-total-en",
+   "kind": "dimension",
+   "text": "how much have I lent out in total",
+   "expect": {
+    "aggregate": "total",
+    "period": "allTime",
+    "kind": "loan"
+   }
+  },
+  {
+   "id": "q-topup-year",
+   "kind": "dimension",
+   "text": "今年一共充了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisYear",
+    "kind": "topUp"
+   },
+   "split": "heldout",
+   "note": "用户说了时段 ⇒ 先验压过 kind 的 allTime 默认"
+  },
+  {
+   "id": "q-savings-year",
+   "kind": "dimension",
+   "text": "今年一共存了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisYear",
+    "kind": "savingsDeposit"
+   }
+  },
+  {
+   "id": "q-kind-neg-coffee-en",
+   "kind": "dimension",
+   "text": "how much did I spend on coffee this month",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "category": "餐饮"
+   },
+   "note": "⚠️⚠️ 负例的主体是 kind/settleState == nil（不许被凭空填档位）；分类落「餐饮」是 q-total-dining 那条语义推理的既有能力（coffee → 餐饮），不是凭空填"
+  },
+  {
+   "id": "q-kind-neg-taxi",
+   "kind": "dimension",
+   "text": "上个月打车花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "category": "交通"
+   },
+   "note": "负例主体：kind == nil；「打车 → 交通」是语义推理的既有能力"
+  },
+  {
+   "id": "refuse-card-balance",
+   "kind": "refuse",
+   "text": "健身卡还剩多少",
+   "expect": {
+    "refusal": "cardBalance"
+   },
+   "note": "新的域内拒绝（R-M0 F 裁定）：点名这个数在储值卡页上"
+  },
+  {
+   "id": "refuse-loan-interest",
+   "kind": "refuse",
+   "text": "这笔借款利息多少",
+   "expect": {
+    "refusal": "otherDimension"
+   },
+   "split": "heldout",
+   "note": "⛔ 不做利息（IOUView 文件头的硬边界）—— 答成借款总额是答非所问"
+  },
+  {
+   "id": "q-fr-total",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien j'ai dépensé ce mois-ci",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-fr-lastmonth-cat",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien j'ai dépensé en Dining le mois dernier",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "category": "Dining"
+   }
+  },
+  {
+   "id": "q-fr-count",
+   "kind": "explicit",
+   "lang": "fr",
+   "split": "dev",
+   "text": "combien de transactions ce mois-ci",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-fr-refuse-avg",
+   "kind": "refuse",
+   "lang": "fr",
+   "split": "heldout",
+   "text": "quelle est ma moyenne journalière",
+   "expect": {
+    "refusal": "averageOrForecast"
+   }
+  },
+  {
+   "id": "q-de-total",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel habe ich diesen Monat ausgegeben",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-de-lastmonth-cat",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel habe ich letzten Monat für Dining ausgegeben",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "category": "Dining"
+   }
+  },
+  {
+   "id": "q-de-merchant",
+   "kind": "explicit",
+   "lang": "de",
+   "split": "dev",
+   "text": "welcher Händler hat mich dieses Jahr am meisten gekostet",
+   "expect": {
+    "aggregate": "topMerchants",
+    "period": "thisYear"
+   }
+  },
+  {
+   "id": "q-de-refuse-week",
+   "kind": "period",
+   "lang": "de",
+   "split": "dev",
+   "text": "wie viel habe ich diese Woche ausgegeben",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisWeek"
+   },
+   "note": "⭐ W3：德语那半与中文同时收窄 —— ⛔ 不许只补一门语言（本仓翻过七次车的形状）。"
+  },
+  {
+   "id": "q-es-total",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuánto he gastado este mes",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-es-lastmonth-cat",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuánto gasté el mes pasado en Dining",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "category": "Dining"
+   }
+  },
+  {
+   "id": "q-es-count",
+   "kind": "explicit",
+   "lang": "es",
+   "split": "dev",
+   "text": "cuántos movimientos tengo este mes",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-es-refuse-budget",
+   "kind": "refuse",
+   "lang": "es",
+   "split": "heldout",
+   "text": "cuánto me queda de presupuesto",
+   "expect": {
+    "refusal": "budgetRemaining"
+   }
+  },
+  {
+   "id": "q-pt-total",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quanto gastei este mês",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod"
+   }
+  },
+  {
+   "id": "q-pt-year",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "quanto gastei este ano",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisYear"
+   }
+  },
+  {
+   "id": "q-pt-merchant",
+   "kind": "explicit",
+   "lang": "pt",
+   "split": "dev",
+   "text": "que comerciante me custou mais este ano",
+   "expect": {
+    "aggregate": "topMerchants",
+    "period": "thisYear"
+   }
+  },
+  {
+   "id": "q-pt-refuse-avg",
+   "kind": "refuse",
+   "lang": "pt",
+   "split": "dev",
+   "text": "qual é a minha média mensal",
+   "expect": {
+    "refusal": "averageOrForecast"
+   }
+  },
+  {
+   "id": "q-today",
+   "kind": "period",
+   "text": "今天花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "today"
+   }
+  },
+  {
+   "id": "q-yesterday",
+   "kind": "period",
+   "text": "昨天一共花了多少钱",
+   "expect": {
+    "aggregate": "total",
+    "period": "yesterday"
+   }
+  },
+  {
+   "id": "q-lastweek-count",
+   "kind": "period",
+   "text": "上周记了几笔",
+   "expect": {
+    "aggregate": "count",
+    "period": "lastWeek"
+   }
+  },
+  {
+   "id": "q-month-before-last",
+   "kind": "period",
+   "text": "上上个月一共花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "monthBeforeLast"
+   },
+   "note": "⚠️ 「上上个月」里夹着「上个月」—— 有序词表里 monthBeforeLast 必须排在 lastPeriod 之前"
+  },
+  {
+   "id": "q-this-quarter",
+   "kind": "period",
+   "text": "这个季度花在餐饮上多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisQuarter",
+    "category": "餐饮"
+   }
+  },
+  {
+   "id": "q-last-quarter-cat",
+   "kind": "period",
+   "text": "上个季度钱都花在哪些分类了",
+   "expect": {
+    "aggregate": "byCategory",
+    "period": "lastQuarter"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "en-today",
+   "kind": "period",
+   "text": "how much did I spend today",
+   "expect": {
+    "aggregate": "total",
+    "period": "today"
+   }
+  },
+  {
+   "id": "en-this-week",
+   "kind": "period",
+   "text": "how much have I spent this week",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisWeek"
+   }
+  },
+  {
+   "id": "en-last-quarter",
+   "kind": "period",
+   "text": "which shop did I spend the most at last quarter",
+   "expect": {
+    "aggregate": "topMerchants",
+    "period": "lastQuarter"
+   }
+  },
+  {
+   "id": "q-fr-yesterday",
+   "kind": "period",
+   "lang": "fr",
+   "text": "combien ai-je dépensé hier",
+   "expect": {
+    "aggregate": "total",
+    "period": "yesterday"
+   }
+  },
+  {
+   "id": "q-de-lastweek",
+   "kind": "period",
+   "lang": "de",
+   "text": "wie viel habe ich letzte Woche ausgegeben",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastWeek"
+   }
+  },
+  {
+   "id": "q-es-quarter",
+   "kind": "period",
+   "lang": "es",
+   "text": "cuánto he gastado este trimestre",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisQuarter"
+   }
+  },
+  {
+   "id": "q-pt-today",
+   "kind": "period",
+   "lang": "pt",
+   "text": "quanto gastei hoje",
+   "expect": {
+    "aggregate": "total",
+    "period": "today"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "no-week-before-last",
+   "kind": "refuse",
+   "text": "上上周花了多少",
+   "expect": {
+    "refusal": "unsupportedPeriod"
+   },
+   "note": "⭐ 诱饵：里面夹着「上周」。改动词那条路不过拒绝表，靠 periodDecoyClauses 那把剪刀"
+  },
+  {
+   "id": "no-rolling-week-en",
+   "kind": "refuse",
+   "text": "how much did I spend in the past week",
+   "expect": {
+    "refusal": "unsupportedPeriod"
+   },
+   "note": "滚动 7 天 ≠ 上一个自然周 —— 映射过去就是静默答了另一段时间（宪章⑨）"
+  },
+  {
+   "id": "q-amount-above",
+   "kind": "amount",
+   "text": "这个月超过 50 的有几笔",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod",
+    "amountRange": ">50"
+   }
+  },
+  {
+   "id": "q-amount-below",
+   "kind": "amount",
+   "text": "上个月少于 20 块的都有哪些",
+   "expect": {
+    "aggregate": "total",
+    "period": "lastPeriod",
+    "amountRange": "<20"
+   }
+  },
+  {
+   "id": "q-amount-suffix",
+   "kind": "amount",
+   "text": "今年 500 元以上的一共多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisYear",
+    "amountRange": ">=500"
+   },
+   "note": "⚠️ 后置式「以上」按中文惯例**含**端点，与「超过」刻意不同"
+  },
+  {
+   "id": "q-amount-between",
+   "kind": "amount",
+   "text": "这个月 50 到 100 之间的有几笔",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod",
+    "amountRange": ">=50,<=100"
+   }
+  },
+  {
+   "id": "q-amount-exact-boundary",
+   "kind": "amount",
+   "text": "这个月不超过 100 的花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "amountRange": "<=100"
+   },
+   "note": "⭐ 边界句：「不超过 100」含正好 100 的那一笔，「超过 100」不含 —— ⚠️ 长标记先扫是判据（「不超过」里夹着「超过」，判反就是完全相反的两批账）"
+  },
+  {
+   "id": "en-amount-above",
+   "kind": "amount",
+   "text": "show me entries more than 50 this month",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "amountRange": ">50"
+   }
+  },
+  {
+   "id": "en-amount-between",
+   "kind": "amount",
+   "text": "how many entries between 20 and 50 last month",
+   "expect": {
+    "aggregate": "count",
+    "period": "lastPeriod",
+    "amountRange": ">=20,<=50"
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "en-amount-at-least",
+   "kind": "amount",
+   "text": "how many entries were at least 30 last month",
+   "expect": {
+    "aggregate": "count",
+    "period": "lastPeriod",
+    "amountRange": ">=30"
+   }
+  },
+  {
+   "id": "q-fr-amount",
+   "kind": "amount",
+   "lang": "fr",
+   "text": "combien ai-je dépensé de plus de 40 ce mois-ci",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "amountRange": ">40"
+   }
+  },
+  {
+   "id": "q-de-amount",
+   "kind": "amount",
+   "lang": "de",
+   "text": "wie viele Buchungen über 25 gab es diesen Monat",
+   "expect": {
+    "aggregate": "count",
+    "period": "thisPeriod",
+    "amountRange": ">25"
+   }
+  },
+  {
+   "id": "q-amount-trap-over",
+   "kind": "amount",
+   "text": "show me the trend over the last 12 months",
+   "expect": {
+    "aggregate": "trend",
+    "period": "last12Months"
+   },
+   "note": "⭐⭐ 会红读者：`over` 收进解析表却不进拒绝表，靠的就是「后面必须紧跟一个数」那道闸"
+  },
+  {
+   "id": "q-amount-trap-months",
+   "kind": "amount",
+   "text": "过去 3 个月一共花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "last3Months"
+   },
+   "note": "⚠️ 那个 3 是月份数不是阈值 —— 量词判据整条转调 LedgerSentenceRules"
+  },
+  {
+   "id": "q-amount-trap-vague",
+   "kind": "refuse",
+   "text": "一万以上的都有哪些",
+   "expect": {
+    "refusal": "amountFilter"
+   },
+   "note": "⭐ 说不出阿拉伯数字 ⇒ 阈值读不出来 ⇒ 照旧是一次说得出理由的拒绝"
+  },
+  {
+   "id": "q-account-zh",
+   "kind": "explicit",
+   "split": "dev",
+   "text": "健身卡这个月花了多少",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "account": "健身卡"
+   },
+   "note": "⭐ 波 3 · B3-04 的查那一面。⚠️ 这一维**只有代码先验这一条路**（schema 里没有这一格）——理由与金额两维逐字相同：anyOf 没有「不填」的偏置，而一个看不见的账户过滤会把答案静默砍掉一大半。⚠️ 它必须印在结果卡上（`filterLine` 已含它）。"
+  },
+  {
+   "id": "q-account-en",
+   "kind": "explicit",
+   "split": "heldout",
+   "lang": "en",
+   "text": "how much did I spend on the Gym card this month",
+   "expect": {
+    "aggregate": "total",
+    "period": "thisPeriod",
+    "account": "Gym card"
+   }
+  },
+  {
+   "id": "q-account-not-balance",
+   "kind": "refuse",
+   "split": "dev",
+   "text": "健身卡还剩多少",
+   "expect": {
+    "refusal": "cardBalance"
+   },
+   "note": "⭐⭐ 波 3 · **B3-08：`cardBalance` 维持拒绝**。这一条是那道碑的会红读者：B3-04 给查动词加了账户维（「从这张卡里花掉了多少」= 一个**求和**），⛔ 但余额（`Σ充值 − Σ卡内消费`）**没有**跟着放开 —— 放开就会造出第二份余额口径（宪章⑨），而那个数在储值卡页上已经有唯一一份。⚠️ 拒绝词表排在 resolve 之前 ⇒ 这一句零模型调用。"
+  }
+ ],
+ "_comment_l10n": "R-Q（2026-08-19）四语抽取采样：fr/de/es/pt 各若干句。⚠️⚠️ **分类词表刻意没动**（仍是 zh/en 两半）—— anyOf 的取值集合是联合分布，往里加四语分类名会把既有 zh/en 语料的每一条一起搅动，而本轮要量的是「四语句子能不能被抽准」，不是「换一套词表会怎样」。所以四语句子引用的是词表里真实存在的英文分类名（一个双语用户本来就会这么用）。"
+}

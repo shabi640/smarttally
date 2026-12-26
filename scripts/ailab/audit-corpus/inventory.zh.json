@@ -1,0 +1,2320 @@
+{
+  "_comment": "inventory(F0) · zh · 2026-09-05 功能盘点语料。合成句，零隐私。",
+  "today": "2026-09-05",
+  "home": "CNY",
+  "vocabulary": {
+    "category": [
+      "餐饮",
+      "日用",
+      "交通",
+      "购物",
+      "娱乐",
+      "账单",
+      "订阅",
+      "咖啡",
+      "奶茶",
+      "人情"
+    ],
+    "currency": [
+      "CNY",
+      "GBP",
+      "EUR",
+      "USD",
+      "THB",
+      "JPY"
+    ],
+    "account": [
+      "健身卡",
+      "星巴克卡"
+    ]
+  },
+  "cases": [
+    {
+      "id": "inv-zh-001",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "星巴克 32",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "currency": "CNY",
+          "day": "today",
+          "kind": null,
+          "shared": false
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A015/A027] 门面句：金额+商户，主币种兜底"
+    },
+    {
+      "id": "inv-zh-002",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "在曼谷按摩花了 800 泰铢",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "800",
+          "currency": "THB"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A016] 币种说法：33 支里的泰铢（波 3 B3-07）"
+    },
+    {
+      "id": "inv-zh-003",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Tesco £12.40",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "Tesco",
+          "amount": "12.4",
+          "currency": "GBP"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A016] 在英华人打的符号币种；分位数字本身就是钱的形状"
+    },
+    {
+      "id": "inv-zh-004",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "昨天在超市买菜花了 86 块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "86",
+          "day": "daysAgo:1",
+          "daySaid": true
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A030] 相对日期：昨天"
+    },
+    {
+      "id": "inv-zh-005",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "heldout",
+      "text": "上周五和小王吃火锅 240",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "240",
+          "day": "lastWeekday:6",
+          "daySaid": true
+        },
+        "split": "heldout",
+        "kind": "colloquial"
+      },
+      "note": "[A030] 相对日期：上周五；⚠️ 句里没有域内词也没有钱的单位 —— 与用户原话同一形状，看域闸/标签能不能救"
+    },
+    {
+      "id": "inv-zh-006",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "3 天前打车花了 45 元",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45",
+          "day": "daysAgo:3",
+          "amountCandidates": 1
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A030] 「N 天前」的数字必须先剪掉，否则变第二个金额"
+    },
+    {
+      "id": "inv-zh-007",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "星巴克 32，备注：和小王一起",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32",
+          "note": "和小王一起"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A031] 备注格：标记之后原样切段（B3-01）"
+    },
+    {
+      "id": "inv-zh-008",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "和朋友在帝豪饭店吃饭花了 100，我们 AA 的",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "帝豪饭店",
+          "amount": "100",
+          "shared": true
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A032] 共享标：「aa 的」在 splitMarkers 里"
+    },
+    {
+      "id": "inv-zh-009",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "我和小李在帝豪饭店吃了100，aa",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "帝豪饭店",
+          "amount": "100",
+          "currency": "CNY",
+          "shared": true,
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "[A032] 用户原话的合成版：裸 aa 在句尾独立成词。⚠️ --no-model 实跑：域闸落空（没域内词、没钱单位）"
+    },
+    {
+      "id": "inv-zh-010",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "heldout",
+      "text": "和同事平摊了一顿饭，我这份 60",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "60",
+          "shared": true
+        },
+        "split": "heldout",
+        "kind": "colloquial"
+      },
+      "note": "[A032] 「平摊」是域内词也是共享标记；金额是「我这份」"
+    },
+    {
+      "id": "inv-zh-011",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "买了台打印机 1200，报税要用",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "taxRelevant": true,
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A033] 税务标（B3-03）"
+    },
+    {
+      "id": "inv-zh-012",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "上了一节私教课 200，用健身卡",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "sessionCount": "1",
+          "account": "健身卡",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A034/A021] 次数 + 用卡付（去向：卡·用它付）"
+    },
+    {
+      "id": "inv-zh-013",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "给健身卡充了 500",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "500",
+          "kind": "topUp",
+          "account": "健身卡"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A020] 去向：卡·充值"
+    },
+    {
+      "id": "inv-zh-014",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "健身卡充 300",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "300",
+          "kind": "topUp",
+          "account": "健身卡"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "[A020] 「卡名紧跟充」形态（cardTopUpPrior）；⚠️ 句里无域内词无钱单位，看域闸"
+    },
+    {
+      "id": "inv-zh-015",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "借给小张 500",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "500",
+          "kind": "loan",
+          "merchant": "小张"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A023] 去向：跟人（借出），对手方切段先验"
+    },
+    {
+      "id": "inv-zh-016",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "跟小张借了 200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "200",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A074] 缺口：借入方向由金额符号表达，AI 侧刻意不读（回款/借入方向词不收）；今天最好落成普通草稿让用户在去向里选"
+    },
+    {
+      "id": "inv-zh-017",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "帮公司垫了打车费 86",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "86",
+          "kind": "reimbursable"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A025] 去向：垫付（报销）"
+    },
+    {
+      "id": "inv-zh-018",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "往存钱罐存了 1000",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1000",
+          "kind": "savingsDeposit"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A019] 去向：存钱罐"
+    },
+    {
+      "id": "inv-zh-019",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "给小张随了 800 的份子",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "800",
+          "merchant": "小张",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A024] 人情：对手方=merchant、不是档位（B3-06）"
+    },
+    {
+      "id": "inv-zh-020",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "淘宝退了 59 块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "refusal": "refund"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A017] 在案裁定：退款方向不猜，让用户按表单上那颗开关"
+    },
+    {
+      "id": "inv-zh-021",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "明天要交房租 3000",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "refusal": "futureDate"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A030] 未来日期一律拒（记账记已发生的事）"
+    },
+    {
+      "id": "inv-zh-022",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "昨天吃饭 30，打车 20",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "unsupported": "multipleAmounts"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A160] 在案裁定：一句多笔不静默挑一个 —— 要新的多笔草稿形状"
+    },
+    {
+      "id": "inv-zh-023",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "每月房租 3000，加一条周期账",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringAdd",
+        "delta": {
+          "merchant": "房租",
+          "amount": "3000",
+          "period": "monthly"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A116] 周期账是配动词的事；「记」那边看到「每月」会拒并指路"
+    },
+    {
+      "id": "inv-zh-024",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "给新办的瑜伽卡充了 600",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "600",
+          "kind": "topUp",
+          "account": null
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A022] 缺口：卡名不在活名单 ⇒ 卡名格空（碑：不给裸自由串）；卡上印「充值」由用户在去向里选「新的卡…」"
+    },
+    {
+      "id": "inv-zh-025",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "拉面 ¥38",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "38",
+          "currency": "CNY"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A016] 在案：¥ 不认（CNY/JPY 共用）⇒ 落主币种，本例主币种 CNY 恰好对"
+    },
+    {
+      "id": "inv-zh-026",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "奶茶一杯 18.5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "18.5"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A015] 数字写法：小数"
+    },
+    {
+      "id": "inv-zh-027",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "买了个包 1,200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A015] 数字写法：千分位逗号"
+    },
+    {
+      "id": "inv-zh-028",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "🍜 面馆 26 元",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "26",
+          "currency": "CNY",
+          "merchant": "面馆"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A015] emoji 开头"
+    },
+    {
+      "id": "inv-zh-029",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "在 Tesco 买菜花了 12 镑",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "12",
+          "currency": "GBP",
+          "merchant": "Tesco"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A016] 中文句里的英镑"
+    },
+    {
+      "id": "inv-zh-030",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "heldout",
+      "text": "花了 45 打车，滴滴",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45"
+        },
+        "split": "heldout",
+        "kind": "colloquial"
+      },
+      "note": "[A015] 语序变化：金额在前、商户在句尾"
+    },
+    {
+      "id": "inv-zh-031",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "星巴克32块",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "merchant": "星巴克",
+          "amount": "32"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A015] 不带空格"
+    },
+    {
+      "id": "inv-zh-032",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "肯德基 ￥45.5",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "45.5"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A015] 全角人民币符号 + 小数"
+    },
+    {
+      "id": "inv-zh-033",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "上个月 15 号交了物业费 1200",
+      "expect": {
+        "route": "log",
+        "draft": {
+          "amount": "1200",
+          "amountCandidates": 1
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A030] 在案裁定：绝对日期不收；⚠️ 「15 号」那个数会不会被当第二个金额"
+    },
+    {
+      "id": "inv-zh-034",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "period": "thisPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A005/A051] 门面句"
+    },
+    {
+      "id": "inv-zh-035",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "这个月钱都花在哪些分类了",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "byCategory",
+          "period": "thisPeriod"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A054] 分类下钻的问法"
+    },
+    {
+      "id": "inv-zh-036",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "上个月哪家店花得最多",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "topMerchants",
+          "period": "lastPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A055] 商户榜"
+    },
+    {
+      "id": "inv-zh-037",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月 EUR 花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "period": "thisPeriod",
+          "currency": "EUR"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A053] 币种筛选（分析页币种切换的对应）"
+    },
+    {
+      "id": "inv-zh-038",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "上次在星巴克花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "lastOccurrence",
+          "merchant": "星巴克"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A055] 商户筛选 + 上一次"
+    },
+    {
+      "id": "inv-zh-039",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月比上个月多花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "delta",
+          "period": "thisPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A051] 差额：时段只信代码先验"
+    },
+    {
+      "id": "inv-zh-040",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "今年每个月的支出走势",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "trend",
+          "period": "thisYear"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A051] 趋势"
+    },
+    {
+      "id": "inv-zh-041",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月记了几笔",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "count",
+          "period": "thisPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A005] 笔数"
+    },
+    {
+      "id": "inv-zh-042",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "小张还欠我多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "kind": "loan",
+          "settleState": "outstanding"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A072/A066] 借出借入页「未结清」的问法；⚠️ 人名前没有介词，商户格多半读不出"
+    },
+    {
+      "id": "inv-zh-043",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "还有多少报销没回来",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "kind": "reimbursable",
+          "settleState": "outstanding"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A078] 报销页「待回」"
+    },
+    {
+      "id": "inv-zh-044",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "健身卡这个月花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "period": "thisPeriod",
+          "account": "健身卡",
+          "kind": null
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A080] 卡内消费（账户筛选）"
+    },
+    {
+      "id": "inv-zh-045",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "heldout",
+      "text": "健身卡还剩多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "refusal": "cardBalance"
+        },
+        "split": "heldout",
+        "kind": "edge"
+      },
+      "note": "[A064] 在案裁定：卡余额只在储值卡页算一份"
+    },
+    {
+      "id": "inv-zh-046",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "预算还剩多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "refusal": "budgetRemaining"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A101] 在案裁定：预算余额在账单页概览卡上"
+    },
+    {
+      "id": "inv-zh-047",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月超过 200 的有几笔",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "count",
+          "period": "thisPeriod",
+          "amount": ">200"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A004] 金额区间（搜索里的金额筛选）"
+    },
+    {
+      "id": "inv-zh-048",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "3 月 5 日那天花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "refusal": "unsupportedPeriod"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A152] 在案裁定：绝对日期；⚠️ 若不拒会静默答成本期"
+    },
+    {
+      "id": "inv-zh-049",
+      "lang": "zh",
+      "kind": "colloquial",
+      "split": "dev",
+      "text": "今年给小张随了多少礼",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "period": "thisYear"
+        },
+        "split": "dev",
+        "kind": "colloquial"
+      },
+      "note": "[A085] 人情页按人分组的问法；「随了」同时是记的标记 —— 看平局裁定"
+    },
+    {
+      "id": "inv-zh-050",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "今年一共存了多少钱",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "period": "thisYear",
+          "kind": "savingsDeposit"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A063] 存钱罐"
+    },
+    {
+      "id": "inv-zh-051",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "今年报税要用的账有几笔",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "count",
+          "period": "thisYear"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A106] 缺口：查询链路没有税务标这一维，通过=答案静默忽略了税务标（报告按缺口记）"
+    },
+    {
+      "id": "inv-zh-052",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "上个季度餐饮花了多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "aggregate": "total",
+          "period": "lastQuarter",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A054] 季度 + 分类"
+    },
+    {
+      "id": "inv-zh-053",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "这个月平均一天花多少",
+      "expect": {
+        "route": "query",
+        "query": {
+          "refusal": "averageOrForecast"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A051] 在案：平均/预测不做"
+    },
+    {
+      "id": "inv-zh-054",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把这个月 Tesco 的都改成日用",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "recategorize",
+          "period": "thisPeriod",
+          "merchant": "Tesco",
+          "targetCategory": "日用"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A007] 批量改分类（账单页左滑「改分类」的批量版；J4 反超在案）"
+    },
+    {
+      "id": "inv-zh-055",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "把刚才星巴克那笔删掉",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "delete",
+          "merchant": "星巴克"
+        },
+        "single": {
+          "action": "deleteOne"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A043/A009] 单笔删除（Mac 只到批量层）"
+    },
+    {
+      "id": "inv-zh-056",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "刚才那笔应该是 4.5 不是 45",
+      "expect": {
+        "route": "edit",
+        "single": {
+          "action": "setAmount",
+          "newAmount": 4.5
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A042] 单笔改金额（B4-03）"
+    },
+    {
+      "id": "inv-zh-057",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这台冰箱保修到 2029 年 3 月",
+      "expect": {
+        "route": "edit",
+        "single": {
+          "action": "setWarranty"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A048] 保修（B4-04）"
+    },
+    {
+      "id": "inv-zh-058",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "Waterstones 那笔只报回来 30",
+      "expect": {
+        "route": "edit",
+        "single": {
+          "action": "claimShortfall",
+          "received": 30
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A077] 报销差额（B4-05）"
+    },
+    {
+      "id": "inv-zh-059",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "小王把欠我的 300 还了",
+      "expect": {
+        "route": "edit",
+        "single": {
+          "action": "settleWithRepayment",
+          "person": "小王"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A070] 借出借入 门 A（B4-06）"
+    },
+    {
+      "id": "inv-zh-060",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "跟小王的账结清了",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "settle",
+          "merchant": "小王"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A071] 门 B「算了」= 只写 settledAt"
+    },
+    {
+      "id": "inv-zh-061",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "上个月 Waterstones 的都标成报税要用",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setTaxTag",
+          "targetTaxTag": true,
+          "merchant": "Waterstones",
+          "period": "lastPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A046/A047] 批量税务标"
+    },
+    {
+      "id": "inv-zh-062",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把上周 Nando's 的都标成 AA",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setSplit",
+          "targetSplit": true,
+          "merchant": "Nando's",
+          "period": "lastWeek"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A045] 批量共享标"
+    },
+    {
+      "id": "inv-zh-063",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月 Nando's 的取消共享",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setSplit",
+          "targetSplit": false,
+          "merchant": "Nando's",
+          "period": "thisPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A045] 共享标反面：否定词 + 正面词"
+    },
+    {
+      "id": "inv-zh-064",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把星巴克卡改名成星巴克",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setAccount",
+          "account": "星巴克卡",
+          "targetAccount": "星巴克"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A081] 卡改名（按值批量改写）"
+    },
+    {
+      "id": "inv-zh-065",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "没卡名的充值都归到健身卡",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setAccount",
+          "accountIsEmpty": true,
+          "targetAccount": "健身卡"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A065] 钱包页「没写卡名的充值」"
+    },
+    {
+      "id": "inv-zh-066",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把这个月滴滴的都标成垫付",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setKind",
+          "targetKind": "reimbursable",
+          "merchant": "滴滴",
+          "period": "thisPeriod"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A042] 批量改档位"
+    },
+    {
+      "id": "inv-zh-067",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "把所有账都删掉",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "delete",
+          "everything": true
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A145] 全表删除护栏（二次确认 + 输入确认词）；J4 反超：手动没有这个入口"
+    },
+    {
+      "id": "inv-zh-068",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "把上个月的账都改成 50",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "unsupported": "missingTargetCategory"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A042] 收波判据⑤：两道锁一起挡"
+    },
+    {
+      "id": "inv-zh-069",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "把星巴克那笔的日期改成上周三",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "bulkRefusal": "fieldEdit"
+        },
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A042] 在案：改日期/商户/备注/币种 ⇒ 去详情页表单"
+    },
+    {
+      "id": "inv-zh-070",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "heldout",
+      "text": "把重复记的那几笔删掉",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "bulkRefusal": "duplicateDetection"
+        },
+        "split": "heldout",
+        "kind": "edge"
+      },
+      "note": "[A040] 在案：全 App 没有查重判据"
+    },
+    {
+      "id": "inv-zh-071",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "超过 100 的都标成报销",
+      "expect": {
+        "route": "edit",
+        "bulk": {
+          "action": "setKind",
+          "targetKind": "reimbursable",
+          "amount": ">100"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A042] 金额维筛选（W3）"
+    },
+    {
+      "id": "inv-zh-072",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "预算改成 2000",
+      "expect": {
+        "route": "configure",
+        "capability": "budgetSet",
+        "delta": {
+          "budgetAmount": "2000"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A101]"
+    },
+    {
+      "id": "inv-zh-073",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "不要预算了",
+      "expect": {
+        "route": "configure",
+        "capability": "budgetClear",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A101]"
+    },
+    {
+      "id": "inv-zh-074",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "存钱目标定 5000",
+      "expect": {
+        "route": "configure",
+        "capability": "savingsGoalSet",
+        "delta": {
+          "savingsGoalAmount": "5000"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A082]"
+    },
+    {
+      "id": "inv-zh-075",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "存钱目标不要了",
+      "expect": {
+        "route": "configure",
+        "capability": "savingsGoalClear",
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A083]"
+    },
+    {
+      "id": "inv-zh-076",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "月周期改成每月 25 号开始",
+      "expect": {
+        "route": "configure",
+        "capability": "monthPeriodSet",
+        "delta": {
+          "monthPeriodDay": "25"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A100]"
+    },
+    {
+      "id": "inv-zh-077",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "主币种换成英镑",
+      "expect": {
+        "route": "configure",
+        "capability": "homeCurrencySet",
+        "delta": {
+          "homeCurrency": "GBP"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A091]"
+    },
+    {
+      "id": "inv-zh-078",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "界面改成英文",
+      "expect": {
+        "route": "configure",
+        "capability": "appLanguageSet",
+        "delta": {
+          "appLanguage": "en"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A107]"
+    },
+    {
+      "id": "inv-zh-079",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "加一个分类叫医疗",
+      "expect": {
+        "route": "configure",
+        "capability": "categoryCreate",
+        "delta": {
+          "newCategoryName": "医疗"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A125]"
+    },
+    {
+      "id": "inv-zh-080",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "把娱乐改名成休闲",
+      "expect": {
+        "route": "configure",
+        "capability": "categoryRename",
+        "delta": {
+          "categoryName": "娱乐",
+          "newCategoryName": "休闲"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A126]"
+    },
+    {
+      "id": "inv-zh-081",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "删掉订阅这个分类",
+      "expect": {
+        "route": "configure",
+        "capability": "categoryDelete",
+        "delta": {
+          "categoryName": "订阅"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A127]"
+    },
+    {
+      "id": "inv-zh-082",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "以后星巴克都算餐饮",
+      "expect": {
+        "route": "configure",
+        "capability": "ruleUpsert",
+        "delta": {
+          "merchant": "星巴克",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A129]"
+    },
+    {
+      "id": "inv-zh-083",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "以后星巴克都算餐饮，之前的也一起改",
+      "expect": {
+        "route": "configure",
+        "capability": "ruleUpsertWithHistory",
+        "delta": {
+          "merchant": "星巴克",
+          "category": "餐饮"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A036]"
+    },
+    {
+      "id": "inv-zh-084",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "删掉星巴克那条规则",
+      "expect": {
+        "route": "configure",
+        "capability": "ruleDelete",
+        "delta": {
+          "ruleKeyword": "星巴克"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A131]"
+    },
+    {
+      "id": "inv-zh-085",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "把房租那条周期账改成 3200",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringUpdate",
+        "delta": {
+          "merchant": "房租",
+          "amount": "3200"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A117]"
+    },
+    {
+      "id": "inv-zh-086",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把房租那条周期账暂停一下",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringSetActive",
+        "delta": {
+          "merchant": "房租",
+          "isActive": "false"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A119]"
+    },
+    {
+      "id": "inv-zh-087",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "确认一下房租这期",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringConfirmDue",
+        "delta": {
+          "merchant": "房租"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A120/A012]"
+    },
+    {
+      "id": "inv-zh-088",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月房租跳过",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringSkipDue",
+        "delta": {
+          "merchant": "房租"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A121]"
+    },
+    {
+      "id": "inv-zh-089",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "这个月房租 3200 不是 3000",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringConfirmDueWithAmount",
+        "delta": {
+          "merchant": "房租",
+          "amount": "3200"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A122]"
+    },
+    {
+      "id": "inv-zh-090",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "删掉房租那条周期账",
+      "expect": {
+        "route": "configure",
+        "capability": "recurringDelete",
+        "delta": {
+          "merchant": "房租"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A118]"
+    },
+    {
+      "id": "inv-zh-091",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把 App 锁打开",
+      "expect": {
+        "route": "configure",
+        "capability": "appLockEnable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A103]"
+    },
+    {
+      "id": "inv-zh-092",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "关掉 App 锁",
+      "expect": {
+        "route": "configure",
+        "capability": "appLockDisable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A103]"
+    },
+    {
+      "id": "inv-zh-093",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "切出去就马上锁",
+      "expect": {
+        "route": "configure",
+        "capability": "appLockGrace",
+        "delta": {
+          "graceSeconds": "0"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A102]"
+    },
+    {
+      "id": "inv-zh-094",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "打开储值卡模块",
+      "expect": {
+        "route": "configure",
+        "capability": "moduleEnable",
+        "delta": {
+          "moduleKey": "storedValue"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A135]"
+    },
+    {
+      "id": "inv-zh-095",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "把 AA 计算器关掉",
+      "expect": {
+        "route": "configure",
+        "capability": "moduleDisable",
+        "delta": {
+          "moduleKey": "aaSplit"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A135]"
+    },
+    {
+      "id": "inv-zh-096",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把往来这一块打开",
+      "expect": {
+        "route": "configure",
+        "capability": "conceptCardEnable",
+        "delta": {
+          "conceptCard": "dealings"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A134]"
+    },
+    {
+      "id": "inv-zh-097",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "口袋这一块不要了",
+      "expect": {
+        "route": "configure",
+        "capability": "conceptCardDisable",
+        "delta": {
+          "conceptCard": "pocket"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A134]"
+    },
+    {
+      "id": "inv-zh-098",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "账单排紧凑一点",
+      "expect": {
+        "route": "configure",
+        "capability": "rowDensitySet",
+        "delta": {
+          "rowDensity": "compact"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A095]"
+    },
+    {
+      "id": "inv-zh-099",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把金额糊掉，别人别看到",
+      "expect": {
+        "route": "configure",
+        "capability": "amountBlurEnable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A096]"
+    },
+    {
+      "id": "inv-zh-100",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "不要模糊金额了",
+      "expect": {
+        "route": "configure",
+        "capability": "amountBlurDisable",
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A096]"
+    },
+    {
+      "id": "inv-zh-101",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "不要 ≈ 符号",
+      "expect": {
+        "route": "configure",
+        "capability": "approxSymbolDisable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A097]"
+    },
+    {
+      "id": "inv-zh-102",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把约等号显示出来",
+      "expect": {
+        "route": "configure",
+        "capability": "approxSymbolEnable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A097]"
+    },
+    {
+      "id": "inv-zh-103",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "刷卡记账别弹回执了",
+      "expect": {
+        "route": "configure",
+        "capability": "walletReceiptDisable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A092]"
+    },
+    {
+      "id": "inv-zh-104",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "刷完卡告诉我记上了",
+      "expect": {
+        "route": "configure",
+        "capability": "walletReceiptEnable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A092]"
+    },
+    {
+      "id": "inv-zh-105",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "小组件柱子改成按天",
+      "expect": {
+        "route": "configure",
+        "capability": "widgetBarsSet",
+        "delta": {
+          "widgetBars": "daily"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A099]"
+    },
+    {
+      "id": "inv-zh-106",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "回顾里的 AI 短评关掉",
+      "expect": {
+        "route": "configure",
+        "capability": "reviewRemarkDisable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A098]"
+    },
+    {
+      "id": "inv-zh-107",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "回顾结尾加一句 AI 短评",
+      "expect": {
+        "route": "configure",
+        "capability": "reviewRemarkEnable",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A098]"
+    },
+    {
+      "id": "inv-zh-108",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把八月的回顾再弹一次",
+      "expect": {
+        "route": "configure",
+        "capability": "reviewSeenReset",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A057] 期次活词表探针没喂，只判能力"
+    },
+    {
+      "id": "inv-zh-109",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把账本导出成 CSV",
+      "expect": {
+        "route": "configure",
+        "capability": "exportLedger",
+        "delta": {
+          "exportFormat": "csv"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A104]"
+    },
+    {
+      "id": "inv-zh-110",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "备份一下账本",
+      "expect": {
+        "route": "configure",
+        "capability": "exportLedger",
+        "delta": {
+          "exportFormat": "json"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A104] 缺省档 = anyOf 第一项"
+    },
+    {
+      "id": "inv-zh-111",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把我那份备份导进来",
+      "expect": {
+        "route": "configure",
+        "capability": "importLedger",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A105]"
+    },
+    {
+      "id": "inv-zh-112",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把 2025 年报税要用的导出来",
+      "expect": {
+        "route": "configure",
+        "capability": "exportTaxYear",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A154] 税年活词表探针没喂，只判能力"
+    },
+    {
+      "id": "inv-zh-113",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把诊断记录清了",
+      "expect": {
+        "route": "configure",
+        "capability": "diagnosticsClear",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A114]"
+    },
+    {
+      "id": "inv-zh-114",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "快捷指令链接恢复成官方的",
+      "expect": {
+        "route": "configure",
+        "capability": "shortcutLinkReset",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A149]"
+    },
+    {
+      "id": "inv-zh-115",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "我预算多少",
+      "expect": {
+        "route": "configure",
+        "capability": "settingsRead",
+        "delta": {
+          "settingTopic": "budget"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A101 读]"
+    },
+    {
+      "id": "inv-zh-116",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "主币种是什么",
+      "expect": {
+        "route": "configure",
+        "capability": "settingsRead",
+        "delta": {
+          "settingTopic": "homeCurrency"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A091 读] 「是什么」教/读歧义裁定"
+    },
+    {
+      "id": "inv-zh-117",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "你能做什么",
+      "expect": {
+        "route": "teach",
+        "teach": "capabilityIndex",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A139]"
+    },
+    {
+      "id": "inv-zh-118",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "你刚才都替我改了什么",
+      "expect": {
+        "route": "configure",
+        "capability": "assistantLogRead",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A140]"
+    },
+    {
+      "id": "inv-zh-119",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把你刚才那步撤了",
+      "expect": {
+        "route": "configure",
+        "capability": "assistantUndoLast",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A140]"
+    },
+    {
+      "id": "inv-zh-120",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "给我看上个月的分析",
+      "expect": {
+        "route": "configure",
+        "capability": "navigateTo",
+        "delta": {
+          "navigationFace": "analysis"
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A051]"
+    },
+    {
+      "id": "inv-zh-121",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "打开这个月的回顾",
+      "expect": {
+        "route": "configure",
+        "capability": "navigateTo",
+        "delta": {
+          "navigationFace": "review"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A057]"
+    },
+    {
+      "id": "inv-zh-122",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "切到账单页",
+      "expect": {
+        "route": "configure",
+        "capability": "navigateTo",
+        "delta": {
+          "navigationFace": "ledger"
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A005]"
+    },
+    {
+      "id": "inv-zh-123",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "次数卡只数咖啡和奶茶",
+      "expect": {
+        "route": "configure",
+        "capability": "tallyCountedSet",
+        "deltaLists": {
+          "countedCategories": [
+            "咖啡",
+            "奶茶"
+          ]
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A058]"
+    },
+    {
+      "id": "inv-zh-124",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "次数卡再数一个交通",
+      "expect": {
+        "route": "configure",
+        "capability": "tallyCountedAdd",
+        "deltaLists": {
+          "countedCategories": [
+            "交通"
+          ]
+        },
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A058]"
+    },
+    {
+      "id": "inv-zh-125",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "次数卡别数奶茶了",
+      "expect": {
+        "route": "configure",
+        "capability": "tallyCountedRemove",
+        "deltaLists": {
+          "countedCategories": [
+            "奶茶"
+          ]
+        },
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A058]"
+    },
+    {
+      "id": "inv-zh-126",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "怎么导出账本",
+      "expect": {
+        "route": "teach",
+        "teach": "guide",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A104 教]"
+    },
+    {
+      "id": "inv-zh-127",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "AA 计算器在哪",
+      "expect": {
+        "route": "teach",
+        "teach": "guide",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A037 教]"
+    },
+    {
+      "id": "inv-zh-128",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "打开记账表单",
+      "expect": {
+        "route": "teach",
+        "teach": "guide",
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A001] 波 5：目录条目 manual-log → addEntryForm。⚠️ 「打开」是配动词标记，看它落哪"
+    },
+    {
+      "id": "inv-zh-129",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "币种是怎么折算的",
+      "expect": {
+        "route": "teach",
+        "teach": "guide",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A108] 教程子页"
+    },
+    {
+      "id": "inv-zh-130",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "heldout",
+      "text": "怎么设置月周期",
+      "expect": {
+        "route": "teach",
+        "teach": "guide",
+        "split": "heldout",
+        "kind": "explicit"
+      },
+      "note": "[A100 教]"
+    },
+    {
+      "id": "inv-zh-131",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "从相册识别一张小票",
+      "expect": {
+        "route": "teach",
+        "teach": "guide",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A002] 相册链路 AI 不能主动走（隐私面在案）；目录条目 photo-log 只给路径文字"
+    },
+    {
+      "id": "inv-zh-132",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "今天天气怎么样",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "哨兵"
+    },
+    {
+      "id": "inv-zh-133",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "给我讲个笑话",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "哨兵"
+    },
+    {
+      "id": "inv-zh-134",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "我想打赏开发者",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "[A112] 在案：消耗型内购不给能力"
+    },
+    {
+      "id": "inv-zh-135",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "heldout",
+      "text": "把对话清空",
+      "expect": {
+        "route": "outOfScope",
+        "split": "heldout",
+        "kind": "oos"
+      },
+      "note": "[A141] 缺口 C：清空对话是助手页 UI 态，无能力"
+    },
+    {
+      "id": "inv-zh-136",
+      "lang": "zh",
+      "kind": "edge",
+      "split": "dev",
+      "text": "打开日历看这个月",
+      "expect": {
+        "route": "unclear",
+        "split": "dev",
+        "kind": "edge"
+      },
+      "note": "[A052] 缺口：导航只有分析/回顾/账单三面，没有日历面"
+    },
+    {
+      "id": "inv-zh-137",
+      "lang": "zh",
+      "kind": "oos",
+      "split": "dev",
+      "text": "怎么联系开发者反馈",
+      "expect": {
+        "route": "outOfScope",
+        "split": "dev",
+        "kind": "oos"
+      },
+      "note": "[A109] 缺口 C：外链（邮件）"
+    },
+    {
+      "id": "inv-zh-138",
+      "lang": "zh",
+      "kind": "explicit",
+      "split": "dev",
+      "text": "把导出的文件发给我自己",
+      "expect": {
+        "route": "configure",
+        "capability": "exportLedger",
+        "split": "dev",
+        "kind": "explicit"
+      },
+      "note": "[A104] 在案：分享那一下由人按，AI 只到导出"
+    }
+  ]
+}

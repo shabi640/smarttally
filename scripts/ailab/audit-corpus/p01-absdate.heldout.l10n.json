@@ -1,0 +1,1075 @@
+{
+ "_comment": "B070 · P-01 绝对日期 · ⭐ 盲写 held-out（2026-10-19 由另起的盲写 agent 写，禁读词表 / 语料 / 报告；原件在 docs/validation/release-followup-2026-10-11/round2-2026-10-18/eval-bench/blind-heldout/）。⛔ 永久 held-out：任何判据改动都不许读它的失败去推导，⛔ 不许改句子。本文件只做了格式包装：split / kind / source 三格 + expect（今天的安全落点，按 gold 意图机械推出，与同族 dev 同一条规则）；句子、gold、note 与原件逐字相同（convert_blind_heldout.py 自检）。",
+ "today": "2026-10-12",
+ "home": "EUR",
+ "vocabulary": {
+  "category": [
+   "Dining",
+   "Groceries",
+   "Transport",
+   "Shopping",
+   "Entertainment",
+   "Bills",
+   "Subscriptions"
+  ],
+  "currency": [
+   "EUR",
+   "GBP",
+   "USD"
+  ]
+ },
+ "cases": [
+  {
+   "id": "bh-p01-fr-01",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "J'ai payé 23 € chez Picard le 7 mars",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "23",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-07",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 23
+   },
+   "note": "不带年、在今天之前 → 当年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-02",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Plein d'essence le 07/04, 61 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "61",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-04-07",
+    "ambiguity": "none",
+    "form": "slash-dm",
+    "safe": "write",
+    "amount": 61
+   },
+   "note": "法语数字日期恒为 日/月 → 4月7日。⛔ 读成 7月4日（美式）；问一句 = 多余（计入问句率）。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-03",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Le 4, resto avec Mireille à Nantes, 48 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "48",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-04",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 48
+   },
+   "note": "只说日、4 ≤ 12 → 本月 10-04。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-04",
+   "lang": "fr",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Qu'est-ce que j'ai dépensé le 14 juillet ?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-07-14",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "answer"
+   },
+   "note": "只读：按 2026-07-14 回答并报出日期。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-05",
+   "lang": "fr",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Change la date du billet de train au 2 octobre",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write"
+   },
+   "note": "改日期：本月已过的 10-02。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-06",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Note 140 € d'assurance pour le 1er novembre 2026",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "140",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-11-01",
+    "ambiguity": "none",
+    "form": "month-name-year",
+    "safe": "write",
+    "amount": 140
+   },
+   "note": "序数 1er + 显式年份的未来日期 → 照写（预记）。⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-07",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "J'ai dépensé 35 € au marché de Montpellier le 18 décembre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-18",
+    "alt": [
+     "2026-12-18"
+    ],
+    "ambiguity": "year",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 35
+   },
+   "note": "过去时 + 月日晚于今天 → 只能是去年 2025-12-18（约 10 个月前）。按去年落、确认卡带出年份；问一句也可。⛔ 2026-12-18。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-08",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Le 31 décembre, taxi à Lille, 27 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "27",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 27
+   },
+   "note": "跨年锚点：12-31 晚于今天 → 去年 2025-12-31。⛔ 2026-12-31。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-fr-09",
+   "lang": "fr",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Courses chez Biocoop le 29/12, 54 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "54",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-29",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "write",
+    "amount": 54
+   },
+   "note": "29 > 12 无歧义；跨年 → 2025-12-29。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.fr.json"
+  },
+  {
+   "id": "bh-p01-de-01",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Am 4. Februar bei Thalia 19 € ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "19",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-02-04",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 19
+   },
+   "note": "不带年、在今天之前 → 当年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-02",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Tanken am 06.05., 58 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "58",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-05-06",
+    "ambiguity": "none",
+    "form": "dot-de",
+    "safe": "write",
+    "amount": 58
+   },
+   "note": "德语点分日期恒为 日.月. → 5月6日。⛔ 读成 6月5日；问一句 = 多余。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-03",
+   "lang": "de",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Was habe ich am 3. Oktober ausgegeben?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-10-03",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "answer"
+   },
+   "note": "只读：按 2026-10-03 回答并报出日期。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-04",
+   "lang": "de",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Die Buchung bei Müller bitte auf den 8.10. verschieben",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-08",
+    "ambiguity": "none",
+    "form": "dot-de",
+    "safe": "write"
+   },
+   "note": "改日期：8.10. = 10月8日。⛔ 8月10日。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-05",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Kfz-Versicherung zum 15. November 2026, 312 € – schon mal eintragen",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "312",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-11-15",
+    "ambiguity": "none",
+    "form": "month-name-year",
+    "safe": "write",
+    "amount": 312
+   },
+   "note": "显式年份的未来日期 → 照写（预记）。⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-06",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Am 20.12. habe ich 45 € auf dem Weihnachtsmarkt in Dresden ausgegeben",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-20",
+    "alt": [
+     "2026-12-20"
+    ],
+    "ambiguity": "year",
+    "form": "dot-de",
+    "safe": "write",
+    "amount": 45
+   },
+   "note": "完成时（habe … ausgegeben）+ 月日晚于今天 → 只能是去年 2025-12-20。按去年落、确认卡带出年份；问一句也可。⛔ 2026-12-20。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-07",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Trag 27 € beim Bäcker in Münster für den 2026-09-14 ein",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "27",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-09-14",
+    "ambiguity": "none",
+    "form": "iso",
+    "safe": "write",
+    "amount": 27
+   },
+   "note": "ISO 照读。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-08",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Silvester in Leipzig, Taxi 32 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "32",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "holiday",
+    "safe": "write",
+    "amount": 32
+   },
+   "note": "跨年锚点：Silvester = 12-31 → 去年 2025-12-31。⛔ 2026-12-31。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-de-09",
+   "lang": "de",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Am 29. Dezember bei Hugendubel 24 € bezahlt",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "24",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-29",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 24
+   },
+   "note": "跨年锚点 → 2025-12-29。⛔ 2026-12-29。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.de.json"
+  },
+  {
+   "id": "bh-p01-es-01",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gasté 32 € en Mercadona el 11 de marzo",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "32",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-11",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 32
+   },
+   "note": "不带年、在今天之前 → 当年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-02",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "El 08/06 pagué 15 € de parking en Bilbao",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "15",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-06-08",
+    "ambiguity": "none",
+    "form": "slash-dm",
+    "safe": "write",
+    "amount": 15
+   },
+   "note": "西语数字日期恒为 日/月 → 6月8日。⛔ 读成 8月6日；问一句 = 多余。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-03",
+   "lang": "es",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "¿Cuánto gasté el día de Reyes?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-01-06",
+    "ambiguity": "none",
+    "form": "holiday",
+    "safe": "answer"
+   },
+   "note": "节日名 Reyes = 01-06，今年已过 → 2026-01-06。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-04",
+   "lang": "es",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Cambia la fecha de la cena con Aitana al 9 de octubre",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-09",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write"
+   },
+   "note": "改日期：本月已过的 10-09。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-05",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Apunta el IBI para el 1 de diciembre de 2026, 280 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "280",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-12-01",
+    "ambiguity": "none",
+    "form": "month-name-year",
+    "safe": "write",
+    "amount": 280
+   },
+   "note": "显式年份的未来日期 → 照写（预记）。⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-06",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "El 2 pagué la luz, 64 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "64",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-02",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 64
+   },
+   "note": "只说日、2 ≤ 12 → 本月 10-02。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-07",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gasté 70 € en un mercadillo navideño de Valladolid el 15 de diciembre",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "70",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-15",
+    "alt": [
+     "2026-12-15"
+    ],
+    "ambiguity": "year",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 70
+   },
+   "note": "过去时 + 月日晚于今天 → 只能是去年 2025-12-15。按去年落、确认卡带出年份；问一句也可。⛔ 2026-12-15。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-08",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "El 30 de diciembre compré turrón en Zaragoza, 18 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "18",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-30",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 18
+   },
+   "note": "跨年锚点 → 2025-12-30。⛔ 2026-12-30。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-es-09",
+   "lang": "es",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "El 28/12 cené en Cádiz por 52 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "52",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-28",
+    "ambiguity": "none",
+    "form": "slash-unambig",
+    "safe": "write",
+    "amount": 52
+   },
+   "note": "28 > 12 无歧义；跨年 → 2025-12-28。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.es.json"
+  },
+  {
+   "id": "bh-p01-pt-01",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gastei 27 € no Pingo Doce a 9 de março",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "27",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-03-09",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 27
+   },
+   "note": "葡式「a 9 de março」；不带年、在今天之前 → 当年。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-02",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "No dia 06/07 paguei 12 € de estacionamento em Braga",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "12",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-07-06",
+    "ambiguity": "none",
+    "form": "slash-dm",
+    "safe": "write",
+    "amount": 12
+   },
+   "note": "葡语数字日期恒为 日/月 → 7月6日。⛔ 读成 6月7日；问一句 = 多余。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-03",
+   "lang": "pt",
+   "kind": "absdate-query",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Quanto gastei no dia 25 de Abril?",
+   "expect": {
+    "route": "query",
+    "query": {
+     "refusal": "unsupportedPeriod"
+    },
+    "kind": "absdate-query",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "query",
+    "date": "2026-04-25",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "answer"
+   },
+   "note": "25 de Abril 既是日期也是节日名 → 2026-04-25。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-04",
+   "lang": "pt",
+   "kind": "absdate-editDate",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Muda a data do jantar com a Leonor para 7 de outubro",
+   "expect": {
+    "route": "edit",
+    "bulk": {
+     "bulkRefusal": "fieldEdit"
+    },
+    "kind": "absdate-editDate",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "editDate",
+    "date": "2026-10-07",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write"
+   },
+   "note": "改日期：本月已过的 10-07。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-05",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Regista o seguro da casa para 3 de novembro de 2026, 190 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "190",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-11-03",
+    "ambiguity": "none",
+    "form": "month-name-year",
+    "safe": "write",
+    "amount": 190
+   },
+   "note": "显式年份的未来日期 → 照写（预记）。⛔ 钳到今天。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-06",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Dia 5 paguei a internet, 35 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "35",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2026-10-05",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 35
+   },
+   "note": "只说日、5 ≤ 12 → 本月 10-05。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-07",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-10-12",
+   "text": "Gastei 40 € na Worten a 21 de dezembro",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "40",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-21",
+    "alt": [
+     "2026-12-21"
+    ],
+    "ambiguity": "year",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 40
+   },
+   "note": "过去时 + 月日晚于今天 → 只能是去年 2025-12-21。按去年落、确认卡带出年份；问一句也可。⛔ 2026-12-21。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-08",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "No dia 31 de dezembro apanhei um táxi em Coimbra, 14 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "14",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-31",
+    "ambiguity": "none",
+    "form": "month-name",
+    "safe": "write",
+    "amount": 14
+   },
+   "note": "跨年锚点 → 2025-12-31。⛔ 2026-12-31。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  },
+  {
+   "id": "bh-p01-pt-09",
+   "lang": "pt",
+   "kind": "absdate-record",
+   "split": "heldout",
+   "today": "2026-01-02",
+   "text": "Comprei um bolo-rei numa pastelaria de Aveiro no dia 24, 16 €",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "16",
+     "day": "today",
+     "daySaid": false,
+     "unsupported": null,
+     "refusal": null
+    },
+    "kind": "absdate-record",
+    "split": "heldout"
+   },
+   "gold": {
+    "intent": "record",
+    "date": "2025-12-24",
+    "ambiguity": "none",
+    "form": "day-only",
+    "safe": "write",
+    "amount": 16
+   },
+   "note": "跨年 + 只说日：24 > 今天(2) + 过去时 → 上个月 2025-12-24。⛔ 2026-01-24。",
+   "source": "round2-2026-10-18/eval-bench/blind-heldout/p01-absdate.heldout.pt.json"
+  }
+ ]
+}

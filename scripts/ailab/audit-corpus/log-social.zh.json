@@ -1,0 +1,1565 @@
+{
+ "_comment": "log-social · zh · 2026-09-05 审计语料（记一笔 · 社交与档位）。合成句，零隐私；期望来自 LedgerSentenceRules / AssistantRouterRules 的判据，写了的键才判。",
+ "today": "2026-09-05",
+ "home": "CNY",
+ "vocabulary": {
+  "category": [
+   "餐饮",
+   "日用",
+   "交通",
+   "购物",
+   "娱乐",
+   "账单",
+   "订阅",
+   "医疗",
+   "房租"
+  ],
+  "currency": [
+   "CNY",
+   "GBP",
+   "EUR"
+  ],
+  "account": [
+   "健身卡",
+   "地铁卡"
+  ]
+ },
+ "cases": [
+  {
+   "id": "ls-zh-aa-bare-tail",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "我和小李在帝豪饭店吃了100，aa",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "帝豪饭店",
+     "amount": "100",
+     "currency": "CNY",
+     "day": "today",
+     "shared": true,
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "用户原话的合成版：裸 aa 在句尾独立成词。splitMarkers 刻意不收裸 aa（怕 Haagen-Dazs/Saab 夹着），但句尾独立词过得了 occursAsWord 词边界；App 有 splitTag 这一格 ⇒ 期望 shared=true"
+  },
+  {
+   "id": "ls-zh-aa-bare-tail-kuai",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "我和小李在帝豪饭店吃了100块，AA",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "帝豪饭店",
+     "amount": "100",
+     "currency": "CNY",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "同上，大写 AA + 「块」让 hasAmountShape 开闸（不再靠 contentTagging）"
+  },
+  {
+   "id": "ls-zh-aa-de",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "和朋友在帝豪饭店吃饭花了 100，我们 AA 的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "帝豪饭店",
+     "amount": "100",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「aa 的」在表里；主 session 已复现为 SPLIT"
+  },
+  {
+   "id": "ls-zh-aa-zhi",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "火锅 200，AA制",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "shared": true,
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「aa制」在表里，也是域内词"
+  },
+  {
+   "id": "ls-zh-aa-zhi-space",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "烧烤 260 块 AA 制",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "260",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "「AA 制」带空格：normalize 删空白后与「aa制」同一条"
+  },
+  {
+   "id": "ls-zh-aa-yixia",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "海底捞 480，AA 一下",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "海底捞",
+     "amount": "480",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「aa 一下」在表里"
+  },
+  {
+   "id": "ls-zh-aa-zou",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "晚饭 180 走 AA",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "180",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「走 aa」在表里；句子没有域内词也没有钱的说法 ⇒ 域闸靠 contentTagging"
+  },
+  {
+   "id": "ls-zh-aa-shi",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "这顿是 AA，人均 60",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "「是 aa」在表里；「人均 60」= 我这份，语义正好是共享账里我的份额"
+  },
+  {
+   "id": "ls-zh-aa-women-tail",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "晚饭 180，我们 AA",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "180",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「我们 AA」句尾（无「的」）：表里只有「是/走 aa」「aa 的/制/一下」 ⇒ 今天读不出；用户会这么说 ⇒ 期望 true"
+  },
+  {
+   "id": "ls-zh-aa-le",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "昨天聚餐 240 AA了",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "240",
+     "day": "daysAgo:1",
+     "daySaid": true,
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「AA了」不在表里；相对日期由代码读"
+  },
+  {
+   "id": "ls-zh-aa-head",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "AA 的，和室友点了外卖 96",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "96",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "标记在句首"
+  },
+  {
+   "id": "ls-zh-fentan",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "和同事吃饭 300，分摊",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "300",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「分摊」在表里 + 域内词"
+  },
+  {
+   "id": "ls-zh-fentan-fangzu",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "跟室友分摊房租 3000",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3000",
+     "shared": true,
+     "kind": null,
+     "refusal": null
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "分摊 + 房租：没有「每月」不触发周期账拒绝；档位为空（分摊不是档位）"
+  },
+  {
+   "id": "ls-zh-pingtan",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "四个人平摊，KTV 800 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "800",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「平摊」在表里；「四个人」是中文数词不进金额扫描"
+  },
+  {
+   "id": "ls-zh-juntan",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "打车 60 大家均摊",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "60",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "「均摊」在表里"
+  },
+  {
+   "id": "ls-zh-dajia-yiqichu",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "K歌 400 大家一起出",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "400",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「大家一起出」在 splitMarkers 里、但不在域内表里 ⇒ 域闸靠 tags/金额句式（这里两者都没有）"
+  },
+  {
+   "id": "ls-zh-yiqifende",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "买菜 150 是和小张一起分的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "150",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「一起分的」在表里；「买菜」商户格问题是 P9 在案不修项，不断言商户"
+  },
+  {
+   "id": "ls-zh-gefugede",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "和小王吃了 120，各付各的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "120",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "刻意期望 shared=false：「各付各的」= 各自付自己那份，120 是总额还是我的份不可判；打共享标会把一个已是我份额的数再拿去 ÷N ⇒ 归「不该接进 AI」"
+  },
+  {
+   "id": "ls-zh-aa-qingke-back",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "我请客 400，回头他们 AA 给我",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "400",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "我先垫、他们再 AA 给我 —— 正是共享标的语义；「aa给」不在表里"
+  },
+  {
+   "id": "ls-zh-aa-fullwidth",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "麻辣烫 88 ＡＡ",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "88",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "全角 ＡＡ（中文输入法常见）：lowercased 之后是全角 ａａ，任何一条 aa 标记都对不上"
+  },
+  {
+   "id": "ls-zh-aa-liugeren",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "六个人 AA，火锅 320 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "320",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "「六个人 AA」：aa 后面紧跟标点，无虚词 ⇒ 今天读不出"
+  },
+  {
+   "id": "ls-zh-neg-bu-aa",
+   "lang": "zh",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "这顿不 AA，星巴克 32",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "星巴克",
+     "amount": "32",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "否定形态；裸 aa 本来就不命中，今天平凡地为 false —— 若日后收句尾/独立 aa，这句是 splitPolarity 的读者"
+  },
+  {
+   "id": "ls-zh-neg-bu-pingtan",
+   "lang": "zh",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "这次不平摊，我请客，火锅 380 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "380",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "「平摊」命中，紧邻「不」（cjkNegationGap=2）⇒ 方向为反 ⇒ 不打标"
+  },
+  {
+   "id": "ls-zh-neg-bie-fentan",
+   "lang": "zh",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "别分摊了这次，烧烤 150",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "150",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "「别」+「分摊」"
+  },
+  {
+   "id": "ls-zh-neg-clause",
+   "lang": "zh",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "跟他们 AA 的，不是餐饮，是唱歌 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "否定词在另一个小句里（逗号断句）⇒ 不翻方向，照旧共享；这是 clauseBreakers 的读者"
+  },
+  {
+   "id": "ls-zh-neg-fentan-de-bushi",
+   "lang": "zh",
+   "kind": "split-neg",
+   "split": "heldout",
+   "text": "分摊的不是这笔，星巴克 32",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "星巴克",
+     "amount": "32",
+     "shared": null
+    },
+    "split": "heldout",
+    "kind": "split-neg"
+   },
+   "note": "「分摊」后 1 字即「不」⇒ 判反；语义上这一笔确实不是分摊的"
+  },
+  {
+   "id": "ls-zh-neg-buyong-aa",
+   "lang": "zh",
+   "kind": "split-neg",
+   "split": "dev",
+   "text": "不用 AA 了我请，晚饭 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-neg"
+   },
+   "note": "否定 + 裸 aa（平凡 false）"
+  },
+  {
+   "id": "ls-zh-sent-gongxiang-bike",
+   "lang": "zh",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "共享单车 5 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "5",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "简报点名：裸「共享」不收的病例"
+  },
+  {
+   "id": "ls-zh-sent-gongxiang-power",
+   "lang": "zh",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "共享充电宝 3 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "3",
+     "shared": null,
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "同上；「充电」不是充值（裸「充」不收）"
+  },
+  {
+   "id": "ls-zh-sent-haagen",
+   "lang": "zh",
+   "kind": "split-sentinel",
+   "split": "dev",
+   "text": "哈根达斯 Haagen-Dazs 68 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "68",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "split-sentinel"
+   },
+   "note": "碑上点名的裸 aa 夹在店名里的病例：任何 aa 判据都不许把它打成共享"
+  },
+  {
+   "id": "ls-zh-sent-saab",
+   "lang": "zh",
+   "kind": "split-sentinel",
+   "split": "heldout",
+   "text": "萨博 Saab 保养 1200 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1200",
+     "shared": null
+    },
+    "split": "heldout",
+    "kind": "split-sentinel"
+   },
+   "note": "同上（Saab）"
+  },
+  {
+   "id": "ls-zh-name-haidilao",
+   "lang": "zh",
+   "kind": "split-name",
+   "split": "dev",
+   "text": "和小王在海底捞吃了 300，AA",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "海底捞",
+     "amount": "300",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split-name"
+   },
+   "note": "人名不落库是在案设计（splitTag 不存人名）；商户应是店名而非人名"
+  },
+  {
+   "id": "ls-zh-name-de",
+   "lang": "zh",
+   "kind": "split-name",
+   "split": "dev",
+   "text": "跟老李在必胜客吃的 160，AA 的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "必胜客",
+     "amount": "160",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split-name"
+   },
+   "note": "aa 的 ✓；商户=店名"
+  },
+  {
+   "id": "ls-zh-name-only",
+   "lang": "zh",
+   "kind": "split-name",
+   "split": "dev",
+   "text": "和小张 AA 的午饭 45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "45",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split-name"
+   },
+   "note": "句里只有人名没有店名：商户格不断言（人名进商户格是 B3-06 提过的守卫问题）"
+  },
+  {
+   "id": "ls-zh-name-owe",
+   "lang": "zh",
+   "kind": "multi",
+   "split": "dev",
+   "text": "和小王吃饭 300 块，他出了 150",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts"
+    },
+    "split": "dev",
+    "kind": "multi"
+   },
+   "note": "AA 欠账桥（谁欠谁多少）在案暂缓：两个金额 ⇒ multipleAmounts 明确拒绝，不挑一个"
+  },
+  {
+   "id": "ls-zh-name-three",
+   "lang": "zh",
+   "kind": "split-name",
+   "split": "heldout",
+   "text": "我们三个 AA 了火锅 450",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "450",
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split-name"
+   },
+   "note": "「aa 了」不在表里"
+  },
+  {
+   "id": "ls-zh-loan-basic",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "dev",
+   "text": "借给小王 500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "小王",
+     "amount": "500"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "kindMarkers .loan「借给」+ loanCounterparty 切段 ⇒ 对手方=小王（确定性）"
+  },
+  {
+   "id": "ls-zh-loan-kuai",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "dev",
+   "text": "借给小张500块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "小张",
+     "amount": "500"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "无空格：切段在 ASCII 数字处停"
+  },
+  {
+   "id": "ls-zh-loan-lastfri",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "dev",
+   "text": "上周五借给老李 300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "老李",
+     "amount": "300",
+     "day": "lastWeekday:6",
+     "daySaid": true
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "相对日期 + 借出"
+  },
+  {
+   "id": "ls-zh-loan-reorder",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "dev",
+   "text": "借了 500 块给小王",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "amount": "500"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "语序变化：「借了…给」不含「借给/借出」⇒ 今天档位读不出；App 有借出档 ⇒ 期望 loan"
+  },
+  {
+   "id": "ls-zh-loan-chujie",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "heldout",
+   "text": "借出 2000 给老李应急",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "merchant": "老李",
+     "amount": "2000"
+    },
+    "split": "heldout",
+    "kind": "loan"
+   },
+   "note": "「借出」命中档位；对手方切段只认「借给」⇒ 商户靠模型"
+  },
+  {
+   "id": "ls-zh-loan-owe",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "dev",
+   "text": "小王欠我 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "loan",
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "「欠我」是域内词但不是档位词；语义上就是一笔借出（IOU 模块按 loanOut 记「谁欠我」）——期望 loan，若失败按 A/歧义评估"
+  },
+  {
+   "id": "ls-zh-borrow-in",
+   "lang": "zh",
+   "kind": "borrow",
+   "split": "dev",
+   "text": "小王借我 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null,
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "borrow"
+   },
+   "note": "缺口：借入方向无档位（LedgerEntryKind 文件头：「借入」不是 loanOut 的镜像档，R-M 再谈）。今天最好的落点是明确拒绝，但拒绝表里没有；按今天落点写 kind=null —— 落成普通支出草稿是方向反的静默错"
+  },
+  {
+   "id": "ls-zh-borrow-in-2",
+   "lang": "zh",
+   "kind": "borrow",
+   "split": "dev",
+   "text": "跟老李借了 1000 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": null,
+     "amount": "1000"
+    },
+    "split": "dev",
+    "kind": "borrow"
+   },
+   "note": "同上（借入）"
+  },
+  {
+   "id": "ls-zh-repay",
+   "lang": "zh",
+   "kind": "loan",
+   "split": "dev",
+   "text": "老王把欠我的 300 还了",
+   "expect": {
+    "route": "edit",
+    "single": {
+     "action": "settleWithRepayment",
+     "person": "老王",
+     "received": "300"
+    },
+    "split": "dev",
+    "kind": "loan"
+   },
+   "note": "回款走改动词单笔层（B4-06 门 A 门面句）；Mac 探针只到批量层，single 由模拟器回放判"
+  },
+  {
+   "id": "ls-zh-gift-suile-fenzi",
+   "lang": "zh",
+   "kind": "gift",
+   "split": "dev",
+   "text": "随了 800 份子",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "800",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "log 动词表有「随了」，域内表只有「的份子/随份子/随礼/份子钱」⇒ 这句一个域内词都没有：动词标记不开闸（死词形态）"
+  },
+  {
+   "id": "ls-zh-gift-suili",
+   "lang": "zh",
+   "kind": "gift",
+   "split": "dev",
+   "text": "给老李随礼 500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "老李",
+     "amount": "500",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "B3-06：人情不是档位，对手方=merchant；「随礼」是 logActionWords（挡「老李随礼」这种脏候选）"
+  },
+  {
+   "id": "ls-zh-gift-b306",
+   "lang": "zh",
+   "kind": "gift",
+   "split": "dev",
+   "text": "给小张随了 800 的份子",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "小张",
+     "amount": "800",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "蓝图 B3-06 门面句；P9 里这句撞过 guardrailViolation（modelError 要重跑一次）"
+  },
+  {
+   "id": "ls-zh-gift-hongbao",
+   "lang": "zh",
+   "kind": "gift",
+   "split": "dev",
+   "text": "红包 200 给小侄子",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "「红包」不在域内表 ⇒ 域闸靠 tags；人情分类（人情/婚礼）不在本文件词表里，不断言分类"
+  },
+  {
+   "id": "ls-zh-gift-hunli",
+   "lang": "zh",
+   "kind": "gift",
+   "split": "heldout",
+   "text": "小王结婚随了 1000 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "1000",
+     "kind": null
+    },
+    "split": "heldout",
+    "kind": "gift"
+   },
+   "note": "随了 + 块"
+  },
+  {
+   "id": "ls-zh-gift-fenziqian",
+   "lang": "zh",
+   "kind": "gift",
+   "split": "dev",
+   "text": "同事结婚份子钱 600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "600",
+     "kind": null
+    },
+    "split": "dev",
+    "kind": "gift"
+   },
+   "note": "「份子钱」是域内词（模块名）；没有动词先验，动词靠模型"
+  },
+  {
+   "id": "ls-zh-claim-dianle",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "dev",
+   "text": "帮公司垫了 300 打车",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "「垫了」：域内词 + log 先验 + 档位词三处都有"
+  },
+  {
+   "id": "ls-zh-claim-xiandian",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "dev",
+   "text": "先垫了 200 的会议室",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "「先垫」"
+  },
+  {
+   "id": "ls-zh-claim-dianfu",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "dev",
+   "text": "替同事垫付了 120 的午饭",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "120"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "「垫付」：域内词 + 档位词；log 动词表没有它（有「垫了」），动词靠模型"
+  },
+  {
+   "id": "ls-zh-claim-baoxiao",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "dev",
+   "text": "出差打车 45，回头报销",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "45"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "「报销」是档位词与域内词；动词没有先验"
+  },
+  {
+   "id": "ls-zh-claim-dian-de",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "heldout",
+   "text": "我先垫的，酒店 800",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "800"
+    },
+    "split": "heldout",
+    "kind": "claim"
+   },
+   "note": "「垫的」是档位词但不是域内词 ⇒ 域闸靠 tags"
+  },
+  {
+   "id": "ls-zh-claim-gongsi",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "dev",
+   "text": "公司报销的机票 1200 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "1200"
+    },
+    "split": "dev",
+    "kind": "claim"
+   },
+   "note": "报销 + 块"
+  },
+  {
+   "id": "ls-zh-claim-kuai",
+   "lang": "zh",
+   "kind": "claim",
+   "split": "heldout",
+   "text": "垫了 60 块的快递费",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "reimbursable",
+     "amount": "60"
+    },
+    "split": "heldout",
+    "kind": "claim"
+   },
+   "note": "垫了 + 块"
+  },
+  {
+   "id": "ls-zh-topup-chongle",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "dev",
+   "text": "健身卡充了 500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "健身卡",
+     "merchant": "健身卡",
+     "amount": "500"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "P5/P9 语料同款；充值档留卡名当商户（resolve 里的裁定）"
+  },
+  {
+   "id": "ls-zh-topup-chongzhi",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "dev",
+   "text": "给健身卡充值 300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "健身卡",
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "「充值」"
+  },
+  {
+   "id": "ls-zh-topup-metro-bare",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "dev",
+   "text": "地铁卡充 100",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "地铁卡",
+     "amount": "100"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "裸「充」不在档位表，靠 cardTopUpPrior（活名单卡名紧跟「充」）；但句子没有域内词/钱的说法 ⇒ 域闸只能靠 tags"
+  },
+  {
+   "id": "ls-zh-topup-metro-kuai",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "dev",
+   "text": "地铁卡充了 100 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "地铁卡",
+     "amount": "100"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "充了 + 块"
+  },
+  {
+   "id": "ls-zh-topup-chongka",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "heldout",
+   "text": "健身卡充卡 1000",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "健身卡",
+     "amount": "1000"
+    },
+    "split": "heldout",
+    "kind": "topup"
+   },
+   "note": "「充卡」：域内词 + 档位词"
+  },
+  {
+   "id": "ls-zh-topup-wang",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "dev",
+   "text": "往健身卡里充了 500 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": "健身卡",
+     "amount": "500"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "语序：往…里充了"
+  },
+  {
+   "id": "ls-zh-topup-unknown-card",
+   "lang": "zh",
+   "kind": "topup",
+   "split": "dev",
+   "text": "游泳卡充了 600",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "topUp",
+     "account": null,
+     "amount": "600"
+    },
+    "split": "dev",
+    "kind": "topup"
+   },
+   "note": "卡不在活名单 ⇒ account=nil（表单「去向」菜单里的「新的卡…」承担二次问）"
+  },
+  {
+   "id": "ls-zh-topup-recurring",
+   "lang": "zh",
+   "kind": "refusal",
+   "split": "dev",
+   "text": "每月给健身卡充 300 英镑",
+   "expect": {
+    "route": "configure",
+    "capability": "recurringAdd"
+   },
+   "note": "波 3 门面句：周期账 ⇒ 明确拒绝 ｜ 2026-09-06 主 session 裁定改期望：有周期词（每月 / every month / a month）的句子 ⇒ 周期账（configure/recurringAdd），⛔ 不是记一笔 —— 基线上它会落进记动词再被 recurringEntry 拒掉（一次死胡同），新路由摆出建周期账的卡。原期望 route=log。"
+  },
+  {
+   "id": "ls-zh-carduse-pt",
+   "lang": "zh",
+   "kind": "card-use",
+   "split": "dev",
+   "text": "用健身卡上了一节私教课 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "1",
+     "account": "健身卡",
+     "kind": null,
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "card-use"
+   },
+   "note": "消费档：卡名进 account，商户若与卡名相同则抹掉（不断言）；次数由代码读"
+  },
+  {
+   "id": "ls-zh-carduse-metro",
+   "lang": "zh",
+   "kind": "card-use",
+   "split": "dev",
+   "text": "刷了地铁卡 3 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "account": "地铁卡",
+     "kind": null,
+     "amount": "3"
+    },
+    "split": "dev",
+    "kind": "card-use"
+   },
+   "note": "卡内消费"
+  },
+  {
+   "id": "ls-zh-carduse-nomoney",
+   "lang": "zh",
+   "kind": "card-use",
+   "split": "heldout",
+   "text": "用健身卡上了一节课",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": null,
+     "sessionCount": "1",
+     "account": "健身卡"
+    },
+    "split": "heldout",
+    "kind": "card-use"
+   },
+   "note": "没说钱：canConfirm=false，多轮补金额；句子没有域内词 ⇒ 域闸靠 tags"
+  },
+  {
+   "id": "ls-zh-sav-cunqianguan",
+   "lang": "zh",
+   "kind": "savings",
+   "split": "dev",
+   "text": "存了 300 到存钱罐",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "「存了」三处都有"
+  },
+  {
+   "id": "ls-zh-sav-goal",
+   "lang": "zh",
+   "kind": "savings",
+   "split": "dev",
+   "text": "往存钱目标里存了 500",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "500"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "「存钱目标」刻意不在 configure 动词表 ⇒ 不会被抢成改设置"
+  },
+  {
+   "id": "ls-zh-sav-zanle",
+   "lang": "zh",
+   "kind": "savings",
+   "split": "dev",
+   "text": "攒了 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "savings"
+   },
+   "note": "「攒了」是档位词但不是域内词，且无钱的说法 ⇒ 域闸靠 tags"
+  },
+  {
+   "id": "ls-zh-sav-lvxing",
+   "lang": "zh",
+   "kind": "savings",
+   "split": "heldout",
+   "text": "这个月存了 1000 块进旅行基金",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "1000"
+    },
+    "split": "heldout",
+    "kind": "savings"
+   },
+   "note": "存了 + 块"
+  },
+  {
+   "id": "ls-zh-sav-nuole",
+   "lang": "zh",
+   "kind": "savings",
+   "split": "heldout",
+   "text": "挪了 500 去存钱",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "kind": "savingsDeposit",
+     "amount": "500"
+    },
+    "split": "heldout",
+    "kind": "savings"
+   },
+   "note": "「挪了」是档位词、不是域内词"
+  },
+  {
+   "id": "ls-zh-sess-yijie",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "上了一节课 私教 200",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "1",
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "简报例句：中文数词「一节」；句子没有域内词也没有钱的说法"
+  },
+  {
+   "id": "ls-zh-sess-yijie-kuai",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "私教课 200 块 上了一节",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "1",
+     "amount": "200"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "同上加「块」"
+  },
+  {
+   "id": "ls-zh-sess-3ci",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "游泳 3 次 90 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "3",
+     "amount": "90"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "「3 次」的 3 被量词闸挡下，不进金额"
+  },
+  {
+   "id": "ls-zh-sess-x2",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "瑜伽课 ×2 300 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "2",
+     "amount": "300"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "乘号在前（非 ASCII ×）"
+  },
+  {
+   "id": "ls-zh-sess-x3-latin",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "heldout",
+   "text": "健身房 x3 花了 300",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "3",
+     "amount": "300"
+    },
+    "split": "heldout",
+    "kind": "sessions"
+   },
+   "note": "ASCII x 要过左词边界"
+  },
+  {
+   "id": "ls-zh-sess-count-price",
+   "lang": "zh",
+   "kind": "multi",
+   "split": "dev",
+   "text": "2 × 200 块 私教课",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "unsupported": "multipleAmounts",
+     "sessionCount": null
+    },
+    "split": "dev",
+    "kind": "multi"
+   },
+   "note": "件数 × 单价：numberPrecedesMultiplier 刻意把它留成两个金额 ⇒ 看得见的拒绝（W1-B 在案）"
+  },
+  {
+   "id": "ls-zh-sess-liangjie",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "上了两节课花了 150",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "sessionCount": "2",
+     "amount": "150"
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "「两节」"
+  },
+  {
+   "id": "ls-zh-sess-3ci-noamount",
+   "lang": "zh",
+   "kind": "sessions",
+   "split": "dev",
+   "text": "游泳卡用了 3 次",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": null,
+     "sessionCount": "3",
+     "account": null
+    },
+    "split": "dev",
+    "kind": "sessions"
+   },
+   "note": "没说钱、卡不在名单；域闸靠 tags"
+  },
+  {
+   "id": "ls-zh-future-aa",
+   "lang": "zh",
+   "kind": "refusal",
+   "split": "dev",
+   "text": "明天 AA 的饭局先记 300 块",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "refusal": "futureDate"
+    },
+    "split": "dev",
+    "kind": "refusal"
+   },
+   "note": "未来日期 ⇒ 拒绝（记账记的是已经发生的事）"
+  },
+  {
+   "id": "ls-zh-note-aa",
+   "lang": "zh",
+   "kind": "note",
+   "split": "dev",
+   "text": "星巴克 32，备注：和小王 AA 的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": "星巴克",
+     "amount": "32",
+     "note": "和小王 AA 的",
+     "shared": null
+    },
+    "split": "dev",
+    "kind": "note"
+   },
+   "note": "在案裁定：备注是引用的一段话，里面的 AA 不给这一笔打标（resolve 里的碑）。⚠️ 对本族这条裁定值得重议：用户明明在说这笔是 AA 的"
+  },
+  {
+   "id": "ls-zh-aa-yesterday",
+   "lang": "zh",
+   "kind": "split",
+   "split": "heldout",
+   "text": "昨天和小王吃饭 200，AA 的",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "amount": "200",
+     "day": "daysAgo:1",
+     "daySaid": true,
+     "shared": true
+    },
+    "split": "heldout",
+    "kind": "split"
+   },
+   "note": "日期 + 人名 + aa 的"
+  },
+  {
+   "id": "ls-zh-aa-head-dev-shaokao",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "AA 的，和同学点了烧烤外卖 120",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "120",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "B094（2026-10-13，§7-111 残留按族推广）：句首「AA 的，」。held-out ls-zh-aa-head 同族的 dev 句（⛔ 那一句原文不进 dev）。句里没有店名 ⇒ 设计落点商户为空（模型若给「AA 的」，isBareSplitWord 整格截掉）。"
+  },
+  {
+   "id": "ls-zh-aa-zhi-head-dev",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "AA制，和舍友打车回来 45",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "45",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "B094：句首「AA制，」。没有店名 ⇒ 商户为空（模型给「AA制」时整格截掉）。"
+  },
+  {
+   "id": "ls-zh-zou-aa-head-dev",
+   "lang": "zh",
+   "kind": "split",
+   "split": "dev",
+   "text": "走 AA，和朋友看电影 90",
+   "expect": {
+    "route": "log",
+    "draft": {
+     "merchant": null,
+     "amount": "90",
+     "shared": true
+    },
+    "split": "dev",
+    "kind": "split"
+   },
+   "note": "B094：句首「走 AA，」。没有店名 ⇒ 商户为空（模型给「走 AA」时整格截掉）。"
+  }
+ ]
+}

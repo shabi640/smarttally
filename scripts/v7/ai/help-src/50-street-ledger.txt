@@ -1,0 +1,184 @@
+@ street.today_block | query | street | street
+refs: street-today-block, street.today_block, num.street_today_count, num.street_today_stamps, street-today-yesterday-receipts
+related: num.business_day_key, street.month_total, day_close.close
+t: 街区首页的「今天」那一块 || The "today" block on the Street
+kz: 街区首页; 今天花了多少; 首页的数字; 今天块; 今天几张小票; 今天几个章; 首页黑块; 今天的金额; 街区看什么
+ke: street home; today block; how much today; today's receipts; stamps today; the black block
+p: short
+z: 街区顶上那块黑色的「今天」，写今天（按日历日，过了 0 点就是新的一天）花了多少、几张小票、盖了几个章。只算店里的小票，退款抵回，固定账单打出的小票也在里面，不含进账、借还和金库。
+e: The black Today block at the top of the Street shows what you spent today (by calendar day; a new day starts at midnight), how many receipts and how many stamps. Only shop receipts count, refunds take their amount off, receipts printed by fixed bills are included, and income, IOUs and the vault aren't.
+p: follows
+z: 有第二种币种的小票时，每个币种各一条街，今天块也各算各的。黑块下面还会摆今天和昨天的小票，点一张就进那张小票。
+e: With receipts in a second currency each currency has its own street and its own Today block. Below the block are today's and yesterday's receipts, and tapping one opens it.
+
+@ street.month_total | query | street | street
+refs: street.month_total_and_delta, num.street_month_total, num.street_month_delta, num.widget_month_delta
+related: num.spend_basis, num.period_vs_calendar
+t: 本月合计和「比上月同期」 || The month total and "vs last month"
+kz: 本月合计; 比上月同期; 本月比上月多吗; 比上期同期; 本月花了多少; 同期怎么比; 为什么没有比较; 上月同期
+ke: month total; vs last month; compared with last month; same period; why no comparison; this month vs last
+p: short
+z: 街区上的「本月」合计是这一期店里小票的总和（含退款和固定账单小票）。「比上月同期」是这一期合计减去上一期从第一天到同一天数的合计。
+e: The month total on the Street is the sum of this period's shop receipts, including refunds and fixed-bill receipts. "Versus last month" is this period's total minus the previous period's total over the same number of days from its start.
+p: follows
+z: 上一整期一张小票都没有，就不显示比较。结账日不是 1 号时，写作「本期」「比上期同期」。每个币种各算各的。
+e: When the whole previous period has no receipts there is no comparison. If your month start isn't the 1st, it reads "this period" and "vs last period". Each currency is worked out separately.
+
+@ street.shop_tiles | shops | street | street
+refs: street.shop_tiles, street-shopfronts, num.shop_month_total, num.shop_visits, num.shop_tile_state
+related: shops.manage, shop_limit.set, num.power_basis
+t: 街上店面的金额、次数和亮灭 || What the shop signs show: amount, visits, lit or dark
+kz: 店面是什么; 店亮灯; 招牌暗了; 招牌熄灭; 店面金额; 来了几次; 店为什么熄灭; 亮灯什么意思; 灯亮灯灭; 店面状态; 虚线; 店是虚线; 橙色招牌; 招牌变橙; 招牌熄了; 固定标; 到日子了标
+ke: shop signs; lit shop; dark sign; why is the shop dark; visits count; sign lit up; shop amount; shop went out; dashed; dim shop; DUE sign; FIXED sign; orange sign; why is the sign orange; sign went dark
+p: short
+z: 每块店招写着这家店本期的金额和「来了几次」。今天（按日历日）在这家店记过账，灯就亮；本期记过但今天没有，是普通；本期一张都没有，是暗的；额度或电力用完了，是熄灭的。
+e: Each shop sign shows that shop's amount for the period and how many visits. It lights up if you logged something there today (by calendar day), it looks normal if you did this period but not today, dim if there's nothing this period, and out when its limit or the power has run out.
+p: why
+z: 次数数的是正数小票，退款不算一次。店面金额含退款抵回和固定账单打的小票。熄灭优先于亮：电力用完时，那个币种整条街的店都熄灭，不是失败，只是提醒；额度只在主币种那条街上算。
+e: Visits count positive receipts, so a refund isn't a visit. The amount includes refunds taken off and receipts printed by fixed bills. Out beats lit: when power runs out every shop on that currency's street goes dark, which is a nudge rather than a failure, and limits only apply on the main-currency street.
+p: change
+z: 点一块店招是进店付款，不是进店页；店页（改额度、改名、关店）要从设置 · 店，或月结单里按店的那一行进。店招排成一行，左右滑着看；顺序在设置 · 店里拖着改。
+e: Tapping a shop sign enters the shop to pay, not the shop page. The shop page (limit, rename, close) is reached from Settings · Shops or from a shop's line in a statement. The signs sit in one row that you swipe sideways; change their order by dragging in Settings · Shops.
+p: follows
+z: 店招上有时还有小标：「固定」表示这家店有在跑的每月固定账单；「到日子了」表示有「先问我」的账单今天到日子、还没答。额度快见底时，招牌会变橙。
+e: A sign sometimes carries a small tag: FIXED means the shop has a running monthly fixed bill, and DUE means an Ask me bill is due today and still unanswered. When a limit is nearly gone the sign turns orange.
+
+@ street.multi_currency | currency | currency | street_currency
+refs: street.multi_currency_streets, street-other-currency, num.street_totals_foreign, currency.foreign_street_approx, num.foreign_street_approx, localisation.currency_names
+related: currency.never_summed, currency.rates, currency.home_currency
+t: 每个币种一条街，「≈」只是参考 || One street per currency, and "≈" is only a guide
+kz: 多币种; 另一条街; 日元街; 英镑街; 币种胶囊; 外币街; ≈ 是什么意思; 为什么有两条街; 外币街怎么进; 换算; 币种怎么显示; ≈ 是按什么汇率; 没网还显示 ≈ 吗; 换算是近似的
+ke: multiple currencies; another street; yen street; pound street; currency pill; foreign street; what does ≈ mean; why two streets; how to open foreign street; conversion; converted amount only approximate; is the exchange rate shown; ≈ without internet
+p: short
+z: 每种币种各是一条街，永远不相加。当前这一期里有第二种币种的小票时，街区顶上会出现币种的胶囊，点它切到那条街；主币种的街总在最前面。
+e: Each currency is its own street, and they're never added together. When this period has receipts in a second currency, a currency pill appears at the top of the Street and tapping it switches streets; the main-currency street always comes first.
+p: follows
+z: 外币街上会有一个「≈ £310 只是参考」，是用一个汇率把整条街的合计换成主币种，大于等于 100 取整、否则留一位小数。它只是参考，不进任何合计，也不印汇率日期。
+e: A foreign street shows a "≈ £310 for reference only" figure: its total converted to your main currency with a single exchange rate, rounded to whole units at 100 or more and to one decimal below that. It's only a guide, isn't part of any total, and no rate date is shown.
+p: why
+z: 过了那一期，外币街的入口就不再出现；之前的小票照常在搜索、账本和月结单里，每个币种各一张月结单。设置「主币种」那一行后面的「日元街 1 条」（英文 1 yen street）是说你另有 1 条日元街，不是街的名字。
+e: Once that period is over the foreign street's entry no longer appears; the earlier receipts remain in Search, the Ledger and statements, with one statement per currency. In Settings, "1 yen street" after Main currency means you also have one yen street; it isn't a street's name.
+
+@ street.since_plaque | query | street | items
+refs: street.since_plaque, num.street_since_days, num.plaque_receipt_count
+related: rewards.stamps, rewards.items
+t: 街口牌子上的 SINCE、张数、封、东西 || The plaque at the end of the street: SINCE, receipts, seals, items
+kz: SINCE 是什么; 街口的牌子; 牌子上的张数; 开街第几天; 牌子上的数字; N 张是什么; 首页牌子
+ke: what is SINCE; the plaque; receipts count on the plaque; day number; street plaque
+p: short
+z: 街口牌子上写着：SINCE 是你开街的那天起过了多少天（首尾都算），N 张是一共记了多少行，N 封是收了多少次摊，「东西」是街上的东西你有了几件。
+e: The plaque says how long it's been since you opened the street (SINCE, counting both ends), how many receipts you've logged, how many seals you've earned, and how many street items you own.
+p: why
+z: 「N 张」数的是所有币种、所有种类的行，包括进账、欠条、金库的行，所以会比「花了几张」多。点牌子进街上的东西目录。
+e: The receipts count includes every currency and every kind of row, income, IOUs and the vault too, so it is larger than the number of spending receipts. Tapping the plaque opens the street items catalog.
+
+@ street.bank_sign | bank | street | bank_ious
+refs: street.bank_summary, num.bank_income_period, num.bank_vault, num.bank_owed_to_me, num.bank_i_owe, num.bank_iou_count
+related: num.iou_two_methods, bank.overview
+t: 街尾钱庄招牌上的数 || The numbers on the Bank sign at the end of the street
+kz: 钱庄招牌; 钱庄的数字; 招牌上的进账; 欠我多少; 我欠别人; 金库总额; 欠条张数; 钱庄牌子是什么
+ke: bank sign; bank numbers; income on the bank sign; owed to me; I owe; vault total; IOU count
+p: short
+z: 街尾固定有一家钱庄。招牌上的大数是金库总额，旁边一行「金库 · 进账 £3,404」写本期进账；左下一行写别人欠你的「欠我 £286」（你欠别人的不减），没人欠你、只有你欠别人时写「我欠 £300」，两样都没有写「没有欠条」。
+e: A Bank always stands at the end of the street. Its big number is the vault total, with "Vault · Income £3,404" beside it for this period's income; the bottom-left line shows what others owe you, "Owed £286" (what you owe isn't taken off), or "I owe £300" if only you owe someone, or "no IOUs" if neither.
+p: follows
+z: 欠条张数不在招牌上，在设置页（「N 张欠条」）和小组件。「别人欠你」包括借出、AA 里别人的份额和等报销的垫付；欠条逐张算、两个方向不相抵，见「欠条怎么算」。进账只算本期，金库、欠条、报销按全部时间的余额算。数字按币种分开，不相加；这些钱都不算花掉、不进电力。
+e: The IOU count isn't on the sign; it's in Settings ("5 IOUs") and on the widget. What others owe you includes loans, others' shares of AA splits and claims waiting to be reimbursed; IOUs are counted one by one and never netted (see "How IOUs are counted"). Income is for this period only; the vault, IOUs and claims are balances over all time. Figures are per currency and never added across currencies, and none of this counts as spending or uses power.
+
+@ street.first_day | query | street | onboarding
+refs: street-first-day, onboarding.first_run_flow, onboarding, settings.onboarding_first_open
+related: settings.overview, entry.pay_in_shop
+t: 第一天的街和新手引导 || Your first day on the Street and the guide
+kz: 新手引导; 第一次打开; 引导四步; 再看一遍引导; 开街; 第一次怎么用; 刚下载怎么开始; 引导在哪; 新手教程; 刚装好; 怎么开始记账; 新手怎么用; 怎么玩
+ke: guide; first launch; four steps; watch the guide again; open the street; how do i get started; first time using the app; tutorial; just installed; how to start; how do I get started; do I need to set a budget first
+p: short
+z: 第一次打开会走四步新手引导：开街（选主币种、种下默认的九家店；换过手机的可以在这里导入备份）、记第一笔、收摊（顺便问要不要开 22:00 提醒）、要不要通电（设本月电力）。想再看一遍，设置里有「新手引导 · 再看一遍」。
+e: The first time you open the app, a four-step guide runs: open your street (pick your main currency and get the nine default shops, or import a backup if you've changed phones), log your first receipt, close up (with the 22:00 reminder switch), and whether to turn power on by setting a monthly amount. To see it again, use Settings · Guide.
+p: follows
+z: 引导里记下的「开街日」只记一次，月结单和漏收摊的判断都从它算起。还没有任何小票时，街区会写「这是你的街」，教你点一块招牌进店。
+e: The opening day recorded in the guide is stored once, and statements and missed-close checks count from it. While you have no receipts yet, the Street says "this is your street" and tells you to tap a sign to go in.
+
+@ street.paper_notes | query | street | street
+refs: street-paper-notes, day_close.unclosed_yesterday_note, bills.due_notes, warranty.reminder_notification
+related: day_close.late, bills.auto_or_ask, warranty.reminder
+t: 街区上的纸条 || The paper notes on the Street
+kz: 纸条; 街区纸条; 昨天没收摊的纸条; 到日子了; 纸条是什么; 保修快到期纸条; 东西到了; 掌柜贴的纸条; 邮筒到了; 挂上; 东西到了纸条; 三天没开门
+ke: paper notes; street notes; yesterday not closed note; bill due note; warranty note; items arrived; mailbox arrived; hang it up; item arrived note
+p: short
+z: 街区上会贴几种纸条：昨天没收摊、「先问我」的固定账单到日子了、保修快到期，以及街上的东西到了。点纸条上的钮就能办对应的事。
+e: The Street shows paper notes for a few things: yesterday not closed, an ask-first fixed bill that's due, a warranty about to end, and a street item that has arrived. Tap the button on the note to deal with it.
+p: follows
+z: 「昨天没收摊」的纸条会写那天几张小票、主币种合计，点钮就补收。账单纸条会带上回的金额、往前两回和平均。
+e: The yesterday-not-closed note shows how many receipts there were and the main-currency total, and its button closes that day. A bill note shows the last amount, the two before it and the average.
+
+@ ledger.overview | query | street | ledger
+refs: ledger-month-wall, ledger-drawers, day_close.day_status_wall
+related: day_close.late, trend.twelve_months, statement.view, tax.shoebox
+t: 账本页：日历墙、三个抽屉、月结单架 || The Ledger: calendar wall, three drawers, statement shelf
+kz: 账本页; 日历墙; 账本一天一格; 往月的月结单; 账本里有什么; 账本日历; 翻到上个月; 账本只能看这个月吗; 账本三个抽屉
+ke: ledger page; calendar wall; one cell per day; past statements; what's in the ledger; ledger calendar; previous month; three drawers
+p: short
+z: 账本是一面「本期一天一格」的日历墙：纸白的是收了摊的，写「未收摊」的是有账没收，虚线是没登记，还没到的日子是淡的。点一格会展开那天的小票，没收摊的那天还有一个「收摊」钮可以补收。
+e: The Ledger is a calendar wall with one cell per day for this period: paper-white is closed, "not closed" means there are receipts but no close, dashed means nothing logged, and days that haven't come yet are faded. Tapping a cell expands that day's receipts, and a past day that wasn't closed has a Close up button.
+p: follows
+z: 墙下面有一条总结，再往下是三个抽屉：近 12 个月、鞋盒 · 报税、保修柜；最下面是往月的月结单，一张一张摆在架上。右上角的放大镜进搜索。
+e: Under the wall is a summary strip, then three drawers: the last 12 months, Shoebox · Tax and Warranties, and below them the past statements lined up on a shelf. The magnifier at the top right opens Search.
+p: why
+z: 账本墙只显示当前这一期，没有翻到上个月日历墙的办法；往期只能从月结单看。
+e: The wall only shows the current period and there's no way to page back to last month's wall; earlier periods can only be seen through their statements.
+
+@ trend.twelve_months | query | street | -
+refs: trend-12-months, query.aggregate_trend
+related: ledger.overview, statement.view
+t: 近 12 个月和按店占比 || The 12-month chart and shop shares
+kz: 近 12 个月; 12 个月走势; 每月花了多少; 趋势图; 按店占比; 哪个月花得最多; 年度趋势; 去年每月
+ke: last 12 months; 12 month trend; monthly spending chart; shares by shop; which month spent most; yearly trend
+p: short
+z: 在账本里打开「近 12 个月」：每月花了多少的柱子（不含进账和金库），点一根柱子进那个月的月结单；下面是按店的占比，可以看整月、本月到今天，或者不算房租订阅。
+e: Open the last-12-months drawer in the Ledger: a bar for what you spent each month (income and the vault aren't included), where tapping a bar opens that month's statement, and below it the shares by shop, which you can view for the whole month, the current month so far, or without rent and subscriptions.
+p: follows
+z: 结账日不是 1 号时，标题是「近 12 期」，柱子按期标。页面右上角可以把它存成图片分享。
+e: If your month start isn't the 1st the title reads "last 12 periods" and the bars are labelled by period. The button at the top right shares it as an image.
+
+@ statement.view | query | street | ledger
+refs: statement.view, statement.auto_generate, statement.live_preview, monthly-statement, num.statement_line, num.statement_vs_previous, num.statement_power_left, num.statement_income_vault
+related: rewards.seals, num.fixed_bills_in_totals, period.set_billing_day
+t: 月结单：什么时候出、里面有什么 || The statement: when it's printed and what's in it
+kz: 月结单; 月结单什么时候出; 月结单在哪; 月结单里有什么; 每月总结; 上个月的月结单; 月结单能改吗; 活的月结单; 月结单分享; 上个月一共花了多少; 这个月比上个月多花了多少; 上月总共花了
+ke: statement; when is the statement printed; where is the statement; what's in the statement; monthly summary; last month's statement; can i edit a statement; share statement; how much did I spend last month; last month total
+p: short
+z: 每一期、每个币种打一张月结单，放在账本最下面的架上。一期结束后，最后一天收了摊就打（过了 0 点补收也算）；最后一天一直没收，等到新一期第一天 22:00 再打。它是一张长小票：按店一行（张数和金额，从多到少）、合计，以及电力剩多少、本期进账、存进金库多少。
+e: One statement is printed per period and currency and sits on the shelf at the bottom of the Ledger, once the period is over and its last day is closed (even late), or at 22:00 on the next period's first day. It's a long receipt: a line per shop (count and amount, biggest first), the total, power left, the period's income and what went into the vault.
+p: follows
+z: 月结单打出来就不再改，以后改小票或改结账日都不回写，也删不掉。要和上一张比，是整期对整期。本期还没结束时，在 12 个月图里点最新那根柱子，能看一张「活」的月结单，它不盖「已结」。
+e: Once printed a statement never changes, whatever you edit later or even if you change your month start, and it can't be deleted. Comparison with the previous one is whole period against whole period. While the period is still running you can open a live statement by tapping the latest bar in the 12-month chart, and it isn't stamped as closed.
+p: change
+z: 右上角的分享和底部的「存成图片」都能把它存成一张长图。月结单的合计含固定账单打出的小票，不含钱庄的行。
+e: Share at the top right and Save as image at the bottom both turn it into one long picture. The statement's total includes receipts printed by fixed bills and leaves out Bank rows.
+
+@ day_close.streak | query | dayclose | street
+refs: num.closed_days_this_period, num.missed_days, num.close_streak, num.statement_closed_days
+related: day_close.close, day_close.late, statement.view
+t: 「收摊 21 / 23 天」是什么意思 || What "Closed 21 / 23 days" means
+kz: 收摊 21 / 23 天; 收摊几天; 本期收摊多少天; 漏了几天; 连续收摊; 收摊天数; 漏收; 收摊记录
+ke: Closed 21 / 23 days; how many days closed; days closed this period; missed days; closing streak; closing record
+p: short
+z: 「收摊 21 / 23 天」是这一期里收了摊的天数和已经过去的天数：这一期到现在过了 23 天，其中 21 天收了摊。今天已经收过，过去的天数就多算今天。
+e: "Closed 21 / 23 days" counts the days you closed up in this period against the days that have passed: 23 days into the period, 21 of them closed. If today is already closed, today is counted among the days passed.
+p: follows
+z: 没收也没记账的日子写「没登记」，不扣任何东西；开街之前的日子不算漏。月结单上也写这一期的收摊天数；每天都收了摊的月份，月结单盖「满」。
+e: Days with neither a close nor any receipt show as not logged, and nothing is taken away; days before you opened the street don't count as missed. A statement also shows the period's days closed, and a month where every day was closed gets the Full stamp.
+
+@ error.paper_jam | settings | settings | -
+refs: error-states, diagnostics.refusal_copy
+related: storage.where, keeper.unavailable
+t: 「出票口卡纸了，再来一次」是什么意思 || What "The printer jammed, try again" means
+kz: 出票口卡纸了; 卡纸了再来一次; 没存进去; 保存失败; 写不进去; 记账失败; 没存成功; 再来一次
+ke: the printer jammed; paper jam try again; didn't save; save failed; couldn't write; entry failed; not saved; try again
+p: short
+z: 「出票口卡纸了，再来一次」是 App 说这一下没写进去：付款、改小票或掌柜办的事没有成功。页面上你填的东西都还在，再按一次就行。
+e: "The printer jammed, try again" is the app saying that write didn't go through: the payment, edit or something the Keeper did didn't succeed. What you filled in is still on the page, so just press the button again.
+p: follows
+z: 一直这样的话，多半是数据库打不开（这时账本退到只读状态，设置 · 关于里会写「库打不开」）。先重启一次 App；还不行，就用关于页复制诊断信息发反馈。
+e: If it keeps happening the database probably can't open (the ledger then drops to read-only, and Settings · About says the database couldn't open). Restart the app once; if it still fails, copy the diagnostics from About and send feedback.
+

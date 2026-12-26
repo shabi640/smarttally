@@ -1,0 +1,63 @@
+@ rewards.stamps | rewards | rewards | board
+refs: stamps-seals, stamps.receipt_stamp, stamps.note_stamp, stamps.revoke_on_delete, stamps.late_entry_setting, stamps.backfill, num.stamp_count_total, num.stamps_on_day, settings.late_entry_stamps
+related: rewards.seals, entry.late_entry, receipt.edit_note, receipt.delete
+t: 章：怎么得、什么时候收回 || Stamps: how you get them and when they're taken back
+kz: 章是什么; 怎么得章; 盖章规则; 为什么没有章; 章数; 补记盖章吗; 删了章会少吗; 备注多一个章; 快捷指令记的账有章吗; 章怎么算
+ke: stamps; how to earn stamps; stamp rules; why no stamp; stamp count; do late entries earn stamps; does deleting remove stamps; note stamp; do shortcuts earn stamps
+p: short
+z: 每记一张新小票就盖一个章，第一次给小票写下备注再多一个。几乎每一行新记录都有章，包括进账、金库存取和还欠条的行；章算在小票那一天，不是你记账那一刻。
+e: Every new receipt earns a stamp, and the first note on it earns one more. Almost every new row gets one, income, vault deposits and IOU repayments included, and a stamp belongs to the receipt's day, not the moment you logged it.
+p: why
+z: 不给章的只有三种：AA 里别人那几张欠条的伴行、报销差额回店的调整行，以及关掉「补记也盖章」后的补记。
+e: Only three kinds get no stamp: the companion IOU rows in an AA split, the adjustment row when a claim is paid short, and late entries once Late entries get stamps is switched off.
+p: follows
+z: 删掉小票会收回它的章，撤销删除又还回来；改小票（金额、时间、店）不增减章，改时间时章跟着挪到新那天。清空备注也不扣章。快捷指令、Siri 和 Apple Pay 记的账，章要等下次打开 App 时才补发。
+e: Deleting a receipt takes its stamps back and undoing the delete returns them; editing a receipt (amount, time, shop) never adds or removes stamps, and a changed time moves them to the new day. Clearing a note doesn't take its stamp back either. Receipts logged by Shortcuts, Siri or Apple Pay get their stamps the next time you open the app.
+
+@ rewards.seals | rewards | rewards | board
+refs: stamps.month_awards, num.seal_count_total, num.full_month_count, num.statement_is_full, num.statement_is_held, num.statement_is_saved
+related: day_close.close, statement.view, rewards.items
+t: 封，以及月结单上的「结、满、守、存到了」 || Seals, and the statement marks Closed, Full, Held, Saved
+kz: 封是什么; 满月; 守住; 存到了; 结章; 月结单上的章; 怎么拿封; 满月怎么算; 守住电力; 金库存到了; 满是什么意思
+ke: what is a seal; full month; held; saved; closed mark; statement marks; how to get a seal; how is full month worked out; held power; vault goal reached
+p: short
+z: 封只有收摊才有，每收一天摊一个，补收的也算。每期的月结单还会盖：「结」（这一期结了）、「满」（每天都收了摊）、「守」（守住了电力）、「存到了」（这一期里金库目标存满了）。
+e: Seals only come from closing up, one per day, late closes included. Each period's statement can also be stamped Closed (the period is done), Full (every day was closed), Held (you stayed within power) and Saved (a vault goal was reached during that period).
+p: follows
+z: 「满、守、存到了」只盖在主币种那张月结单上。「守」要这期设了电力，并且电力口径的花销（不含固定账单）不超过电力额。「存到了」是某个金库目标的累计存入在这一期里跨过了目标额。满月的个数用来换街上的东西。
+e: Full, Held and Saved are only stamped on the main-currency statement. Held needs power to have been set and power-basis spending (fixed bills excluded) not above it, and Saved means a vault goal's total deposits crossed its target during that period. The number of full months counts towards street items.
+
+@ rewards.board | rewards | rewards | board
+refs: board-tasks, board.weekly_refresh, board.progress, board.tear, board.live_posters, board.ai_task, settings.board_weekly_refresh, setting-board-weekly
+related: rewards.items, day_close.close, settings.overview
+t: 告示：每周的小任务 || The Board: weekly tasks
+kz: 告示是什么; 告示每周换; 告示任务; 七天都收摊; 撕掉告示; 周一换告示; 告示怎么完成; 海报; 掌柜出题; 告示进度; 守住本月电力海报
+ke: what is the board; weekly tasks; close up seven days; tear a task; new board on Monday; how to complete a task; posters; keeper task; task progress
+p: short
+z: 告示是一块贴着几张海报的板。每周一出一批：固定的「七天都收摊」，加一道轮换的题（给 10 张小票写一句，或这周记满 5 天）；还有现算的三张：记今天的小票、收摊，以及设了电力才有的「守住本月电力」。
+e: The Board is a board of posters. Each Monday brings a new batch: the fixed "Close up all seven days" plus one rotating task (add a note to 10 receipts, or log on 5 days this week), and three live posters: log a receipt today, close up, and, only if you've set power, "hold this month's power".
+p: follows
+z: 「七天都收摊」按周一到周日算，补收的也算，每完成一周，天上的应季装饰就亮一段，四段亮满才算有了那件。做完的题不会再被清掉。轮换题、补店名那道题的进度会随记账实时重算。
+e: Close up all seven days runs Monday to Sunday and late closes count; each week you complete lights one more segment of the seasonal decoration in the sky, and four segments make it yours. A finished task is never cleared again, and progress on the rotating tasks updates as you log.
+p: why
+z: 模型能用、而且上周有只写了金额的小票时，掌柜每周最多出一道「补上没写店名的 N 张」，它只写出这道题的理由。
+e: When the model is available and last week had receipts with only an amount, the Keeper sets at most one "add the place to N receipts" task a week and only writes the reason for it.
+p: change
+z: 想撕掉一道题：直接撕，不扣章，也不能撤销；现算的三张撕不掉。设置里关掉「周一换告示」，每周一就不出新题，把上一批原样抄到这一周。
+e: To remove a task, tear it off: no stamp is taken away and it can't be undone; the three live posters can't be torn off. Turn off New board every Monday in Settings and no new batch comes on Mondays; the last batch is copied over to the new week.
+
+@ rewards.items | rewards | rewards | items
+refs: street-items-catalog, items.catalog, items.milestone_unlock, items.seasonal_cycle, items.hang, items.unhang, items.hang_defaults, num.items_collected, num.next_milestone_remaining
+related: rewards.stamps, rewards.seals, rewards.board
+t: 街上的东西：怎么得、怎么挂 || Street items: how to get and hang them
+kz: 街上的东西; 装饰; 怎么挂东西; 怎么得到装饰; 应季装饰; 目录; 邮筒; 路灯; 解锁东西; 里程碑; 挂回默认; 取下东西; 东西怎么得
+ke: street items; decorations; how to hang an item; how to get decorations; seasonal item; catalog; mailbox; lamp; unlock; milestone; reset to default
+p: short
+z: 街上一共 32 件东西，挂在六个位置：天上、路灯、地上左、地上右、橱窗、牌子。每月有一件应季的，靠每周的「七天都收摊」点亮；另外 20 件按章数、封数和满月数解锁。目录在设置里的「街上的东西」，点街口的牌子或天上也能进。
+e: There are 32 street items in six spots: sky, lamps, ground left, ground right, window and plaque. One seasonal item comes each month and is lit by completing the weekly "close up all seven days"; the other 20 unlock at stamp, seal and full-month counts. The catalog is under Settings · Street items, and the plaque and the sky open it too.
+p: follows
+z: 拿到的东西不会收回，就算后来删了小票、章数掉回去。拿到了不会自动挂，要你自己在目录里挂；还没拥有的挂不上，比如霓虹牌要攒满 12 个满月。同一位置原来挂的会被换下，天上取下后默认挂回本月的应季件。应季装饰（11 月那件是灯串）没亮满，下个月就不再亮，明年同月重来。
+e: Items you've earned are never taken back, even if deleted receipts bring your stamp count down. Items you don't own yet can't be hung (the neon plaque needs 12 full months). They don't hang themselves; you hang them from the catalog, replacing whatever was in that spot, and taking one down from the sky puts this month's seasonal item back. A seasonal item (November's is the lights) that wasn't fully lit stops lighting next month and starts again next year.
+p: change
+z: 目录里有「挂回默认」：天上挂本月的应季件，其余位置挂最近得到的。挂和取下都在回执里，可以撤销。
+e: The catalog has a reset: the sky gets this month's seasonal item and the other spots get what you earned most recently. Hanging and taking down both appear in History and can be undone.

@@ -1,0 +1,287 @@
+{
+ "_comment": "assistant-1 第 5 轮修补（2026-10-20）· ④ 预算设值整句白名单的限定词必填（英文）与四语同口径对照。期望按设计落点写（零模型：带限定词的定案、不带的交模型）。⚠️ 写的人读过词表 —— 不是盲写。",
+ "today": "2026-10-20",
+ "home": "GBP",
+ "cases": [
+  {
+   "id": "a1r5-bdet-en-01",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Set the budget to 1,400",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-en-02",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Raise our monthly budget to 2k",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-en-03",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Change my budget to 950 pounds",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-en-04",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Lower the budget down to 600 a month",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-en-05",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Please update my monthly budget to 1,250",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-en-06",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Bump the budget up to 3,000 quid",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-fr-07",
+   "lang": "fr",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Mets mon budget à 900",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-de-08",
+   "lang": "de",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Setz mein Budget auf 1200",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-es-09",
+   "lang": "es",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Pon mi presupuesto en 800",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-pt-10",
+   "lang": "pt",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "Põe o meu orçamento em 700",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-zh-11",
+   "lang": "zh",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "把月预算改成 2800",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-zh-12",
+   "lang": "zh",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "预算调到 1600 吧",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-01",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "bump monthly budget up to 1,750 quid",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-02",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "raise budget to 2.5k please",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-03",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "change monthly budget at 1,100 euros",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-04",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "lower budget down to 450 per month",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-05",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "make budget 2,200 a month",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-06",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "update budget to 1.9k",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-07",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "put monthly budget up to 1,300",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  },
+  {
+   "id": "a1r5-bdet-nodet-en-08",
+   "lang": "en",
+   "kind": "budget-det-r5",
+   "split": "dev",
+   "text": "increase budget to 3,100 dollars",
+   "expect": {
+    "route": "configure",
+    "capability": "budgetSet",
+    "split": "dev",
+    "kind": "budget-det-r5"
+   },
+   "note": "B097 ④ 第 5 轮修补（审查 blocker）：英文预算设值整句白名单的限定词必填（my / the / our）—— 「可省」那一支只有 held-out 句子用得到，删掉；不带限定词的说法交模型二选一（04e0da2c 的落点），带的照旧零模型定案；四语白名单同口径对照。 ⚠️ dev：写的人读过词表（第 5 轮修补自写），不是盲写；泛化只看 held-out 539 / blind-user 155 / 盲写 dev r4。"
+  }
+ ]
+}

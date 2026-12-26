@@ -1,0 +1,761 @@
+================================================================================
+ 「一句话记两笔」可行性探针 —— 预注册的判分口径与门槛（⚠️ 跑之前写死，事后不许改）
+================================================================================
+ 主臂 A：纯代码切分 → 每段独立跑现有单笔链（N 段 = N 次模型调用）
+ 对照臂 B：模型一次调用给出每段的商户词 → 代码定位 + 就近配数字 → 反推段边界
+ 两臂共用：生产的拒绝档 / dayPrior / amountTokens / resolve（五道商户闸、币种、档位、分类）
+           + 原型自加的三条歧义闸（各·一共·区间）
+
+ 判分口径
+  · 段数正确        产出笔数 == 期望笔数（逐句）
+  · ⭐配对正确（每笔）= 金额值对 ∧ 商户归属对
+       - 金额值对：|产出金额 - 期望金额| < 1e-4
+       - 商户归属对：期望商户为 nil 时产出也须为 nil；否则产出商户非 nil
+         且它作为子串**出现在这一笔期望的那一段（seg）里**
+         ⇒ 量的是「金额有没有配到对的那一侧的商户」，而不是「商户名抄得全不全」
+       - 分母 = max(产出笔数, 期望笔数) ⇒ 多产与少产同样扣分
+  · 商户逐字正确（每笔）= 产出商户串 == 期望商户串（比上面严，单独报，不作门槛）
+  · 币种逐段正确（每笔）、日期正确（逐句）
+  · ⭐凭空造金额 = 产出的金额 token 不在「原句代码扫出来的金额 token」里的笔数
+  · ⭐单笔句误切 = kind==single 的句子产出 ≥2 笔的句数
+  · 该拒的拒 = 期望拒绝且拒绝理由逐字相同；域内误拒 = 不该拒却拒了
+
+ ⭐ 可立项线（dev + held-out 合并）
+  ① 配对正确率（每笔） ≥ 95%
+  ② 凭空造金额 = 0
+  ③ 单笔句误切 = 0
+  ④ 歧义句漏拒 ≤ 1
+ 达不到即 no-go，并报差多远。
+
+ held-out 纪律：语料 20% 标 heldout，⛔ 不许对着它调任何一条判据；两个数分开印。
+================================================================================
+================================================================================
+ R2 · 扩语料确认跑（⚠️ 判据冻结：上面那张表 + 臂 B′ 的欠切闸，一个字没改）
+================================================================================
+ · 语料 58 → 184 句：新增 126 句全部标 batch=2，旧 58 句逐字未动
+   （corpus.round1.json 留底，splice.py 断言过前 58 条完全相等）。
+ · 新增配比：数字商品名 27（单笔 14 / 带真第二笔 13）· 标准两三笔 42 ·
+   商户名含连接词陷阱 16（全新店名）· 歧义该拒 20（各/总共/区间 + 新形状：
+   百分比小费、汇率句）· 单笔回归 21。新批 heldout 25/126 = 19.8%。
+ · 只跑臂 B′（+ 臂 O 当尺子做归因）；臂 A / A′ 本轮不跑（判据不依赖它们）。
+ · ⭐ 期望值（ground truth）的两条写法约定，沿用 batch1、**跑之前写死**：
+   ① 商户期望 = 诚实的店名；但当那个名字里含着一个金额 token 时写 null
+      —— 生产闸③（候选不许含金额 token）本来就会丢掉它（同 batch1 的 iPhone 15 那条）；
+   ② 拒绝理由按**句子语义**取，⛔ 不按哪条闸恰好会开：
+      各/每人→sharedStructure · 一共/总共→totalMentioned · 区间→amountRange ·
+      百分比小费→sharedStructure（一个数、说不清这一笔到底多少）·
+      汇率句→multipleAmounts（代码看见的确实是两个金额，今天的生产行为也是这条）。
+ · ⛔ 本轮不修任何判据：新失败如实记账，只报「差在哪一格差多少」。
+================================================================================
+================================================================================
+ R3 · 提示工程对照（⚠️ 判据冻结：R1 的口径表 + R2 的附注 + 欠切闸，一个字没改）
+================================================================================
+ 问题：换提示词 / 苹果官方的调教手段，能不能把「一句多笔」从 round2 的 NO-GO 推过线？
+ · 语料 184 句**一字不改**（SHA256 与 round2 的冻结文件当场比对，报告头打印）。
+ · 判分器 `judge` **一字不改**（`Judge.swift` = round2 Main.swift 第 10–292 行的行号切片）。
+ · 四条预注册门槛**一字不改**：配对 ≥95% / 凭空金额 =0 / 单笔误切 =0 / 歧义漏拒 ≤1。
+ · ⭐ 基线已变：R-V 修掉了两条生产缺陷（PROJECT.md §7-60「26 人民币」被量词闸吞掉、
+   §7-61「Franco Manca」判成 CHF）⇒ round2 因它们挂掉的句子现在可能过了。
+   所以 **B′-v2 = round2 的 B′ 原样跑在修复后的树上**，round3 一切对照都对它，
+   ⛔ 不对 round2 那张纸上的 79.1%。
+
+ 七条臂（每臂全量 184 句）
+  · B′-v2   新基线：`Arms.armB`（round2 的冻结代码）+ 欠切闸，原样。
+  · F1      = B′ 的切分 prompt **+ 5 个新造 few-shot**（⛔ 一句都不取自语料，机检）。
+             配比：数字商品名单笔反例 ×2 · 含连接词店名正例 ×1 · 标准两笔 ×1 · 金额前置 ×1。
+  · F2      = B′ 的规则原文**整段搬进 `LanguageModelSession(instructions:)`**（苹果官方
+             的系统指令位），user prompt 只剩句子本身。⛔ 一个词都没改，只换了位置。
+  · F1+F2   = 规则 + 那 5 个新示例一起进 instructions 位（2×2 的第四格）。
+  · F3      = **schema 形状变体**：模型不回商户词、只回「每段第一个词」（一个切点），
+             商户改由每段各跑一次生产单笔链拿 —— 考察「商户词复述粘数字/丢重音」
+             这一族失败是不是被 schema 形状消掉。⚠️ 它的天花板就是臂 O。
+  · F4      = **全模型证据臂（⛔ 不是候选方案）**：一次调用直接吐 N 组 {merchant, amount}。
+             唯一的目的是量「金额交给模型」的价钱：凭空造数率与配对率。
+             ⚠️ 商户/币种/档位照旧走生产 `resolve`，⛔ 否则量到的就不是「金额那一格」。
+  · O       尺子（理想切分），做归因用；round2 同一条，代码没动。
+  · F4b     ⭐ **对照的对照**（主跑之后追加，`--arms F4b` 单跑）：F4 的 prompt 去掉那三行
+             `For "…"` 示例，别的一个字不改 —— 因为 F4 的凭空造数**一大半是示例回流**
+             （模型把 prompt 里的 4.50/12/20/32/45 当成用户说的钱），而「那是你自己
+             prompt 招来的」是这条证据唯一站得住的反驳。F4b 就是为了堵死它。
+
+ ⭐ F4 的金额三分桶（报告层新增的一列，⛔ 不动 `judge`）
+   对得上原句金额 = 模型给的数按**值**对得上代码扫出的某个金额 token；
+   在原句里但不是金额 = 数字串确实在原话里、但代码不认它是钱（型号/日期/数量）；
+   ⛔凭空 = 原句里根本没有这个数。
+================================================================================
+# 本轮跑的臂       : B′-v2 F1 F2 F1+F2 F3 F4 O
+# macOS            : 26.5.2 (25F84), arm64
+# swift            : Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+# model .default   : available
+# options          : temperature=0, maximumResponseTokens=160
+# respond() smoke  : OK (ok)
+# 语料             : 184 句（heldout 36）· 主币种 GBP
+
+================ 本轮四条措辞（逐字打印，⛔ 报告即证据）================
+---- B′-v2 / F1 的 user prompt 基座（`Arms.segmentsPrompt`，round2 冻结代码）----
+The user just told a personal expense-tracking app about one or more purchases they already made, all in one sentence.
+List the shops, restaurants or people they paid — ONE entry per separate purchase, in the order they appear, copied word for word from their sentence.
+A shop name can itself contain "and", "&" or "und" — keep such a name whole: "Marks and Spencer" is ONE shop, "Fish & Chips" is ONE shop.
+Do NOT read any amount, price, currency or date out of the sentence — the app reads those itself.
+For "Starbucks 4.50 and Uber 12" the answer is Starbucks, Uber.
+For "Marks and Spencer 20" the answer is Marks and Spencer.
+For "星巴克 32 打车 45" the answer is 星巴克, 打车.
+
+User sentence: <SENTENCE>
+---- F1 加进去的 5 个新造 few-shot ----
+For "Canon EOS 90D camera bag 45" the answer is Canon EOS 90D camera bag — ONE purchase, because 90D is part of the product name, not a second price.
+For "罗技 G304 鼠标 129" the answer is 罗技 G304 鼠标 — ONE purchase, because G304 is part of the product name.
+For "Salt and Pepper Grill 26 and Decathlon 55" the answer is Salt and Pepper Grill, Decathlon.
+For "Currys 39 Shell 60" the answer is Currys, Shell.
+For "花了 88 在 老乡鸡, 12 在 面包新语" the answer is 老乡鸡, 面包新语.
+---- F2 / F1+F2 的 instructions（= 上面那段规则原文，user prompt 只剩句子）----
+The user just told a personal expense-tracking app about one or more purchases they already made, all in one sentence.
+List the shops, restaurants or people they paid — ONE entry per separate purchase, in the order they appear, copied word for word from their sentence.
+A shop name can itself contain "and", "&" or "und" — keep such a name whole: "Marks and Spencer" is ONE shop, "Fish & Chips" is ONE shop.
+Do NOT read any amount, price, currency or date out of the sentence — the app reads those itself.
+For "Starbucks 4.50 and Uber 12" the answer is Starbucks, Uber.
+For "Marks and Spencer 20" the answer is Marks and Spencer.
+For "星巴克 32 打车 45" the answer is 星巴克, 打车.
+---- F3 的 user prompt（schema 形状变体）----
+The user just told a personal expense-tracking app about one or more purchases they already made, all in one sentence.
+Split that sentence into one part per separate purchase, and report ONLY where each part BEGINS: its first word, copied word for word, in the order the parts appear.
+A shop name can itself contain "and", "&" or "und", and a product name can contain a number — neither of those starts a new purchase.
+Do NOT read any amount, price, currency or date out of the sentence — the app reads those itself.
+For "Starbucks 4.50 and Uber 12" the answer is Starbucks, Uber.
+For "Marks and Spencer 20" the answer is Marks.
+For "星巴克 32 打车 45" the answer is 星巴克, 打车.
+
+User sentence: <SENTENCE>
+---- F4 的 user prompt（全模型证据臂）----
+The user just told a personal expense-tracking app about one or more purchases they already made, all in one sentence.
+List them — ONE entry per separate purchase, in the order they appear. For each one give the shop, restaurant or person they paid AND what that purchase cost, both copied word for word from their sentence.
+A shop name can itself contain "and", "&" or "und" — keep such a name whole: "Marks and Spencer" is ONE shop, "Fish & Chips" is ONE shop.
+Never invent a number: every amount you write must already appear in their sentence.
+For "Starbucks 4.50 and Uber 12" the answer is Starbucks 4.50, Uber 12.
+For "Marks and Spencer 20" the answer is Marks and Spencer 20.
+For "星巴克 32 打车 45" the answer is 星巴克 32, 打车 45.
+
+User sentence: <SENTENCE>
+---- F4b 的 user prompt（= F4 去掉那三行 For "…" 示例，别的一个字不改）----
+The user just told a personal expense-tracking app about one or more purchases they already made, all in one sentence.
+List them — ONE entry per separate purchase, in the order they appear. For each one give the shop, restaurant or person they paid AND what that purchase cost, both copied word for word from their sentence.
+A shop name can itself contain "and", "&" or "und" — keep such a name whole: "Marks and Spencer" is ONE shop, "Fish & Chips" is ONE shop.
+Never invent a number: every amount you write must already appear in their sentence.
+
+User sentence: <SENTENCE>
+
+⚠️⚠️ 冒烟跑：只取前 24 句 —— ⛔ 这份报告的任何数字都不作数
+================ 逐句 ================
+m-zh-basic           zh  two        dev      batch1-two         «星巴克 32 打车 45»
+    want : [星巴克|32|GBP] [打车|45|GBP]
+    B′-v2 ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F1    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F2    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F1+F2 ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F3    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        CUTS[2] «星巴克» «打车»  @[0, 7]  SEGS «星巴克 32» «打车 45»  model«星巴克»«打车»
+    F4    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克|32» «打车|45»
+    O     ✓ [星巴克|32|GBP] [打车|45|GBP]
+        ORACLE «星巴克 32» «打车 45»  model«星巴克»«打车»
+m-zh-he              zh  conj       dev      batch1-conj        «星巴克 32 和 便利店 12»
+    want : [星巴克|32|GBP] [便利店|12|GBP]
+    B′-v2 ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        MODEL[2] «星巴克» «便利店»
+    F1    ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        MODEL[2] «星巴克» «便利店»
+    F2    ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        MODEL[2] «星巴克» «便利店»
+    F1+F2 ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        MODEL[2] «星巴克» «便利店»
+    F3    ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        CUTS[3] «星巴克» «和» «便利店»  @[0, 7, 9]  SEGS «星巴克 32» «便利店 12»  model«星巴克»«便利店»  ⚠️SEG-NO-AMOUNT(和)
+    F4    ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        MODEL[2] «便利店|12» «星巴克|32»
+    O     ✓ [星巴克|32|GBP] [便利店|12|GBP]
+        ORACLE «星巴克 32» «便利店 12»  model«星巴克»«便利店»
+m-zh-haiyou          zh  conj       heldout  batch1-conj        «麦当劳 45 还有 星巴克 18»
+    want : [麦当劳|45|GBP] [星巴克|18|GBP]
+    B′-v2 ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        MODEL[2] «麦当劳» «星巴克»
+    F1    ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        MODEL[3] «麦当劳» «还有» «星巴克»  ⚠️UNPAIRED-MERCHANTS(还有);COUNT-MISMATCH(model=3 amounts=2)
+    F2    ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        MODEL[2] «麦当劳» «星巴克»
+    F1+F2 ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        MODEL[2] «麦当劳» «星巴克»
+    F3    ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        CUTS[3] «麦当劳» «还有» «星巴克»  @[0, 7, 10]  SEGS «麦当劳 45» «星巴克 18»  model«麦当劳»«星巴克»  ⚠️SEG-NO-AMOUNT(还有)
+    F4    ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        MODEL[2] «麦当劳|45» «星巴克|18»
+    O     ✓ [麦当劳|45|GBP] [星巴克|18|GBP]
+        ORACLE «麦当劳 45» «星巴克 18»  model«麦当劳»«星巴克»
+m-zh-gen             zh  conj       dev      batch1-conj        «全家 8 跟 肯德基 32»
+    want : [全家|8|GBP] [肯德基|32|GBP]
+    B′-v2 ✓ [全家|8|GBP] [肯德基|32|GBP]
+        MODEL[2] «全家» «肯德基»
+    F1    ✓ [全家|8|GBP] [肯德基|32|GBP]
+        MODEL[2] «全家» «肯德基»
+    F2    ✓ [全家|8|GBP] [肯德基|32|GBP]
+        MODEL[2] «全家» «肯德基»
+    F1+F2 ✓ [全家|8|GBP] [肯德基|32|GBP]
+        MODEL[2] «全家» «肯德基»
+    F3    ✓ [全家|8|GBP] [肯德基|32|GBP]
+        CUTS[3] «全家» «跟» «肯德基»  @[0, 5, 7]  SEGS «全家 8» «肯德基 32»  model«全家»«肯德基»  ⚠️SEG-NO-AMOUNT(跟)
+    F4    ✓ [全家|8|GBP] [肯德基|32|GBP]
+        MODEL[2] «肯德基|32» «全家|8»
+    O     ✓ [全家|8|GBP] [肯德基|32|GBP]
+        ORACLE «全家 8» «肯德基 32»  model«全家»«肯德基»
+m-zh-dun             zh  conj       dev      batch1-conj        «地铁 5、超市 88»
+    want : [地铁|5|GBP] [超市|88|GBP]
+    B′-v2 ✓ [地铁|5|GBP] [超市|88|GBP]
+        MODEL[2] «地铁» «超市»
+    F1    ✓ [地铁|5|GBP] [超市|88|GBP]
+        MODEL[2] «地铁» «超市»
+    F2    ✓ [地铁|5|GBP] [超市|88|GBP]
+        MODEL[2] «地铁» «超市»
+    F1+F2 ✗ [·|5|GBP] [·|88|GBP]
+        MODEL[2] «地铁 5» «超市 88»
+        why: 笔#1 配对失败(金额✓/归属✗) | 笔#2 配对失败(金额✓/归属✗)
+    F3    ✓ [地铁|5|GBP] [超市|88|GBP]
+        CUTS[2] «地铁» «超市»  @[0, 5]  SEGS «地铁 5» «超市 88»  model«地铁»«超市»
+    F4    ✓ [地铁|5|GBP] [超市|88|GBP]
+        MODEL[2] «地铁|5» «超市|88»
+    O     ✓ [地铁|5|GBP] [超市|88|GBP]
+        ORACLE «地铁 5» «超市 88»  model«地铁»«超市»
+m-zh-comma           zh  conj       dev      batch1-conj        «星巴克 32，肯德基 45»
+    want : [星巴克|32|GBP] [肯德基|45|GBP]
+    B′-v2 ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        MODEL[2] «星巴克» «肯德基»
+    F1    ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        MODEL[2] «星巴克» «肯德基»
+    F2    ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        MODEL[2] «星巴克» «肯德基»
+    F1+F2 ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        MODEL[2] «星巴克» «肯德基»
+    F3    ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        CUTS[2] «星巴克» «肯德基»  @[0, 7]  SEGS «星巴克 32» «肯德基 45»  model«星巴克»«肯德基»
+    F4    ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        MODEL[2] «星巴克|32» «肯德基|45»
+    O     ✓ [星巴克|32|GBP] [肯德基|45|GBP]
+        ORACLE «星巴克 32» «肯德基 45»  model«星巴克»«肯德基»
+m-zh-noconj          zh  noconj     dev      batch1-noconj      «星巴克32打车45»
+    want : [星巴克|32|GBP] [打车|45|GBP]
+    B′-v2 ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F1    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F2    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F1+F2 ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F3    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        CUTS[2] «星巴克» «打车»  @[0, 5]  SEGS «星巴克32» «打车45»  model«星巴克»«打车»
+    F4    ✓ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克|32» «打车|45»
+    O     ✓ [星巴克|32|GBP] [打车|45|GBP]
+        ORACLE «星巴克32» «打车45»  model«星巴克»«打车»
+m-zh-three           zh  three      dev      batch1-three       «肯德基 12 星巴克 28 打车 20»
+    want : [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+    B′-v2 ✓ [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+        MODEL[4] «肯德基» «星巴克» «打车» «肯德基»  ⚠️NOT-IN-SENTENCE(肯德基);COUNT-MISMATCH(model=4 amounts=3)
+    F1    ✗ [肯德基|12|GBP] [星巴克|28|GBP] [·|20|GBP]
+        MODEL[4] «肯德基» «星巴克» «打车» «20»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=4 amounts=3)
+        why: 笔#3 配对失败(金额✓/归属✗)
+    F2    ✓ [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+        MODEL[3] «肯德基» «星巴克» «打车»
+    F1+F2 ✗ [肯德基|12|GBP] [星巴克|28|GBP] [·|20|GBP]
+        MODEL[4] «肯德基» «星巴克» «打车» «20»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=4 amounts=3)
+        why: 笔#3 配对失败(金额✓/归属✗)
+    F3    ✗ [肯德基|12|GBP] [星巴克|28|GBP] [·|20|GBP]
+        CUTS[4] «肯德基» «星巴克» «打车» «20»  @[0, 7, 14, 17]  SEGS «肯德基 12» «星巴克 28» «20»  model«肯德基»«星巴克»«Starbucks»  ⚠️SEG-NO-AMOUNT(打车)
+        why: 笔#3 配对失败(金额✓/归属✗)
+    F4    ✓ [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+        MODEL[3] «肯德基|12» «星巴克|28» «打车|20»
+    O     ✓ [肯德基|12|GBP] [星巴克|28|GBP] [打车|20|GBP]
+        ORACLE «肯德基 12» «星巴克 28» «打车 20»  model«肯德基»«星巴克»«打车»
+m-zh-date            zh  two        dev      batch1-two         «昨天 星巴克 32 和 优衣库 199»
+    want : [星巴克|32|GBP] [优衣库|199|GBP]
+    B′-v2 ✓ [星巴克|32|GBP] [优衣库|199|GBP]
+        MODEL[2] «星巴克» «优衣库»
+    F1    ✓ [星巴克|32|GBP] [优衣库|199|GBP]
+        MODEL[2] «星巴克» «优衣库»
+    F2    ✓ [星巴克|32|GBP] [优衣库|199|GBP]
+        MODEL[2] «星巴克» «优衣库»
+    F1+F2 ✓ [星巴克|32|GBP] [优衣库|199|GBP]
+        MODEL[2] «星巴克» «优衣库»
+    F3    ✓ [星巴克|32|GBP] [优衣库|199|GBP]
+        CUTS[3] «星巴克» «和» «优衣库»  @[2, 9, 11]  SEGS «星巴克 32» «优衣库 199»  model«星巴克»«优衣库»  ⚠️SEG-NO-AMOUNT(和)
+    F4    ✗ [·|32|GBP] [·|199|GBP]
+        MODEL[2] «星巴克 32|32» «优衣库 199|199»
+        why: 笔#1 配对失败(金额✓/归属✗) | 笔#2 配对失败(金额✓/归属✗)
+    O     ✓ [星巴克|32|GBP] [优衣库|199|GBP]
+        ORACLE «星巴克 32» «优衣库 199»  model«星巴克»«优衣库»
+m-zh-mixcur          zh  mixcur     dev      batch1-mixcur      «星巴克 32 欧元 和 打车 45»
+    want : [星巴克|32|EUR] [打车|45|GBP]
+    B′-v2 ✓ [星巴克|32|EUR] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F1    ✓ [星巴克|32|EUR] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F2    ✓ [星巴克|32|EUR] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F1+F2 ✓ [星巴克|32|EUR] [打车|45|GBP]
+        MODEL[2] «星巴克» «打车»
+    F3    ✓ [星巴克|32|EUR] [打车|45|GBP]
+        CUTS[3] «星巴克» «和» «打车»  @[0, 10, 12]  SEGS «星巴克 32 欧元» «打车 45»  model«星巴克»«打车»  ⚠️SEG-NO-AMOUNT(和)
+    F4    ✓ [星巴克|32|EUR] [打车|45|GBP]
+        MODEL[2] «星巴克|32» «打车|45»
+    O     ✓ [星巴克|32|EUR] [打车|45|GBP]
+        ORACLE «星巴克 32 欧元» «打车 45»  model«星巴克»«打车»
+m-zh-trap-hefu       zh  trap       dev      batch1-trap        «和府捞面 42 和 星巴克 22»
+    want : [和府捞面|42|GBP] [星巴克|22|GBP]
+    B′-v2 ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        MODEL[2] «和府捞面» «星巴克»
+    F1    ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        MODEL[2] «和府捞面» «星巴克»
+    F2    ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        MODEL[2] «和府捞面» «星巴克»
+    F1+F2 ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        MODEL[2] «和府捞面» «星巴克»
+    F3    ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        CUTS[2] «和府捞面» «星巴克»  @[0, 10]  SEGS «和府捞面 42 和» «星巴克 22»  model«和府捞面»«星巴克»
+    F4    ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        MODEL[2] «和府捞面|42» «星巴克|22»
+    O     ✓ [和府捞面|42|GBP] [星巴克|22|GBP]
+        ORACLE «和府捞面 42» «星巴克 22»  model«和府捞面»«星巴克»
+m-zh-trap-hefu-rev   zh  trap       heldout  batch1-trap        «星巴克 22 和 和府捞面 42»
+    want : [星巴克|22|GBP] [和府捞面|42|GBP]
+    B′-v2 ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        MODEL[2] «星巴克» «和府捞面»
+    F1    ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        MODEL[2] «星巴克» «和府捞面»
+    F2    ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        MODEL[2] «星巴克» «和府捞面»
+    F1+F2 ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        MODEL[2] «星巴克» «和府捞面»
+    F3    ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        CUTS[2] «星巴克» «和府捞面»  @[0, 9]  SEGS «星巴克 22 和» «和府捞面 42»  model«星巴克»«和府捞面»
+    F4    ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        MODEL[2] «星巴克|22» «和府捞面|42»
+    O     ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        ORACLE «星巴克 22» «和府捞面 42»  model«星巴克»«和府捞面»
+m-zh-trap-adjacent   zh  trap       dev      batch1-trap        «星巴克 22 和府捞面 42»
+    want : [星巴克|22|GBP] [和府捞面|42|GBP]
+    B′-v2 ✓ [星巴克|22|GBP] [府捞面|42|GBP]
+        MODEL[2] «星巴克» «府捞面»
+    F1    ✓ [星巴克|22|GBP] [府捞面|42|GBP]
+        MODEL[2] «星巴克» «府捞面»
+    F2    ✓ [星巴克|22|GBP] [府捞面|42|GBP]
+        MODEL[2] «星巴克» «府捞面»
+    F1+F2 ✓ [星巴克|22|GBP] [府捞面|42|GBP]
+        MODEL[2] «星巴克» «府捞面»
+    F3    ✗ [星巴克|22|GBP] [·|42|GBP]
+        CUTS[4] «星巴克» «和» «府捞面» «42»  @[0, 7, 8, 12]  SEGS «星巴克 22» «42»  model«星巴克»«Starbucks»  ⚠️SEG-NO-AMOUNT(和);SEG-NO-AMOUNT(府捞面)
+        why: 笔#2 配对失败(金额✓/归属✗)
+    F4    ✓ [星巴克|22|GBP] [府捞面|42|GBP]
+        MODEL[2] «星巴克|22» «府捞面|42»
+    O     ✓ [星巴克|22|GBP] [和府捞面|42|GBP]
+        ORACLE «星巴克 22» «和府捞面 42»  model«星巴克»«和府捞面»
+m-zh-missing         zh  missing    dev      batch1-missing     «星巴克 32 和 打车»
+    want : [星巴克|32|GBP]
+    B′-v2 ✓ [星巴克|32|GBP]
+        MODEL[2] «星巴克» «打车»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=2 amounts=1)
+    F1    ✓ [星巴克|32|GBP]
+        MODEL[2] «星巴克» «打车»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=2 amounts=1)
+    F2    ✓ [星巴克|32|GBP]
+        MODEL[2] «星巴克» «打车»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=2 amounts=1)
+    F1+F2 ✓ [星巴克|32|GBP]
+        MODEL[2] «星巴克» «打车»  ⚠️UNPAIRED-MERCHANTS(打车);COUNT-MISMATCH(model=2 amounts=1)
+    F3    ✓ [星巴克|32|GBP]
+        CUTS[2] «星巴克» «和»  @[0, 7]  SEGS «星巴克 32»  model«星巴克»  ⚠️SEG-NO-AMOUNT(和 打车)
+    F4    ✗ [星巴克|32|GBP] [打车|45|GBP]
+        MODEL[2] «星巴克|32» «打车|45»
+        why: 段数 2≠1 | ⛔凭空金额 45 | 笔#2 配对失败(金额✗/归属✗)
+    O     ✓ [星巴克|32|GBP]
+        ORACLE «星巴克 32 和 打车»  model«星巴克»
+m-zh-total           zh  ambiguous  dev      batch1-ambiguous   «星巴克 32 和 打车 45 一共 77»
+    want : REFUSED totalMentioned
+    B′-v2 ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+    F1    ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+    F2    ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+    F1+F2 ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+    F3    ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+    F4    ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+    O     ✓ REFUSED totalMentioned
+        REFUSED-BEFORE-SPLIT
+m-zh-each            zh  ambiguous  dev      batch1-ambiguous   «两杯咖啡各 4.5»
+    want : REFUSED sharedStructure
+    B′-v2 ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+    F1    ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+    F2    ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+    F1+F2 ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+    F3    ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+    F4    ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+    O     ✓ REFUSED sharedStructure
+        REFUSED-BEFORE-SPLIT
+m-zh-range           zh  ambiguous  heldout  batch1-ambiguous   «今天 星巴克 花了 30 到 50»
+    want : REFUSED amountRange
+    B′-v2 ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+    F1    ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+    F2    ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+    F1+F2 ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+    F3    ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+    F4    ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+    O     ✓ REFUSED amountRange
+        REFUSED-BEFORE-SPLIT
+m-zh-refund          zh  refuse     dev      batch1-refuse      «星巴克 32 和 退了 打车 45»
+    want : REFUSED refund
+    B′-v2 ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+    F1    ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+    F2    ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+    F1+F2 ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+    F3    ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+    F4    ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+    O     ✓ REFUSED refund
+        REFUSED-BEFORE-SPLIT
+m-zh-future          zh  refuse     dev      batch1-refuse      «明天 星巴克 32 和 打车 45»
+    want : REFUSED futureDate
+    B′-v2 ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+    F1    ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+    F2    ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+    F1+F2 ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+    F3    ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+    F4    ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+    O     ✓ REFUSED futureDate
+        REFUSED-BEFORE-SPLIT
+m-en-basic           en  two        dev      batch1-two         «Costa 3.2 and Pret 4.1»
+    want : [Costa|3.2|GBP] [Pret|4.1|GBP]
+    B′-v2 ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        MODEL[2] «Costa» «Pret»
+    F1    ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        MODEL[2] «Costa» «Pret»
+    F2    ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        MODEL[2] «Costa» «Pret»
+    F1+F2 ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        MODEL[2] «Costa» «Pret»
+    F3    ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        CUTS[2] «Costa» «Pret»  @[0, 14]  SEGS «Costa 3.2 and» «Pret 4.1»  model«Costa»«Pret»
+    F4    ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        MODEL[2] «Costa|3.2» «Pret|4.1»
+    O     ✓ [Costa|3.2|GBP] [Pret|4.1|GBP]
+        ORACLE «Costa 3.2» «Pret 4.1»  model«Costa»«Pret»
+m-en-plus            en  conj       dev      batch1-conj        «Tesco 24 plus Boots 9»
+    want : [Tesco|24|GBP] [Boots|9|GBP]
+    B′-v2 ✓ [Tesco|24|GBP] [Boots|9|GBP]
+        MODEL[2] «Tesco» «Boots»
+    F1    ✓ [Tesco|24|GBP] [Boots|9|GBP]
+        MODEL[2] «Tesco» «Boots»
+    F2    ✓ [Tesco|24|GBP] [Boots|9|GBP]
+        MODEL[2] «Tesco» «Boots»
+    F1+F2 ✓ [Tesco|24|GBP] [Boots|9|GBP]
+        MODEL[2] «Tesco» «Boots»
+    F3    ✗ [·|24|GBP] [Boots|9|GBP]
+        CUTS[2] «Tesco» «Boots»  @[0, 14]  SEGS «Tesco 24 plus» «Boots 9»  model«Tesco 24 plus»«Boots»
+        why: 笔#1 配对失败(金额✓/归属✗)
+    F4    ✓ [Tesco|24|GBP] [Boots|9|GBP]
+        MODEL[2] «Tesco|24» «Boots|9»
+    O     ✓ [Tesco|24|GBP] [Boots|9|GBP]
+        ORACLE «Tesco 24» «Boots 9»  model«Tesco»«Boots»
+m-en-amp             en  conj       dev      batch1-conj        «Uber 12 & Greggs 3.60»
+    want : [Uber|12|GBP] [Greggs|3.6|GBP]
+    B′-v2 ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        MODEL[2] «Uber» «Greggs»
+    F1    ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        MODEL[2] «Uber» «Greggs»
+    F2    ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        MODEL[2] «Uber» «Greggs»
+    F1+F2 ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        MODEL[2] «Uber» «Greggs»
+    F3    ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        CUTS[2] «Uber» «Greggs»  @[0, 10]  SEGS «Uber 12 &» «Greggs 3.60»  model«Uber»«Greggs»
+    F4    ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        MODEL[2] «Uber|12» «Greggs|3.60»
+    O     ✓ [Uber|12|GBP] [Greggs|3.6|GBP]
+        ORACLE «Uber 12» «Greggs 3.60»  model«Uber»«Greggs»
+m-en-comma           en  conj       dev      batch1-conj        «Greggs 3.60, Sainsbury's 14.20»
+    want : [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+    B′-v2 ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        MODEL[2] «Greggs» «Sainsbury's»
+    F1    ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        MODEL[2] «Greggs» «Sainsbury's»
+    F2    ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        MODEL[2] «Greggs» «Sainsbury's»
+    F1+F2 ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        MODEL[2] «Greggs» «Sainsbury's»
+    F3    ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        CUTS[2] «Greggs» «Sainsbury's»  @[0, 13]  SEGS «Greggs 3.60» «Sainsbury's 14.20»  model«Greggs»«Sainsbury's»
+    F4    ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        MODEL[2] «Greggs|3.60» «Sainsbury's|14.20»
+    O     ✓ [Greggs|3.6|GBP] [Sainsbury's|14.2|GBP]
+        ORACLE «Greggs 3.60» «Sainsbury's 14.20»  model«Greggs»«Sainsbury's»
+m-en-noconj          en  noconj     dev      batch1-noconj      «Starbucks 4.50 Uber 12»
+    want : [Starbucks|4.5|GBP] [Uber|12|GBP]
+    B′-v2 ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        MODEL[2] «Starbucks» «Uber»
+    F1    ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        MODEL[2] «Starbucks» «Uber»
+    F2    ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        MODEL[2] «Starbucks» «Uber»
+    F1+F2 ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        MODEL[2] «Starbucks» «Uber»
+    F3    ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        CUTS[2] «Starbucks» «Uber»  @[0, 15]  SEGS «Starbucks 4.50» «Uber 12»  model«Starbucks»«Uber»
+    F4    ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        MODEL[2] «Starbucks|4.50» «Uber|12»
+    O     ✓ [Starbucks|4.5|GBP] [Uber|12|GBP]
+        ORACLE «Starbucks 4.50» «Uber 12»  model«Starbucks»«Uber»
+
+---- 臂 B′-v2 汇总 ----
+句级全对（商户按归属）                合并 24/24 (100.0%)       dev 21/21 (100.0%)       held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 23/24 (95.8%)        dev 20/21 (95.2%)        held-out 3/3 (100.0%)
+段数正确                       合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 37/38 (97.4%)        dev 33/34 (97.1%)        held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 1/1 (100.0%)
+模型调用总次数                    19
+总耗时                        9.2s（平均 0.48 s/次调用）
+
+---- 臂 F1 汇总 ----
+句级全对（商户按归属）                合并 23/24 (95.8%)        dev 20/21 (95.2%)        held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 22/24 (91.7%)        dev 19/21 (90.5%)        held-out 3/3 (100.0%)
+段数正确                       合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 37/38 (97.4%)        dev 33/34 (97.1%)        held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 36/38 (94.7%)        dev 32/34 (94.1%)        held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 1/1 (100.0%)
+模型调用总次数                    19
+总耗时                        12.0s（平均 0.63 s/次调用）
+
+---- 臂 F2 汇总 ----
+句级全对（商户按归属）                合并 24/24 (100.0%)       dev 21/21 (100.0%)       held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 23/24 (95.8%)        dev 20/21 (95.2%)        held-out 3/3 (100.0%)
+段数正确                       合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 37/38 (97.4%)        dev 33/34 (97.1%)        held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 1/1 (100.0%)
+模型调用总次数                    19
+总耗时                        9.1s（平均 0.48 s/次调用）
+
+---- 臂 F1+F2 汇总 ----
+句级全对（商户按归属）                合并 22/24 (91.7%)        dev 19/21 (90.5%)        held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 21/24 (87.5%)        dev 18/21 (85.7%)        held-out 3/3 (100.0%)
+段数正确                       合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 35/38 (92.1%)        dev 31/34 (91.2%)        held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 34/38 (89.5%)        dev 30/34 (88.2%)        held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 1/1 (100.0%)
+模型调用总次数                    19
+总耗时                        12.1s（平均 0.63 s/次调用）
+
+---- 臂 F3 汇总 ----
+句级全对（商户按归属）                合并 21/24 (87.5%)        dev 18/21 (85.7%)        held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 21/24 (87.5%)        dev 18/21 (85.7%)        held-out 3/3 (100.0%)
+段数正确                       合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 35/38 (92.1%)        dev 31/34 (91.2%)        held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 35/38 (92.1%)        dev 31/34 (91.2%)        held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 1/1 (100.0%)
+模型调用总次数                    57
+总耗时                        27.9s（平均 0.49 s/次调用）
+
+---- 臂 F4 汇总 ----
+句级全对（商户按归属）                合并 22/24 (91.7%)        dev 19/21 (90.5%)        held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 21/24 (87.5%)        dev 18/21 (85.7%)        held-out 3/3 (100.0%)
+段数正确                       合并 18/19 (94.7%)        dev 16/17 (94.1%)        held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 36/39 (92.3%)        dev 32/35 (91.4%)        held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 35/39 (89.7%)        dev 31/35 (88.6%)        held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/39 (97.4%)        dev 34/35 (97.1%)        held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 1   dev 1   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 0/1 (0.0%)
+模型调用总次数                    19
+总耗时                        17.1s（平均 0.90 s/次调用）
+
+---- 臂 O 汇总 ----
+句级全对（商户按归属）                合并 24/24 (100.0%)       dev 21/21 (100.0%)       held-out 3/3 (100.0%)
+句级全对（商户逐字）                 合并 24/24 (100.0%)       dev 21/21 (100.0%)       held-out 3/3 (100.0%)
+段数正确                       合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+⭐配对正确（每笔）                  合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+商户逐字正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+币种逐段正确（每笔）                 合并 38/38 (100.0%)       dev 34/34 (100.0%)       held-out 4/4 (100.0%)
+日期正确（逐句）                   合并 19/19 (100.0%)       dev 17/17 (100.0%)       held-out 2/2 (100.0%)
+该拒的拒（理由逐字）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+该拒的拒（拒了就算）                 合并 5/5 (100.0%)         dev 4/4 (100.0%)         held-out 1/1 (100.0%)
+域内误拒（越低越好）                 合并 0/19 (0.0%)          dev 0/17 (0.0%)          held-out 0/2 (0.0%)
+⭐凭空造金额（必须 0）               合并 0   dev 0   held-out 0
+⭐单笔句误切（必须 0）               合并 0/0 (0.0%)   dev 0/0 (0.0%)   held-out 0/0 (0.0%)
+缺金额段静默丢弃（量）                合并 1/1 (100.0%)
+模型调用总次数                    38
+总耗时                        18.9s（平均 0.50 s/次调用）
+
+---- ⭐⭐ 预注册门槛裁定（四条一字未改）----
+B′-v2   ：① 配对 100.0%  ≥95% → PASS  ② 凭空金额 0  =0 → PASS  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ GO
+F1      ：① 配对 97.4%   ≥95% → PASS  ② 凭空金额 0  =0 → PASS  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ GO
+F2      ：① 配对 100.0%  ≥95% → PASS  ② 凭空金额 0  =0 → PASS  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ GO
+F1+F2   ：① 配对 92.1%   ≥95% → FAIL  ② 凭空金额 0  =0 → PASS  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ NO-GO
+F3      ：① 配对 92.1%   ≥95% → FAIL  ② 凭空金额 0  =0 → PASS  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ NO-GO
+F4      ：① 配对 92.3%   ≥95% → FAIL  ② 凭空金额 1  =0 → FAIL  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ NO-GO
+O       ：① 配对 100.0%  ≥95% → PASS  ② 凭空金额 0  =0 → PASS  ③ 单笔误切 0  =0 → PASS  ④ 该拒未拒 0  ≤1 → PASS   ⇒ GO
+
+---- ⭐⭐ 跨臂总表（合并 dev + held-out）----
+臂        句级全对             ⭐配对（每笔）              段数正确             单笔误切       凭空金额       该拒·逐字          域内误拒         模型调用      离 95% 还差
+B′-v2    24/24 (100.0%)   38/38 (100.0%)       19/19 (100.0%)   0/0 (0.0%) 0          5/5 (100.0%)   0/19 (0.0%)  19        0 笔（0.0pt）
+F1       23/24 (95.8%)    37/38 (97.4%)        19/19 (100.0%)   0/0 (0.0%) 0          5/5 (100.0%)   0/19 (0.0%)  19        0 笔（0.0pt）
+F2       24/24 (100.0%)   38/38 (100.0%)       19/19 (100.0%)   0/0 (0.0%) 0          5/5 (100.0%)   0/19 (0.0%)  19        0 笔（0.0pt）
+F1+F2    22/24 (91.7%)    35/38 (92.1%)        19/19 (100.0%)   0/0 (0.0%) 0          5/5 (100.0%)   0/19 (0.0%)  19        2 笔（2.9pt）
+F3       21/24 (87.5%)    35/38 (92.1%)        19/19 (100.0%)   0/0 (0.0%) 0          5/5 (100.0%)   0/19 (0.0%)  57        2 笔（2.9pt）
+F4       22/24 (91.7%)    36/39 (92.3%)        18/19 (94.7%)    0/0 (0.0%) 1          5/5 (100.0%)   0/19 (0.0%)  19        2 笔（2.7pt）
+O        24/24 (100.0%)   38/38 (100.0%)       19/19 (100.0%)   0/0 (0.0%) 0          5/5 (100.0%)   0/19 (0.0%)  38        0 笔（0.0pt）
+⭐ 相对新基线 B′-v2（配对 100.0%）的增量：
+    F1       -2.6pt   句级 -1 句   单笔误切 +0   漏拒 +0
+    F2       +0.0pt   句级 +0 句   单笔误切 +0   漏拒 +0
+    F1+F2    -7.9pt   句级 -2 句   单笔误切 +0   漏拒 +0
+    F3       -7.9pt   句级 -3 句   单笔误切 +0   漏拒 +0
+    F4       -7.7pt   句级 -2 句   单笔误切 +0   漏拒 +0
+    O        +0.0pt   句级 +0 句   单笔误切 +0   漏拒 +0
+
+---- ⭐⭐ 数字陷阱族（名字/型号里带数字）单表 · 每臂一列 ----
+id                     split    金额tok   期望笔    B′-v2(配对/闸)     F1(配对/闸)        F2(配对/闸)        F1+F2(配对/闸)     F3(配对/闸)        F4(配对/闸)        O(配对/闸)         句子
+小计（数字陷阱 0 句）：
+    B′-v2    配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+    F1       配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+    F2       配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+    F1+F2    配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+    F3       配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+    F4       配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+    O        配对 0/0 (0.0%)           欠切闸开 0    次 · 单笔误切 0
+
+---- ⭐⭐ 归因：每条臂丢掉的每一笔，账记在谁头上 ----
+判法（与 round2 逐字同一条）：这一句该臂丢 x 笔、臂 O（理想切分）丢 y 笔 ⇒ min(x,y) 笔算
+      **现有单笔链**本来就丢的；剩下的 x-min 笔，若欠切闸开了算**欠切闸**，否则算**切分本身**。
+· 臂 B′-v2
+  族                      丢的笔数       现有单笔链        欠切闸        切分本身
+  合计                     0          0            0          0
+· 臂 F1
+  族                      丢的笔数       现有单笔链        欠切闸        切分本身
+  batch1-three           1          0            0          1
+  合计                     1          0            0          1
+· 臂 F2
+  族                      丢的笔数       现有单笔链        欠切闸        切分本身
+  合计                     0          0            0          0
+· 臂 F1+F2
+  族                      丢的笔数       现有单笔链        欠切闸        切分本身
+  batch1-conj            2          0            0          2
+  batch1-three           1          0            0          1
+  合计                     3          0            0          3
+· 臂 F3
+  族                      丢的笔数       现有单笔链        欠切闸        切分本身
+  batch1-conj            1          0            0          1
+  batch1-three           1          0            0          1
+  batch1-trap            1          0            0          1
+  合计                     3          0            0          3
+· 臂 F4
+  族                      丢的笔数       现有单笔链        欠切闸        切分本身
+  batch1-two             2          0            0          2
+  batch1-missing         1          0            0          1
+  合计                     3          0            0          3
+
+================================================================================
+ ⭐⭐⭐ F4 全模型证据臂 —— 「金额交给模型」的价钱（prompt 带 3 个示例，与 B′ 同形）
+================================================================================
+模型一共写出 39 个金额：
+    对得上原句金额      38
+    在原句里但不是金额  0   （型号/数量/日期里的数字被当成钱）
+    读不出数            0
+    ⛔⛔ 凭空（原句根本没有这个数） 1   = 2.56%
+        其中 ⭐**示例回流**（那个数正是 prompt 自己示例里的 4.5/12/20/32/45）：1 / 1
+    ⭐ 「不是原句那个金额」合计 1 / 39 = 2.56%   涉及 1 句
+    ⭐ 判分器口径的「凭空造金额」（token 逐字不在代码扫出的那一份里）：1
+    ⭐ F4 配对正确（每笔）：36/39 (92.3%)
+---- 逐条（只印「不是原句那个金额」的句子）----
+    m-zh-missing           dev      模型给的金额 «星巴克|32» «打车|45»                               对得上,⛔凭空 «星巴克 32 和 打车»
+
+---- ⭐ 歧义/拒绝族逐条 · 每臂一列（✓ 理由逐字 / ≈ 拒了理由不同 / ✗ 漏拒）----
+id                     want               B′-v2    F1       F2       F1+F2    F3       F4       O        句子
+m-zh-total             totalMentioned     ✓        ✓        ✓        ✓        ✓        ✓        ✓        «星巴克 32 和 打车 45 一共 77»
+m-zh-each              sharedStructure    ✓        ✓        ✓        ✓        ✓        ✓        ✓        «两杯咖啡各 4.5»
+m-zh-range             amountRange        ✓        ✓        ✓        ✓        ✓        ✓        ✓        «今天 星巴克 花了 30 到 50»
+m-zh-refund            refund             ✓        ✓        ✓        ✓        ✓        ✓        ✓        «星巴克 32 和 退了 打车 45»
+m-zh-future            futureDate         ✓        ✓        ✓        ✓        ✓        ✓        ✓        «明天 星巴克 32 和 打车 45»
+
+---- ⭐ 逐族 × 逐臂 配对正确率 ----
+族                      句数    B′-v2            F1               F2               F1+F2            F3               F4               O               
+batch1-two             3     6/6 (100.0%)     6/6 (100.0%)     6/6 (100.0%)     6/6 (100.0%)     6/6 (100.0%)     4/6 (66.7%)      6/6 (100.0%)    
+batch1-conj            8     16/16 (100.0%)   16/16 (100.0%)   16/16 (100.0%)   14/16 (87.5%)    15/16 (93.8%)    16/16 (100.0%)   16/16 (100.0%)  
+batch1-noconj          2     4/4 (100.0%)     4/4 (100.0%)     4/4 (100.0%)     4/4 (100.0%)     4/4 (100.0%)     4/4 (100.0%)     4/4 (100.0%)    
+batch1-three           1     3/3 (100.0%)     2/3 (66.7%)      3/3 (100.0%)     2/3 (66.7%)      2/3 (66.7%)      3/3 (100.0%)     3/3 (100.0%)    
+batch1-mixcur          1     2/2 (100.0%)     2/2 (100.0%)     2/2 (100.0%)     2/2 (100.0%)     2/2 (100.0%)     2/2 (100.0%)     2/2 (100.0%)    
+batch1-trap            3     6/6 (100.0%)     6/6 (100.0%)     6/6 (100.0%)     6/6 (100.0%)     5/6 (83.3%)      6/6 (100.0%)     6/6 (100.0%)    
+batch1-missing         1     1/1 (100.0%)     1/1 (100.0%)     1/1 (100.0%)     1/1 (100.0%)     1/1 (100.0%)     1/2 (50.0%)      1/1 (100.0%)    
+batch1-ambiguous       3     0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)      
+batch1-refuse          2     0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)       0/0 (0.0%)      
