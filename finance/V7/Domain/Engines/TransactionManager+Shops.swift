@@ -108,4 +108,39 @@ extension TransactionManager {
         shop.isUserCreated = true
         ShopsEngine.makeIdentityUnique(shop, among: others)
     }
+
+    // MARK: - 规则指向关着的店（下一版五件小事之一；POST-1.0 7.9；RULINGS H5-150）
+    //
+    //  关店没给新去处时，指向它的商家规则原样留着（规则本身一律不动：不删、不改指向，店再开它就又生效）。
+    //  凡是**按商家规则自动定店**的地方 —— 保存时的 `suggestCategory`（刷卡 / 银行 / 固定账单 / 改账留空）、截图记账的预填、
+    //  一句话记账的预填 —— 规则指向的店关着，就当这条规则**没命中**：小票不再被悄悄记进一家招牌收起来的店
+    //  （v7 自己的猜店 `RulesEngine.guess` 早就是这么写的：「关掉的店不猜」）。
+    //  ⛔ `matchingRule(for:)` 本身不动：规则管理页、导入冲突、`upsertRule` 都靠它看到**全部**规则，包括指向关着的店的。
+
+    /// 这个名字（规则里存的 `category`）指的是不是一家**关着的**店。解析不到店（1.0 留下的自由分类名等）= false，老行为不动。
+    func namesClosedShop(_ name: String) -> Bool {
+        ShopNaming.resolve(name, context: context)?.isClosed == true
+    }
+
+    /// 「只认指向开着的店的规则」：`matchingRule(for:)` 的赢家规则指向的店关着 ⇒ nil（当这条规则没命中）；
+    /// 解析不到店的、指向开着的店的照旧返回那条规则。⚠️ 不退而求其次去找排在后面的另一条规则（同 `RulesEngine.guess`）。
+    func openShopRule(for merchant: String) -> CategoryRule? {
+        guard let rule = matchingRule(for: merchant) else { return nil }
+        return namesClosedShop(rule.category) ? nil : rule
+    }
+
+    /// 一句话记账：草稿的分类指向一家**关着的店**、而且不是用户自己点名的 ⇒ 清掉分类、证据改成没证据 —— 与
+    /// `LedgerSentenceExtractor.applyingCategoryRule`（`finance/Services/`，⛔ 不动）里「换了商户」那一支同样的写法。
+    /// 之后确认框印「按你的规则归类」、保存时 `save` 走 `suggestCategory`（同样当没命中）落「其他」。
+    /// 两种来源都清：商家规则给的（`categoryEvidence == .merchantRule`），和**模型自己挑的**（给模型的店名单是
+    /// `getAllCategoryNames()`，关着的店也在里面，挑中了它也等于悄悄记进一家招牌收起来的店；2026-12-15 补）。
+    /// 用户自己点名的分类（`categoryWasUserSelected` / `.userText`）、指向开着的店的、没有分类的原样返回。
+    func clearingClosedShopRule(in draft: LedgerSentenceDraft) -> LedgerSentenceDraft {
+        guard !draft.categoryWasUserSelected, draft.categoryEvidence != .userText,
+              let category = draft.category, namesClosedShop(category) else { return draft }
+        var out = draft
+        out.category = nil
+        out.categoryEvidence = .noEvidence
+        return out
+    }
 }

@@ -2,7 +2,7 @@
 //  MockupScreensAIA3.swift
 //  finance · v7 AI 接口批 · 单元 A3 的稿图屏注册（`-v7Screen <id>` / 夹具模式下的 `paylog://mock/<id>`）
 //
-//  86-chat-help · 87-chat-handoff · 88-chat-wait · 89-help · 90-chat-empty（15-ask 仍在 MockupScreensU6，A3 改写过）。
+//  86-chat-help · 87-chat-handoff · 88-chat-wait · 89-help · 90-chat-empty · 238-chat-reconsent（15-ask 仍在 MockupScreensU6，A3 改写过）。
 //  写法照 `MockupScreensU6.swift`：prepare 运行时库里已是稿图数据集、路由在街区根页；这里切到掌柜频道、往 `KeeperChat.shared`
 //  里放这一屏的几轮（`begin` → 设 `say` → `add` 块）。时间照稿图钉（`MockupFixture.date`）。⛔ 不调模型、不连网、不写库。
 //  掌柜的话：这几屏演的是联网那条路（模型写的答句），稿图里的句子照抄（中文 screens.html、英文 i18n-en-4.js）；句子里的数
@@ -35,10 +35,24 @@ enum MockupScreensAIA3 {
             router.go(.keeper)
             MockupAIA3.prepareWait(lang: MockupFixture.defaultLang)
         },
+        MockupScreen(id: "238-chat-reconsent") { router, _ in
+            // 238：再摆那张卡 —— 1.0 点过头、订着掌柜联网的人，更新后第一次对掌柜说话（题 490 / 491 = A）。订着 ⇒ 订阅换到「订阅中」（卡上没有价钱那一行）。
+            // 启动时给了 `-v7Sub` 就听启动参数的。
+            MockupScreensSUBA.show(.active)
+            router.go(.keeper)
+            MockupAIA3.prepareReconsent(lang: MockupFixture.defaultLang)
+        },
         MockupScreen(id: "89-help") { router, _ in
             HelpPageSource.mockupSections = MockupAIA3.helpSections()
             router.go(.keeper)
-            router.push(.help(id: MockupAIA3.newDayHelpID))
+            // 下一版 · 中国内地（只有 DEBUG 构建、启动参数带 `-STDebugHelpID <id>` 才走这一支；没带 = 与改前逐字节相同）：
+            // 推那一节的帮助页，并且不把那个 id 放进 `mockupSections`（让帮助页读打包的 `AssistantHelpIndex.current`，内地那份也能实拍）。
+            if let debugID = MockupAIA3.debugHelpID {
+                HelpPageSource.mockupSections[debugID] = nil
+                router.push(.help(id: debugID))
+            } else {
+                router.push(.help(id: MockupAIA3.newDayHelpID))
+            }
         },
         MockupScreen(id: "90-chat-empty") { router, _ in
             KeeperChat.shared.reset()
@@ -57,6 +71,20 @@ enum MockupAIA3 {
     static let newDayHelpID = "num.business_day_key"
     static let billingDayID = "period.set_billing_day"
     static let missedCloseID = "close.missed_day"
+
+    /// 启动参数 `-STDebugHelpID <id>`（只在 DEBUG 构建里认；Release 恒 nil）：89 屏改推那一节的帮助页（见 `MockupScreensAIA3.screens` 的 89）。
+    /// 写法照 `V7LaunchOptions.parse` 的 `value(after:)`：成对出现、值去空白、空值或另一个以 `-v7` 起头的参数不算。
+    static var debugHelpID: String? {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.lastIndex(of: "-STDebugHelpID"), i + 1 < args.count else { return nil }
+        let value = args[i + 1].trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty, !value.hasPrefix("-v7") else { return nil }
+        return value
+        #else
+        return nil
+        #endif
+    }
 
     // MARK: 86 怎么办 / 为什么 / 带你去 / 做不到
 
@@ -150,7 +178,21 @@ enum MockupAIA3 {
     /// App 里卡一出来会话流就滚到底，那一句本来就会被顶到屏外），页头照 App 印副标题（稿图 88 现在是 `chat(…)` 不带 `{ sub: '' }`，所以这一屏不设 `hidesSubtitle`）。
     static func prepareWait(lang: String) {
         let turn = KeeperChat.shared.begin(said: "", at: at(14, 36), scrollsIntoView: false)
-        turn.add(.consent(KeeperConsentCardModel(onDeviceReady: true)))
+        // 下一版 · 中国内地：稿图 88 画的是「有 Apple 智能」的人；这里取 `KeeperRegion.onDeviceModelAllowed`（非内地 = true，与改前相同；
+        // 内地店面 = false，同意卡「先不用」那一行落「掌柜先歇着」，与真机上一致）。
+        turn.add(.consent(KeeperConsentCardModel(onDeviceReady: KeeperRegion.onDeviceModelAllowed)))
+    }
+
+    // MARK: 238 再摆的同意卡
+
+    /// 稿图 238（只美国那张卡有；订着的人才会被再摆）：和 88 同一张卡，区别三处 —— 页眉右边是「新加了一行 · 设置里能关」（`reprompt: true`）、
+    /// 「会发出去」多了第 6 小行「截图记账：…」、「不会发」带上「截图本身」（这两处 88 也有了，因为 88 也是美国那张卡）；订着 ⇒ 没有「联网要订阅」那一行；
+    /// 押着一句话（`heldUtterance`：真的会在答「好」之后接着办它；这一屏不画「你的一句」，同 88 —— 卡高到会话流本来就把那一句顶出屏外）。
+    /// 区写死 `.us`（再摆的卡一定是美国卡，不跟显示用的那一区走，免得内地店面的夹具机拍出内地卡）。「先不用」那一行按有没有 Apple 智能分两句，跟 88 一样取 `KeeperRegion.onDeviceModelAllowed`。
+    static func prepareReconsent(lang: String) {
+        let turn = KeeperChat.shared.begin(said: "", at: at(14, 36), scrollsIntoView: false)
+        turn.add(.consent(KeeperConsentCardModel(onDeviceReady: KeeperRegion.onDeviceModelAllowed,
+                                                 heldUtterance: L("咖啡 32", "coffee 32", lang), region: .us, reprompt: true)))
     }
 
     // MARK: 89 帮助页

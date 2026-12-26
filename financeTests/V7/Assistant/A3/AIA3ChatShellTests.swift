@@ -31,17 +31,17 @@ struct AIA3ChatShellTests {
         // N5：稿图 90 改版多了三句；第三轮 S2b：「看」那一排多一颗「订阅到哪天」；S4 合线：「记」那一排多一颗「晚饭小李付的，我欠他 24」（S3 留的）
         #expect(zh.map(\.items.count) == [4, 5, 3, 4, 4, 2])
         #expect(zh[2].items.last == "订阅到哪天")
-        #expect(zh[0].items == ["星巴克 32", "Nando’s 96 四个人 AA", "AA，小李付的，我欠他 24", "晚饭小李付的，我欠他 24"])
-        #expect(zh[3].items == ["把星巴克那笔删了", "这个月 Tesco 都改成日用", "撤销", "咖啡额度改成 150"])
+        #expect(zh[0].items == ["咖啡 32", "晚饭 96 四个人 AA", "AA，小李付的，我欠他 24", "晚饭小李付的，我欠他 24"])
+        #expect(zh[3].items == ["把咖啡那笔删了", "这个月超市都改成日用", "撤销", "咖啡额度改成 150"])
         // 第三轮 S4：六排逐句对过新稿 90（383eaeea）；「为什么」那一排第一颗换成「半夜 1 点记的账算哪天」（F1-5）。
-        #expect(zh[1].items == ["这个月咖啡喝了多少", "今年的 Tesco 都列出来", "8 号那天买了什么", "谁还欠我钱", "我还欠谁钱"])
+        #expect(zh[1].items == ["这个月咖啡喝了多少", "今年的咖啡都列出来", "8 号那天买了什么", "谁还欠我钱", "我还欠谁钱"])
         #expect(zh[2].items == ["上个月的月结单", "钱主要花在哪几类", "订阅到哪天"])
         #expect(zh[4].items == ["帮我收摊", "开一家宠物店", "先还小王 100", "固定账单在哪改"])
         #expect(zh[5].items == ["半夜 1 点记的账算哪天", "这个月为什么比上月多"])
         let en = KeeperFormat.exampleRows(lang: "en")
         #expect(en.map(\.label) == ["Log", "Ask", "See", "Fix", "Do", "Why"])        // UI-SPEC §12.1
         #expect(en[1].items[2] == "What did I buy on the 8th")
-        #expect(en[0].items[1] == "Nando's 96 split four ways")
+        #expect(en[0].items[1] == "Dinner 96 split four ways")
     }
 
     // MARK: - 滚到底

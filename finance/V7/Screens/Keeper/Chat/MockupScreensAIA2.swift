@@ -113,7 +113,7 @@ enum MockupScreensAIA2 {
         let zh = lang.hasPrefix("zh")
         func add(_ d: Int, _ shop: String, _ merchant: String, _ amount: Double, _ note: String, tax: Bool = false) {
             let at = MockupFixture.date(2026, 10, d, 12, 0)
-            context.insert(Transaction(amount: amount, currencyCode: "GBP", merchant: merchant, date: at, category: shop,
+            context.insert(Transaction(amount: MockupLongSum.ls(amount), currencyCode: MockupLongSum.currencyCode, merchant: merchant, date: at, category: shop,
                                        cardName: "Visa 4821", createdAt: at, note: note,
                                        taxTag: tax ? Transaction.taxRelevantTag : nil, source: ReceiptSource.manual))
         }
@@ -209,7 +209,7 @@ enum MockupScreensAIA2 {
         for r in rows { context.delete(r) }
         let zh = lang.hasPrefix("zh")
         func add(_ h: Int, _ m: Int, _ shop: String, _ merchant: String, _ amount: Double, _ note: String) {
-            context.insert(Transaction(amount: amount, currencyCode: "GBP", merchant: merchant,
+            context.insert(Transaction(amount: MockupLongSum.ls(amount), currencyCode: MockupLongSum.currencyCode, merchant: merchant,
                                        date: MockupFixture.date(2026, 11, 8, h, m), category: shop,
                                        cardName: "Visa 4821", createdAt: MockupFixture.date(2026, 11, 8, h, m),
                                        note: note, source: ReceiptSource.manual))

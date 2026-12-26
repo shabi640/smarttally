@@ -9,20 +9,30 @@
 //  否则街区。引导不是另一棵树：它是「街区」频道的根页（`router.onboarding != nil` 时），这样 54 屏点招牌能真的
 //  push `.shopPay`、56 屏能开 `.power` 弹层、54 / 55 的气泡（`STOverlay.coach`）盖在真的掌柜条上 —— 都靠壳的栈和弹层宿主。
 //
+//  iPhone Duo 适配（D4，契约 docs/v7/duo/CONTRACT.md §2.2）：两个壳二选一 —— 手机族（`layout.family == .phone`）走 `StreetShell`，Duo 族走 `DuoShell`。
+//  族在进程里粘住（只会 phone → duo 一次，发生在启动那一下），所以开合、转向、分屏都不翻这个 `if`；根上只读 `layout.family`
+//  （`STLayoutModel` 只在值变了才赋值，手机上 family 恒为 phone ⇒ 根不会因为读数重画）。
+//  手机这一支为什么一个像素不变（G3-1）：`StreetShell(` 那一段逐字搬进 `PhoneRoot`（一个字符没改），壳的类型和构造语句都和以前一样；
+//  手机路径上 SwiftUI 的树比改前只多 `RootShellSwitch` 的 `if`（族粘住，手机恒走 else）、两支各一个无过渡的标记（`.transition(.identity)`，原因见 `RootShellSwitch`）和 `PhoneRoot` 一层。
+//  姿态探针（`STPostureProbe`）**不在这棵树里**：它装在树外一个看不见的独立窗口里（`STPostureProbeWindow`，`financeApp.init` 装）。
+//  原来挂在这里的 `.background { 探针 }` 被第 4 轮量具（`DuoShellPhonePixelTests`）量到：描边图标的边缘像素对树形敏感，根上多一层背景就可能翻 1，所以挪走了。
+//
 
 import SwiftUI
 import SwiftData
 
 struct RootComposition: View {
 
+    /// 判族 / 判样子的模型（`financeApp` 持有；探针往里写读数，Duo 的壳读）。
+    let layout: STLayoutModel
+
     var body: some View {
-        StreetShell(
-            street: { StreetHome() },                              // U1（总控 11-09 接）
-            board: { BoardHome() },                                // U3（总控 11-09 接）
-            ledger: { LedgerHome() },                              // U4（总控 11-09 接）
-            keeper: { KeeperHome() },                              // U6（总控 11-09 接）
-            onboarding: { step in OnboardingFlow(step: step) }     // U11（总控 11-09 接）
-        )
+        RootShellSwitch(duo: layout.family == .duo, layout: layout)
+        // 窄屏判据（窗口宽 < 402，`\.stNarrow`）和这一格的度量表（`\.stPane`；这一批总开关 `STPhoneTier.enabled` 关着 = 恒是手机常数）全 App 只在这一处量、这一处写，
+        // 往壳里的一切（频道栈、弹层、覆盖层、引导、订阅页）传下去；402 及更宽上 `\.stNarrow` 是 false，视图一个像素不变。各管什么见 `STNarrow.swift` 文件头。
+        // 套在 `RootShellSwitch` 外面（手机上里面就是原来的 `StreetShell`）。折叠屏族（`layout.family` 从 phone 变成 duo 一次后粘住，普通 iPhone 恒 phone）：
+        // 根上的 `\.stPane` 恒给手机常数（各格由壳自己写各格的，总开关开了也不落进 SE 那一份）；窄屏判据 `\.stNarrow` 不分族，折叠屏上根上量到的窗口都 ≥ 402，各格读到 false。
+        .stNarrowRoot(duo: layout.family == .duo)
     }
 
     /// 首次显示：没完成引导、也不是 `-v7Screen` 实拍 → 引导第一步（53 开街）；否则 nil（街区）。
@@ -34,6 +44,8 @@ struct RootComposition: View {
     /// 契约 §4；E7 的注入点见 `finance/V7/Keeper/KeeperActions.swift` 文件头与 docs/v7/E7-NOTES.md。
     @MainActor
     static func wire(router: AppRouter, keeper: KeeperBridge, context: ModelContext) {
+        // 下一版 · 中国内地：先开始读 App Store 店面（后台任务，不等结果；只在店面是内地时才存一个键，非内地存储里什么都不多）。
+        KeeperRegionStore.start()
         router.effects = .live(context: context)
         // ⚠️ 先设 sharedActions 再碰 `KeeperEngine.shared`：引擎建出来的那一刻就把 sharedActions 抄进自己的 `actions` 了。
         KeeperEngine.sharedActions = ShellKeeperActions()
@@ -72,10 +84,72 @@ struct RootComposition: View {
             guard let router else { return }
             SubscriptionNav.openFromNotification(router)
         }
+        #if DEBUG
+        // 界面测试：`-STDebugOnDeviceModel ready`（夹具模式下）⇒ 端侧模型换成规则层替身 `RulesOnlyKeeperModel`，不跑真模型；别的情况是 nil = 照旧 `LiveKeeperModel`。
+        // Release 构建里没有这一段（见 `OnDeviceModelGate`）。
+        let conversation = KeeperConversation(transport: transport, deviceModel: OnDeviceModelGate.debugDeviceModel)
+        #else
         let conversation = KeeperConversation(transport: transport)
+        #endif
         conversation.install(router: router, context: context)
         conversation.listenForConsentChanges()       // 设置页改了联网答复（F1 发 settingsChanged）→ 工具循环新开一段
+        // 下一版 · 截图记账：同意卡的版本（1.0 点过头的人是版本 1，美国那张卡点「好，可以」记 2）；版本 < 2、订着的人下次说话时再摆一次卡。
+        // 会话编排里这几个读写默认是 nil（单测 / 无界面入口用假的同意读写，不碰用户的卡版本），App 里在这里接上真的那一份。
+        conversation.useLiveCardRevision()
         conversation.listenForSubscriptionChanges()  // 订阅中途没了（到期 / 退款 / 过了宽限期）→ 照「撤回联网」那一套当场停（S1）
         keeper.conversation = conversation
+    }
+}
+
+/// 手机那一支：原来 `RootComposition.body` 的内容，一个字符没改地搬到这里（`StreetShell` 的类型与构造语句和以前逐字相同）。
+private struct PhoneRoot: View {
+
+    var body: some View {
+        StreetShell(
+            street: { StreetHome() },                              // U1（总控 11-09 接）
+            board: { BoardHome() },                                // U3（总控 11-09 接）
+            ledger: { LedgerHome() },                              // U4（总控 11-09 接）
+            keeper: { KeeperHome() },                              // U6（总控 11-09 接）
+            onboarding: { step in OnboardingFlow(step: step) }     // U11（总控 11-09 接）
+        )
+    }
+}
+
+/// Duo 那一支（同样五个槽 + 路由的目的页 `DuoRouteView`）。非泛型的具名结构体：`RootShellSwitch` 的类型只剩 `_ConditionalContent<DuoRoot, PhoneRoot>`，
+/// 手机上解这个类型时不用把 `DuoShell` 的六个泛型整个解一遍（类型深度，真机栈 1 MB）。
+private struct DuoRoot: View {
+    let layout: STLayoutModel
+
+    var body: some View {
+        DuoShell(layout: layout,
+                 street: { StreetHome() },
+                 board: { BoardHome() },
+                 ledger: { LedgerHome() },
+                 keeper: { KeeperHome() },
+                 onboarding: { step in OnboardingFlow(step: step) },
+                 destination: { DuoRouteView(route: $0) })
+    }
+}
+
+/// 两个壳二选一（契约 §2.2）：Duo 族走 `DuoRoot`（`DuoShell`），其余走 `PhoneRoot`（`StreetShell`）。
+/// 只在族变的那一下（启动时 phone → duo，一次）翻；族粘住，之后开合、转向、分屏都在同一支里。
+private struct RootShellSwitch: View {
+    let duo: Bool
+    let layout: STLayoutModel
+
+    var body: some View {
+        // ⚠️ 两支都带 `.transition(.identity)`，别拿掉：`RootShellSwitch` 是条件分支，合并折叠屏支线之后手机冷启动时街区首页挂了两份
+        // （第一份 onAppear 之后第二份紧跟着又 onAppear、又读一遍库，随后拆掉一份；2026-12-09 实测，iPhone 17 Pro 模拟器、不传 `-v7Screen`：
+        // `StreetHome` 的 onAppear 两次 + onDisappear 一次，改前一次 + 零次）。被拆掉那一份的 `onDisappear` 调 `clearHint()`，两份读出来的占位字是同一句，
+        // 「只清自己设的那一句」的判据（字相等）分不出是谁，把活着那一份设的 `KeeperBridge.placeholderOverride` 一起清了：隔了三天以上没记账的人冷启动，
+        // 街区上掌柜条本该写「N 天没开门了，今天记一张？」，变回平常的「跟掌柜说一句：星巴克 32」。
+        // 原因没追到 SwiftUI 里面，只量到：去掉条件分支（直接 `PhoneRoot()`）就只挂一次；条件分支外面再包 `ZStack` / `Group`、换成 `AnyView` 都照样挂两次；
+        // 两支标上无过渡（这一行）就只挂一次（加上之后连着三趟冷启动都是 onAppear 一次、onDisappear 零次）。折叠屏那一翻（启动时 phone → duo，一次）也不要过渡，不受影响。
+        // 同一个条件分支还带来另一件事：壳的第一次 `onAppear` 比 `financeApp` 里 `.task { startUp }` 晚一拍，那一件在 `StreetShell.visited` 那边兜。
+        if duo {
+            DuoRoot(layout: layout).transition(.identity)
+        } else {
+            PhoneRoot().transition(.identity)
+        }
     }
 }

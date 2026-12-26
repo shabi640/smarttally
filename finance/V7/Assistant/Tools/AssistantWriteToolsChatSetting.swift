@@ -2,11 +2,13 @@
 //  AssistantWriteToolsChatSetting.swift
 //  finance · v7 AI 接口批 · propose_setting：改一项设置（单元 C2；规格 §5.4 `propose_setting` 2275–2332；稿图 92 第二张）
 //
-//  · 只认规格列出的七项：billing_day · home_currency · close_reminder · sound · location_on_receipts · late_entry_stamps · board_weekly。
+//  · 只认六项：billing_day · home_currency · close_reminder · location_on_receipts · late_entry_stamps · board_weekly。
+//    （规格 `interfaces.json` 里还列着 `sound`；1.1 起音效开关没了，工具定义的枚举去掉它，见 `scripts/v7/ai/build-tools.py` 的 `OVERRIDES`；
+//    模型要是还传 `sound`，走下面 `unknownKey` 的通用那一路 = `invalid`「key 的取值不对。」。）
 //  · ⛔⛔ 「掌柜联网」（联网同意，`AssistantConsentStore`）**不是**一项能经接口改的设置：那必须是用户自己在同意卡或设置页上按的
 //    （RULINGS A7、苹果审核 5.1.2(i)）。这里没有任何一行写 `AssistantConsentStore`；模型拿联网那几种叫法来要，回 `unsupported`
 //    （`AIC2SettingTests.consentCanNeverBeChangedThroughTheTool` 钉着）。
-//  · 五个开关：确认小票（`tone: .irreversible`，页眉橙字「撤销不了」+ 橙线「开关不进回执，撤销不了…」），按「好」才写
+//  · 四个开关：确认小票（`tone: .irreversible`，页眉橙字「撤销不了」+ 橙线「开关不进回执，撤销不了…」），按「好」才写
 //    `SettingsToggle.set`（与设置页那颗开关同一个函数）；打开收摊提醒顺手要通知权限（同设置页；只有用户能点「允许」）。
 //  · 结账日 / 主币种：⛔ 不在聊天里直接写。预选好放进预填槽（契约 §2.10），开现有的弹层（62 结账日 / 主币种弹层），会话流留一条去处条，
 //    工具**立刻**回 `awaiting_user`（契约 §2.12 第 4 步）。用户在弹层上按了保存 → 弹层调 `AssistantSettingSheets.saved…` → 预览了结
@@ -17,21 +19,19 @@
 import Foundation
 import SwiftData
 
-/// 规格列出的七项（rawValue = 入参 `key` 的取值）。
+/// 认的六项（rawValue = 入参 `key` 的取值）。
 enum AssistantSettingKey: String, CaseIterable, Sendable {
     case billingDay = "billing_day"
     case homeCurrency = "home_currency"
     case closeReminder = "close_reminder"
-    case sound
     case locationOnReceipts = "location_on_receipts"
     case lateEntryStamps = "late_entry_stamps"
     case boardWeekly = "board_weekly"
 
-    /// 五个开关对应设置页的那一颗（结账日 / 主币种 = nil）。
+    /// 四个开关对应设置页的那一颗（结账日 / 主币种 = nil）。
     var toggle: SettingsToggle? {
         switch self {
         case .closeReminder: return .closeReminder
-        case .sound: return .sound
         case .locationOnReceipts: return .location
         case .lateEntryStamps: return .lateStamps
         case .boardWeekly: return .boardWeekly
@@ -91,7 +91,7 @@ struct ProposeSettingTool: AssistantTool {
         }
     }
 
-    /// 不在七项里的 key：联网同意的叫法、v7 砍掉的设置 → `unsupported`；其余（拼错的）→ `invalid`。
+    /// 不在六项里的 key：联网同意的叫法、v7 砍掉的设置 → `unsupported`；其余（拼错的）→ `invalid`。
     static func unknownKey(_ raw: String, _ lang: String) -> AssistantToolError {
         let k = raw.lowercased()
         if AssistantSettingKey.consentLike.contains(where: { k.contains($0) }) {
@@ -103,7 +103,7 @@ struct ProposeSettingTool: AssistantTool {
         return AssistantToolError(.invalid, AssistantWriteToolsChatCopy.badEnum("key", lang))
     }
 
-    // MARK: 五个开关（确认小票）
+    // MARK: 四个开关（确认小票）
 
     private func toggle(_ key: AssistantSettingKey, _ toggle: SettingsToggle, on: Bool, dryRun: Bool, ctx: AssistantToolContext) async -> AssistantToolResult {
         let lang = ctx.lang

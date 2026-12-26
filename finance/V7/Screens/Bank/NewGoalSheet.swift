@@ -2,7 +2,7 @@
 //  NewGoalSheet.swift
 //  finance · v7 屏幕组 U8 钱庄 —— 46 新目标（壳托管的弹层 `.newGoal`）
 //
-//  稿图 46：sheet({ title: '新目标', sub: '存到了月结单盖「存到了」章；不急的就不填日期',
+//  稿图 46：sheet({ title: '新目标', sub: '存到了月结单盖「存到了」章',
 //    body: fields([NAME 换电脑|, AMOUNT £1,500 〔改〕, BY 什么时候 · 可不填 〔选日期〕])
 //          + list([发工资后自动存 · 每月 20 号 · £200 · 和日本机票的 £300 一起 · 开关(开)])
 //          + note('按每月 £200，8 个月到。想快点就多存一点，或者先把日本机票存完再开。'),
@@ -160,7 +160,7 @@ private struct NewGoalForm: View {
 
     var body: some View {
         STBottomSheet(title: L("新目标", "New goal"),
-                      sub: L("存到了月结单盖「存到了」章；不急的就不填日期", "Reaching it stamps SAVED on the statement; no rush? Leave the date blank")) {
+                      sub: L("存到了月结单盖「存到了」章", "Reaching it stamps SAVED on the statement")) {
             STFields {
                 STField(k: "NAME", text: $name, placeholder: L("存来做什么", "what for")) { EmptyView() }
                 STField(k: "AMOUNT", v: target.map { BankMoney.whole($0, c) }, placeholder: L("要多少", "how much")) {

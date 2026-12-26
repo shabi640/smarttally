@@ -52,7 +52,7 @@ struct HVConsentLayoutTests {
         #expect(rows[4].value == wrong.value)
         #expect(rows[6].label == decline.label)
         #expect(rows[6].value == decline.value)
-        #expect(rows[0].lines == AssistantConsentCopy.sentLines(lang))
+        #expect(rows[0].lines == AssistantConsentCopy.sentLines(.us, lang), "美国那张卡：五小行 + 截图记账那一小行（下一版）")
     }
 
     // MARK: - 行距

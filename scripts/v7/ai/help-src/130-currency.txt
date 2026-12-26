@@ -8,8 +8,8 @@ p: short
 z: 不同币种永远不相加，也不折算成一个总数：英镑和欧元各是各的，每个币种有自己的一条街、自己的合计、自己的一张月结单。每个数字都带着它自己的货币符号。
 e: Different currencies are never added together or converted into one total: pounds and euros stay separate, each currency has its own street, its own totals and its own statement. Every figure carries its own currency sign.
 p: why
-z: 汇率天天变，把不同币种加成一个数，那个数就会悄悄变掉。所以只有外币街上那一行「≈ £310 只是参考」用一个汇率做了折算，它不进任何合计。
-e: Exchange rates keep moving, so adding currencies into one figure would quietly change it. The only conversion is the "≈ £310 for reference only" line on a foreign street, which uses a single rate and is never part of any total.
+z: 汇率天天变，把不同币种加成一个数，那个数就会悄悄变掉。所以只有外币街上那一行「≈ £310」用一个汇率做了折算，它不进任何合计。
+e: Exchange rates keep moving, so adding currencies into one figure would quietly change it. The only conversion is the "≈ £310" line on a foreign street, which uses a single rate and is never part of any total.
 p: follows
 z: 掌柜回答也是这样：每个币种单独一句，不相加。搜索的合计、月结单、日结单都按币种分开列。
 e: The Keeper answers the same way: one sentence per currency, never added up. Search totals, statements and day closes also list each currency separately.
@@ -37,11 +37,13 @@ t: 汇率从哪来 || Where exchange rates come from
 kz: 汇率从哪来; 汇率多久更新; 汇率怎么获取; 汇率过期; 汇率更新失败; 外币街的汇率; 用什么汇率; 汇率日期; 汇率来源
 ke: where do exchange rates come from; how often are rates updated; how are rates fetched; stale rates; rate update failed; rate for foreign street; which rate is used; rate date; rate source
 p: short
-z: 汇率用在外币街上「≈ 只是参考」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。
-e: Exchange rates are used for the "≈ for reference only" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); on-device it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.
+z: 汇率用在外币街上「≈」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。
+e: Exchange rates are used for the "≈" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); on-device it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.
+z@cn: 汇率用在外币街上「≈」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。
+e@cn: Exchange rates are used for the "≈" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); offline it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.
 p: follows
-z: 只有出现外币街才需要汇率；全是单一币种就一次也不联网。取不到时用旧的表，再没有就不显示折算，不会拿编的汇率换算。目前界面上不印汇率的日期，也没有「汇率过期」的提示；联网的掌柜用到的表不是今天取的，会说是哪天的汇率。
-e: Rates are only needed when a foreign street exists; with a single currency the app doesn't connect at all for them. If it can't get new ones it uses the old table, and with none at all it shows no conversion rather than making one up. The screen doesn't currently print the rate's date or warn that rates are stale, but the online Keeper says which day's rate it used when the table wasn't fetched today.
+z: 只有出现外币街才需要汇率；全是单一币种就一次也不联网。取不到时用旧的表，再没有就不显示折算。界面上不印汇率的日期，也没有「汇率过期」的提示；联网的掌柜用到的表不是今天取的，会说是哪天的汇率。
+e: Rates are only needed when a foreign street exists; with a single currency the app doesn't connect at all for them. If it can't get new ones it uses the old table, and with none at all it shows no conversion. The screen doesn't print the rate's date or warn that rates are stale, but the online Keeper says which day's rate it used when the table wasn't fetched today.
 
 @ money.format | currency | currency | -
 refs: money_format.stmoney, money_format.money_formatter_locale, money_format.signed_amount_text, localisation.number_format, money_format.minor_unit_reading, money_format.amount_field, receipts.amount_text_parse

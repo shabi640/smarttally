@@ -28,7 +28,7 @@ e: When the whole previous period has no receipts there is no comparison. If you
 refs: street.shop_tiles, street-shopfronts, num.shop_month_total, num.shop_visits, num.shop_tile_state
 related: shops.manage, shop_limit.set, num.power_basis
 t: 街上店面的金额、次数和亮灭 || What the shop signs show: amount, visits, lit or dark
-kz: 店面是什么; 店亮灯; 招牌暗了; 招牌熄灭; 店面金额; 来了几次; 店为什么熄灭; 亮灯什么意思; 灯亮灯灭; 店面状态; 虚线; 店是虚线; 橙色招牌; 招牌变橙; 招牌熄了; 固定标; 到日子了标
+kz: 店面是什么; 店亮灯; 招牌暗了; 招牌熄灭; 店面金额; 来了几次; 店为什么熄灭; 亮灯什么意思; 灯亮灯灭; 店面状态; 虚线; 店是虚线; 橙色招牌; 招牌变橙; 招牌熄了; 固定标; 到日子了标; 长按店招
 ke: shop signs; lit shop; dark sign; why is the shop dark; visits count; sign lit up; shop amount; shop went out; dashed; dim shop; DUE sign; FIXED sign; orange sign; why is the sign orange; sign went dark
 p: short
 z: 每块店招写着这家店本期的金额和「来了几次」。今天（按日历日）在这家店记过账，灯就亮；本期记过但今天没有，是普通；本期一张都没有，是暗的；额度或电力用完了，是熄灭的。
@@ -37,8 +37,8 @@ p: why
 z: 次数数的是正数小票，退款不算一次。店面金额含退款抵回和固定账单打的小票。熄灭优先于亮：电力用完时，那个币种整条街的店都熄灭，不是失败，只是提醒；额度只在主币种那条街上算。
 e: Visits count positive receipts, so a refund isn't a visit. The amount includes refunds taken off and receipts printed by fixed bills. Out beats lit: when power runs out every shop on that currency's street goes dark, which is a nudge rather than a failure, and limits only apply on the main-currency street.
 p: change
-z: 点一块店招是进店付款，不是进店页；店页（改额度、改名、关店）要从设置 · 店，或月结单里按店的那一行进。店招排成一行，左右滑着看；顺序在设置 · 店里拖着改。
-e: Tapping a shop sign enters the shop to pay, not the shop page. The shop page (limit, rename, close) is reached from Settings · Shops or from a shop's line in a statement. The signs sit in one row that you swipe sideways; change their order by dragging in Settings · Shops.
+z: 点一块店招是进店付款；长按是进这家店的店页（改额度、改名、关店）。店招排成一行，左右滑着看；顺序在设置 · 店里拖着改。
+e: Tapping a shop sign enters the shop to pay; long-pressing it opens the shop page (limit, rename, close). The signs sit in one row that you swipe sideways; change their order by dragging in Settings · Shops.
 p: follows
 z: 店招上有时还有小标：「固定」表示这家店有在跑的每月固定账单；「到日子了」表示有「先问我」的账单今天到日子、还没答。额度快见底时，招牌会变橙。
 e: A sign sometimes carries a small tag: FIXED means the shop has a running monthly fixed bill, and DUE means an Ask me bill is due today and still unanswered. When a limit is nearly gone the sign turns orange.
@@ -46,18 +46,18 @@ e: A sign sometimes carries a small tag: FIXED means the shop has a running mont
 @ street.multi_currency | currency | currency | street_currency
 refs: street.multi_currency_streets, street-other-currency, num.street_totals_foreign, currency.foreign_street_approx, num.foreign_street_approx, localisation.currency_names
 related: currency.never_summed, currency.rates, currency.home_currency
-t: 每个币种一条街，「≈」只是参考 || One street per currency, and "≈" is only a guide
-kz: 多币种; 另一条街; 日元街; 英镑街; 币种胶囊; 外币街; ≈ 是什么意思; 为什么有两条街; 外币街怎么进; 换算; 币种怎么显示; ≈ 是按什么汇率; 没网还显示 ≈ 吗; 换算是近似的
-ke: multiple currencies; another street; yen street; pound street; currency pill; foreign street; what does ≈ mean; why two streets; how to open foreign street; conversion; converted amount only approximate; is the exchange rate shown; ≈ without internet
+t: 每个币种一条街，「≈」怎么算 || One street per currency, and how "≈" works
+kz: 多币种; 另一条街; 日元街; 英镑街; 币种胶囊; 外币街; ≈ 是什么意思; 为什么有两条街; 外币街怎么进; 换算; 币种怎么显示; ≈ 是按什么汇率; 没网还显示 ≈ 吗; 换算是近似的; ≈ 只是参考
+ke: multiple currencies; another street; yen street; pound street; currency pill; foreign street; what does ≈ mean; why two streets; how to open foreign street; conversion; converted amount only approximate; is the exchange rate shown; ≈ without internet; ≈ is only a guide
 p: short
-z: 每种币种各是一条街，永远不相加。当前这一期里有第二种币种的小票时，街区顶上会出现币种的胶囊，点它切到那条街；主币种的街总在最前面。
-e: Each currency is its own street, and they're never added together. When this period has receipts in a second currency, a currency pill appears at the top of the Street and tapping it switches streets; the main-currency street always comes first.
+z: 每种币种各是一条街。当前这一期里有第二种币种的小票时，街区顶上会出现币种的胶囊，点它切到那条街；主币种的街总在最前面。
+e: Each currency is its own street. When this period has receipts in a second currency, a currency pill appears at the top of the Street and tapping it switches streets; the main-currency street always comes first.
 p: follows
-z: 外币街上会有一个「≈ £310 只是参考」，是用一个汇率把整条街的合计换成主币种，大于等于 100 取整、否则留一位小数。它只是参考，不进任何合计，也不印汇率日期。
-e: A foreign street shows a "≈ £310 for reference only" figure: its total converted to your main currency with a single exchange rate, rounded to whole units at 100 or more and to one decimal below that. It's only a guide, isn't part of any total, and no rate date is shown.
+z: 外币街上会有一个「≈ £310」，是用一个汇率把整条街的合计换成主币种，大于等于 100 取整、否则留一位小数。它不进任何合计，也不印汇率日期。
+e: A foreign street shows a "≈ £310" figure: its total converted to your main currency with a single exchange rate, rounded to whole units at 100 or more and to one decimal below that. It isn't part of any total, and no rate date is shown.
 p: why
-z: 过了那一期，外币街的入口就不再出现；之前的小票照常在搜索、账本和月结单里，每个币种各一张月结单。设置「主币种」那一行后面的「日元街 1 条」（英文 1 yen street）是说你另有 1 条日元街，不是街的名字。
-e: Once that period is over the foreign street's entry no longer appears; the earlier receipts remain in Search, the Ledger and statements, with one statement per currency. In Settings, "1 yen street" after Main currency means you also have one yen street; it isn't a street's name.
+z: 过了那一期，街区顶上就不再摆那条街的胶囊，要去就在设置里点「主币种」，再点「去日元街」；之前的小票照常在搜索、账本和月结单里，每个币种各一张月结单。设置「主币种」那一行后面的「日元街 1 条」（英文 1 yen street）是说你另有 1 条日元街，不是街的名字。
+e: Once that period is over, the Street no longer shows that street's pill; to visit it, tap Main currency in Settings, then Go to the yen street; the earlier receipts remain in Search, the Ledger and statements, with one statement per currency. In Settings, "1 yen street" after Main currency means you also have one yen street; it isn't a street's name.
 
 @ street.since_plaque | query | street | items
 refs: street.since_plaque, num.street_since_days, num.plaque_receipt_count
@@ -82,8 +82,8 @@ p: short
 z: 街尾固定有一家钱庄。招牌上的大数是金库总额，旁边一行「金库 · 进账 £3,404」写本期进账；左下一行写别人欠你的「欠我 £286」（你欠别人的不减），没人欠你、只有你欠别人时写「我欠 £300」，两样都没有写「没有欠条」。
 e: A Bank always stands at the end of the street. Its big number is the vault total, with "Vault · Income £3,404" beside it for this period's income; the bottom-left line shows what others owe you, "Owed £286" (what you owe isn't taken off), or "I owe £300" if only you owe someone, or "no IOUs" if neither.
 p: follows
-z: 欠条张数不在招牌上，在设置页（「N 张欠条」）和小组件。「别人欠你」包括借出、AA 里别人的份额和等报销的垫付；欠条逐张算、两个方向不相抵，见「欠条怎么算」。进账只算本期，金库、欠条、报销按全部时间的余额算。数字按币种分开，不相加；这些钱都不算花掉、不进电力。
-e: The IOU count isn't on the sign; it's in Settings ("5 IOUs") and on the widget. What others owe you includes loans, others' shares of AA splits and claims waiting to be reimbursed; IOUs are counted one by one and never netted (see "How IOUs are counted"). Income is for this period only; the vault, IOUs and claims are balances over all time. Figures are per currency and never added across currencies, and none of this counts as spending or uses power.
+z: 欠条张数不在招牌上，在设置页（「N 张欠条」）和小组件。「别人欠你」包括借出、AA 里别人的份额和等报销的垫付；欠条逐张算、两个方向不相抵，见「欠条怎么算」。进账只算本期，金库、欠条、报销按全部时间的余额算。数字按币种分开；这些钱都不算花掉、不进电力。
+e: The IOU count isn't on the sign; it's in Settings ("5 IOUs") and on the widget. What others owe you includes loans, others' shares of AA splits and claims waiting to be reimbursed; IOUs are counted one by one and never netted (see "How IOUs are counted"). Income is for this period only; the vault, IOUs and claims are balances over all time. Figures are per currency, and none of this counts as spending or uses power.
 
 @ street.first_day | query | street | onboarding
 refs: street-first-day, onboarding.first_run_flow, onboarding, settings.onboarding_first_open
@@ -171,7 +171,7 @@ e: Days with neither a close nor any receipt show as not logged, and nothing is 
 
 @ error.paper_jam | settings | settings | -
 refs: error-states, diagnostics.refusal_copy
-related: storage.where, keeper.unavailable
+related: storage.rebuild, storage.where, keeper.unavailable
 t: 「出票口卡纸了，再来一次」是什么意思 || What "The printer jammed, try again" means
 kz: 出票口卡纸了; 卡纸了再来一次; 没存进去; 保存失败; 写不进去; 记账失败; 没存成功; 再来一次
 ke: the printer jammed; paper jam try again; didn't save; save failed; couldn't write; entry failed; not saved; try again
@@ -179,6 +179,6 @@ p: short
 z: 「出票口卡纸了，再来一次」是 App 说这一下没写进去：付款、改小票或掌柜办的事没有成功。页面上你填的东西都还在，再按一次就行。
 e: "The printer jammed, try again" is the app saying that write didn't go through: the payment, edit or something the Keeper did didn't succeed. What you filled in is still on the page, so just press the button again.
 p: follows
-z: 一直这样的话，多半是数据库打不开（这时账本退到只读状态，设置 · 关于里会写「库打不开」）。先重启一次 App；还不行，就用关于页复制诊断信息发反馈。
-e: If it keeps happening the database probably can't open (the ledger then drops to read-only, and Settings · About says the database couldn't open). Restart the app once; if it still fails, copy the diagnostics from About and send feedback.
+z: 一直这样的话，先完全退出 App 再打开一次；还不行，就用关于页复制诊断信息发反馈。账本打不开时，这一句会换成「账本现在打不开，什么都没写。」
+e: If it keeps happening, quit the app completely and open it again; if it still fails, copy the diagnostics from About and send feedback. When the ledger can't be opened, this line is replaced by "The ledger can't be opened right now; nothing was written."
 

@@ -16,6 +16,8 @@
 //  .coach .n { position: absolute; top: -16px; left: -16px; width: 30px; height: 30px; background: --black; color: --lime;
 //              place-items: center; font: 400 17px/1 Anton; border: 2px solid --lime }   ⇒ 相对内边距盒：外框左上角外 13
 //  绝对定位版（x / y / w）由屏幕组自己放：组件只画气泡本体（箭头、编号方块画在框外，不占位）；给 width 就钉宽。
+//  `nib`（默认 true = 带尖角，手机 54 / 55 的几个气泡一个像素不变）：false = 不画尖角（kit.css `.coach.nonib::after { display: none }`，稿图 231 / 232：
+//  引导里掌柜被请到左格看答案时右格那一格里的气泡 ②，条已经不在它下面、尖角指不到东西）。用 `.opacity` 收在箭头自己身上、不加 `if`，免得每个气泡多一支视图分支（真机栈只有 1 MB）。
 //
 
 import SwiftUI
@@ -33,19 +35,21 @@ struct STCoachBubble: View {
     var flow: Bool = false
     /// 绝对定位版的宽（kit.js w，默认 230）；nil = 跟着提议宽
     var width: CGFloat?
+    /// 画不画尖角（kit.css `.coach.nonib::after { display: none }`）；默认画，= 手机上原来的样子。
+    var nib: Bool = true
 
     /// 文字 + 要加粗（900）的词（kit 里的 `<b>`）。
     init(_ text: String, bold: [String] = [], direction: Direction = .down, right: Bool = false, number: Int? = nil,
-         flow: Bool = false, width: CGFloat? = nil) {
+         flow: Bool = false, width: CGFloat? = nil, nib: Bool = true) {
         self.text = STRich.text(STRich.runs(text, bold: bold), boldFont: STType.sans(.black, 13, lh: 1.5).font)
-        self.direction = direction; self.right = right; self.number = number; self.flow = flow; self.width = width
+        self.direction = direction; self.right = right; self.number = number; self.flow = flow; self.width = width; self.nib = nib
     }
 
     /// 调用方自己拼好的 Text（加粗段请用 Noto 900：`STType.sans(.black, 13).font`）。
     init(text: Text, direction: Direction = .down, right: Bool = false, number: Int? = nil,
-         flow: Bool = false, width: CGFloat? = nil) {
+         flow: Bool = false, width: CGFloat? = nil, nib: Bool = true) {
         self.text = text
-        self.direction = direction; self.right = right; self.number = number; self.flow = flow; self.width = width
+        self.direction = direction; self.right = right; self.number = number; self.flow = flow; self.width = width; self.nib = nib
     }
 
     var body: some View {
@@ -100,5 +104,6 @@ struct STCoachBubble: View {
             .overlay(alignment: .bottom) { ST.Color.black.frame(height: 3) }
             .rotationEffect(.degrees(direction == .down ? 45 : -135))
             .allowsHitTesting(false)
+            .opacity(nib ? 1 : 0)
     }
 }

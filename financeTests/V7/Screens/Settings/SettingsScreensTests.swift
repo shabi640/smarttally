@@ -56,7 +56,6 @@ final class U7World {
         PowerEngine.lastRenewCheckAt = savedRenew
         StreetSettings.closeReminderOn = savedToggles[.closeReminder] ?? true
         StreetSettings.boardWeeklyRefreshOn = savedToggles[.boardWeekly] ?? true
-        StreetSettings.soundOn = savedToggles[.sound] ?? true
         StreetSettings.locationOnReceipts = savedToggles[.location] ?? true
         StreetSettings.lateEntryStamps = savedToggles[.lateStamps] ?? true
         StreetEvents.reset()
@@ -83,9 +82,9 @@ struct SettingsScreensTests {
         defer { w.tearDown() }
         let s = SettingsSummary.make(SettingsFacts.collect(context: w.ctx, lang: "zh-Hans", bundle: U7World.about), lang: "zh-Hans")
         #expect(s.itemsSmall == "6 个位置 · 有了 11 / 32 · 换着挂")
-        #expect(s.powerSmall == "£1,200 · 不含房租和订阅 · 不设就只看花了多少")
+        #expect(s.powerSmall == "£1,200 · 不含房租和订阅")
         #expect(s.powerValue == "£1,200")
-        #expect(s.limitsSmall == "2 家定了 · 咖啡 £120 · 买买 £150 · 其他没定，一样记")
+        #expect(s.limitsSmall == "2 家定了 · 咖啡 £120 · 买买 £150")
         #expect(s.limitsValue == "2 / 10")
         #expect(s.limitTargetShopID != nil)
         // 稿图原句「电费 62」：夹具那条账单现在就叫「电费」（用户 11-09：原型里的真公司名不能当设计）
@@ -96,7 +95,7 @@ struct SettingsScreensTests {
         #expect(s.shopsLabel == "店 · 9 家 + 1 家自己开的")
         #expect(s.shopsValue == "10 家")
         #expect(s.currencyLabel == "主币种 · 英镑街")
-        #expect(s.currencySmall == "别的币种各自一条街，永远不相加 · 日元街 1 条")
+        #expect(s.currencySmall == "别的币种各自一条街 · 日元街 1 条")
         #expect(s.currencyValue == "GBP")
         #expect(s.bankSmall == "工资 20 号自动进 · 金库 £2,150 · 5 张欠条；都不算花掉、不进电力")
         #expect(s.bankValue == "3 个柜台")
@@ -115,8 +114,8 @@ struct SettingsScreensTests {
         defer { w.tearDown() }
         let s = SettingsSummary.make(SettingsFacts.collect(context: w.ctx, lang: "en", bundle: U7World.about), lang: "en")
         #expect(s.itemsSmall == "6 spots · own 11 / 32 · swap any time")
-        #expect(s.powerSmall == "£1,200 · excludes rent and subs · unset = just watch")
-        #expect(s.limitsSmall == "2 set · Coffee £120 · Shopping £150 · others unset, logged the same")
+        #expect(s.powerSmall == "£1,200 · excludes rent and subs")
+        #expect(s.limitsSmall == "2 set · Coffee £120 · Shopping £150")
         #expect(s.billsSmall == "Rent 1,200 · 6th / Netflix 15.99 · 6th / Electricity 62 · 24th ask me / Spotify paused")
         #expect(s.billsValue == "3")
         #expect(s.periodSmall == "Now the 1st · calendar month · paid on the 20th? Switch to the 20th and power restarts that day")
@@ -124,7 +123,7 @@ struct SettingsScreensTests {
         #expect(s.shopsLabel == "Shops · 9 + 1 of your own")
         #expect(s.shopsValue == "10 shops")
         #expect(s.currencyLabel == "Main currency · £ street")
-        #expect(s.currencySmall == "Each currency is its own street, never summed · 1 yen street")
+        #expect(s.currencySmall == "Each currency is its own street · 1 yen street")
         #expect(s.bankSmall == "Salary in on the 20th · vault £2,150 · 5 IOUs; none count as spending or power")
         #expect(s.bankValue == "3 counters")
         #expect(s.rulesSmall == "e.g. Starbucks → Coffee · 17 learned · 6 set by you")
@@ -138,17 +137,17 @@ struct SettingsScreensTests {
     @Test
     func settingsCopyVariants() {
         // 看看派
-        #expect(SettingsCopy.powerSmall(amount: nil, currency: "GBP", lang: "zh-Hans") == "没设 · 不含房租和订阅 · 不设就只看花了多少")
+        #expect(SettingsCopy.powerSmall(amount: nil, currency: "GBP", lang: "zh-Hans") == "没设 · 不含房租和订阅")
         #expect(SettingsCopy.powerValue(amount: nil, currency: "GBP", lang: "zh-Hans") == "没设")
         #expect(SettingsCopy.powerValue(amount: nil, currency: "GBP", lang: "en") == "Off")
         // 额度：一家没定 / 全定了 / 超过三家
-        #expect(SettingsCopy.limitsSmall([], openShops: 10, lang: "zh-Hans") == "还没定 · 进店页就能定，不定一样记")
+        #expect(SettingsCopy.limitsSmall([], lang: "zh-Hans") == "还没定 · 进店页就能定")
         let one = SettingsFacts.Limit(shopID: UUID(), name: "咖啡", amount: 120, currency: "GBP")
-        #expect(SettingsCopy.limitsSmall([one], openShops: 1, lang: "zh-Hans") == "1 家定了 · 咖啡 £120")
+        #expect(SettingsCopy.limitsSmall([one], lang: "zh-Hans") == "1 家定了 · 咖啡 £120")
         let four = (0..<4).map { (i: Int) -> SettingsFacts.Limit in
             SettingsFacts.Limit(shopID: UUID(), name: "S\(i)", amount: 100, currency: "GBP")
         }
-        #expect(SettingsCopy.limitsSmall(four, openShops: 9, lang: "en") == "4 set · S0 £100 · S1 £100 · S2 £100 · … · others unset, logged the same")
+        #expect(SettingsCopy.limitsSmall(four, lang: "en") == "4 set · S0 £100 · S1 £100 · S2 £100 · …")
         // 固定账单：没有 / 超过四条 / 外币带符号 / 月底
         #expect(SettingsCopy.billsSmall([], home: "GBP", lang: "zh-Hans") == "还没有 · 房租、订阅这类每月固定的放这儿")
         let five = (1...5).map { (i: Int) -> SettingsFacts.Bill in
@@ -167,9 +166,9 @@ struct SettingsScreensTests {
         // 店、街、钱庄、规则
         #expect(SettingsCopy.shopsLabel(defaults: 9, own: 0, lang: "zh-Hans") == "店 · 9 家")
         #expect(SettingsCopy.shopsValue(1, lang: "en") == "1 shop")
-        #expect(SettingsCopy.currencySmall(others: [], lang: "zh-Hans") == "别的币种各自一条街，永远不相加")
-        #expect(SettingsCopy.currencySmall(others: ["JPY", "USD"], lang: "zh-Hans") == "别的币种各自一条街，永远不相加 · 日元街、美元街 2 条")
-        #expect(SettingsCopy.currencySmall(others: ["JPY", "USD"], lang: "en") == "Each currency is its own street, never summed · 2 streets: yen, dollar")
+        #expect(SettingsCopy.currencySmall(others: [], lang: "zh-Hans") == "别的币种各自一条街")
+        #expect(SettingsCopy.currencySmall(others: ["JPY", "USD"], lang: "zh-Hans") == "别的币种各自一条街 · 日元街、美元街 2 条")
+        #expect(SettingsCopy.currencySmall(others: ["JPY", "USD"], lang: "en") == "Each currency is its own street · 2 streets: yen, dollar")
         #expect(SettingsCopy.bankSmall(salaryDay: nil, salaryAskFirst: false, vault: 0, currency: "GBP", iouCount: 0, lang: "zh-Hans")
                 == "金库 £0 · 没有欠条；都不算花掉、不进电力")
         #expect(SettingsCopy.bankSmall(salaryDay: nil, salaryAskFirst: false, vault: 0, currency: "GBP", iouCount: 1, lang: "en")
@@ -177,7 +176,7 @@ struct SettingsScreensTests {
         #expect(SettingsCopy.rulesSmall(example: nil, learned: 0, mine: 0, lang: "zh-Hans") == "还没有 · 记几笔掌柜就学会")
         // 一律没有百分比
         let all = [SettingsCopy.powerSmall(amount: 1200, currency: "GBP", lang: "zh-Hans"),
-                   SettingsCopy.limitsSmall(four, openShops: 9, lang: "zh-Hans"),
+                   SettingsCopy.limitsSmall(four, lang: "zh-Hans"),
                    SettingsCopy.bankSmall(salaryDay: 20, salaryAskFirst: false, vault: 2150, currency: "GBP", iouCount: 5, lang: "zh-Hans")]
         #expect(all.allSatisfy { !$0.contains("%") })
     }
@@ -225,9 +224,9 @@ struct SettingsScreensTests {
         #expect(lines[1].1 == "月结单盖「守」章 · 街上什么都不变")
         #expect(lines[2].1 == "什么都不扣 · 街只是暗一下")
         #expect(PowerCopy.sub(current: 1200, example: 1540, currency: "GBP", lang: "zh-Hans")
-                == "现在 £1,200 · 不含房租订阅 · 按店额度不受影响 · 跟掌柜说「这个月电力 1200」是同一件事")
+                == "现在 £1,200 · 不含房租订阅 · 跟掌柜说「这个月电力 1200」是同一件事")
         #expect(PowerCopy.sub(current: 1200, example: nil, currency: "GBP", lang: "en")
-                == "Now £1,200 · excludes rent and subs · shop limits unaffected · same as telling the Keeper \"power 1200 this month\"")
+                == "Now £1,200 · excludes rent and subs · same as telling the Keeper \"power 1200 this month\"")
         #expect(PowerCopy.confirm(amount: 1200, off: false, currency: "GBP", lang: "zh-Hans") == "就 £1,200 · 通电")
         #expect(PowerCopy.confirm(amount: 1200, off: false, currency: "GBP", lang: "en") == "£1,200 · power on")
         #expect(PowerCopy.confirm(amount: nil, off: true, currency: "GBP", lang: "zh-Hans") == "撤掉电力")
@@ -394,7 +393,7 @@ struct SettingsScreensTests {
     @Test
     func bundleInfoAndLicences() {
         let info = AboutInfo.read(Bundle.main)
-        #expect(info.version == "1.0")
+        #expect(info.version == "1.1")
         #expect(info.minimumOS == "27")
         #expect((Int(info.build) ?? 0) >= 7)
         #expect(info.builtStamp.count == 7)
@@ -445,15 +444,15 @@ struct SettingsScreensTests {
         // 值没变：不写、不发
         #expect(!SettingsToggle.closeReminder.set(false, context: w.ctx))
         #expect(log.keys.count == 1)
-        StreetSettings.soundOn = true
-        SettingsToggle.sound.set(false, context: w.ctx)
+        StreetSettings.locationOnReceipts = true
+        SettingsToggle.location.set(false, context: w.ctx)
         StreetSettings.lateEntryStamps = true
         SettingsToggle.lateStamps.set(false, context: w.ctx)
-        #expect(StreetSettings.soundOn == false)
+        #expect(StreetSettings.locationOnReceipts == false)
         #expect(StreetSettings.lateEntryStamps == false)
-        #expect(log.keys == [StreetSettings.Key.closeReminderOn, StreetSettings.Key.soundOn, StreetSettings.Key.lateEntryStamps])
-        // 五个开关的键全不一样，都是 StreetSettings.Key 里的
-        #expect(Set(SettingsToggle.allCases.map(\.storageKey)).count == 5)
+        #expect(log.keys == [StreetSettings.Key.closeReminderOn, StreetSettings.Key.locationOnReceipts, StreetSettings.Key.lateEntryStamps])
+        // 四个开关的键全不一样，都是 StreetSettings.Key 里的
+        #expect(Set(SettingsToggle.allCases.map(\.storageKey)).count == 4)
         #expect(SettingsToggle.allCases.allSatisfy { StreetSettings.Key.all.contains($0.storageKey) })
         // 主币种
         #expect(SettingsActions.setHomeCurrency("jpy", context: w.ctx))

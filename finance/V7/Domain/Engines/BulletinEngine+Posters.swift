@@ -134,8 +134,8 @@ extension BulletinEngine {
     /// ⚠️ UI-SPEC §3.5 / U3 简报写的是另一句短的（「告示只关于记账：记了、收摊了、写清楚了。花多少是你的生活…」），
     /// 简报要求从 09 屏抄，所以用屏上这句。
     static func boardNote(lang: String = AppLanguage.current) -> String {
-        L("告示只关于记账，和你自己定的电力。奖品就两种：这个月的装饰亮一段（周题），和目录里的东西（章、封、满月攒到数）。街上只有 6 个位置，东西换着挂，不会越堆越多。不想做的撕掉就行，不扣章。",
-          "The board is only about logging, plus the power you set yourself. Two kinds of prize: this month's item lights up a segment (weekly tasks), and catalog items (stamps, seals and full months add up). Only 6 spots on the street; items swap in and out, nothing piles up. Tear off any task you don't want, no stamps lost.",
+        L("告示只关于记账，和你自己定的电力。奖品两种：这个月的装饰亮一段（周题），和目录里的东西（章、封、满月攒到数）。街上 6 个位置，东西换着挂。不想做的撕掉就行。",
+          "The board is only about logging, plus the power you set yourself. Two kinds of prize: this month's item lights up a segment (weekly tasks), and catalog items (stamps, seals and full months add up). 6 spots on the street; items swap in and out. Tear off any task you don't want.",
           lang)
     }
 

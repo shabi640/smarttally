@@ -22,6 +22,12 @@
 //  · 联网同意闸（FX-A · R1-1 / R3-01）：`allowed` 在**每一次 HTTP 请求之前**现读（掌柜请求、401 之后的重发、`upstream_bad_output`
 //    的重发、握手的每一步都算）；不是「同意」⇒ 一个字节不发、抛 `consentWithdrawn`。`RootComposition.wire` 传的是现读
 //    `AssistantConsentStore.current == .granted`。
+//  · 分区与同意（下一版 · 中国内地，所有者 2026-11-24）：换票 `POST /v1/session` 的 200 回包多一格 `upstream_region`（"us" 或 "cn"，服务器说这个设备的请求发到哪一区；
+//    今天线上的服务器不带这一格 = us）。`RelayAuthenticator.session` 照 `KeeperRegion.fromServer` 读：不认的值（别的字符串、不是字符串）⇒ `malformed`，不发；
+//    认得 ⇒ 记下（`onServerRegion`，默认写 `KeeperRegionStore`）并放进票（`RelaySessionToken.upstreamRegion`）。
+//    `RelayTransport.send` 每一发之前（拿到票、逐请求签名之前；401 重握手之后也过这一道）拿票的一区跟同意那张卡的一区（`consentRegion`，默认
+//    `AssistantConsentStore.consentRegion`）比：对不上 ⇒ 抛 `consentRegionChanged(to: 票的一区)`，这一次一句话都没发（换票只带设备签名和订阅凭据）。
+//    开发旁路令牌（只有 DEBUG）当作 DEBUG 调试覆盖说的那一区（没设 = us）。非内地、服务器回 us 或不带这一格：行为与改前相同。
 //  · 握手失败的记号（FX-A · R3-12）：握手以 `unauthorized` 失败（服务器配错 / 设备被停用 / 证明一再不过）之后
 //    `handshakeCooldown` 秒内不再重走握手，直接报 `handshakeCooldown(until:)`（第四轮 W7b；原来报 `unauthorized`）
 //    （免得每句话都领挑战、建新 key、撞未鉴权端点的限速）。
@@ -196,6 +202,8 @@ struct RelaySessionToken: Hashable, Sendable {
     /// 服务器的钟 − 本机的钟（秒），握手那一刻量的（响应里的 `server_time`；没给 = 0）。逐请求签名的时间戳按服务器的钟写，
     /// 本机的钟不准也不会被拒。
     var clockOffset: TimeInterval = 0
+    /// 换这张票时服务器说的那一区（回包的 `upstream_region`；没有这一格 = us）。`RelayTransport.send` 每一发之前拿它跟同意那张卡的一区比。
+    var upstreamRegion: KeeperRegion = .us
 }
 
 /// 订阅这一侧给转发层的两个口子（生产 = `SubscriptionCenter.shared.service`；单测注入假的）。
@@ -260,6 +268,8 @@ actor RelayAuthenticator {
     private let http: RelayHTTP
     private let clock: @Sendable () -> Date
     private let subscription: RelaySubscriptionAccess
+    /// 换票成功、认得服务器说的那一区时调（默认写 `KeeperRegionStore`，给「显示用的那一区」读；单测注入自己的、⛔ 不碰全局）。
+    private let onServerRegion: @Sendable (KeeperRegion) -> Void
     private var cached: RelaySessionToken?
     private var inflight: (base: URL, task: Task<RelaySessionToken, Error>)?
     /// 上一次握手以 `unauthorized` / `subscriptionRejected` 失败：哪个地址、什么时候、当时带的是哪一份订阅凭据（它的摘要）、报的是哪一档。
@@ -267,11 +277,13 @@ actor RelayAuthenticator {
     private var failedHandshake: (base: URL, at: Date, credential: String, error: AssistantTransportError)?
 
     init(attest: AppAttestClient, http: RelayHTTP, clock: @escaping @Sendable () -> Date = { StreetClock.now() },
-         subscription: RelaySubscriptionAccess = .live) {
+         subscription: RelaySubscriptionAccess = .live,
+         onServerRegion: @escaping @Sendable (KeeperRegion) -> Void = { KeeperRegionStore.noteServerRegion($0) }) {
         self.attest = attest
         self.http = http
         self.clock = clock
         self.subscription = subscription
+        self.onServerRegion = onServerRegion
     }
 
     /// 发请求用的令牌。`forceRefresh`：上一次被拒了（401 / `device_unknown`），扔掉内存里的令牌重新握手。
@@ -463,9 +475,14 @@ actor RelayAuthenticator {
             }
             // 服务器的钟（毫秒）：逐请求签名的时间戳按它算。没给就当两边的钟一样。
             let offset = parsed["server_time"]?.doubleValue.map { $0 / 1000 - now.timeIntervalSince1970 } ?? 0
+            // 服务器说这个设备的请求发到哪一区（下一版 · 中国内地）：没有这一格 / null = us；认得的 us / cn 记下并放进票；
+            // 不认的值（别的字符串、不是字符串）= 回包坏了，不发（`malformed`）。
+            guard let region = KeeperRegion.fromServer(parsed["upstream_region"]) else { throw AssistantTransportError.malformed }
+            onServerRegion(region)
             return .token(RelaySessionToken(value: token, expiresAt: expiresAt, refreshAt: Self.refreshAt(issuedAt: now, expiresAt: expiresAt),
                                             baseURL: base, keyId: key.keyId,
-                                            originalTransactionID: credentials.originalTransactionID, clockOffset: offset))
+                                            originalTransactionID: credentials.originalTransactionID, clockOffset: offset,
+                                            upstreamRegion: region))
         }
         switch reply.code {
         case "challenge_invalid", "assertion_invalid": return .retry
@@ -543,7 +560,8 @@ enum RelayWire {
             throw AssistantTransportError.malformed
         }
         let stop = message["stop_reason"]?.stringValue.flatMap(AssistantCloudResponse.StopReason.init(rawValue:)) ?? .other
-        return AssistantCloudResponse(content: content, stopReason: stop, usage: usage(message["usage"]))
+        return AssistantCloudResponse(content: content, stopReason: stop, usage: usage(message["usage"]),
+                                      model: message["model"]?.stringValue)
     }
 
     /// 用量：顶层四项 + `usage.iterations` 里压缩那一步的四项（契约「含压缩那一步」；与服务器记账同口径，见 relay/src/keeper/pricing.ts）。
@@ -604,7 +622,11 @@ enum RelayWire {
             return .server(status: status)
         case nil:
             switch status {
-            case 401, 403: return .unauthorized
+            case 401: return .unauthorized
+            // 没带 `error.code` 的 403 = 不是我们的服务器回的：转发服务回的每一个错都带 `code`（`relay/src` 里全是 `RelayError(status, code, …)`），
+            // 没有 code 的 403 只可能是服务器前面那一层代理（Cloudflare 的质询 / 拦截页，回包是它自己的网页）。当「现在连不上」：
+            // 不当「这台设备用不了」，也就不留握手失败的记号、不进 5 分钟冷却（POST-1.0 1.9；RULINGS H5-150；题 104）。带 code 的 403 照上面按 code 走，一个都没动。
+            case 403: return .offline
             case 413, 422: return .contextTooLarge
             case 429: return .busy(retryAfter: retryAfter)
             case 504: return .offline
@@ -639,22 +661,30 @@ struct RelayTransport: AssistantTransport {
     private let auth: RelayAuthenticator
     /// 联网同意闸（见文件头）：每一次 HTTP 请求之前现读；false ⇒ 抛 `consentWithdrawn`，一个字节都不发。
     let allowed: @Sendable () -> Bool
+    /// 用户点头的那张同意卡写的是哪一区（下一版 · 中国内地）：每一发之前现读，跟这张票的一区比（见文件头）。默认读 `AssistantConsentStore.consentRegion`。
+    let consentRegion: @Sendable () -> KeeperRegion
 
     /// App 用的：包里的地址、共用的握手（令牌只在内存里）。`allowed` 由 `RootComposition.wire` 给（现读联网同意）。
-    init(config: RelayConfig = .bundled, allowed: @escaping @Sendable () -> Bool = { true }) {
+    init(config: RelayConfig = .bundled, allowed: @escaping @Sendable () -> Bool = { true },
+         consentRegion: @escaping @Sendable () -> KeeperRegion = { AssistantConsentStore.consentRegion }) {
         self.config = config
         self.http = RelayHTTP(session: .relayDefault)
         self.auth = .shared
         self.allowed = allowed
+        self.consentRegion = consentRegion
     }
 
     /// 单测用：自己的 `URLSession`（挂 `URLProtocol` 桩）、自己的 App Attest（假服务 + 内存钥匙串）、自己的钟、自己的订阅凭据。
+    /// `consentRegion` / `onServerRegion`：单测注入自己的（⛔ 不碰全局存储）。
     init(config: RelayConfig, session: URLSession, attest: AppAttestClient, clock: @escaping @Sendable () -> Date = { StreetClock.now() },
-         subscription: RelaySubscriptionAccess, allowed: @escaping @Sendable () -> Bool = { true }) {
+         subscription: RelaySubscriptionAccess, allowed: @escaping @Sendable () -> Bool = { true },
+         consentRegion: @escaping @Sendable () -> KeeperRegion = { AssistantConsentStore.consentRegion },
+         onServerRegion: @escaping @Sendable (KeeperRegion) -> Void = { KeeperRegionStore.noteServerRegion($0) }) {
         self.config = config
         self.http = RelayHTTP(session: session)
-        self.auth = RelayAuthenticator(attest: attest, http: http, clock: clock, subscription: subscription)
+        self.auth = RelayAuthenticator(attest: attest, http: http, clock: clock, subscription: subscription, onServerRegion: onServerRegion)
         self.allowed = allowed
+        self.consentRegion = consentRegion
     }
 
     /// 握手状态（单测看内存里的令牌）。
@@ -687,6 +717,14 @@ struct RelayTransport: AssistantTransport {
                 continue
             }
             forceRefresh = false
+            // 同意的一区 ≠ 这张票的一区（下一版 · 中国内地）：这一次不发。每一发都过这一道（401 重握手之后区变了也拦得住）；
+            // 这时只换过票（只带设备签名和订阅凭据），用户说的话一句都没出设备。开发旁路（只有 DEBUG）当作 DEBUG 调试覆盖说的那一区。
+            let ticketRegion: KeeperRegion
+            switch bearer {
+            case .session(let token): ticketRegion = token.upstreamRegion
+            case .bypass: ticketRegion = KeeperRegionStore.bypassRegion
+            }
+            if ticketRegion != consentRegion() { throw AssistantTransportError.consentRegionChanged(to: ticketRegion) }
             // 逐请求签名（协议 §8.0）：每一发都现签，重发也是。签不出来（系统不认这把 key 了）⇒ 重握手一次。
             var signature: [String: String] = [:]
             if case .session(let token) = bearer {
@@ -701,6 +739,9 @@ struct RelayTransport: AssistantTransport {
             }
             // 重发（401 之后 / 上游输出坏了）也是一次出设备：每一发之前都现读一次（撤回可能就发生在上一发的路上）。
             guard allowed() else { throw AssistantTransportError.consentWithdrawn }
+            // 截止已过（调用方把这个任务取消了）就别再发：等握手的那一跳（`task.value`）不响应取消，握手回来时截止可能早就过了；
+            // 到点之后才出门的请求没有人等它。和循环开头那一道同一个错。
+            if Task.isCancelled { throw AssistantTransportError.cancelled }
             let reply = try await http.post(url, json: body, bearer: bearer.value, timeout: RelayHTTP.keeperTimeout, headers: signature)
             if reply.isSuccess { return try RelayWire.response(from: reply.body) }
             // 票过期 / 作废（含订阅被收紧）/ 签名没过 / 服务器不认识这台设备：重握手一次再发同一个请求（旁路令牌没得换）。

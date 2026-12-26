@@ -72,6 +72,12 @@ enum StreetWidgetMoney {
         return isZero(body) ? body : (v < 0 ? "−" : "+") + body
     }
 
+    /// 一句话里的币种符号 / 代码去掉（位数多放不下时的退路，宽三）：「VND 1,464,000」→「1,464,000」、「−₩9」→「−9」。
+    /// 符号表同 `symbol(_:)`；读屏念的永远是带符号的整句（调用方负责）。
+    static func stripSymbol(_ s: String, _ code: String) -> String {
+        s.replacingOccurrences(of: symbol(code), with: "")
+    }
+
     /// 小票行右边那列：不带币种符号的两位数（70 屏「4.60」）；退款 / 退回来的钱前缀 +（契约 §6）。
     static func bare(_ v: Double, _ code: String) -> String {
         (v < 0 ? "+" : "") + number(abs(v), fractionDigits: MoneyRounding.minorUnits(code))
@@ -226,6 +232,16 @@ enum StreetWidgetCopy {
         return receipts(s.today.count, s.lang) + " · " + stamps(s.today.stamps, s.lang) + " · " + statusWord(s)
     }
 
+    /// 大数右边那行的几档（从长到短）：整句 → 去掉后面的状态词 → 只剩前半句（宽三：大数占满、右边放不下时只写前半句）。
+    static func largeSubCandidates(_ s: StreetWidgetSnapshot) -> [String] {
+        let full = largeSub(s)
+        let parts = full.components(separatedBy: " · ")
+        var out = [full]
+        if parts.count > 2 { out.append(parts.prefix(2).joined(separator: " · ")) }
+        if parts.count > 1 { out.append(parts[0]) }
+        return out
+    }
+
     /// 小票行第二行：「咖啡 · 早上的拿铁」（店名 · 备注；没备注就只有店名）。
     static func receiptSub(_ r: StreetWidgetSnapshot.ReceiptMini, _ lang: String) -> String {
         let shop = isEnglish(lang) ? r.shopEn : r.shopZh
@@ -302,6 +318,12 @@ enum StreetWidgetCopy {
         return (owedLabel(s.lang), StreetWidgetMoney.whole(b.owed, b.currency), iouLines(s))
     }
 
+    /// 柜台小字的候选后面再接一份去掉币种符号的（位数多、带符号放不下时才会走到，宽三）；没有符号可去就原样。
+    static func withBareLines(_ lines: [[String]], _ code: String) -> [[String]] {
+        let bare = lines.map { block in block.map { StreetWidgetMoney.stripSymbol($0, code) } }
+        return bare == lines ? lines : lines + bare
+    }
+
     /// 欠我柜台小字的候选：「4 张欠条 · 我欠 £300」一行 → 拆成两行。
     static func iouLines(_ s: StreetWidgetSnapshot) -> [[String]] {
         let b = s.bank
@@ -318,6 +340,14 @@ enum StreetWidgetCopy {
         let nums = StreetWidgetMoney.whole(have, b.currency) + " / " + StreetWidgetMoney.plain(target)
         guard let name = b.goalName, !name.isEmpty else { return [[nums]] }
         return [[name + " " + nums], [name, nums]]
+    }
+
+    /// 金库柜台小字的候选 + 第三档（宽三）：数还是比柜台宽（「₩1,600,000 / 2,400,000」）就把「已有 /」和「目标」各占一行。放得下前两档时用不到。
+    static func vaultLinesStacked(_ s: StreetWidgetSnapshot) -> [[String]] {
+        let b = s.bank
+        let base = vaultLines(s)
+        guard let have = b.goalHave, let target = b.goalTarget, let name = b.goalName, !name.isEmpty else { return base }
+        return base + [[name, StreetWidgetMoney.whole(have, b.currency) + " /", StreetWidgetMoney.plain(target)]]
     }
 
     /// 街（中）右栏的抬头候选：英文「LIT = VISITED TODAY」放不下（稿图英文版顶出了右边）就退成「LIT = TODAY」。
@@ -342,6 +372,18 @@ enum StreetWidgetCopy {
     static func lockRectLine(_ s: StreetWidgetSnapshot) -> String {
         let parts = lockRectParts(s)
         return parts.isEmpty ? monthDays(s) : parts.joined(separator: " · ")
+    }
+
+    /// 长条第三行的几档（从长到短）：整句 → 去掉币种符号 → 去符号后只留第一段（宽三，位数多时用）。
+    static func lockRectLineCandidates(_ s: StreetWidgetSnapshot) -> [String] {
+        let full = lockRectLine(s)
+        let code = s.month.currency
+        let bare = StreetWidgetMoney.stripSymbol(full, code)
+        var out = [full]
+        if bare != full { out.append(bare) }
+        let parts = lockRectParts(s).map { StreetWidgetMoney.stripSymbol($0, code) }
+        if parts.count > 1 { out.append(parts[0]) }
+        return out
     }
 
     /// 长条第三行的几段（比上月同期、电力剩 / 电力多出；没有的那段不在）。锁屏一行 · 本月已花（K3）放不下时按段往回退。

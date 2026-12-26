@@ -12,6 +12,9 @@
 //  「续上」（到期 / 退款）去订阅页（S2a 的 111）：`SubscriptionNav.openPaywall`。
 //  没订过（134）的「开始订阅」直接开苹果的确认订阅弹层（`purchase()`；新稿 §3.19：这一页已经写清了价钱和首月怎么算）：
 //  订上了照订阅页一样摆订阅小票（`STOverlay.subscribed`）；没订成 / 等批准 / 连不上 → 页上一张橙边纸条；自己关了 → 什么都不说。
+//  下一版 · 订阅前先出同意卡（POST-1.0 1.8，RULINGS H5-150；判据与出卡见 `SubscribeConsentGate`）：「开始订阅」与列表里的「兑换」动手之前先过同意的闸 ——
+//  没点过同意 ⇒ 不开苹果的弹层，回掌柜频道摆同意卡（卡上记着原本要做哪一件），点了「好，可以」订阅页出来替他按；自己在设置里关掉的先记回同意再办；已同意 / 订着的照旧。
+//  兑换的钮在没订过这一档上有（`SubscriptionManageModel` `.never` 档的 `tail()`），所以管；「恢复」不收钱、不管。
 //
 
 import SwiftUI
@@ -39,7 +42,9 @@ struct SubscriptionManagePage: View {
                                                  feeReceipts: SubscriptionLedger.printedCount(snapshot: subscription.snapshot, context: context))
         STPage(full: true) {
             // 返回钮照栈里上一页写：从设置进来「‹ 设置」，从会话流的去处条直接进来「‹ 掌柜」。
-            STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.channel, lang: lang),
+            // 频道读 `router.backLabelChannel`（iPhone Duo · D6）：一格 = `channel`（手机不变），两格 = 右格的频道名 ——
+            // 两格里掌柜常驻左格，这一页压在掌柜层的最底下时返回 = 退掌柜栈、露右格，所以不写「掌柜」写右格的名字（契约 §3.2 末）。
+            STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.backLabelChannel, lang: lang),
                          title: L("订阅", "Subscription", lang), onBack: { router.pop() })
             SubManageBlock(block: model.block)
             if let warn = model.warn {
@@ -99,8 +104,9 @@ struct SubscriptionManagePage: View {
         }
     }
 
-    /// 134「开始订阅」：直接开苹果的确认订阅弹层。
+    /// 134「开始订阅」：直接开苹果的确认订阅弹层（没点过同意的人先出同意卡，见文件头）。
     private func purchase() {
+        guard clearedForStore(.purchase) else { return }
         let router = router
         run { service in
             switch await service.purchase() {
@@ -116,6 +122,7 @@ struct SubscriptionManagePage: View {
     }
 
     private func redeem() {
+        guard clearedForStore(.redeem) else { return }
         run { service in
             switch await service.redeemOfferCode() {
             case .redeemed, .dismissed: return nil
@@ -132,6 +139,18 @@ struct SubscriptionManagePage: View {
             case .storeUnavailable: return .offline
             }
         }
+    }
+
+    /// 收钱的钮动手之前先过同意的闸（`SubscribeConsentGate`）：true = 往下办；false = 这一下不办（别的事正在办，或没点过同意、同意卡去摆了）。
+    /// 自己在设置里关掉的先把同意记回去（同设置里那颗开关的 `.grantAndPaywall`）。
+    private func clearedForStore(_ action: StoreAction) -> Bool {
+        guard !busy else { return false }
+        let context = context
+        var hooks = SubscribeConsentGate.Hooks()
+        hooks.recordConsent = { _ = SettingsConsentToggle.set(true, context: context) }
+        if SubscribeConsentGate.clearToProceed(entitled: subscription.snapshot.cloudEntitled, hooks: hooks) { return true }
+        SubscribeConsentGate.offerCard(action, router)
+        return false
     }
 
     /// 一次只办一件（苹果的弹层开着的时候别的钮不再响应）；办完把结果的纸条摆出来（没话说 = 收掉上一张）。

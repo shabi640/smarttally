@@ -31,6 +31,10 @@
 //  想按本机 Chrome 的 28.2 走就把 `pngValueDrop` 改成 0 并把上下内边距按 Chrome 的取整重算（K2-NOTES ⑨）。
 //  探针 `STReceiptKVProbeTests` 钉着：单行 29.5、值两行 47.0、长键（Changed your mind?）不折、只折值也是 47.0。
 //
+//  下一版 · 小屏（设计 DA §3 W1 / W2，所有者已点头；窄屏 = 窗口宽 < 402 才生效，402 及更宽一个像素不变）：值放不下折行时，有「 · 」的先只在「 · 」后断（「·」留在上一行行尾），
+//  没有「 · 」的末行不留孤字（一个汉字 / ≤ 6 个字母的词 / 一个金额：把前面一个词带下去）；每行仍靠右。折出来的样子本来就合规的（系统自己折的）还是原来那个 `Text`
+//  （`STFoldText`：原视图合规就留着，违规才一段一段摆）；读屏标签 = 原句。带 `**粗体**` 记号的值也接（所有宽，小屏这一轮：402 先接、窄屏随后接；读屏标签 = 去掉记号后的原句）。
+//
 
 import SwiftUI
 
@@ -52,13 +56,6 @@ struct STReceiptKV: View {
 
     static func plain(_ v: String) -> String { v.replacingOccurrences(of: boldMark, with: "") }
 
-    private func valueText(_ boldType: STType) -> Text {
-        guard v.contains(Self.boldMark) else { return STRich.plain(v) }
-        let pieces = v.components(separatedBy: Self.boldMark)
-        let runs = pieces.enumerated().compactMap { i, t in t.isEmpty ? nil : STRich.Run(text: t, bold: i % 2 == 1) }
-        return STRich.text(runs, boldFont: boldType.font)
-    }
-
     var body: some View {
         let kt = STType.sans(.bold, 12, lh: 1.6)
         let vt = STType.mono(11, lh: 1.6)
@@ -69,8 +66,7 @@ struct STReceiptKV: View {
                 .lineLimit(1)
                 .fixedSize()
             // `.rc .kv span { text-align: right }`：占满 flex 给的宽、每行贴右。
-            valueText(kt)
-                .stType(vt)
+            STReceiptKVValue(v: v, boldType: kt, valueType: vt)
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.bottom, Self.pngValueDrop)
@@ -83,5 +79,40 @@ struct STReceiptKV: View {
             if divider { STDashLine(color: ST.Color.hex(0x999999), width: 1, dotted: true) }
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// 值那一格的字：带 `**…**` 的画成粗体，一行放不下时也接 `STFoldText`（所有宽，见下）；没有记号的：所有宽都是 `STFoldText`（见文件头）。
+private struct STReceiptKVValue: View {
+    var v: String
+    var boldType: STType
+    var valueType: STType
+
+    private var marked: Bool { v.contains(STReceiptKV.boldMark) }
+
+    private var markedRuns: [STRich.Run] {
+        let pieces = v.components(separatedBy: STReceiptKV.boldMark)
+        return pieces.enumerated().compactMap { i, t in t.isEmpty ? nil : STRich.Run(text: t, bold: i % 2 == 1) }
+    }
+
+    private func markedText() -> Text { STRich.text(markedRuns, boldFont: boldType.font) }
+
+    var body: some View {
+        if marked {
+            // 带 `**` 记号的值（121 / 128 英「£24 → **£32** · ledger 11.22 & power too」）：所有宽都接折行件（去掉记号后的串当原句，粗体段用 `STFoldRich` 带着）；
+            // 窄屏（393 / SE）原来是原样 `Text`、末行只剩「too」，小屏这一轮起也接（`wideJudged: true` 对窄屏不起作用，窄屏一行放不下就按规矩排）；402 一个像素不变。
+            let plain = STReceiptKV.plain(v)
+            if plain.isEmpty {
+                markedText().stType(valueType)
+            } else {
+                STFoldText(plain, style: valueType, avoidOrphan: !plain.contains(" · "),
+                           rich: STFoldRich(runs: markedRuns, font: boldType.font, boldStyle: boldType),
+                           wideJudged: true, original: markedText().stType(valueType))
+            }
+        } else if !v.isEmpty {
+            STFoldText(v, style: valueType, avoidOrphan: !v.contains(" · "), wideJudged: true, original: STRich.plain(v).stType(valueType))
+        } else {
+            STRich.plain(v).stType(valueType)
+        }
     }
 }

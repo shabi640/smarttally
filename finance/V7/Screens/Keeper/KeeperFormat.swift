@@ -162,12 +162,12 @@ enum KeeperFormat {
     /// （弯的在打包的 Noto Sans SC 里画成全角，实拍撑开一个字宽 —— 原来开场白那句踩过）。掌柜条收到句子会先统一成直引号。
     static func exampleRows(lang: String) -> [ExampleRow] {
         [ExampleRow(label: L("记", "Log", lang),
-                    items: [L("星巴克 32", "Starbucks 32", lang), L("Nando’s 96 四个人 AA", "Nando's 96 split four ways", lang),
+                    items: [L("咖啡 32", "Coffee 32", lang), L("晚饭 96 四个人 AA", "Dinner 96 split four ways", lang),
                             L("AA，小李付的，我欠他 24", "Split, Li paid, I owe 24", lang),     // N5：稿图 90 改版（i18n-en-5）
                             L("晚饭小李付的，我欠他 24", "I owe Li 24", lang)]),              // S3 留的、S4 合线时加：稿图 90 → 114（i18n-en-6 `egp::`）
          ExampleRow(label: L("问", "Ask", lang),
                     items: [L("这个月咖啡喝了多少", "How much coffee this month", lang),
-                            L("今年的 Tesco 都列出来", "All of this year's Tesco", lang),
+                            L("今年的咖啡都列出来", "All of this year's coffee", lang),
                             L("8 号那天买了什么", "What did I buy on the 8th", lang),
                             L("谁还欠我钱", "Who owes me", lang),
                             L("我还欠谁钱", "Who do I owe", lang)]),
@@ -175,8 +175,8 @@ enum KeeperFormat {
                     items: [L("上个月的月结单", "Last month's statement", lang), L("钱主要花在哪几类", "Where most money goes", lang),
                             L("订阅到哪天", "My subscription", lang)]),          // 第三轮 S2b：稿图 90 改版（i18n-en-6 `egp::订阅到哪天`）→ 112
          ExampleRow(label: L("改", "Fix", lang),
-                    items: [L("把星巴克那笔删了", "Delete the Starbucks one", lang),
-                            L("这个月 Tesco 都改成日用", "This month's Tesco → Grocery", lang),
+                    items: [L("把咖啡那笔删了", "Delete the coffee one", lang),
+                            L("这个月超市都改成日用", "This month's supermarkets → Grocery", lang),
                             L("撤销", "Undo", lang),
                             L("咖啡额度改成 150", "Set coffee limit to 150", lang)]),
          ExampleRow(label: L("办", "Do", lang),

@@ -33,11 +33,11 @@ struct ShellMaintenanceTests {
     }
 
     @Test func defaultStepsFollowTheContractOrder() {
-        // 契约 §5.0：旧库清除 → 账单补打 → 电力续期 → 月结单补生成 → 补章 → 告示（+ AI 题）→ 换挂 / 里程碑 → 提醒 → 小组件 → 回执修剪。
+        // 契约 §5.0：旧库清除 → 账单补打 → 电力续期 → 月结单补生成 → 补章 → 告示（+ AI 题）→ 换挂 / 里程碑 → 提醒 → 小组件 → 回执修剪 → 清没人用的照片（1.1，要在修剪之后）。
         #expect(StreetMaintenance.defaultSteps.map(\.name) ==
                 ["legacyStorePurge", "bills", "powerRenew", "statements", "stampBackfill",
                  "bulletin", "bulletinAI", "itemsRollover", "milestones",
-                 "warrantyArchive", "warrantyReminders", "dueBillReminders", "closeReminders", "widgetSnapshot", "historyTrim"])
+                 "warrantyArchive", "warrantyReminders", "dueBillReminders", "closeReminders", "widgetSnapshot", "historyTrim", "photoSweep"])
     }
 
     @Test func stampBackfillStepStampsReceiptsSinceTheLastRunAndWritesBack() async throws {

@@ -51,6 +51,7 @@ export type ErrorCode =
   | 'upstream_bad_output'
   | 'relay_misconfigured'
   | 'client_closed' // 只进日志：客户端自己断开了，没有人收这个响应
+  | 'upstream_content_blocked' // 只进日志：千问的内容审查拦下了这一句；App 收到的是 200 + stop_reason "refusal" 的合成 message，不是错误
   | 'internal_error';
 
 export class RelayError extends Error {

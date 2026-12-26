@@ -14,6 +14,12 @@
 //  S4 跟新稿 383eaeea 改过：订阅页的「先不订」在钮那一栏左边；同意卡的价钱是卡上第三行 kv；设置第一行九种状态一律去设置 › 订阅。
 //  启动参数同 scripts/v7/shot.sh：`-v7Fixture mockup -v7Screen <id> -v7Lang zh -v7Theme dark -v7Now 2026-11-24T09:41:00`
 //  （夹具启动时联网同意被重置成「没问过」）。每一步截图做成附件，找不到元素时另附一份无障碍树。
+//  手机上有没有自带的 Apple 模型，由 `-STDebugOnDeviceModel ready|none` 定（`OnDeviceModelGate`，只在调试构建 + 夹具模式下认；同 `AIChatSmokeUITests`，那里有完整说明），
+//  不看宿主 Mac 开没开 Apple 智能：`ready` = 当作有，模型那几跳由规则层替身 `RulesOnlyKeeperModel` 代答、不跑真模型；`none` = 当作没有。
+//  `launch(model:)` 必须挑一种（`AIChatSmokeUITests.DeviceModel`），同意卡标题按它认：
+//  · ② `.absent`（标题「掌柜要联网才听得懂」）：同意了、没订阅 →「先不订」之后那句「为什么这个月比上个月多」交给端侧那一边，规则接不住；没有模型时落「这句要联网才答得了」+「让掌柜联网」。
+//  · ④ ⑤ `.ready`（标题「掌柜联网能听懂更多」）：④ 那句「订阅到哪天」规则就答、⑤ 一句话都没说（单测 `OnDeviceModelDebugKnobTests` 里 `readyModeNeverReachesTheOnDeviceModel` 核过 ④）。
+//  · ① ③ 不摆同意卡、也没有一句话走到端侧模型，挑哪种都一样，写 `.ready`。
 //  跑法：`bash scripts/v7/test.sh financeUITests/S4SubscriptionFlowUITests`（别和十几分钟的整套单测并在同一趟里）。
 //
 
@@ -27,6 +33,10 @@ final class S4SubscriptionFlowUITests: XCTestCase {
 
     var app: XCUIApplication!
     let t = AIChatSmokeUITests.Strings.zh
+    /// 这一条测试启动时挑的那一种（`launch(model:)` 设；用它之前一定先 `launch`）。
+    private(set) var model: AIChatSmokeUITests.DeviceModel!
+    /// 这一条测试挑的那一种下的同意卡标题。
+    var consentTitle: String { t.consentTitle(model) }
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -40,7 +50,7 @@ final class S4SubscriptionFlowUITests: XCTestCase {
 
     @MainActor
     func testSettingsFirstRowOpensTheNeverSubscribedPageAndBack() throws {
-        launch(screen: "16-settings", sub: "never")
+        launch(model: .ready, screen: "16-settings", sub: "never")
         XCTAssertTrue(wait("没订 · 掌柜用手机自带的 · 订了掌柜才联网"), "没订阅的人，设置第一行应是新稿 144 那一句")
         shot("S4-1-01-设置")
         anyText("Smart Tally 月付").tap()
@@ -62,13 +72,13 @@ final class S4SubscriptionFlowUITests: XCTestCase {
         typealias S = AICloudPathSmokeUITests.Script
         // 第四轮 W1a（RULINGS H1-78）：这句是问句、又带「上个月」（时段）⇒ 放手的闸直接交工具循环，不再先过一次抽取，
         // 脚本里去掉了 extractTeach（冒烟那一类 11-13 就改了，这一条当时漏了，2026-11-14 在 1e90d833 上跑出红才发现）。
-        launch(screen: "01-street", sub: "never", script: S.steps([S.text(line)]))
+        launch(model: .absent, screen: "01-street", sub: "never", script: S.steps([S.text(line)]))
         XCTAssertTrue(tallyLabel().waitForExistence(timeout: 10), "调试口子的计数标签没出现（口子没生效？）")
 
         // 第一次用掌柜：同意卡 →「好，可以」→ 没订阅 ⇒ 订阅页（F8-35）→「先不订」⇒ 押着的那句照没订阅办（端侧）。
         say(t.whySentence)
         hideKeyboard()
-        XCTAssertTrue(wait(t.consentTitleDevice, 15), "第一次用掌柜应先出同意卡")
+        XCTAssertTrue(wait(consentTitle, 15), "第一次用掌柜应先出同意卡")
         XCTAssertTrue(wait("联网要订阅", 2), "没订阅的人，同意卡上多一行价钱（F8-43；新稿 88 第三行 kv）")
         XCTAssertTrue(wait("£2.99 / 月 · 首月免费", 2))
         tap(button(containing: t.consentAccept))
@@ -111,7 +121,7 @@ final class S4SubscriptionFlowUITests: XCTestCase {
 
     @MainActor
     func testLapseNoteResubscribesAndStaysDismissed() throws {
-        launch(screen: "110-lapsed", sub: "expired")
+        launch(model: .ready, screen: "110-lapsed", sub: "expired")
         XCTAssertTrue(wait("订阅 12.01 到期了"), "到期之后掌柜页上应有那张纸条")
         shot("S4-3-01-到期纸条")
         tap(app.buttons.matching(NSPredicate(format: "label == %@", "续上")).firstMatch)
@@ -130,7 +140,7 @@ final class S4SubscriptionFlowUITests: XCTestCase {
 
         // 扣款没成、过了宽限期：钮是「去更新付款方式」，点了开的是苹果的订阅管理（假实现里什么都不画），不去订阅页（F9-62）。
         app.terminate()
-        launch(screen: "129-lapsed-billing", sub: "retry")
+        launch(model: .ready, screen: "129-lapsed-billing", sub: "retry")
         XCTAssertTrue(wait("12.01 的月费没扣成"), "过了宽限期也有那张纸条")
         let update = app.buttons.matching(NSPredicate(format: "label == %@", "去更新付款方式")).firstMatch
         XCTAssertTrue(update.waitForExistence(timeout: 5), "扣款没成的那张钮写「去更新付款方式」")
@@ -145,10 +155,10 @@ final class S4SubscriptionFlowUITests: XCTestCase {
 
     @MainActor
     func testAskingAboutTheSubscriptionOpensSettingsSubscription() throws {
-        launch(screen: "01-street", sub: "active")
+        launch(model: .ready, screen: "01-street", sub: "active")
         say("订阅到哪天")
         hideKeyboard()
-        XCTAssertTrue(wait(t.consentTitleDevice, 15), "第一次用掌柜先出同意卡")
+        XCTAssertTrue(wait(consentTitle, 15), "第一次用掌柜先出同意卡")
         tap(button(containing: t.consentDecline))                        // 不联网也答得了（F8-44：规则答）
         XCTAssertTrue(wait("订阅中，下次 12.01 扣 £2.99；到现在一共付了 £8.97。", 30), "答句应是稿图 112 第一句")
         let strip = button(containing: "订阅 · Smart Tally 月付")
@@ -167,14 +177,14 @@ final class S4SubscriptionFlowUITests: XCTestCase {
 
     @MainActor
     func testSettingsToggleShowsCardOnceThenPaywallOnce() throws {
-        launch(screen: "16b-settings-ask", sub: "never")
+        launch(model: .ready, screen: "16b-settings-ask", sub: "never")
         var toggle = try XCTUnwrap(consentSwitch(), "设置页应有「掌柜联网」那一行的开关")
         XCTAssertEqual(toggle.value as? String, "0", "夹具启动是「没问过」，开关显示成关")
         shot("S4-5-01-设置关")
         tapSwitch(toggle)
         // 没同意过：回掌柜频道摆同意卡（只一张），还没到订阅页。
-        XCTAssertTrue(wait(t.consentTitleDevice, 10), "没同意过的人拨开关，先出同意卡")
-        XCTAssertEqual(countTexts(t.consentTitleDevice), 1, "同意卡只出一张")
+        XCTAssertTrue(wait(consentTitle, 10), "没同意过的人拨开关，先出同意卡")
+        XCTAssertEqual(countTexts(consentTitle), 1, "同意卡只出一张")
         XCTAssertFalse(button(containing: "开始订阅").exists, "同意之前不出订阅页")
         shot("S4-5-02-同意卡")
         tap(button(containing: t.consentAccept))
@@ -214,7 +224,7 @@ final class S4SubscriptionFlowUITests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "0", "拨到关")
         shot("S4-5-06-自己关掉的")
         tapSwitch(toggle)
-        XCTAssertFalse(anyText(t.consentTitleDevice).waitForExistence(timeout: 2), "自己关掉的再打开：不再问同意")
+        XCTAssertFalse(anyText(consentTitle).waitForExistence(timeout: 2), "自己关掉的再打开：不再问同意")
         toggle = try XCTUnwrap(consentSwitch())
         XCTAssertEqual(toggle.value as? String, "1", "直接打开")
         shot("S4-5-07-直接打开")
@@ -223,13 +233,15 @@ final class S4SubscriptionFlowUITests: XCTestCase {
     // MARK: - 小工具
 
     @MainActor
-    private func launch(screen: String, sub: String, script: String? = nil) {
+    private func launch(model: AIChatSmokeUITests.DeviceModel, screen: String, sub: String, script: String? = nil) {
+        self.model = model
         XCUIDevice.shared.appearance = .dark
         app = XCUIApplication()
         app.launchArguments = ["-v7Fixture", "mockup", "-v7Screen", screen, "-v7Lang", "zh", "-v7Theme", "dark",
-                               "-v7Now", Self.pinnedNow, "-v7Sub", sub]
+                               "-v7Now", Self.pinnedNow, "-v7Sub", sub, "-STDebugOnDeviceModel", model.rawValue]
         if let script { app.launchEnvironment["ST_DEBUG_ASSISTANT_SCRIPT"] = script }
         app.launch()
+        app.waitForWindowToFillScreen()   // 等系统启动放大动画落完再往下走（UITestSettle.swift）
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App 30 秒没到前台")
         pause(3)                                                          // prepare 在壳出现之后才跑
     }

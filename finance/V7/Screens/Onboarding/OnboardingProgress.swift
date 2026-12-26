@@ -32,13 +32,20 @@ enum OnboardingRules {
         return !automaticSources.contains(source)
     }
 
-    /// 54 的气泡（`STOverlay.coach(.say)`）现在该不该摆：第 2 步、在街区频道、街区栈在根页、没有弹层。
+    /// 54 的气泡（`STOverlay.coach(.say)`）现在该不该摆：第 2 步、在街区频道、街区栈在根页、没有弹层、没有撑满两格、不是一格带条（那两种气泡在页面里）。
     struct CoachState: Equatable {
         var step: OnboardingStep?
         var channel: STChannel
         var streetDepth: Int
         var sheetOpen: Bool
         var overlay: STOverlay?
+        /// 撑满两格（Duo 内屏横着，`\.stPane.kind == .span`，稿图 175–178）：手机 54 那两个浮动气泡在这里是左半的两条说明（176），
+        /// 不开 `.coach` 覆盖层、开着的收掉（契约 §6.5 末）。路由不知道页面的格，由 `OnboardingFlow` 读环境值后写进来；默认 false = 手机和一格。
+        var spanned: Bool = false
+        /// 一格带条（Duo 外屏 / 分屏：`stPane.kind` 不是手机、不是撑满、`rail != nil`，见 `sayBubblesInFlow`）：外屏比手机矮，浮动的两个气泡会叠在一起或压住街，
+        /// 所以第 2 步的两个气泡改成页面里的内容（跟在街下面，`OnboardingSayPage`），同样不开 `.coach` 覆盖层、开着的收掉（所有者选择题 123，先按建议 A）。
+        /// 同 `spanned` 由 `OnboardingFlow` 读环境值后写进来；默认 false = 手机和竖着撑满整块屏（那两种照手机，`rail == nil`）。
+        var flowBubbles: Bool = false
 
         @MainActor init(router: AppRouter) {
             step = router.onboarding
@@ -49,9 +56,10 @@ enum OnboardingRules {
         }
 
         init(step: OnboardingStep?, channel: STChannel = .street, streetDepth: Int = 0, sheetOpen: Bool = false,
-             overlay: STOverlay? = nil) {
+             overlay: STOverlay? = nil, spanned: Bool = false, flowBubbles: Bool = false) {
             self.step = step; self.channel = channel; self.streetDepth = streetDepth
-            self.sheetOpen = sheetOpen; self.overlay = overlay
+            self.sheetOpen = sheetOpen; self.overlay = overlay; self.spanned = spanned
+            self.flowBubbles = flowBubbles
         }
     }
 
@@ -61,10 +69,10 @@ enum OnboardingRules {
         case none
     }
 
-    /// 气泡跟着壳的状态走：该摆没摆 → show；摆着但不该摆（推进店页、开弹层、换频道、换了步）→ hide；
-    /// 别的覆盖层（打出来的小票 08 / 日结单 04）盖着时不抢，等它收起再说。
+    /// 气泡跟着壳的状态走：该摆没摆 → show；摆着但不该摆（推进店页、开弹层、换频道、换了步、撑满两格、一格带条）→ hide；
+    /// 别的覆盖层（打出来的小票 08 / 日结单 04）盖着时不抢，等它收起再说 —— 撑满两格 / 一格带条时收掉的也只是 `.coach` 这一种（下面 `default` 一支不动别的覆盖层）。
     static func coachAction(_ s: CoachState) -> CoachAction {
-        let wanted: OnboardingStep? = (s.step == .say && s.channel == .street && s.streetDepth == 0 && !s.sheetOpen) ? .say : nil
+        let wanted: OnboardingStep? = (s.step == .say && s.channel == .street && s.streetDepth == 0 && !s.sheetOpen && !s.spanned && !s.flowBubbles) ? .say : nil
         switch s.overlay {
         case .coach(let shown)?:
             guard let wanted else { return .hide }
@@ -74,6 +82,15 @@ enum OnboardingRules {
         default:
             return .none
         }
+    }
+
+    /// 第 2 步的两个气泡要不要改成页面里的内容（跟在街下面）：Duo 一格带条 = `kind` 不是手机、不是撑满两格、条在（外屏、分屏；契约 §6.1「`.phone` 只是手机族的默认值」）。
+    /// 竖着拿时引导撑满整块屏、`rail == nil`、排得像手机，不在这里（还是浮动的覆盖层气泡）；手机（`kind == .phone`）一直是覆盖层。
+    /// `keeperPeek`（`router.onboardingKeeperPeek`，默认 false）：竖着拿、引导里掌柜被请到下格看答案时，引导页缩回上格（不再撑满整块屏，`rail == nil`、`kind == .main`），
+    /// 浮动的覆盖层气泡是按整块屏的坐标摆的、会叠到下格去，所以这时两个气泡也改成页面里的内容、跟在街下面（稿图 232，② 不带尖角，`OnboardingSayFlowBubble.showsNib`）。
+    /// 手机（`kind == .phone`）、撑满两格（`kind == .span`）不受它影响；横着请来时条还在（`rail != nil`），本来就是页面里的内容。
+    static func sayBubblesInFlow(_ pane: STPaneMetrics, keeperPeek: Bool = false) -> Bool {
+        pane.kind != .phone && pane.kind != .span && (pane.rail != nil || keeperPeek)
     }
 
     /// 从第 3 步往前走时要不要要通知权限（开关开着才要）。

@@ -8,8 +8,8 @@ p: short
 z: 快捷指令 App、Siri 和聚焦里有四块磁贴：Scan & Log（截图或小票照片记账）、Log by Hand（打开 App 手动记一笔）、Log by Sentence（一句话记账）、Set Up Wallet Logging（打开 App 里刷卡记账的设置步骤）；另有一个不上磁贴的 Log Wallet Transaction，给「钱包」个人自动化用。截图记账和刷卡记账怎么配，在设置 › 快捷指令。
 e: The Shortcuts app, Siri and Spotlight have four tiles: Scan & Log (screenshot or receipt photo), Log by Hand (open the app to log one by hand), Log by Sentence, and Set Up Wallet Logging (opens the card-tap setup steps); Log Wallet Transaction has no tile and is for a Wallet personal automation. Screenshot and card-tap setup are in Settings › Shortcuts.
 p: follows
-z: Siri 的口令目前只有英文，比如「Scan a receipt in Smart Tally」「Add an expense in …」。这些快捷指令的动作名也是英文，因为系统在 App 启动前就要读到它们。快捷指令里的确认只能点、不能打字（系统只让快捷指令放按钮）；要改字，点「在 App 里改…」。
-e: Siri phrases currently exist only in English, such as "Scan a receipt in Smart Tally" and "Add an expense in …". The action names are English too, because the system reads them before the app starts. Confirming inside Shortcuts is tap-only, as the system only allows buttons there; to type a change, choose Edit in the app….
+z: Siri 的口令只有英文，比如「Scan a receipt in Smart Tally」「Add an expense in …」。这些快捷指令的动作名也是英文，因为系统在 App 启动前就要读到它们。快捷指令里的确认只能点、不能打字（系统只让快捷指令放按钮）；要改字，点「在 App 里改…」。
+e: Siri phrases exist only in English, such as "Scan a receipt in Smart Tally" and "Add an expense in …". The action names are English too, because the system reads them before the app starts. Confirming inside Shortcuts is tap-only, as the system only allows buttons there; to type a change, choose Edit in the app….
 p: why
 z: 快捷指令记的账（Scan & Log、Log by Sentence、钱包自动化）走的是更早的那条记账通道：不写回执，所以不能在回执里撤销，只能删掉那张小票；章和小组件等你下次打开 App 才补上。
 e: Receipts logged by Shortcuts (Scan & Log, Log by Sentence, the Wallet automation) go through the older logging path: it writes no History entry, so they can't be undone from History and can only be deleted, and their stamps and the widgets catch up the next time you open the app.
@@ -18,30 +18,36 @@ e: Receipts logged by Shortcuts (Scan & Log, Log by Sentence, the Wallet automat
 refs: intents_shortcuts.log_expense_from_image, ocr.screenshot_receipt_shortcut, ocr.ai_extraction_foundation_models, ocr.draft_audit_candidates, currency.apple_data_detector, currency.glyph_verifier, currency.symbol_detection
 related: shortcuts.overview, keeper.unavailable
 t: 截图 / 小票照片记账（Scan & Log） || Logging from a screenshot or receipt photo (Scan & Log)
-kz: 截图记账; 拍小票记账; 识别小票; 小票照片识别; Scan & Log; 图片记账; 支付截图; OCR; 识别不准; 日期没识别; AI 没开能识别吗; 确认卡橙点; 橙点是什么意思; 识别成了人民币
-ke: log from a screenshot; log from a receipt photo; recognise a receipt; receipt photo recognition; Scan & Log; log from an image; payment screenshot; OCR; wrong recognition; date not recognised; AI off can it still recognise; orange dot on the draft; Japanese receipt recognised as CNY
+kz: 截图记账; 拍小票记账; 识别小票; 小票照片识别; Scan & Log; 图片记账; 支付截图; OCR; 识别不准; 日期没识别; AI 没开能识别吗; 确认卡橙点; 橙点是什么意思; 识别成了人民币; 截图会发出去吗; 没有 Apple 智能怎么识别
+ke: log from a screenshot; log from a receipt photo; recognise a receipt; receipt photo recognition; Scan & Log; log from an image; payment screenshot; OCR; wrong recognition; date not recognised; AI off can it still recognise; orange dot on the draft; Japanese receipt recognised as CNY; is my screenshot sent; recognise without Apple Intelligence
 p: short
-z: 在快捷指令里接上 Scan & Log，把截图或小票照片交给它：App 会在手机上读出文字（用手机系统的文字识别，自动认语言）、用端侧模型抽出商家、金额、日期、币种和分类，生成一张草稿让你确认。图片本身不会保存。
-e: Hook Scan & Log up in Shortcuts and hand it a screenshot or receipt photo: the app reads the text on the phone (with the phone's own text recognition, which detects the language), uses the on-device model to pull out merchant, amount, date, currency and category, and gives you a draft to confirm. The image itself isn't saved.
+z: 在快捷指令里接上 Scan & Log，把截图或小票照片交给它：App 会在手机上读出文字（用手机系统的文字识别，自动认语言），再抽出商家、金额、日期、币种和分类，生成一张草稿让你确认。Apple 智能能用就在手机上抽；用不了时，订了掌柜联网并同意过的交给掌柜 AI 抽。图片本身不会保存。
+e: Hand Scan & Log a screenshot or receipt photo in Shortcuts: the app reads the text on the phone, pulls out merchant, amount, date, currency and category, and gives you a draft to confirm. Apple Intelligence does the pulling out on the phone; when it isn't available, Keeper AI does if you subscribe to Keeper online and agreed to it. The image isn't saved.
+z@cn: 在快捷指令里接上 Scan & Log，把截图或小票照片交给它：App 会在手机上读出文字（用手机系统的文字识别，自动认语言）；App Store 账户在中国内地时不用 AI 模型，直接拼出一张普通的识别草稿让你确认。图片本身不会保存。
+e@cn: Hook Scan & Log up in Shortcuts and hand it a screenshot or receipt photo: the app reads the text on the phone (with the phone's own text recognition, which detects the language); with an App Store account in mainland China it uses no AI model and puts together a plain recognition draft for you to confirm. The image itself isn't saved.
 p: follows
 z: 日期必须在原文里出现才采用；币种按图上的符号和系统检测来判定；你的商家规则会盖过模型的分类；金额和分类都限定在候选范围内。默认是在结果里列出来让你确认，同一商家同一金额 60 秒内重复不会记两遍。读不准的那一格，列表上面会用一句「⚠️ …」点出来，并给几个候选让你挑；商户名只在没认出来时才给你挑。点「在 App 里改…」后，草稿在 App 里等 10 分钟，过了就作废。
 e: A date is only used if it appears in the text; the currency is decided from the signs in the image and system detection; your merchant rules override the model's category; amount and category are limited to the candidates. By default the result is shown for you to confirm, and the same merchant and amount within 60 seconds isn't logged twice. A field it isn't sure about is flagged with a "⚠️ …" line above the list, with a few candidates to pick from; the merchant name is only offered when it wasn't recognised. After Edit in the app…, the draft waits in the app for 10 minutes.
 p: why
-z: 模型用不了时，它退成普通的识别草稿，不会出错；识别不了时可以选择打开 App 手动记。小票本身没有照片入口，所以这条路径里的图片也不会进账本。截到的像是控制中心或状态栏（只有信号、电量，看不出币种和金额），它会说「截到的可能是控制中心或系统界面」、什么都不记：回付款页重截，或点「打开 App 手动记一笔」。
-e: When the model isn't available it falls back to a plain recognition draft and doesn't fail; if nothing can be recognised you can choose to open the app and log by hand. A receipt has no photo slot, so the image from this path doesn't end up in the ledger either. If the capture looks like Control Centre or the status bar (signal and battery, but no currency or amount), it says so and saves nothing: capture the payment page again, or choose to open the app and log it by hand.
+z: 手机上的模型用不了、又轮不到掌柜 AI（没订掌柜联网、没同意，或这次没回话）时，它退成普通的识别草稿；识别不了时可以选择打开 App 手动记。交给掌柜 AI 的只有认出的文字和你的店名，认得出的邮箱、电话、地址和长串号码先在手机上抹掉，图片不发。截到的像是控制中心或状态栏（只有信号、电量，看不出币种和金额），它会说「这张截图里没有付款信息」、什么都不记：回付款页重截，或点「打开 App 手动记一笔」。
+e: When the phone's model can't be used and Keeper AI can't step in (no Keeper online, or no answer this time), it falls back to a plain recognition draft; if nothing can be recognised you can open the app and log by hand. Keeper AI gets only the text and your shop names, with the emails, phone numbers, addresses and long numbers the phone recognises removed first; never the image. If the capture looks like Control Centre or the status bar (signal and battery, but no currency or amount), it says so and saves nothing: capture the payment page again, or choose to open the app and log it by hand.
+z@cn: 模型用不了时，它退成普通的识别草稿；识别不了时可以选择打开 App 手动记。截到的像是控制中心或状态栏（只有信号、电量，看不出币种和金额），它会说「这张截图里没有付款信息」、什么都不记：回付款页重截，或点「打开 App 手动记一笔」。
+e@cn: When the model isn't available it falls back to a plain recognition draft; if nothing can be recognised you can choose to open the app and log by hand. If the capture looks like Control Centre or the status bar (signal and battery, but no currency or amount), it says so and saves nothing: capture the payment page again, or choose to open the app and log it by hand.
 
 @ shortcuts.sentence | shortcuts | shortcuts | -
 refs: intents_shortcuts.log_by_sentence, shortcut-sentence
 related: shortcuts.overview, entry.keeper_led
 t: 一句话记账（Log by Sentence） || Logging with one sentence (Log by Sentence)
-kz: 一句话记账; Siri 一句话记账; 星巴克 4.50; 说一句话记账; Log by Sentence; 快捷指令一句话; 为什么不能记退款; 为什么不能记收入; 一次记多笔
-ke: log by sentence; Siri one-line entry; Starbucks 4.50; say a sentence to log; Log by Sentence; one sentence shortcut; why can't it log refunds; why can't it log income; several at once
+kz: 一句话记账; Siri 一句话记账; 星巴克 4.50; 说一句话记账; Log by Sentence; 快捷指令一句话; 为什么不能记退款; 为什么不能记收入; 一次记多笔; 为什么不能记存钱; Siri 能记 AA 吗; 垫了怎么记; 帮同事垫的钱
+ke: log by sentence; Siri one-line entry; Starbucks 4.50; say a sentence to log; Log by Sentence; one sentence shortcut; why can't it log refunds; why can't it log income; several at once; why can't it log savings; can Siri log a split; fronted money for a friend
 p: short
 z: 对 Siri 说「Log a spend in Smart Tally」，它会问你花了什么，再说「Noodle bar 4.50」这样一句话：金额、币种、日期由程序读出，模型只负责商家和分类，读好后要你确认才入库。
 e: Tell Siri "Log a spend in Smart Tally", then when it asks what you spent say something like "Noodle bar 4.50": the amount, currency and date are read by code, the model only handles merchant and category, and you confirm before it's saved.
+z@cn: 对 Siri 说「Log a spend in Smart Tally」，它会问你花了什么。这一项要用手机上的 AI 模型读商家和分类；App Store 账户在中国内地时 App 不用这个模型，所以这一项用不了，会弹出一句原因。请回到 App 对掌柜说，或手动记。
+e@cn: Telling Siri "Log a spend in Smart Tally" asks what you spent, but this action needs the phone's AI model to read the merchant and category; with an App Store account in mainland China the app doesn't use that model, so it doesn't work and shows a one-line reason. Go back to the app and tell the Keeper, or log by hand.
 p: follows
-z: 它会拒绝：还没发生的日期、退款、收入、一句话里有多个金额、周期性的账。它不会学规则。这些情况请回到 App，对掌柜说，或手动记。
-e: It refuses a date that hasn't happened yet, refunds, income, more than one amount in a sentence, and recurring charges. It doesn't learn rules. For those, go back to the app and tell the Keeper or log by hand.
+z: 它会拒绝：还没发生的日期、退款、收入、存钱、AA、别人替你付的钱、一句话里有多个金额、周期性的账，每一种都会回一句下一步怎么办。说了替谁垫的（「帮小王垫了 50」），记成小王欠你的欠条；只说「垫了」，或说到公司、老板、报销，记成等公司报销。它不会学规则。
+e: It refuses a date that hasn't happened yet, refunds, income, savings, splits, money someone else paid for you, more than one amount in a sentence, and recurring charges, and each one comes with a line on what to do instead. Money you fronted for a named person ("fronted 50 for Sam") is logged as an IOU Sam owes you; just "fronted", or a mention of work, your boss or a claim, is logged as a claim waiting for work to pay back. It doesn't learn rules.
 
 @ shortcuts.manual_wallet | shortcuts | shortcuts | -
 refs: intents_shortcuts.log_by_hand_open_quick_add, intents_shortcuts.log_wallet_transaction, intents_shortcuts.internal_relay_intents, receipts.add_via_shortcut_1_0_save, receipts.idempotency_guard, intents_shortcuts.intent_error_messages, intents_shortcuts.control_center_control, shortcut-wallet
@@ -58,6 +64,8 @@ e: In a Wallet automation, an amount that can't be read or is zero gives an erro
 p: follows
 z: 币种按参数、再按符号、再按主币种取；分类先看你的商家规则；没有规则时，由 AI 只凭商家名给它定一家开着的店：订了掌柜联网并同意过的用掌柜 AI，不然用手机自带的模型，都定不了就落「其他」；掌柜 AI 定下的店会记成一条「掌柜学的」规则，同一个商家以后直接按规则走；位置来自这条路径，受「小票带位置」开关控制。同商家同金额同币种 60 秒内重复不会记两遍。
 e: The currency comes from the parameter, then the sign, then your main currency; the category comes from your merchant rules first; with no rule, AI picks one of your open shops from the merchant name alone: Keeper AI if you subscribe to Keeper online and agreed to it, otherwise the phone's own model, and Other if neither can; a shop Keeper AI picks is saved as a learned rule, so the same merchant then just follows the rule; the location comes from this path and is governed by Location on receipts. The same merchant, amount and currency within 60 seconds isn't saved twice.
+z@cn: 币种按参数、再按符号、再按主币种取；分类先看你的商家规则；没有规则时，订了掌柜联网并同意过的，由掌柜 AI 只凭商家名给它定一家开着的店，不然落「其他」（App Store 账户在中国内地时不用手机自带的模型）；掌柜 AI 定下的店会记成一条「掌柜学的」规则，同一个商家以后直接按规则走；位置来自这条路径，受「小票带位置」开关控制。同商家同金额同币种 60 秒内重复不会记两遍。
+e@cn: The currency comes from the parameter, then the sign, then your main currency; the category comes from your merchant rules first; with no rule, Keeper AI picks one of your open shops from the merchant name alone if you subscribe to Keeper online and agreed to it, otherwise it goes under Other; a shop Keeper AI picks is saved as a learned rule, so the same merchant then just follows the rule; the location comes from this path and is governed by Location on receipts. The same merchant, amount and currency within 60 seconds isn't saved twice.
 p: why
 z: 这个动作本来就只该被刷卡自动触发，所以没有放进磁贴；手动跑它，没接好金额会得到一条报错。磁贴里的 Set Up Wallet Logging 只打开设置步骤，不记账。控制中心的「记一笔」控件这一版已经删除。Log by Hand 打开 App 时你要是开着弹层，它等你关掉再推进店页（10 分钟内有效）；已经停在进店页上，就不再叠一张。
 e: This action is meant only to be triggered by a card payment, which is why it has no tile; run by hand with no amount connected it just gives an error. The Set Up Wallet Logging tile only opens the setup steps and logs nothing. The Control Center Log control has been removed in this version. If a sheet is open when Log by Hand opens the app, it waits until you close it (for up to 10 minutes); if you're already on a shop page it doesn't stack another.
@@ -101,8 +109,8 @@ p: short
 z: App 认 paylog:// 开头的链接，供小组件、通知和快捷指令跳转：街区、告示、账本、掌柜（可带一句话和开麦）、某家店、付款、记一笔、小票、钱庄、设置。不认识的链接会被安静地忽略。
 e: The app understands links starting with paylog:// for widgets, notifications and Shortcuts to jump around: the Street, Board, Ledger, Keeper (optionally with a sentence and the microphone on), a shop, paying, logging one, a receipt, the Bank and Settings. Links it doesn't recognise are quietly ignored.
 p: follows
-z: paylog://close 现在只把你带回街区，不会自己收摊，收摊要你自己按；小组件上的收摊钮是另一条路，按一下就收。paylog://add 和 paylog://pay 一样，打开一张空的进店页。
-e: paylog://close now only takes you to the Street and doesn't close by itself; you press Close up yourself. The Close up button on the widget is a different route and closes with one press. paylog://add works like paylog://pay and opens an empty shop page.
+z: paylog://close 只把你带回街区，不会自己收摊，收摊要你自己按；小组件上的收摊钮是另一条路，按一下就收。paylog://add 和 paylog://pay 一样，打开一张空的进店页。
+e: paylog://close only takes you to the Street and doesn't close by itself; you press Close up yourself. The Close up button on the widget is a different route and closes with one press. paylog://add works like paylog://pay and opens an empty shop page.
 
 @ shortcuts.errors | shortcuts | shortcuts | -
 refs: intents_shortcuts.intent_error_messages, diagnostics.ledger_breadcrumbs, settings.cut_1_0_settings
@@ -113,6 +121,8 @@ ke: shortcut does nothing; shortcut error; shortcut failed; shortcut didn't work
 p: short
 z: 快捷指令出错时会弹出一句原因，常见的有：设备不支持、Apple 智能没开启、模型还在下载、语言不支持、数据库打不开、金额是 0。App 里没有地方查看快捷指令上一次跑到哪一步，掌柜也不能清除诊断记录。
 e: When a Shortcut fails it shows a one-line reason; common ones are device not supported, Apple Intelligence not turned on, the model still downloading, language not supported, the database can't open and an amount of zero. The app has no place to see which step a Shortcut last reached, and the Keeper can't clear diagnostics.
+z@cn: 快捷指令出错时会弹出一句原因，常见的有：数据库打不开、金额是 0；App Store 账户在中国内地时，要用手机上 AI 的那一项会说这次没用上 AI。App 里没有地方查看快捷指令上一次跑到哪一步，掌柜也不能清除诊断记录。
+e@cn: When a Shortcut fails it shows a one-line reason; common ones are the database can't open and an amount of zero; with an App Store account in mainland China, an action that would use the phone's AI says AI wasn't used this time. The app has no place to see which step a Shortcut last reached, and the Keeper can't clear diagnostics.
 p: follows
 z: 钱包自动化最常见的原因是金额没接上：Log Wallet Transaction 需要把「金额」接进来，金额读不出来或是 0 就报错、不记。想看 App 的诊断信息，在设置 · 关于里复制，里面不含金额和商家。
 e: The most common cause with Wallet automations is that the amount isn't connected: Log Wallet Transaction needs the Amount wired in, and an amount that can't be read or is zero gives an error and nothing is saved. For the app's diagnostics, copy them from Settings · About; they contain no amounts or merchants.

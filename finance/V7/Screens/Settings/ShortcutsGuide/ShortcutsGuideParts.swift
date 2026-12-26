@@ -86,7 +86,7 @@ struct ShortcutsGuideStepBody<Extra: View>: View {
             ShortcutsGuideStepTitle(title: step.title, tag: step.tag, tagStyle: step.tagStyle, tight: tight)
             extra
             ShortcutsGuideWireDiagram(rows: step.wire)
-            ShortcutsGuideHint(text: step.hint, gap: tight ? 1 : 4)
+            ShortcutsGuideHint(text: step.hint, gap: tight ? 1 : 4, blocks: step.hintBlocks)
             ShortcutsGuideHint(text: step.warning, gap: tight ? 1 : 5, warn: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -102,8 +102,7 @@ struct ShortcutsGuideStepTitle: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            STRich.plain(title)
-                .stType(.sans(.black, tight ? 13.5 : 15, lh: 1.3))
+            ShortcutsGuideFoldText(text: title, style: .sans(.black, tight ? 13.5 : 15, lh: 1.3))
                 .foregroundStyle(ST.Color.ink)
                 .fixedSize(horizontal: false, vertical: true)
             ShortcutsGuideTag(text: tag, style: tagStyle)
@@ -131,15 +130,37 @@ struct ShortcutsGuideHint: View {
     var text: String?
     var gap: CGFloat = 4
     var warn = false
+    /// 字里界面上的名字（窄屏折行时一整块不拆）和「›」跟前一块（只给 206 的第 1 步小字和第 2 步三行按法的路径传）。
+    var blocks: [String] = []
+    var glueArrows = false
 
     var body: some View {
         if let text {
-            STRich.plain(text)
-                .stType(.mono(10, lh: 1.6, em: 0.04))
+            ShortcutsGuideFoldText(text: text, style: .mono(10, lh: 1.6, em: 0.04), blocks: blocks, glueArrows: glueArrows)
                 .foregroundStyle(warn ? ST.Color.orange : ST.Color.ink2)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, gap)
         }
+    }
+}
+
+/// 步骤里会折行的整句（标题、小字、警告、三行按法的路径、页底带点的小注）。所有宽都走 `STFoldText`（`wideJudged: true`）；照 W2（DA §3，D1 Q10）：
+/// 折成几行都行，但最后一行不许只剩一个汉字 / ≤ 6 个字母的英文词（把前面那个词，中文前面两个字，一起带下去）。
+/// 一行放得下 = 原来的 Text（`STFoldText` 的第一支）；读屏标签 = 原句，不变。
+/// `hyphen`：带连字符的词放不下一行时怎么判（`STFold.Hyphen`）。默认 `.always` = 旧判法（步骤正文那几处传的就是它，一字不动）；
+/// `.whenSplit` = 系统没在连字符处断、折得合规就留原视图（页底小注用：207 英第一条「in-person」在 393 上落在行中间，不该被一刀切接管）。
+struct ShortcutsGuideFoldText: View {
+    let text: String
+    let style: STType
+    var hyphen: STFold.Hyphen = .always
+    /// 界面上的名字（钮名 / 页名，按在句里出现的先后）一整块不拆；`glueArrows`：句里的「›」不出现在行首（设计 D/answers.md 2.5）。默认没有 = 和以前一样。
+    var blocks: [String] = []
+    var glueArrows = false
+
+    /// 所有宽都接（小屏这一轮，505：`wideJudged: true`，402 及更宽系统折得合规 / 判不准 / 按规矩排要多占一行就留原视图，一行放得下时和原来逐点一样）。
+    var body: some View {
+        STFoldText(text, style: style, blocks: blocks, avoidOrphan: true, hyphen: hyphen, glueArrows: glueArrows,
+                   wideJudged: true, original: STRich.plain(text).stType(style))
     }
 }
 
@@ -180,19 +201,48 @@ struct ShortcutsGuideWayRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 8) {
-                STRich.plain(way.name)
-                    .stType(.sans(.bold, 13, lh: 1.3))
-                    .foregroundStyle(ST.Color.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                ShortcutsGuideBadge(text: way.badge)
-            }
-            ShortcutsGuideHint(text: way.path, gap: 1)
+            ShortcutsGuideWayHead(name: way.name, badge: way.badge)
+            ShortcutsGuideHint(text: way.path, gap: 1, blocks: way.pathBlocks, glueArrows: true)
         }
         .padding(.leading, 4 + 10)
         .padding(.vertical, 1)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .leading) { Rectangle().fill(ST.Color.line).frame(width: 4) }
+    }
+}
+
+/// 一行按法的名字 + 后面的小标。402 及更宽 = 原来的 HStack（名字可折、小标贴右，一个像素不变）；
+/// 窄屏（DA §5 206）：名字不折；小标放不下就掉到名字下面一行（靠左）。说明（路径）不限行数、不加省略号（`ShortcutsGuideHint` 本来就会折）。
+struct ShortcutsGuideWayHead: View {
+    let name: String
+    var badge: String?
+
+    @Environment(\.stNarrow) private var narrow
+
+    private var nameText: some View {
+        STRich.plain(name)
+            .stType(.sans(.bold, 13, lh: 1.3))
+            .foregroundStyle(ST.Color.ink)
+    }
+
+    var body: some View {
+        if narrow {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    nameText.fixedSize()
+                    ShortcutsGuideBadge(text: badge)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    nameText.fixedSize()
+                    ShortcutsGuideBadge(text: badge)
+                }
+            }
+        } else {
+            HStack(spacing: 8) {
+                nameText.fixedSize(horizontal: false, vertical: true)
+                ShortcutsGuideBadge(text: badge)
+            }
+        }
     }
 }
 
@@ -221,12 +271,8 @@ struct ShortcutsGuideWireDiagram: View {
 
     var body: some View {
         if !rows.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                    ShortcutsGuideWireRow(row: row)
-                }
-            }
-            .padding(.vertical, 7 + 2)
+            ShortcutsGuideWireRows(rows: rows)
+                .padding(.vertical, 7 + 2)
             .padding(.horizontal, 10 + 2)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(ST.Color.white)
@@ -236,29 +282,99 @@ struct ShortcutsGuideWireDiagram: View {
     }
 }
 
-/// `.scwire > div`：三列 74 / 18 / 1fr，基线对齐。参数名 mono 12 粗；箭头 #666；值 sans 12，加粗那段 900、荧光黄底、左右各 4。
-struct ShortcutsGuideWireRow: View {
-    let row: ShortcutsGuideWire
+/// 接线示意的几行（行距 4）。402 及更宽 = 原来的几行（一行一根线）。
+/// 窄屏（DA §5 207）：几行里只要有一行放不下（来源 + 荧光块比第三列宽），**几行一起**改成两层 —— 第一层「参数名 ← 来源 ›」，
+/// 第二层荧光块（缩进到箭头那一列），几行长得一样；荧光块里的字不截、不缩（`ShortcutsGuideWireRow(layered:)`）。
+struct ShortcutsGuideWireRows: View {
+    let rows: [ShortcutsGuideWire]
+
+    @Environment(\.stNarrow) private var narrow
 
     var body: some View {
+        if narrow {
+            ViewThatFits(in: .horizontal) {
+                column(layered: false)
+                column(layered: true)
+            }
+        } else {
+            column(layered: false)
+        }
+    }
+
+    private func column(layered: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                ShortcutsGuideWireRow(row: row, layered: layered)
+            }
+        }
+    }
+}
+
+/// `.scwire > div`：三列 74 / 18 / 1fr，基线对齐。参数名 mono 12 粗；箭头 #666；值 sans 12，加粗那段 900、荧光黄底、左右各 4。
+/// `layered`（只在窄屏、一行放不下时）：来源留在第一层，值（荧光块）掉到第二层、缩进 `valueIndent` = 74 + 18 = 92（和第一层里「Shortcut」的 S 左对齐：
+/// 稿图 kit.css 1517 的格子 74 / 18 / 1fr，箭头单独占 18 宽的一列，值那一列的字折行，第二行从值那一列的左缘起；小屏第二轮 W8 件 3，设计 D2 第 4 条，原来写的是 74）。
+/// 两层之间 0（两个行框紧挨着），两行之间 4（`.scwire { gap: 4px }`，在 `ShortcutsGuideWireRows`）。
+struct ShortcutsGuideWireRow: View {
+    let row: ShortcutsGuideWire
+    var layered = false
+
+    /// 三列格子的前两列：参数名 74、箭头 18（kit.css 1517）。
+    static let paramColumn: CGFloat = 74
+    static let arrowColumn: CGFloat = 18
+    /// 第二层荧光块的缩进 = 参数名列 + 箭头列 = 值那一列的左缘（和「Shortcut」的 S 对齐）。
+    static let valueIndent: CGFloat = paramColumn + arrowColumn
+
+    var body: some View {
+        if layered {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 0) {
+                    paramText
+                    arrowText
+                    Text(verbatim: row.source)
+                        .stType(.sans(.regular, 12, lh: 1.4))
+                        .foregroundStyle(ST.Color.black)
+                        .fixedSize()
+                }
+                valueText
+                    .fixedSize()
+                    .padding(.leading, Self.valueIndent)
+            }
+        } else {
+            oneLine
+        }
+    }
+
+    private var paramText: some View {
+        Text(verbatim: row.param)
+            .stType(.mono(12, bold: true, lh: 1.4))
+            .foregroundStyle(ST.Color.black)
+            .frame(width: Self.paramColumn, alignment: .leading)
+    }
+
+    private var arrowText: some View {
+        Text(verbatim: "←")
+            .stType(.mono(12, lh: 1.4))
+            .foregroundStyle(ST.Color.hex(0x666666))
+            .frame(width: Self.arrowColumn, alignment: .leading)
+    }
+
+    private var valueText: some View {
+        Text(verbatim: row.value)
+            .stType(.sans(.black, 12, lh: 1.4))
+            .foregroundStyle(ST.Color.black)
+            .padding(.horizontal, 4)
+            .background(ST.Color.lime)
+    }
+
+    private var oneLine: some View {
         HStack(alignment: .firstTextBaseline, spacing: 0) {
-            Text(verbatim: row.param)
-                .stType(.mono(12, bold: true, lh: 1.4))
-                .foregroundStyle(ST.Color.black)
-                .frame(width: 74, alignment: .leading)
-            Text(verbatim: "←")
-                .stType(.mono(12, lh: 1.4))
-                .foregroundStyle(ST.Color.hex(0x666666))
-                .frame(width: 18, alignment: .leading)
+            paramText
+            arrowText
             HStack(alignment: .firstTextBaseline, spacing: 0) {
                 Text(verbatim: row.source + " ")
                     .stType(.sans(.regular, 12, lh: 1.4))
                     .foregroundStyle(ST.Color.black)
-                Text(verbatim: row.value)
-                    .stType(.sans(.black, 12, lh: 1.4))
-                    .foregroundStyle(ST.Color.black)
-                    .padding(.horizontal, 4)
-                    .background(ST.Color.lime)
+                valueText
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -312,12 +428,14 @@ struct ShortcutsGuideDottedNotes: View {
     }
 }
 
+/// 页底小注的一句：窄屏一行放不下时末行不留孤字（W2，compact-switch I A7：207 英第二条「…within a minute: logged」/「once.」⇒「…within a minute:」/「logged once.」；
+/// 中文第一条「…用截图记」/「账。」⇒「…用截」/「图记账。」）。`ShortcutsGuideFoldText`（`hyphen: .whenSplit`）：所有宽都接（402 及更宽同理）；
+/// 放得下 / 系统折得合规 / 判不准 = 原视图。左边那 12 和圆点那层 overlay 不动。
 struct ShortcutsGuideDottedLine: View {
     let text: String
 
     var body: some View {
-        STRich.plain(text)
-            .stType(.mono(10, lh: 1.6, em: 0.04))
+        ShortcutsGuideFoldText(text: text, style: .mono(10, lh: 1.6, em: 0.04), hyphen: .whenSplit)
             .foregroundStyle(ST.Color.ink3)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 12)

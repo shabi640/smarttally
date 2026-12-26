@@ -39,22 +39,38 @@ struct TodayWidgetView: View {
     let snap: StreetWidgetSnapshot
 
     var body: some View {
+        // 补一 + 收尾（题 599 A）：148 高（最小那档）放不下时逐级往下走，每一级放得下就停（0 = 原样；
+        // 1 = 先把几处空白收 2 点、第二行缩到 9 号（保持一行，⛔ 不许折成两行：英文 148 宽 10 号放不下一行，所以不单列「只收空白」那一级）；
+        // 2 / 3 = 再把大数缩到 34 / 28 号）
+        WGHeightTiers(levels: Self.levels) { (level: Int) in content(level) }
+            .widgetURL(StreetWidgetLinks.street)
+    }
+
+    static let levels = 4
+
+    /// 收紧的空白（点）：大数上面 8 → 6、勾勾上面 8 → 6、收摊那行上面 8 → 6（共 6 点，大数下面的 4 不动）。0 级（原样）不收。
+    static func gaps(level: Int) -> (amountTop: CGFloat, marksTop: CGFloat, closeTop: CGFloat) {
+        level == 0 ? (8, 8, 8) : (6, 6, 6)
+    }
+
+    private func content(_ level: Int) -> some View {
         let en = StreetWidgetCopy.isEnglish(snap.lang)
-        VStack(alignment: .leading, spacing: 0) {
+        let amount = StreetWidgetCopy.todayAmount(snap)
+        let types = Array(Self.amountTypes.dropFirst(max(0, level - 1)))
+        let gap = Self.gaps(level: level)
+        return VStack(alignment: .leading, spacing: 0) {
             WGHeader(StreetWidgetCopy.todayHeader(snap), english: en) {
                 WGLampDot(lit: snap.today.closed)
             }
-            WGFitText(text: StreetWidgetCopy.todayAmount(snap), types: Self.amountTypes, color: WG.ink).privacySensitive()
-                .padding(.top, 8)
-            STText(StreetWidgetCopy.todayCounts(snap), .mono(10, lh: 1.5), color: WG.ink2)
+            WGFitVariantText(variants: WGVariants.amount(amount, bare: StreetWidgetMoney.stripSymbol(amount, snap.today.currency), types: types), color: WG.ink).privacySensitive()
+                .padding(.top, gap.amountTop)
+            WGDotFold(StreetWidgetCopy.todayCounts(snap), .mono(level == 0 ? 10 : 9, lh: 1.5), color: WG.ink2)
                 .padding(.top, 4)
             WGMarks(n: snap.today.stamps)
-                .padding(.top, 8)
-            STText(StreetWidgetCopy.closeLine(snap), .mono(10, lh: 1.5), color: closeColor)
-                .padding(.top, 8)
+                .padding(.top, gap.marksTop)
+            WGDotFold(StreetWidgetCopy.closeLine(snap), .mono(10, lh: 1.5), color: closeColor)
+                .padding(.top, gap.closeTop)
         }
-        .wgRoot()
-        .widgetURL(StreetWidgetLinks.street)
     }
 
     /// `.wg .n { Anton 40px; .01em }`；钱数长了换小一号（132pt 宽放得下 40pt 的「£999.99」，再长就 34 / 28 / 24）。
@@ -125,14 +141,16 @@ struct StreetWidgetView: View {
                 Link(destination: StreetWidgetLinks.street) {
                     VStack(alignment: .leading, spacing: 0) {
                         WGHeader(StreetWidgetCopy.streetHeader(snap.lang), english: en)
-                        WGFitText(text: StreetWidgetCopy.todayAmount(snap),
-                                  types: [.display(34, lh: 1, em: 0.01), .display(28, lh: 1, em: 0.01), .display(24, lh: 1, em: 0.01), .display(20, lh: 1, em: 0.01)],
-                                  color: WG.ink).privacySensitive()
+                        WGFitVariantText(variants: WGVariants.amount(StreetWidgetCopy.todayAmount(snap),
+                                                                     bare: StreetWidgetMoney.stripSymbol(StreetWidgetCopy.todayAmount(snap), snap.today.currency),
+                                                                     types: [.display(34, lh: 1, em: 0.01), .display(28, lh: 1, em: 0.01), .display(24, lh: 1, em: 0.01), .display(20, lh: 1, em: 0.01)]),
+                                         color: WG.ink).privacySensitive()
                             .padding(.top, 8)
                         VStack(alignment: .leading, spacing: 0) {
-                            STText(StreetWidgetCopy.streetMonthLine(snap), .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
+                            WGDotFold(StreetWidgetCopy.streetMonthLine(snap), .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
                             if withDelta, let delta = StreetWidgetCopy.streetDeltaLine(snap) {
-                                STText(delta, .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
+                                // 位数多（宽四）：一行放不下（英镑版是一行）→ 去符号 → 缩（10 → 9 → 8）
+                                WGFitVariantText(variants: MonthMediumWidgetView.deltaVariants(delta, snap.today.currency), color: WG.ink2).privacySensitive()
                             }
                         }
                         .padding(.top, 4)
@@ -169,6 +187,13 @@ struct StreetReceiptsWidgetView: View {
     /// 七家（UI-SPEC §3.17）。
     static let shopsShown = 7
 
+    /// 大数右边那行：整句的 10 / 9 / 8 号（原来的三档）→ 8 号去掉状态词 → 8 号只留前半句（宽三）。
+    static func largeSubVariants(_ snap: StreetWidgetSnapshot) -> [WGVariants.Variant] {
+        let sizes: [STType] = [.mono(10, lh: 1.5), .mono(9, lh: 1.5), .mono(8, lh: 1.5)]
+        let cands = StreetWidgetCopy.largeSubCandidates(snap)
+        return sizes.map { WGVariants.Variant(text: cands[0], type: $0) } + cands.dropFirst().map { WGVariants.Variant(text: $0, type: sizes[2]) }
+    }
+
     var body: some View {
         let en = StreetWidgetCopy.isEnglish(snap.lang)
         let canClose = StreetWidgetCopy.isCloseDue(snap)
@@ -181,8 +206,7 @@ struct StreetReceiptsWidgetView: View {
                     STText(StreetWidgetCopy.todayAmount(snap), .display(40, lh: 1, em: 0.01), color: WG.ink).privacySensitive()
                         .lineLimit(1)
                         .fixedSize()
-                    WGFitText(text: StreetWidgetCopy.largeSub(snap), types: [.mono(10, lh: 1.5), .mono(9, lh: 1.5), .mono(8, lh: 1.5)],
-                              color: WG.ink2).privacySensitive()
+                    WGFitVariantText(variants: Self.largeSubVariants(snap), color: WG.ink2).privacySensitive()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -230,16 +254,20 @@ struct BankWidgetView: View {
                 Link(destination: StreetWidgetLinks.bank(.income)) {
                     WGCounter(labels: [StreetWidgetCopy.incomeLabel(snap), L("进账", "INCOME", snap.lang)],
                               amount: StreetWidgetMoney.whole(b.income, b.currency),
-                              lines: StreetWidgetCopy.incomeSourceLines(snap), english: en)
+                              bareAmount: StreetWidgetMoney.stripSymbol(StreetWidgetMoney.whole(b.income, b.currency), b.currency),
+                              lines: StreetWidgetCopy.incomeSourceLines(snap), english: en, code: b.currency)
                 }
                 Link(destination: StreetWidgetLinks.bank(.ious)) {
                     let ious = StreetWidgetCopy.iouCounter(snap)
-                    WGCounter(labels: [ious.label], amount: ious.amount, lines: ious.lines, english: en)
+                    WGCounter(labels: [ious.label], amount: ious.amount,
+                              bareAmount: StreetWidgetMoney.stripSymbol(ious.amount, b.currency),
+                              lines: StreetWidgetCopy.withBareLines(ious.lines, b.currency), english: en, code: b.currency)
                 }
                 Link(destination: StreetWidgetLinks.bank(.vault)) {
                     WGCounter(labels: [StreetWidgetCopy.vaultLabel(snap.lang)],
                               amount: StreetWidgetMoney.whole(b.vault, b.currency),
-                              lines: StreetWidgetCopy.vaultLines(snap), english: en)
+                              bareAmount: StreetWidgetMoney.stripSymbol(StreetWidgetMoney.whole(b.vault, b.currency), b.currency),
+                              lines: StreetWidgetCopy.withBareLines(StreetWidgetCopy.vaultLinesStacked(snap), b.currency), english: en, code: b.currency)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)   // 三个柜台一样高（CSS grid 的 stretch）
@@ -259,21 +287,48 @@ struct BankWidgetView: View {
 struct MonthWidgetView: View {
     let snap: StreetWidgetSnapshot
 
+    /// 大数的几档：带符号的四档字号 → 去掉符号的四档（宽三）。
+    static func amountVariants(_ snap: StreetWidgetSnapshot) -> [WGVariants.Variant] {
+        WGVariants.amount(StreetWidgetCopy.monthAmount(snap), bare: StreetWidgetMoney.stripSymbol(StreetWidgetCopy.monthAmount(snap), snap.month.currency),
+                          types: TodayWidgetView.amountTypes)
+    }
+
+    /// 第二行的候选：整句 → 去掉币种符号（宽四；没有符号可去就只有整句）。
+    static func subCandidates(_ snap: StreetWidgetSnapshot) -> [String] {
+        let full = StreetWidgetCopy.monthSub(snap)
+        let bare = StreetWidgetMoney.stripSymbol(full, snap.month.currency)
+        return bare == full ? [full] : [full, bare]
+    }
+
     var body: some View {
+        // 补一 + 收尾（题 599 A）：148 高（最小那档）放不下时逐级往下走，每一级放得下就停
+        // （0 = 原样；1 = 先把几处空白收 2–4 点，字和币种都不动；2 = 电力行去符号缩到 8 号；3 = 缩到 7 号，放得下就一行）
+        WGHeightTiers(levels: Self.levels) { (level: Int) in content(level) }
+            .widgetURL(StreetWidgetLinks.ledger)
+    }
+
+    static let levels = 4
+
+    /// 收紧的空白（点）：抬头下面 8 → 6、大数下面 4 → 2、电力那块上面 10 → 6（共 8 点）。0 级（原样）不收。
+    static func gaps(level: Int) -> (amountTop: CGFloat, subTop: CGFloat, powerTop: CGFloat) {
+        level == 0 ? (8, 4, 10) : (6, 2, 6)
+    }
+
+    private func content(_ level: Int) -> some View {
         let en = StreetWidgetCopy.isEnglish(snap.lang)
-        VStack(alignment: .leading, spacing: 0) {
+        let gap = Self.gaps(level: level)
+        return VStack(alignment: .leading, spacing: 0) {
             WGHeader(StreetWidgetCopy.monthHeader(snap), english: en)
-            WGFitText(text: StreetWidgetCopy.monthAmount(snap), types: TodayWidgetView.amountTypes, color: WG.ink).privacySensitive()
-                .padding(.top, 8)
-            STText(StreetWidgetCopy.monthSub(snap), .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
-                .padding(.top, 4)
+            WGFitVariantText(variants: Self.amountVariants(snap), color: WG.ink).privacySensitive()
+                .padding(.top, gap.amountTop)
+            // 位数多（宽四）：整句放不下（三行，比英镑版多一行）→ 去掉币种符号（大数没带、电力那行仍带着，同一块里别处有币种）
+            WGDotFoldChain(texts: Self.subCandidates(snap), type: .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
+                .padding(.top, gap.subTop)
             if let power = snap.power {
-                WGMonthPower(power: power, currency: snap.month.currency, lang: snap.lang)
-                    .padding(.top, 10)
+                WGMonthPower(power: power, currency: snap.month.currency, lang: snap.lang, maxLines: en ? 2 : 1, minTier: level <= 1 ? 0 : level)
+                    .padding(.top, gap.powerTop)
             }
         }
-        .wgRoot()
-        .widgetURL(StreetWidgetLinks.ledger)
     }
 }
 
@@ -289,17 +344,23 @@ struct MonthMediumWidgetView: View {
     /// `.wg.m .two` 左栏宽（kit.css 669）。
     static let leftWidth: CGFloat = 118
 
+    /// 「比上月同期 +£118」一行的几档：带符号 10 号（原样）→ 去符号 10 / 9 / 8 号（宽四，位数多时才会走到）。
+    static func deltaVariants(_ delta: String, _ currency: String) -> [WGVariants.Variant] {
+        WGVariants.amount(delta, bare: StreetWidgetMoney.stripSymbol(delta, currency), types: [.mono(10, lh: 1.5)], bareExtra: [.mono(9, lh: 1.5), .mono(8, lh: 1.5)])
+    }
+
     var body: some View {
         let en = StreetWidgetCopy.isEnglish(snap.lang)
         VStack(alignment: .leading, spacing: 0) {
             WGHeader(StreetWidgetCopy.monthHeader(snap), english: en)
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 0) {
-                    WGFitText(text: StreetWidgetCopy.monthAmount(snap), types: TodayWidgetView.amountTypes, color: WG.ink).privacySensitive()
+                    WGFitVariantText(variants: MonthWidgetView.amountVariants(snap), color: WG.ink).privacySensitive()
                     VStack(alignment: .leading, spacing: 0) {
                         STText(StreetWidgetCopy.monthDays(snap), .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
                         if let delta = StreetWidgetCopy.streetDeltaLine(snap) {
-                            STText(delta, .mono(10, lh: 1.5), color: WG.ink2).privacySensitive()
+                            // 位数多（宽四）：一行放不下（英镑版是一行）→ 去符号 → 缩（10 → 9 → 8），不折成两行
+                            WGFitVariantText(variants: Self.deltaVariants(delta, snap.month.currency), color: WG.ink2).privacySensitive()
                         }
                     }
                     .padding(.top, 4)
@@ -366,9 +427,10 @@ struct LockMonthCircleView: View {
     let snap: StreetWidgetSnapshot
     var body: some View {
         VStack(spacing: 2) {
-            WGFitText(text: StreetWidgetCopy.monthAmount(snap),
-                      types: [.display(22, lh: 1), .display(18, lh: 1), .display(15, lh: 1), .display(12, lh: 1)],
-                      color: WG.ink, alignment: .center).privacySensitive()
+            WGFitVariantText(variants: WGVariants.amount(StreetWidgetCopy.monthAmount(snap),
+                                                         bare: StreetWidgetMoney.stripSymbol(StreetWidgetCopy.monthAmount(snap), snap.month.currency),
+                                                         types: [.display(22, lh: 1), .display(18, lh: 1), .display(15, lh: 1), .display(12, lh: 1)]),
+                             color: WG.ink, alignment: .center).privacySensitive()
             WGFitText(text: StreetWidgetCopy.monthCircleCaption(snap),
                       types: [.mono(8, lh: 1, em: 0.1), .mono(7, lh: 1, em: 0.04), .mono(6, lh: 1)],
                       color: WG.ink2, alignment: .center)
@@ -389,10 +451,11 @@ struct LockRectView: View {
         VStack(alignment: .leading, spacing: 3) {
             WGFitText(text: StreetWidgetCopy.monthHeader(snap),
                       types: [.mono(8, lh: 1, em: 0.16), .mono(8, lh: 1, em: 0.06), .mono(7, lh: 1)], color: ST.Color.lime)
-            WGFitText(text: StreetWidgetCopy.monthAmount(snap), types: [.display(20, lh: 1), .display(17, lh: 1), .display(14, lh: 1)],
-                      color: WG.ink).privacySensitive()
-            STText(StreetWidgetCopy.lockRectLine(snap), .mono(9, lh: 1.3), color: WG.ink2).privacySensitive()
-                .lineLimit(2)
+            WGFitVariantText(variants: WGVariants.amount(StreetWidgetCopy.monthAmount(snap),
+                                                         bare: StreetWidgetMoney.stripSymbol(StreetWidgetCopy.monthAmount(snap), snap.month.currency),
+                                                         types: [.display(20, lh: 1), .display(17, lh: 1), .display(14, lh: 1)]),
+                             color: WG.ink).privacySensitive()
+            WGDotFoldChain(texts: StreetWidgetCopy.lockRectLineCandidates(snap), type: .mono(9, lh: 1.3), color: WG.ink2, fallbackLineLimit: 2).privacySensitive()
         }
         .multilineTextAlignment(.leading)
         .padding(.horizontal, 12)

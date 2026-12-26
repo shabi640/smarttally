@@ -3,13 +3,14 @@
 //  finance · v7 AI 接口批 · 第五轮新稿 R5A：答案卡上别的币种（稿图 187 / 188；UI-SPEC §3.24「钱庄答案卡上别的币种的欠条」1–5，
 //  设计写明「这几条对所有答案卡都一样」）
 //
-//  1. 大数和张数只算主币种；别的币种在大数下面单起一行小字「另有 €40 · 1 张 · 不和英镑相加」（`KeeperAnswerCurrencyCopy.alsoLine`）。
+//  1. 大数和张数只算主币种；别的币种在大数下面单起一行小字「另有 €40 · 1 张」（`KeeperAnswerCurrencyCopy.alsoLine`；
+//     文案补充小表文59：这一行不再说「不和英镑相加」）。
 //     分栏的卡（174 / 188）写在那一栏下面、另起一行「另有 ¥5,000 · 1 笔」，笔数各算各的（`columnAlso`）。
 //  2. 下面的行分两截：主币种的在前（照旧新的在上），别的币种排在后面，每个币种前面一道小标题
 //     （虚线 + 左「EUR · 欧元 · 另算」右「1 张欠条 · €40」，`head`）；不按日期混着排。
 //  3. 别的币种的行，金额带自己的符号（€40.00）；主币种的行照旧不带（画的时候加，`KeeperAnswerSections`）。
 //  4. 收起时照旧先印 3 行，按上面的先后（主币种的先印）；「另有…」那行一直在。
-//  5. 掌柜那一句点名说币种的名字（「不和英镑相加」/ "kept apart from pounds"，`keptApart`），不说代号 GBP。
+//  5. 掌柜那一句（文60 起不再说「不和英镑相加」）只印别的币种的钱：「另有 ¥1,840。」。
 //  这一份只管「别的币种是哪几样、各几张、各多少」和那几句字；行怎么排、小标题插在哪由出卡的一方（`mainFirst`）和视图（`KeeperAnswerSections`）办。
 //  ⛔ 不跨币种相加；⛔ 同一个币种里钱的方向不止一个时不印合计（只印张数，见 `others(of:main:unit:)`）。
 //
@@ -82,7 +83,7 @@ enum KeeperAnswerCurrencyCopy {
 
     static func zh(_ lang: String) -> Bool { lang.hasPrefix("zh") }
 
-    /// 币种的英文叫法（复数，进句子用：「kept apart from pounds」、小标题「EUROS」）。不在表里的用三字母码。
+    /// 币种的英文叫法（复数，进小标题用：「EUROS」）。不在表里的用三字母码。
     private static let enPlural: [String: String] = [
         "GBP": "pounds", "EUR": "euros", "USD": "dollars", "JPY": "yen", "CNY": "yuan", "HKD": "HK dollars",
         "TWD": "NT dollars", "MOP": "patacas", "KRW": "won", "AUD": "Australian dollars", "NZD": "NZ dollars",
@@ -98,14 +99,6 @@ enum KeeperAnswerCurrencyCopy {
         return zh(lang) ? CurrencyCatalog.nameZh(c) : (enPlural[c] ?? c)
     }
 
-    /// 「不和英镑相加」/ "kept apart from pounds"（掌柜那一句、卡上那行小字共用；187 第 5 条：说名字，不说代号 GBP）。
-    /// 中文名字是拉丁字母的（表里没有、系统也给不出中文名，只剩三字母码）两边留一个空格：「不和 XYZ 相加」。
-    static func keptApart(_ main: String, _ lang: String) -> String {
-        let n = name(main, lang)
-        guard zh(lang) else { return "kept apart from \(n)" }
-        return "不和" + KeeperBankCopy.n(n, lang) + "相加"
-    }
-
     /// 一个币种的钱：「€40」「¥5,000」（整数不带小数，同大数旁边那些数）。
     static func money(_ total: Double, _ code: String) -> String { STMoney.compact(total, code) }
 
@@ -115,13 +108,13 @@ enum KeeperAnswerCurrencyCopy {
         return head + " · " + unit.count(item.count, lang)
     }
 
-    /// 大数下面那一行（187）：「另有 €40 · 1 张 · 不和英镑相加」/ "plus €40 · 1 IOU · kept apart from pounds"。
-    /// 几个币种（稿图没画）：一个币种一截，中文「、」英文「, 」隔开，末尾说一次不和主币种相加。没有别的币种 = nil。
+    /// 大数下面那一行（187）：「另有 €40 · 1 张」/ "plus €40 · 1 IOU"。
+    /// 几个币种（稿图没画）：一个币种一截，中文「、」英文「, 」隔开。没有别的币种 = nil。
     static func alsoLine(_ others: KeeperAnswerOthers?, _ lang: String) -> String? {
         guard let others, !others.items.isEmpty else { return nil }
         let parts = others.items.map { amountAndCount($0, unit: others.unit(of: $0), lang) }
         let list = parts.joined(separator: L("、", ", ", lang))
-        return L("另有 \(list) · \(keptApart(others.main, lang))", "plus \(list) · \(keptApart(others.main, lang))", lang)
+        return L("另有 \(list)", "plus \(list)", lang)
     }
 
     /// 分栏的卡里一栏下面另起的那一行（188）：「另有 ¥5,000 · 1 笔」/ "plus ¥5,000 · 1 payment"。
@@ -154,7 +147,7 @@ enum AssistantAnswerCurrencies {
     }
 
     /// 一组小票里主币种以外的那几个币种：张数 + 合计（带符号相加取绝对值，同 `by_dir` 的求和 `SearchEngine.summary`，逐笔取整再相加）。
-    /// 一个币种里钱的方向不止一个（`AssistantDir.flow`）⇒ 合计给 nil、只印张数：「不相加也不相抵」。没有别的币种 = nil。
+    /// 一个币种里钱的方向不止一个（`AssistantDir.flow`）⇒ 合计给 nil、只印张数（几个方向的钱不加成一个数，也不互相抵）。没有别的币种 = nil。
     /// `unitOf`：分栏的卡里每个币种照它那几张是哪一类钱定张数怎么说（nil = 整张卡的 `unit`）。
     static func others(of rows: [Transaction], main: String, unit: KeeperAnswerUnit,
                        unitOf: (([Transaction]) -> KeeperAnswerUnit?)? = nil) -> KeeperAnswerOthers? {

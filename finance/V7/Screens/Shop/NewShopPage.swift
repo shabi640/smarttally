@@ -21,6 +21,16 @@ struct NewShopPage: View {
     @Environment(KeeperBridge.self) private var bridge
     @Environment(\.modelContext) private var context
     @Environment(\.stEnglish) private var en
+    @Environment(\.stPane) private var pane
+
+    /// 店招后面那句掌柜话距上 8：kit.css 1228 `.duo .dpane .shophead + .sk { margin-top: 8px }` + 题 140（矮屏档 / 字段收紧档也收到 8，G3）。
+    /// 手机 12 = kit.css 234 `.sk { margin-top: 12px }`（= `STKeeperBubble` 自带的 `stDefaultMargin(top: 12)`，所以手机上覆盖成 12 和不覆盖一样）。
+    static let tightBubbleTop: CGFloat = 8
+
+    /// 折叠屏的格、矮屏档（SE）、字段收紧档 ⇒ 8；其余手机 12。
+    static func bubbleTop(pane: STPaneMetrics) -> CGFloat {
+        pane.kind != .phone || pane.compactHeight || pane.compactFields ? tightBubbleTop : 12
+    }
 
     @State private var name = ""
     @State private var icon = STIcon.newShopGrid[0]
@@ -32,6 +42,8 @@ struct NewShopPage: View {
     @State private var showPlace = false
     @State private var error: String?
     @State private var prepared = false
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     private var clean: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -40,8 +52,9 @@ struct NewShopPage: View {
             STPage(full: true) {
                 head
                 // 稿图开头还有一句「店就是分类。」，用户 2026-11-09 说太出戏，去掉（PLAN §7g）
-                STKeeperBubble(L("想开就开，街会变长；关店不删小票，只是招牌收起来。起个名、挑个图标，额度想设再设。以后说「\(example) 40」我就带你去这家。",
-                                 "Open one whenever; the street just gets longer. Closing a shop keeps its receipts, the sign simply comes down. Name it, pick an icon, set a limit if you like. Say \"\(example) 40\" later and I'll bring you here."))
+                STKeeperBubble(L("起个名、挑个图标就开张。以后说「\(example) 40」我就带你去这家。",
+                                 "Name it and pick an icon to open it. Say \"\(example) 40\" later and I'll bring you here."))
+                    .stMargin(top: Self.bubbleTop(pane: pane))
                 STFields {
                     STInputField(k: "NAME", text: $name, placeholder: L("起个名字", "Name it")) {
                         STSticker(L("自己开的", "YOURS"), lime: true)
@@ -74,19 +87,25 @@ struct NewShopPage: View {
                 }
                 STPaperNote(small: L("SHOPS · 现在的街", "SHOPS · THE STREET NOW"),
                             text: STStripPart(streetPreview, bold: [newLabel]))
-                Color.clear.frame(height: ShopPage.dockReserve)
+                // 底钮离底手机 30 / SE 16 / Duo 24（kit.css 225 / 1180）：让位跟着底钮离底走（`STDockBase.tail`）
+                STDockTail()
             }
-            STDock {
+            .stScrollsDown($scrollsDown)
+            STDock(fades: scrollsDown) {
                 STButton(L("开张 · \(ShopCopy.pu(displayName))", "Open · \(displayName)"), icon: "store",
-                         style: canOpen ? .lime : .dim, expand: true) { open() }
+                         style: canOpen ? .lime : .dim, expand: true, fitting: []) { open() }
             }
             .ignoresSafeArea(.container, edges: .bottom)
 
+            // Duo 上宿主要铺到条那一列（暗幕连条一起压暗），面板由 `STSheetHost` 自己让开条宽一次（契约 §4）。
+            // D4 实测：导航栈里的页拿到的是窗口的真安全区（竖条那一边 84），宿主不横向忽略安全区的话框已经被让掉 84、面板再让 84 就多让一份；
+            // 所以两个宿主都横向忽略 container 安全区（只横向、只 container：手机上高面板不会伸到状态栏底下）。手机竖屏横向安全区是 0，这一句不起作用。
             STSheetHost(isPresented: $showLimit) {
                 LimitSheet(purpose: .newShopLimit(shopName: clean, current: limit),
                            onCommit: { limit = $0; showLimit = false },
                            onCancel: { showLimit = false })
             }
+            .ignoresSafeArea(.container, edges: .horizontal)
             STSheetHost(isPresented: $showPlace) {
                 PickShopSheet(title: L("放在哪家旁边？", "Next to which shop?"),
                               sub: L("开张后排在它后面 · 以后还能拖着排", "It opens right after it · drag to reorder any time"),
@@ -94,6 +113,7 @@ struct NewShopPage: View {
                               onPick: { placeAfter = $0; showPlace = false },
                               onCancel: { showPlace = false })
             }
+            .ignoresSafeArea(.container, edges: .horizontal)
         }
         .task { prepare() }
         .onChange(of: name) { _, _ in error = nil }
@@ -102,14 +122,12 @@ struct NewShopPage: View {
 
     // MARK: - 头
 
-    /// `.shophead`：店招（照着正在填的名字和图标画）+ 右边 ✕（kit.css：padding-top 60、两头对齐、gap 10）。
+    /// `.shophead`（kit.css 229 / 1176 / 1183）：店招（照着正在填的名字和图标画）+ 右边 ✕，由设计层 `STShopHead` 画
+    /// （手机上 padding-top 60、两头对齐、gap 10，和原来手写的一样；Duo 上贴着条时 ✕ 搬到条上）。
     private var head: some View {
-        HStack(alignment: .center, spacing: 10) {
+        STShopHead(closeLabel: L("不开了", "Close"), onClose: { router.pop() }) {
             STShopSign(icon: icon, name: displayName, small: L("SHOP · 开新店", "SHOP · NEW"))
-            Spacer(minLength: 0)
-            STSquareButton(icon: "x", label: L("不开了", "Close")) { router.pop() }
         }
-        .padding(.top, 60)
     }
 
     private var displayName: String { clean.isEmpty ? L("新店", "New shop") : clean }
@@ -145,13 +163,13 @@ struct NewShopPage: View {
 
     private var newLabel: String { L("\(displayName)（新）", "\(displayName) (new)") }
 
-    /// 「咖啡 · 日用 · 出行 · 吃饭 · 买买 · 玩乐 · 健身（新） · 房子 · 订阅 · 钱庄。关掉的店在设置里，随时再开。」
+    /// 「咖啡 · 日用 · 出行 · 吃饭 · 买买 · 玩乐 · 健身（新） · 房子 · 订阅 · 钱庄」
     private var streetPreview: String {
         var names = openShops.map(\.name)
         let index = placeAfter.flatMap { id in openShops.firstIndex(where: { $0.id == id }) }.map { $0 + 1 } ?? names.count
         names.insert(newLabel, at: min(index, names.count))
         names.append(L("钱庄", "Bank"))
-        return names.joined(separator: " · ") + L("。关掉的店在设置里，随时再开。", ". Closed shops live in Settings; reopen any time.")
+        return names.joined(separator: " · ")
     }
 
     /// 默认放在哪：最后一家「不是固定账单、不是『其他』」的店后面（稿图：玩乐旁边 —— 房子 / 订阅是固定账单，「其他」垫底）。

@@ -21,6 +21,8 @@ enum ChangeActor: String, Codable, CaseIterable, Sendable {
 /// 改了什么。rawValue 进库（`ChangeRecord.kind`）—— 改名等于改契约。
 enum ChangeKind: String, Codable, CaseIterable, Sendable {
     case addReceipt, editAmount, editTime, editNote, editShop, deleteReceipt, addSticker, removeSticker
+    /// 小票页 PHOTO 那一行加 / 换 / 去掉一张照片（`ReceiptWriter.editPhoto`，1.1）。1.0 读到会当不认识（`changeKind == nil`）。
+    case editPhoto
     case closeDay, reopenDay, generateStatement
     case setPower, removePower, setLimit, removeLimit
     case addShop, renameShop, mergeShops, closeShop, reopenShop, reorderShops

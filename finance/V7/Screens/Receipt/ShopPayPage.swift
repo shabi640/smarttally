@@ -18,6 +18,8 @@
 //    写不进去：掌柜那一句换成「出票口卡纸了，再来一次」，页上的东西都留着。模型不可用不影响这页。
 //  ⚠️ 没直接用设计层的 `STShopPayPage` 组合件：它不滚动（掌柜那句长一点、AA 展开、键盘起来时键盘会被大钮压住），
 //    这里用同一套零件（STShopSign / STSquareButton / STKeeperBubble / STAmountBox / STFields / STNumPad / STDock）按它的顺序搭进 ScrollView。
+//  Duo（D5）：店招 + ✕ 换成设计层的 `STShopHead`（贴着条时 ✕ 搬到条上）；店招后面的气泡距上读 `pane`（Duo 8，手机 12）；
+//    页边距与底钮让位读 `\.stPane`（`stPagePadding` / `dockBottom`）。手机上没人设 `\.stPane`，读到的都是原来的数。
 //
 
 import SwiftUI
@@ -56,6 +58,9 @@ final class ShopPayModel {
     let draft: ReceiptDraft?
     /// 草稿是掌柜带来的（07 / 18）：字段上贴「掌柜填的」、多一行 LEARN。
     let fromKeeper: Bool
+    /// 这一页是 AA 那几页（18 / 97 / 115、钱庄 ＋ → AA 进来的）：进页那一刻草稿里带着 AA（含只知道我的那份）。
+    /// 判据只在进页那一刻定，之后在页上开关 AA 不改它（设计原话：按页的种类定、不按量出来的高定，免得点开一个面板行高跟着跳）。字段收紧 `compactFields` 跟着它（题 140 第 2 条）。
+    let opensAsAA: Bool
 
     // —— 页上的东西 ——
     var shop: TransactionCategory?
@@ -96,6 +101,7 @@ final class ShopPayModel {
         initialShopID = shopID ?? draft?.shopID
         self.draft = draft
         fromKeeper = draft?.source == ReceiptSource.keeper
+        opensAsAA = draft?.aa != nil
         let code = (draft?.currencyCode).map { $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() }
         let cur = (code?.isEmpty == false ? code : nil) ?? StreetSettings.homeCurrency
         currency = cur
@@ -297,6 +303,13 @@ final class ShopPayModel {
                                     payerIsMe: payerIsMe, payer: payerName, lang: lang)
     }
 
+    /// 底部大钮放不下时的短说法（`ReceiptCopy.payTitleShorter`）；暗着 = nil。
+    func payButtonShorter(lang: String = AppLanguage.current) -> [String]? {
+        guard canPay, let value = amount.value else { return nil }
+        return ReceiptCopy.payTitleShorter(amount: value, currency: currency, shop: shop, entry: entry, split: split ?? ownShare,
+                                           payerIsMe: payerIsMe, payer: payerName, lang: lang)
+    }
+
     // MARK: 读库
 
     func load(context: ModelContext, bridge: KeeperBridge) {
@@ -392,13 +405,98 @@ final class ShopPayModel {
     }
 }
 
+/// 底托里的内容（具名 struct = 类型边界，ShopPayPage 的类型深度）：平时只有付钱钮；数字键盘钉住时（题 608 A）键盘在钮上面 8，一起不动、不滑。
+/// 键盘钉住时固定 44 / 6（`stNumPadForced`），上沿的渐隐 + 6 点页面色由底托（`STDockBase`）从键盘上方铺起，所以被截住的内容不会漏到键盘四周。
+private struct ShopPayDockStack<Pay: View>: View {
+    var docked: Bool
+    var onKey: (STNumPad.Key) -> Void
+    var pay: Pay
+
+    var body: some View {
+        // 钮一直是同一个（键盘进出时它不退场重来）；键盘进出不带过渡，动画由页面上整个底托那一层关掉。
+        VStack(spacing: STNumPadFit.sheetPadTop) {
+            if docked {
+                STNumPad(onKey: onKey).environment(\.stNumPadForced, STNumPadFit.Layout(keyHeight: STNumPadFit.shortKey, rowGap: STNumPadFit.gap))
+                    .transition(.identity)
+            }
+            pay
+        }
+    }
+}
+
+/// 进店页滚动区上挂的几样（具名 struct = 类型边界，ShopPayPage 的类型深度）：AA 那几页字段收紧（题 140 第 2 条，只套这一页的内容，底下的弹层不跟着变）；
+/// 键盘起来时滚动区底边让出的高（`keyboardPadding`）；还能不能往下滑（底钮底托渐隐，G4）。
+private struct ShopPayScrollExtras: ViewModifier {
+    let opensAsAA: Bool
+    /// 键盘起来时滚动区底边让出钮占的高（页面读 `STKeyboard.shared.height` 算好传进来：在页面 body 里读，键盘一动页面就重排；放进 modifier 里读，系统滚到正在打的那一行的时机会晚一拍，SE 实拍行的下半截被钮盖住）；没键盘 = 0。
+    let keyboardPadding: CGFloat
+    @Binding var scrollsDown: Bool
+    /// 「页面不用往下滑」的那条线（底钮上沿往上 8）在内容坐标系里的 y（题 606 A：矮屏档键盘放不下时键高 44，判据见 `STNumPadFit`）；键盘起来时不更新，保持上一次的数，键高不随键盘跳。
+    @Binding var line: STNumPadFit.Line?
+    let dockBottom: CGFloat
+    /// 只有矮屏排法（`pane.compactHeight`）才量；手机普通档（402、393）不量、不写状态。
+    let measures: Bool
+    /// 手机那一格：半路量到的线不认（`STNumPadFit.keptLine`）。
+    let phone: Bool
+    /// 数字键盘现在钉不钉（题 608 A）：页面里那一份（`STNumPad`）量到「差 > 20.5、手机那一格」时用偏好值报上来，这里只在真变了时写；普通档的键盘不报，一次都不写。
+    @Binding var padPinned: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .onPreferenceChange(STNumPadPinnedKey.self) { new in
+                if padPinned != new { padPinned = new }
+            }
+            .transformEnvironment(\.stPane) { if opensAsAA { $0.compactFields = true } }
+            .safeAreaPadding(.bottom, keyboardPadding)
+            .stScrollsDown($scrollsDown)
+            .onScrollGeometryChange(for: STNumPadFit.Line?.self) { geo in
+                STNumPadFit.limitIfMeasuring(measures, containerHeight: geo.containerSize.height, insetBottom: geo.contentInsets.bottom, dockBottom: dockBottom)
+                    .map { STNumPadFit.Line(y: $0, bottomInset: geo.contentInsets.bottom) }
+            } action: { _, new in
+                guard let new, STKeyboard.shared.height == 0 else { return }
+                let kept = STNumPadFit.keptLine(old: line, new: new, phone: phone)
+                if line != kept { line = kept }
+            }
+    }
+}
+
 struct ShopPayPage: View {
     @Environment(AppRouter.self) private var router
     @Environment(KeeperBridge.self) private var bridge
     @Environment(\.modelContext) private var context
     @Environment(\.stEnglish) private var en
+    @Environment(\.stPane) private var pane
 
     @State private var model: ShopPayModel
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
+    /// 页面不用往下滑的那条线（内容坐标系），交给键盘块判键高（题 606 A）；量到之前 nil。
+    @State private var padLine: STNumPadFit.Line?
+    /// 数字键盘量到的结果是「钉住」（题 608 A：只有 SE 那一格、差 > 20.5 时才会是 true）。
+    @State private var padPinned = false
+
+    /// 店招后面那句掌柜话距上 8：kit.css 1228 `.duo .dpane .shophead + .sk { margin-top: 8px }` + 题 140（矮屏档 / 字段收紧档也收到 8，G3）。
+    /// 手机 12 = kit.css 234 `.sk { margin-top: 12px }`（= `STKeeperBubble` 自带的 `stDefaultMargin(top: 12)`，所以手机上覆盖成 12 和不覆盖一样）。
+    static let tightBubbleTop: CGFloat = 8
+
+    /// 这会儿肯不肯把数字键盘钉进底托（题 608 A）：只有手机那一格（SE）、没有系统键盘、没开就地面板（改时间 / AA 展开）才肯；
+    /// 系统键盘起来（点 NOTE 打字）、就地面板开着时键盘回到页面里原来的位置（键高仍是 44，不跳）。折叠屏各格、402 / 393 恒 false。
+    private var docksPad: Bool {
+        pane.kind == .phone && pane.compactHeight && STKeyboard.shared.height == 0 && model.panel == nil
+    }
+
+    /// 折叠屏的格、矮屏档（SE）、字段收紧档 ⇒ 8；其余手机 12。
+    static func bubbleTop(pane: STPaneMetrics) -> CGFloat {
+        pane.kind != .phone || pane.compactHeight || pane.compactFields ? tightBubbleTop : 12
+    }
+
+    /// AA 那几页（`model.opensAsAA`）字段收紧（题 140 第 2 条）：整页套这一份度量，页上自己读的（掌柜那句上边距）也用它。
+    private var fieldsPane: STPaneMetrics {
+        guard model.opensAsAA else { return pane }
+        var m = pane
+        m.compactFields = true
+        return m
+    }
 
     init(shopID: UUID?, draft: ReceiptDraft?) {
         _model = State(initialValue: ShopPayModel(shopID: shopID, draft: draft))
@@ -410,22 +508,35 @@ struct ShopPayPage: View {
                 STFlow {
                     header
                     STKeeperBubble(text: model.error.map { STStripPart($0) } ?? model.keeperLine)
+                        .stMargin(top: Self.bubbleTop(pane: fieldsPane))
                     if model.shop == nil && model.entry == .spend { shopChips }
                     STAmountBox(currency: model.boxCurrency, amount: model.boxAmount)
                     STFields { fields }
                     if model.panel == .time { TimePickPanel(date: dateBinding, now: StreetClock.now()) }
                     if model.panel == .aa { aaPanel }
                     if model.showsStickerRow { stickerRow }
-                    STNumPad { model.press($0) }
-                    Color.clear.frame(height: 30 + 54 + 12)     // 让最后一行键盘滚到底部大钮上面（.dock bottom 30 + 钮 54）
+                    STNumPad { model.press($0) }     // 钉住时这里只占位（同高的空），真的键盘在底托里（下面 `ShopPayDockStack`）
+                    STDockTail()     // 让最后一行键盘滚到底部大钮上面（.dock 离底，手机 30 / SE 16 / Duo 24，kit.css 225 / 1180；+ 钮 54 + 8 − 页面已让过的横条）
                 }
-                .padding(.horizontal, ST.M.pageLeading)
+                .stPagePadding(full: true)
+                .stNumPadFitHost(limit: padLine?.y, docks: padPinned && docksPad)
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .ignoresSafeArea(.container, edges: .top)
+            // 键盘起来时底钮浮在键盘上面、盖着滚动区的最下面一截（钮 54 + 离底 + 缝 8）：不给滚动区让出这一截，系统只会把正在打的那一行滚到「键盘上沿」，
+            // 行的下半被底钮盖住（SE 点 NOTE：整行压在钮底下；393 上也盖住下半）。键盘起来时滚动区底边让出钮占的高，系统就把那一行滚到钮上面；没键盘 = 0，一个像素不变。
+            .modifier(ShopPayScrollExtras(opensAsAA: model.opensAsAA, keyboardPadding: STKeyboard.shared.height > 0 ? STDockBase.reserve(dockBottom: pane.dockBottom) : 0,
+                                          scrollsDown: $scrollsDown, line: $padLine, dockBottom: pane.dockBottom, measures: pane.compactHeight, phone: pane.kind == .phone, padPinned: $padPinned))
             // .dock { bottom: 30px } 从屏幕底量（稿图坐标），不是从 home 条上面量；键盘起来时照样浮在键盘上（只忽略容器安全区）。
-            STDock { payButton }
+            // 键盘起来时不画底托：钮浮在键盘上面，系统把正在打的那一行滚到「钮上 8」的线上，行的下沿离钮顶只剩 2–3 点（SE 实拍），底托的 6 点页面色和 18 点渐隐都会盖住这一行的下沿；
+            // 没键盘时照常（底托、能滑时的渐隐）。
+            STDock(fades: scrollsDown, base: STKeyboard.shared.height == 0) {
+                ShopPayDockStack(docked: padPinned && docksPad, onKey: { model.press($0) }, pay: payButton)
+            }
+                // 钉住 ↔ 回到页面里（系统键盘起 / 收、就地面板开 / 关）整个底托一帧换完、不带动画：跟着系统键盘的动画走的话，键盘会和页面里那份叠着淡、
+                // 底托的页面色慢慢淡出（页面里那份键盘先是一块白）。这个值只在钉住那一支会变。
+                .transaction(value: padPinned && docksPad) { $0.animation = nil }
                 .ignoresSafeArea(.container, edges: .bottom)
             ShopPayOwedSheets(model: model)
         }
@@ -438,17 +549,16 @@ struct ShopPayPage: View {
 
     // MARK: 店招 + ×
 
+    /// `.shophead`（kit.css 229）：店招 + 右上 ✕，由设计层 `STShopHead` 画（手机上和原来手写的一样：同一个 HStack、10 间距、顶 60）。
+    /// Duo 上贴着条的格里 ✕ 变透明占位、改往条上发一颗「关闭」（kit.css 1176 / 1183）。
     private var header: some View {
-        HStack(alignment: .center, spacing: 10) {
+        STShopHead(closeLabel: L("关掉", "Close"), onClose: { router.pop() }) {
             Button { router.present(.pickShop(.shopPay)) } label: {
                 STShopSign(icon: signIcon, name: signName, small: ReceiptCopy.shopInSmall)
             }
             .buttonStyle(STPressStyle())
             .disabled(model.entry != .spend)
-            Spacer(minLength: 0)
-            STSquareButton(icon: "x", label: L("关掉", "Close")) { router.pop() }
         }
-        .padding(.top, 60)
     }
 
     private var signIcon: String {
@@ -560,7 +670,7 @@ struct ShopPayPage: View {
             STButton(model.payButtonTitle() ?? ReceiptCopy.payTitle(amount: value, currency: model.currency, shop: model.shop,
                                                                     entry: model.entry, split: model.split, payerIsMe: model.payerIsMe,
                                                                     payer: model.payerName),
-                     icon: "check", style: .lime, expand: true) {
+                     icon: "check", style: .lime, expand: true, fitting: model.payButtonShorter() ?? []) {
                 model.pay(context: context, router: router)
             }
         } else {
@@ -612,10 +722,14 @@ private struct ShopPayOwedSheets: View {
     @State private var last: ShopPayModel.LocalSheet?
 
     var body: some View {
+        // 不套 `.ignoresSafeArea()`：宿主顶在安全区顶（状态栏下沿），矮屏放不下时弹层最高长到这个高度、标题不压状态栏；
+        // 暗幕自带 `.ignoresSafeArea()`、宿主的框自带 `.ignoresSafeArea(edges: .bottom)`，放得下时位置不变、暗幕照样盖满全屏。
         STSheetHost(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) {
             if let s = model.sheet ?? last { content(s) }
         }
-        .ignoresSafeArea()
+        // 只横向、只 container（折叠屏上的一句，写法同 `NewShopPage` 的两个宿主）：Duo 上导航栈里的页拿到的是窗口的真安全区（竖条那一边 84，D4 实测），
+        // 宿主不横向忽略的话框已经被让掉 84、面板（`STSheetRailInset`）再让 84 就多让一份，暗幕也盖不到条那一列；手机竖屏横向安全区是 0，这一句不起作用。
+        .ignoresSafeArea(.container, edges: .horizontal)
         .onChange(of: model.sheet) { _, s in if let s { last = s } }
     }
 

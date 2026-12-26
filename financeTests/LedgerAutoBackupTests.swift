@@ -2,17 +2,22 @@
 //  LedgerAutoBackupTests.swift
 //  financeTests
 //
-//  钉住备份异步化（2026-08，20k 实测轮）的四条语义：
+//  钉住备份异步化（2026-08，20k 实测轮）的四条语义，和 2026-11-24 起「自动备份写 v7 备份格式」的三条：
 //
 //  · **latest-wins**：高频连写只真正落盘一份 —— 在途任务还没开跑时，后续 write
 //    只标脏不入队；任务开跑时重新 snapshot，落盘的必然是最新状态。
 //  · **flush 同步语义**：返回即「此前调度的备份已全部在磁盘上」——
-//    financeApp 在退后台时靠它收窄「进程被杀丢最新备份」的窗口。
+//    ⚠️ 2026-11-24 grep：v7 的 `financeApp` 不再调 `flush()`（只有这个文件在调它）；这条钉的是队列本身的语义，
+//    测试用它等队列排空。
 //  · **测试进程守卫仍生效**：不开测试缝（testTargetDirectory == nil）时，
 //    write() 在测试进程里绝不起后台写 —— 宿主 App 的真备份一个字节不许碰。
-//  · **编码器口径**：自动备份与手动导出共用 makeEncoder —— compact
+//  · **编码器口径**：自动备份与「导出 · JSON 备份」共用 `ExportEngine.encoder()` —— compact
 //    （2026-08 去掉 .prettyPrinted，缩进只服务肉眼、却让 20k 编码时间与体积翻倍）
-//    + .sortedKeys 确定性（同一份快照编两次逐字节相同）+ LedgerImport 原样读回。
+//    + .sortedKeys 确定性（同一份备份编两次逐字节相同）+ `ExportEngine.decodeBackup` 原样读回。
+//  · **格式（2026-11-24 起，POST-1.0 4.1）**：写出来的文件 `format == "smart-tally-v7"`、`ExportEngine.decodeBackup` 认、
+//    各表行数对；原来读它的是 `LedgerImport.decode`（1.0 的 `LedgerSnapshot`，formatVersion 10），v7 的导入不认那个格式，
+//    所以这几条改成走 `decodeBackup`。
+//  · **降级不写**：账本没打开（`LedgerStoreHealth.$forcedDegraded`）时 `write` 什么都不排、不写。
 //
 //  ⚠️ 这些测试写的全是自己的临时目录（测试缝），真 Documents 永远摸不到；
 //  全部 @MainActor 同步测试 —— 与其余 manager 类测试互斥，全局测试缝不会串台。
@@ -82,7 +87,7 @@ struct LedgerAutoBackupTests {
 
         // 落盘的是最后状态：三笔都在（latest-wins 是「合并到最新」，不是「丢中间写」）。
         let data = try Data(contentsOf: dir.appendingPathComponent(LedgerAutoBackup.fileName))
-        let snap = try LedgerImport.decode(data)
+        let snap = try ExportEngine.decodeBackup(data)
         #expect(snap.transactions.count == 3)
         #expect(Set(snap.transactions.map(\.merchant)) == ["A", "B", "C"])
     }
@@ -110,7 +115,7 @@ struct LedgerAutoBackupTests {
         // flush 真的等了：慢任务先于备份完成，备份先于 flush 返回。
         #expect(slowTaskFinished.value)
         let data = try Data(contentsOf: dir.appendingPathComponent(LedgerAutoBackup.fileName))
-        let snap = try LedgerImport.decode(data)
+        let snap = try ExportEngine.decodeBackup(data)
         #expect(snap.transactions.map(\.merchant) == ["Flush"])
     }
 
@@ -128,7 +133,7 @@ struct LedgerAutoBackupTests {
         #expect(LedgerAutoBackup.performedBackupCount == before)
     }
 
-    @Test("编码器口径：备份文件 compact、同快照两次编码逐字节相同、LedgerImport 原样读回")
+    @Test("编码器口径：备份文件 compact、同一份备份两次编码逐字节相同、decodeBackup 原样读回")
     func backupFileIsCompactDeterministicAndDecodable() throws {
         let manager = try makeManager()
         _ = try manager.save(
@@ -156,20 +161,23 @@ struct LedgerAutoBackupTests {
         // 修复点之一，别悄悄改回去）。字段值里没有换行，出现 "\n" 只可能是缩进。
         #expect(!String(decoding: data, as: UTF8.self).contains("\n"))
 
-        // 文件本体能被导入端原样读回（两条路径共用同一个编码器）。
-        let decoded = try LedgerImport.decode(data)
-        // ⚠️ V6 起（R-R，Template 加 entryKind；V5 是 Entry 那六列）。
-        //    理由同 `DataLayerV2Tests` 那处：⛔ 别写成 `>= 4`。
-        #expect(decoded.formatVersion == 10)
+        // 文件本体能被导入端原样读回（自动备份与「导出 · JSON 备份」共用同一个编码器、同一个 `makeBackup`）。
+        let decoded = try ExportEngine.decodeBackup(data)
+        #expect(decoded.format == "smart-tally-v7")
+        #expect(decoded.version == ExportEngine.backupVersion)
         #expect(decoded.transactions.count == 2)
         #expect(decoded.rules.count == 1)
         #expect(decoded.templates.count == 1)
 
-        // 确定性：同一份快照编两次逐字节相同（.sortedKeys —— 文件 diff 依赖它）。
-        let snap = try LedgerExport.snapshot(context: manager.context)
-        let first = try LedgerExport.makeEncoder().encode(snap)
-        let second = try LedgerExport.makeEncoder().encode(snap)
+        // 确定性：同一份备份编两次逐字节相同（.sortedKeys —— 文件 diff 依赖它）；
+        // 取两次备份（时刻钉同一个）也逐字节相同 ⇒ 行序不随取库的顺序漂（`makeBackup` 每张表都按固定的键排）。
+        let stamp = Date(timeIntervalSince1970: 1_800_000_000)
+        let backup = try ExportEngine.makeBackup(context: manager.context, now: stamp)
+        let first = try ExportEngine.encoder().encode(backup)
+        let second = try ExportEngine.encoder().encode(backup)
         #expect(first == second)
+        let again = try ExportEngine.encoder().encode(try ExportEngine.makeBackup(context: manager.context, now: stamp))
+        #expect(first == again)
     }
 
     @Test("连续两轮写-等-写：第二轮照样落盘（标脏位清得干净，不会写完一次就哑火）")
@@ -184,13 +192,13 @@ struct LedgerAutoBackupTests {
 
         _ = try manager.save(amount: 1.00, currency: "GBP", merchant: "First")
         LedgerAutoBackup.flush()
-        var snap = try LedgerImport.decode(
+        var snap = try ExportEngine.decodeBackup(
             try Data(contentsOf: dir.appendingPathComponent(LedgerAutoBackup.fileName)))
         #expect(snap.transactions.count == 1)
 
         _ = try manager.save(amount: 2.00, currency: "GBP", merchant: "Second")
         LedgerAutoBackup.flush()
-        snap = try LedgerImport.decode(
+        snap = try ExportEngine.decodeBackup(
             try Data(contentsOf: dir.appendingPathComponent(LedgerAutoBackup.fileName)))
         #expect(snap.transactions.count == 2)
         #expect(Set(snap.transactions.map(\.merchant)) == ["First", "Second"])
@@ -235,7 +243,7 @@ struct LedgerBackupFileNameTests {
 
         // 那个名字下面躺的确实是这本账，不是个同名空壳。
         let data = try Data(contentsOf: dir.appendingPathComponent("SmartTally-LatestBackup.json"))
-        #expect(try LedgerImport.decode(data).transactions.map(\.merchant) == ["Greggs"])
+        #expect(try ExportEngine.decodeBackup(data).transactions.map(\.merchant) == ["Greggs"])
     }
 
     @Test("手动导出（JSON / 税务 CSV）的文件名也是 Smart Tally 品牌")
@@ -270,9 +278,9 @@ struct LedgerBackupFileNameTests {
 @MainActor
 struct LedgerAutoBackupV5ColumnTests {
 
-    // ⚠️ 标题里那个数字**跟着当前 formatVersion 走**（这一条断言的就是「当前版本」，
-    //    ⛔ 不是「V5 那一版」）—— 2026-09-01 P2 W2 起是 8。
-    @Test("自动备份文件带 formatVersion 10，且六列逐格写进去了")
+    // 2026-11-24：自动备份改写 v7 备份格式之后，这一条读的是 `TransactionSnapshot` 上同名的六格
+    // （`entryKind` / `settledAt` / `accountName` / `project` / `quantity` / `unit`）；原来断言 formatVersion 10 的那句换成 v7 的 format 名。
+    @Test("自动备份是 v7 备份格式，且小票上 V5 那六列逐格写进去了")
     func backupCarriesV5Columns() throws {
         let manager = try makeManager()
         let dir = try makeScratchDirectory()
@@ -292,8 +300,8 @@ struct LedgerAutoBackupV5ColumnTests {
 
         let url = dir.appendingPathComponent(LedgerAutoBackup.fileName)
         let data = try Data(contentsOf: url)
-        let snapshot = try LedgerImport.decode(data)
-        #expect(snapshot.formatVersion == 10)
+        let snapshot = try ExportEngine.decodeBackup(data)
+        #expect(snapshot.format == "smart-tally-v7")
         let entry = try #require(snapshot.transactions.first)
         #expect(entry.entryKind == LedgerEntryKind.reimbursable.rawValue)
         #expect(abs(try #require(entry.settledAt).timeIntervalSince(settled)) < 1)
@@ -328,8 +336,8 @@ struct LedgerAutoBackupV5ColumnTests {
         LedgerAutoBackup.flush()
 
         let url = dir.appendingPathComponent(LedgerAutoBackup.fileName)
-        let snapshot = try LedgerImport.decode(try Data(contentsOf: url))
-        #expect(snapshot.formatVersion == 10)
+        let snapshot = try ExportEngine.decodeBackup(try Data(contentsOf: url))
+        #expect(snapshot.format == "smart-tally-v7")
         let byMerchant = Dictionary(uniqueKeysWithValues:
             snapshot.templates.map { ($0.merchant, $0.entryKind) })
         #expect(byMerchant.count == 3)
@@ -337,5 +345,85 @@ struct LedgerAutoBackupV5ColumnTests {
         #expect(byMerchant["房租"] == .some(nil))
         #expect(byMerchant["存钱"] == LedgerEntryKind.savingsDeposit.rawValue)
         #expect(byMerchant["未来档"] == "somethingFromTheFuture")
+    }
+}
+
+// MARK: - v7 备份格式 + 降级不写（2026-11-24，POST-1.0 4.1）
+
+/// 自动备份换成写 v7 的备份格式（`ExportEngine.makeBackup`）之后新钉的三件事：
+/// ① 写出来的文件 `ExportEngine.decodeBackup` 认、各表行数对，**连 1.0 的快照里没有的那几张表也在**（日结单一例）；
+/// ② 降级（账本没打开）时 `write` 什么都不排、不动磁盘上那份好备份 —— 判据用 `LedgerStoreHealth.$forcedDegraded`（task-local，只对那一段生效）。
+/// 临时目录一律走测试缝（`testTargetDirectory`），真 Documents 一个字节摸不到。
+/// （「`LedgerRestore.findAutoBackup` 找得到它写的文件」那一条在 `LedgerRestoreTests`。）
+@MainActor
+struct LedgerAutoBackupV7FormatTests {
+
+    @Test("自动备份是 v7 备份：decodeBackup 认、行数对、1.0 快照里没有的表也在、与手动导出同一份")
+    func autoBackupIsAV7BackupWithEveryTable() throws {
+        let manager = try makeManager()
+        let dir = try makeScratchDirectory()
+        LedgerAutoBackup.testTargetDirectory = dir
+        defer {
+            LedgerAutoBackup.testTargetDirectory = nil
+            try? FileManager.default.removeItem(at: dir)
+        }
+
+        _ = try manager.save(amount: 2.50, currency: "GBP", merchant: "Costa", category: "餐饮")
+        _ = try manager.save(amount: 8.00, currency: "GBP", merchant: "Pret", category: "餐饮")
+        try manager.upsertRule(merchant: "Costa", category: "餐饮")
+        // 1.0 的快照只有四张表；v7 备份是 13 张 —— 直接插一行日结单（1.0 快照里没有这张表）再 save，然后让备份再写一轮。
+        manager.context.insert(DayClose(dayKey: "2026-11-09"))
+        try manager.context.save()
+        LedgerAutoBackup.write(context: manager.context)
+        LedgerAutoBackup.flush()
+
+        let file = dir.appendingPathComponent(LedgerAutoBackup.fileName)
+        let backup = try ExportEngine.decodeBackup(try Data(contentsOf: file))
+        #expect(backup.format == "smart-tally-v7")
+        #expect(backup.transactions.count == 2)
+        #expect(Set(backup.transactions.map(\.merchant)) == ["Costa", "Pret"])
+        #expect(backup.rules.count == 1)
+        #expect(backup.dayCloses.map(\.dayKey) == ["2026-11-09"])
+        #expect(backup.settings != nil)
+
+        // 与手动「导出 · JSON 备份」同一份：同一时刻、同一个库，两条路出来的各表行数相同。
+        let manual = try ExportEngine.makeBackup(context: manager.context)
+        #expect(backup.counts == manual.counts)
+    }
+
+    @Test("降级（账本没打开）时 write 什么都不排、不动磁盘上那份好备份")
+    func degradedLedgerNeverTouchesTheGoodBackup() throws {
+        let manager = try makeManager()
+        let dir = try makeScratchDirectory()
+        LedgerAutoBackup.testTargetDirectory = dir
+        defer {
+            LedgerAutoBackup.testTargetDirectory = nil
+            try? FileManager.default.removeItem(at: dir)
+        }
+
+        // 先有一份好备份（一张小票）。
+        _ = try manager.save(amount: 1.00, currency: "GBP", merchant: "Good")
+        LedgerAutoBackup.flush()
+        let file = dir.appendingPathComponent(LedgerAutoBackup.fileName)
+        let good = try Data(contentsOf: file)
+        #expect(try ExportEngine.decodeBackup(good).transactions.count == 1)
+
+        // 库里再多一行，但**不**触发备份（直接 insert + save）：降级那一段里 write 要是真写了，文件就会变成两行。
+        manager.context.insert(Transaction(amount: 2.00, merchant: "Later", date: Date()))
+        try manager.context.save()
+
+        let before = LedgerAutoBackup.performedBackupCount
+        LedgerStoreHealth.$forcedDegraded.withValue(true) {
+            LedgerAutoBackup.write(context: manager.context)
+        }
+        LedgerAutoBackup.flush()
+        #expect(LedgerAutoBackup.performedBackupCount == before)      // 一个任务都没排
+        #expect(try Data(contentsOf: file) == good)                   // 文件逐字节没动
+
+        // 对照：不降级时同一次 write 会把第二行写进去 —— 上面那段「没动」才是守卫挡下来的，不是本来就没东西可写。
+        LedgerAutoBackup.write(context: manager.context)
+        LedgerAutoBackup.flush()
+        #expect(LedgerAutoBackup.performedBackupCount == before + 1)
+        #expect(try ExportEngine.decodeBackup(try Data(contentsOf: file)).transactions.count == 2)
     }
 }

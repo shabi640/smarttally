@@ -68,10 +68,14 @@ extension BulletinEngine {
 enum BulletinAI {
 
     /// 与 `AIReadiness` 同一个判据（`SystemLanguageModel.default.availability`）。
-    static func isAvailable() -> Bool { AIReadiness.current == .ready }
+    /// 下一版 · 中国内地：内地店面不调手机上的 Apple 模型（`KeeperRegion.onDeviceModelAllowed`）⇒ 这里恒 false，告示的 AI 题不出
+    ///（`BulletinEngine.aiTask` 在 `env.modelAvailable()` 为 false 时直接返回 nil，题与那一句理由都不出）。
+    static func isAvailable() -> Bool { KeeperRegion.onDeviceModelAllowed && AIReadiness.current == .ready }
 
     /// 让模型写一句理由；任何失败返回 nil（调用方落模板原句）。
+    /// 内地店面一开头就回 nil（不碰 `SystemLanguageModel`）。
     static func phrase(_ facts: BulletinAIFacts, _ lang: String) async -> String? {
+        guard KeeperRegion.onDeviceModelAllowed else { return nil }
         guard case .available = SystemLanguageModel.default.availability else { return nil }
         let n = facts.placelessCount
         let zh = lang.hasPrefix("zh")

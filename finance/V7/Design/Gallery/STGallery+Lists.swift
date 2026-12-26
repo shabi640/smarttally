@@ -25,16 +25,15 @@ extension STComponentGallery {
                         STListRow(label: ST.t("街上的东西", "Street items"),
                                   small: ST.t("6 个位置 · 有了 11 / 32 · 换着挂", "6 spots · own 11 / 32 · swap any time"),
                                   value: ST.t("目录", "Catalog"), onTap: {})
-                        STListRow(label: ST.t("音效 · 打小票的声音", "Sound · receipt printer"), toggle: .constant(true))
                     }
                     STSectionHeader(ST.t("电力和额度", "Power and limits"), right: ST.t("POWER · 可选", "POWER · OPTIONAL"))
                     STList {
                         STListRow(label: ST.t("本月电力（总额度）", "Monthly power (total)"),
-                                  small: ST.t("£1,200 · 不含房租和订阅 · 不设就只看花了多少", "£1,200 · excludes rent and subs · unset = just watch"),
+                                  small: ST.t("£1,200 · 不含房租和订阅", "£1,200 · excludes rent and subs"),
                                   value: "£1,200", onTap: {})
                         STListRow(label: ST.t("按店定额度", "Limits by shop"),
-                                  small: ST.t("2 家定了 · 咖啡 £120 · 买买 £150 · 其他没定，一样记",
-                                              "2 set · Coffee £120 · Shopping £150 · others unset, logged the same"),
+                                  small: ST.t("2 家定了 · 咖啡 £120 · 买买 £150",
+                                              "2 set · Coffee £120 · Shopping £150"),
                                   value: "2 / 10", onTap: {})
                         STListRow(label: ST.t("固定账单", "Fixed bills"),
                                   small: ST.t("房租 1,200 · 6 号 / Netflix 15.99 · 6 号 / 电费 62 · 24 号 先问我 / Spotify 停了",
@@ -51,7 +50,7 @@ extension STComponentGallery {
                                   small: ST.t("开新店、改名、合并、关店、排顺序；关店不删小票", "Open, rename, merge, close, reorder; closing keeps receipts"),
                                   value: ST.t("10 家", "10 shops"), onTap: {})
                         STListRow(label: ST.t("主币种 · 英镑街", "Main currency · £ street"),
-                                  small: ST.t("别的币种各自一条街，永远不相加 · 日元街 1 条", "Each currency is its own street, never summed · 1 yen street"),
+                                  small: ST.t("别的币种各自一条街 · 日元街 1 条", "Each currency is its own street · 1 yen street"),
                                   value: "GBP", onTap: {})
                         STListRow(label: ST.t("小票带位置", "Location on receipts"),
                                   small: ST.t("记的时候顺手存一下，只存在手机里；线上的不存", "Saved when you log, on this phone only; not for online"),

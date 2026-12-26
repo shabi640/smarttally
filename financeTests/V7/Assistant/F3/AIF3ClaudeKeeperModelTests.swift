@@ -468,11 +468,12 @@ struct AIF3ClaudeKeeperModelTests {
 
     /// 固定部分的字节数（写进 F3-NOTES；改一个字这里就红，记得同步交付说明）。
     /// 第四轮 W13（多一格 shape，docs/v7/ai/W13-NOTES.md）：说明 5,708 → 6,990、system 5,931 → 7,229、format 1,681 → 1,807、schema 1,649 → 1,775。
+    /// 题 443 `bdbd8cde`（「垫」按替谁垫分两种：reimbursable 改成替公司 / 老板垫的，loan 多一句「替点了名的人垫的钱也算」；规则里改两句）：说明 6,990 → 7,062、system 7,229 → 7,301，format / schema 不变。
     @Test func fixedBytesArePinned() throws {
         let rules = try #require(ClaudeExtractPrompt.rules)
         let system = try #require(ClaudeExtractPrompt.system)
-        #expect(Data(rules.utf8).count == 6_990)
-        #expect(AssistantJSON.array(system).renderedData().count == 7_229)
+        #expect(Data(rules.utf8).count == 7_062)
+        #expect(AssistantJSON.array(system).renderedData().count == 7_301)
         #expect(ClaudeExtractPrompt.outputFormat.renderedData().count == 1_807)
         #expect(ClaudeExtractPrompt.schema.renderedData().count == 1_775)
     }

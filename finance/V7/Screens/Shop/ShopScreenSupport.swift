@@ -37,7 +37,7 @@ enum ShopNav {
                           context: ModelContext, lang: String = AppLanguage.current) -> String {
         let path = router.path
         guard let index = path.lastIndex(of: route) else { return fallback }
-        guard index > 0 else { return channelName(router.channel, lang: lang) }
+        guard index > 0 else { return channelName(router.backLabelChannel, lang: lang) }
         switch path[index - 1] {
         case .settings: return L("设置", "Settings", lang)
         case .shops: return L("店", "Shops", lang)

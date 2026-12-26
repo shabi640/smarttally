@@ -568,7 +568,7 @@ enum KeeperRules {
 
     /// v7 里有、但不在掌柜条上办的设置：一句指路（去哪一页）。键名 → 去处。
     enum Elsewhere: String, Sendable {
-        case vault, billingDay, homeCurrency, shops, rules, bills, export, history, settings
+        case vault, billingDay, homeCurrency, shops, rules, bills, export, restore, history, settings
     }
 
     static func elsewhere(forCapability key: String) -> Elsewhere? {
@@ -580,11 +580,65 @@ enum KeeperRules {
         case "ruleDelete", "ruleUpsertWithHistory": return .rules
         case "recurringAdd", "recurringUpdate", "recurringSetActive", "recurringConfirmDue", "recurringDelete",
              "recurringSkipDue", "recurringConfirmDueWithAmount": return .bills
-        case "exportLedger", "importLedger", "exportTaxYear": return .export
+        case "exportLedger", "exportTaxYear": return .export
+        case "importLedger": return .restore       // 文110：导入有自己的去处（设置 · 从备份恢复），不再指去导出
         case "assistantLogRead", "assistantUndoLast": return .history
         case "settingsRead": return .settings
         default: return nil
         }
+    }
+
+    /// 一句话命中的几条能力一起指向哪个去处（`KeeperEngine.configureReply` 里「候选全在同一处办」那一步）。`text` = 用户那句原话
+    /// （和 `AssistantCapabilityMatcher.options` 匹配候选时同一份）。
+    /// 全都归同一处 ⇒ 那一处；**导入和导出一起命中**（且只有这两条）⇒ 看句子本身：
+    /// · 句里说了「导出」或英文单词 export ⇒ 说的是导出，`.export`（中文导入那一族收着「把备份.*导」，「把备份导出来」「把备份导出一份发给自己」
+    ///   也会连带命中导入）；
+    /// · 没说 ⇒ 当导入、`.restore`（英文「import a backup」「restore my backup」逐字含着导出那一族的宽词 `backup`，
+    ///   `AssistantCapabilityMatcher.table` 里写明「导入必须排在导出之前」就是为了不把导入答成导出）。
+    /// 导入单开去处（文110）之前这两条同属 `.export`，一句话不用等模型就指去导出；分开之后不补这一条，就会掉去等模型挑（没模型时落「设置在齿轮里」）。
+    /// 别的混合（比如设存钱目标 + 改币种）⇒ nil，照旧交模型挑。
+    static func elsewhere(forCandidates keys: [String], text: String) -> Elsewhere? {
+        guard let first = keys.first, let place = elsewhere(forCapability: first) else { return nil }
+        if keys.allSatisfy({ elsewhere(forCapability: $0) == place }) { return place }
+        if keys.contains("importLedger"), keys.allSatisfy({ $0 == "importLedger" || $0 == "exportLedger" }) {
+            return saysExport(text) ? .export : .restore
+        }
+        return nil
+    }
+
+    /// 英文「delete / remove + the / my / that + 店名 + one / receipt / entry」（「Delete the coffee one」「Remove that Corner Café receipt」，文137）。
+    /// 店名 1–3 个词；不带金额；「the last one」「that one」这类指刚才那张的不算（名字位是 last / latest / previous 等）。
+    /// 反例照旧不认：「Delete the coffee shop」（结尾不是 one / receipt / entry）、「Delete my coffee limit」。
+    static func deletesNamedEntry(_ text: String) -> Bool {
+        guard amounts(text).isEmpty, !isQuestion(text) else { return false }
+        let name = #"[\p{L}\p{N}'’&.\-]+(?:\s+[\p{L}\p{N}'’&.\-]+){0,2}"#
+        let pattern = #"^\s*(?:please\s+)?(?:delete|remove)\s+(?:the|my|that)\s+("# + name + #")\s+(?:one|receipt|entry)\s*(?:please)?\s*[.!]?\s*$"#
+        guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
+              let m = re.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+              let r = Range(m.range(at: 1), in: text) else { return false }
+        let skipped: Set<String> = ["last", "latest", "previous", "recent", "first", "newest", "same", "other", "whole", "entire", "wrong", "old", "new", "current", "this"]
+        return !skipped.contains(text[r].lowercased().trimmingCharacters(in: .whitespaces))
+    }
+
+    /// 句子里说了「导出」或英文单词 export（不分大小写，按词：`exports`、`exporter` 不算）。
+    static func saysExport(_ text: String) -> Bool {
+        text.contains("导出") || text.range(of: #"\bexport\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
+    /// 没联网时「还原备份」「把备份还原一下」「怎么恢复备份」「怎么导入备份」这类说法（题 450 A，2026-12-15 起）：都回恢复页那一句
+    /// （`KeeperCopy.elsewhere(.restore)`，文110，不新写字）。在掌柜自己这一层认（⛔ 不改 1.0 的 `AssistantRouter`：它的设置类动词里没有「还原」，
+    /// 这些话原来被判 `.unclear` 反问「记一笔，还是问一下？」、问「怎么恢复备份」回的是记账的教法）。
+    /// 句子里要同时有「备份 / backup」和一个恢复动词（还原 / 恢复 / 导入 / 载入 / 读回，restore / import / recover / load）；
+    /// 带金额的不算（记账句）、说了「导出」/ export 的不算（那是导出）。⚠️ 不碰「恢复」「还原」单独出现的话（「还原这一笔」「恢复默认」）。
+    static func asksToRestoreBackup(_ text: String) -> Bool {
+        guard amounts(text).isEmpty, !saysExport(text) else { return false }
+        let zh = #"(?:还原|恢复|导入|载入|读回|找回)\s*(?:一下)?\s*(?:我的|这个|那个|这份|那份|一份|一个|旧的|旧)?\s*(?:的)?\s*(?:账本)?\s*备份"#
+        let zhBa = #"把\s*(?:我的|这份|那份|旧的|旧)?\s*(?:账本)?\s*备份\s*(?:给)?\s*(?:还原|恢复|导进|导入|载入|读进|读回|找回)"#
+        let zhHow = #"备份\s*(?:怎么|怎样|如何)\s*(?:还原|恢复|导入|导进)"#
+        if hit(zh, text) || hit(zhBa, text) || hit(zhHow, text) { return true }
+        let en = #"\b(?:restore|restoring|import|importing|recover|recovering|reload|load)\b[^.?!,;]{0,30}\bbackups?\b"#
+        let enAfter = #"\bbackups?\b[^.?!,;]{0,12}\b(?:restore|import)\b"#
+        return hit(en, text) || hit(enAfter, text)
     }
 
     // MARK: - AI 接口批 F5：掌柜补的提案（规格 §9 第 5 步）

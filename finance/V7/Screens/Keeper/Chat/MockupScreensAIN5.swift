@@ -52,7 +52,7 @@ enum MockupScreensAIN5 {
     @MainActor
     static func owedDraft(_ context: ModelContext) -> ReceiptDraft? {
         guard let food = ShopNaming.resolve("Food", context: context),
-              let plan = try? AssistantReceiptAA.make(["people": 4, "paid_by": .string(li), "amount_is": "mine"], amount: 24,
+              let plan = try? AssistantReceiptAA.make(["people": 4, "paid_by": .string(li), "amount_is": "mine"], amount: MockupLongSum.ls(24),
                                                       currency: MockupFixture.currency, lang: lang) else { return nil }
         return ReceiptDraft(shopID: food.id, merchant: "Nando's", amount: plan.amount, currencyCode: MockupFixture.currency,
                             date: MockupFixture.date(2026, 11, 22, 19, 40), stickers: [.aa], source: ReceiptSource.keeper,
@@ -103,7 +103,7 @@ enum MockupScreensAIN5 {
         seedPower(context)
         let t1 = begin(router, said: owedSaid(lang), 19, 40, reset: true)
         if let stub = payOwed(context) {
-            t1.say = KeeperSay(AssistantPreviewCopy.owedShareSay(mine: STMoney.compact(24, MockupFixture.currency),
+            t1.say = KeeperSay(AssistantPreviewCopy.owedShareSay(mine: STMoney.compact(MockupLongSum.ls(24), MockupFixture.currency),
                                                                  shop: "Food", payer: li, lang))
             t1.add(.stub(stub))
         }
@@ -147,7 +147,7 @@ enum MockupScreensAIN5 {
         let t1 = begin(router, said: L("先还小王 100", "Pay Wang back 100", lang), 20, 5, reset: true)
         t1.say = KeeperSay(L("小王那张欠条开了，填的是 \(STMoney.compact(100, c))，按「还了」就行。",
                              "Wang's IOU is open with \(STMoney.compact(100, c)) filled in; tap \"Paid back\".", lang))
-        if let done = repay(wang, amount: 100, 20, 6, context) {
+        if let done = repay(wang, amount: MockupLongSum.ls(100), 20, 6, context) {
             t1.add(.gostrip(done.strip))
             let left = IOUEngine.row(wang, context: context)?.remaining ?? 0
             let after = begin(router, said: "", 20, 6)

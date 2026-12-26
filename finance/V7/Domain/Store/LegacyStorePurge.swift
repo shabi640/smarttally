@@ -10,7 +10,8 @@
 //  · 没有（`CODE_SIGNING_ALLOWED=NO` 的构建）→ `<App 沙盒>/Library/Application Support/default.store`。
 //  两处都清。连带 SQLite 的 `-wal` / `-shm`，以及 Core Data 外部存储目录 `.default_SUPPORT`（1.0 没有
 //  外部存储属性，通常不存在；在就一起删）。1.0 全仓再没有第二个 `ModelConfiguration`（2026-11-09 grep 过）。
-//  ⛔ 不碰：v7 的 `street.store*`、1.0 的自动备份 `Documents/SmartTally-LatestBackup.json`（用户看得见的文件）。
+//  ⛔ 不碰：v7 的 `street.store*`、自动备份 `Documents/SmartTally-LatestBackup.json`（用户看得见的文件；
+//  1.0 留下的那份是 1.0 格式，v7 第一次写它（2026-11-24 起含退后台那一次）就换成 v7 备份格式，见 `LedgerAutoBackup`）。
 //
 //  幂等：`StreetSettings.legacyPurgedAt` 有值就不再跑；有文件删不掉时不打标，下次启动再试。
 //  调度：StreetMaintenance（契约 §5.0）首帧之后调用，⛔ 别在 App init 里同步做。

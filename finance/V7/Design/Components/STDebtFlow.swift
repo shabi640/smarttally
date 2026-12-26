@@ -149,6 +149,23 @@ struct STDebtFlowLine: View {
     let to: STDebtName
     let amount: String
 
+    @Environment(\.stTight) private var tight
+
+    var body: some View {
+        if tight {
+            STDebtFlowTightLine(from: from, to: to, amount: amount)
+        } else {
+            STDebtFlowOneLine(from: from, to: to, amount: amount)
+        }
+    }
+}
+
+/// 原来那一行：名牌一排、箭头、被欠的人。
+struct STDebtFlowOneLine: View {
+    let from: [STDebtName]
+    let to: STDebtName
+    let amount: String
+
     var body: some View {
         HStack(alignment: .center, spacing: 6) {
             HStack(spacing: 3) {
@@ -156,6 +173,29 @@ struct STDebtFlowLine: View {
             }
             STDebtArrow(amount: amount)
             STDebtPlate(name: to)
+        }
+    }
+}
+
+/// 放大显示的 320（题 619 A · 第 4 处，T6）：一行放得下 = 原来那一行；放不下拆两行 ——
+/// 第一行欠钱的人（一行放不下继续换行，行距 4），第二行「每人 £24 ▸ 我」占满整宽、箭头线自己拉长。
+struct STDebtFlowTightLine: View {
+    let from: [STDebtName]
+    let to: STDebtName
+    let amount: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            STDebtFlowOneLine(from: from, to: to, amount: amount)
+            VStack(alignment: .leading, spacing: 4) {
+                STFlexWrap(spacing: 3, lineSpacing: 4, alignment: .top) {
+                    ForEach(Array(from.enumerated()), id: \.offset) { _, name in STDebtPlate(name: name) }
+                }
+                HStack(alignment: .center, spacing: 6) {
+                    STDebtArrow(amount: amount)
+                    STDebtPlate(name: to)
+                }
+            }
         }
     }
 }
@@ -226,14 +266,34 @@ struct STDebtCap: View {
     @Environment(\.stEnglish) private var en
     @Environment(\.displayScale) private var scale
 
+    /// 78 中「…电力只扣这个；3 张欠条进钱庄」：「整数 + 空格 + 汉字」中间那个空格换成不换行空格（U+00A0），「3 张欠条」不拆开（4.4 ③ / D5）；别的字一个不动。
+    /// ⚠️ 这是折行件（`STFoldText`）规矩的例外：折行件不往显示串里塞不换行字符，但这一句开头空着一块给方向标（`gap`，一个加了字距的空格），
+    /// 折行件接不了（它排的是一块一块的 `Text`，标盖不到第一行开头那块空白上），所以只在画出来的串里换；读屏念原句（外面的 `.accessibilityLabel(cap)`）。
+    static func glueCounts(_ s: String) -> String {
+        let chars = Array(s)
+        guard chars.count >= 3 else { return s }
+        var out = ""
+        for (i, ch) in chars.enumerated() {
+            if ch == " ", i > 0, i < chars.count - 1,
+               chars[i - 1].isASCII, chars[i - 1].isNumber,
+               chars[i + 1].unicodeScalars.contains(where: { STVerticalText.isUpright($0) }) {
+                out.append("\u{00A0}")
+            } else {
+                out.append(ch)
+            }
+        }
+        return out
+    }
+
     var body: some View {
         let size: CGFloat = en ? 10.5 : 11
         let tagWidth = STDirTag.image(dir, lang: lang, english: en, scale: scale)?.size.width ?? 0
         // `.debt .cap .tg { margin-right: 2px }` + kit.js 里标和字之间的一个空格（约 0.3em）。
         let gap = Text(verbatim: "\u{2002}").kerning(max(0, tagWidth + 2 + size * 0.3 - size * 0.5))
-        let words = STRich.text(STRich.runs(cap, bold: bold), boldFont: STType.sans(.black, size, lh: 1.5).font)
+        let words = STRich.text(STRich.runs(Self.glueCounts(cap), bold: bold.map(Self.glueCounts)), boldFont: STType.sans(.black, size, lh: 1.5).font)
         (gap + words)
             .stType(.sans(.medium, size, lh: 1.5))
+            .accessibilityLabel(Text(verbatim: cap))
             .foregroundStyle(ST.Color.black)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)

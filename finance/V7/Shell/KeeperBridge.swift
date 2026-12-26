@@ -101,8 +101,8 @@ final class KeeperBridge {
         L("账本这次没打开，现在记的东西存不住。完全退出 App 再打开试试。",
           "Ledger didn't open. Entries won't save. Quit and reopen the app.")
     }
-    /// 平常的占位字（kit.js aibar 的默认 ph；英文照 i18n-en-1.js「跟掌柜说一句：星巴克 #」）。
-    static var defaultPlaceholder: String { L("跟掌柜说一句：星巴克 32", "Tell the Keeper: Starbucks 32") }
+    /// 平常的占位字（kit.js aibar 的默认 ph；英文照 i18n-en-1.js「跟掌柜说一句：星巴克 #」；2026-12-16 起 App 里的例句换成「咖啡 32」，稿图不改（RULINGS 第 225 条））。
+    static var defaultPlaceholder: String { L("跟掌柜说一句：咖啡 32", "Tell the Keeper: Coffee 32") }
     /// 掌柜在想时的占位字（稿图 167，UI-SPEC §3.23；英文照 i18n-en-8.js）。
     static var thinkingPlaceholder: String { L("掌柜在想 · 点右边的方块停下", "Tap the square to stop") }
 
@@ -124,7 +124,15 @@ final class KeeperBridge {
     /// 条上此刻摆的是不是降级那一句（`degradedLine`）：**当且仅当** `placeholder` 返回的就是它 ——
     /// 不在想、没有掌柜那一句（`line == nil`）、并且降级。别的档（在想 / 掌柜那一句 / 页面换的 / 平常 / 掌柜不在）一律为假。
     /// 壳把它交给 `STKeeperBar.placeholderWraps`：只有这一句允许折行（最多三行）；别的提示照旧一行、放不下就裁。
-    var placeholderWraps: Bool { !isThinking && line == nil && LedgerStoreHealth.isDegraded }
+    var placeholderWraps: Bool { showsDegradedLine }
+
+    /// 条上此刻摆的是不是降级那一句 —— 警告档（所有者答题 184-A · 稿图 208）：壳把它交给 `STKeeperBar.isWarning`，
+    /// 占位字换黑字、条的硬影换橙色。判据同 `placeholderWraps`（当且仅当摆的就是降级那一句）；两个分开写是因为稿图里折行（`.note`）和警告（`.warn`）是两件事，
+    /// 以后别的提示要折行时不该顺带变黑、变橙。不降级时恒为假 ⇒ 条一个像素不动。
+    var placeholderIsWarning: Bool { showsDegradedLine }
+
+    /// `placeholder` 此刻返回的就是降级那一句：不在想、没有掌柜那一句、并且降级（`placeholder` 的前三档的反面）。
+    private var showsDegradedLine: Bool { !isThinking && line == nil && LedgerStoreHealth.isDegraded }
 
     /// 掌柜条显示成可用（亮）还是置灰。
     var showsAvailable: Bool { isAvailable || presentsAsAvailable }
@@ -204,7 +212,7 @@ final class KeeperBridge {
             turn?.say = KeeperSay(keeperLine)
             line = nil
             router.keeperText = ""
-            router.push(.shopPay(shopID: draft.shopID, draft: draft))
+            router.pushCarried(.shopPay(shopID: draft.shopID, draft: draft))   // 两格时压进掌柜栈、开在 App 格（Duo 契约 §3.2，G1-3）
         case .answer(let answer):
             if let turn { KeeperChatMapper.answer(answer, to: turn, lang: lang) }
             showExchange(outcome, said: said, router: router)
@@ -234,8 +242,7 @@ final class KeeperBridge {
         lastExchange = KeeperExchange(said: said, outcome: outcome, at: StreetClock.now())
         line = nil
         router.keeperText = ""
-        router.go(.keeper)
-        router.popToRoot()
+        router.showKeeperChat()             // 两格时右格不动（Duo 契约 §3.2，Q2）
     }
 
     // MARK: - 老路的确认弹层（`KeeperConfirmSheet` 调）
@@ -285,7 +292,7 @@ final class KeeperBridge {
         do {
             let record = try engine.apply(proposal, context: context)
             resolve(proposal, .applied(recordID: record.id), record: record, context: context)
-            if router.channel != .keeper {
+            if !router.keeperChannelInFront {       // 两格时掌柜对话常驻，不用说（Duo 契约 §3.2；一格时判据逐字不变）
                 say(L("改好了，在回执里能撤销", "Done. You can undo it in History"))
             }
             return record
@@ -387,8 +394,12 @@ final class KeeperBridge {
     func performLegacy(_ target: KeeperLinkTarget, router: AppRouter, context: ModelContext) {
         switch target {
         case .route(let route, let channel):
-            if let channel { router.go(channel) }
-            router.push(route)
+            if let channel {
+                router.go(channel)
+                router.push(route)
+            } else {
+                router.pushCarried(route)           // 没点名频道 = 会话流里掌柜带去的页：两格时压进掌柜栈、开在 App 格（Duo 契约 §3.2，G1-3）
+            }
         case .channel(let channel):
             router.go(channel)
         case .sheet(let sheet):

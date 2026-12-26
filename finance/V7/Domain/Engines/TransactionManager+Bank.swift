@@ -89,13 +89,20 @@ extension TransactionManager {
     /// 店里的小票该落哪家店：模板 / 输入给了店名就按 `ShopNaming.resolve` 取库里那一行的拼写（找不到原样留着）；
     /// 没给就按商户规则猜（`suggestCategory`），再没有落「其他」。
     func bankShopName(_ raw: String?, merchant: String) -> String {
+        bankShop(raw, merchant: merchant).name
+    }
+
+    /// `bankShopName` 加一句「这家店是不是规则给的」：没给店名、由商家规则（`openShopRule`，指向开着的店）定了店 ⇒ `rule` 是那一条
+    /// （打小票那一刻该算它用过一次，`BillsEngine.postPeriod`）；给了店名 / 规则没命中 / 落「其他」⇒ `rule == nil`。纯读，不数。
+    func bankShop(_ raw: String?, merchant: String) -> (name: String, rule: CategoryRule?) {
         if let raw, !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return ShopNaming.resolve(raw, context: context)?.name
-                ?? raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            return (ShopNaming.resolve(raw, context: context)?.name
+                    ?? raw.trimmingCharacters(in: .whitespacesAndNewlines), nil)
         }
-        let guess = suggestCategory(for: merchant)
-        guard Self.isMeaningfulCategory(guess) else { return DefaultShops.fallbackCanonicalName }
-        return ShopNaming.resolve(guess, context: context)?.name ?? guess
+        let rule = openShopRule(for: merchant)
+        let guess = rule?.category ?? "Uncategorized"
+        guard Self.isMeaningfulCategory(guess) else { return (DefaultShops.fallbackCanonicalName, nil) }
+        return (ShopNaming.resolve(guess, context: context)?.name ?? guess, rule)
     }
 }
 

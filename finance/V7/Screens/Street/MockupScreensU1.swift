@@ -59,7 +59,7 @@ enum MockupScreensU1 {
         MockupScreen(id: "25-yen") { router, context in
             router.go(.street); router.popToRoot()
             if fixtureMode { yen(context) }
-            router.push(.street(currency: "JPY"))
+            router.push(.street(currency: MockupFixture.debugStreetCurrency ?? "JPY"))   // 调试口子 -STDebugStreetCurrency（长街名拍版式用）
         },
         // 26 今天的路线：记了星巴克 32 之后的四站。
         MockupScreen(id: "26-route") { router, context in

@@ -1,0 +1,5 @@
+{"src":"1113/shots/probe-out-kb.jsonl","seq":1,"t":0.761,"scene":"0E7DBEB0","size":[466,678],"safe":[0,0,34,84],"bar":"trailing","div":[],"occ":[],"hinge":null}
+{"src":"1113/shots/probe-out-kb.jsonl","seq":2,"t":0.814,"scene":"0E7DBEB0","size":[466,678],"safe":[0,0,34,84],"bar":"trailing","div":[],"occ":[[399.667,29.333,37,37,true],[382,0,84,174,true]],"hinge":null}
+{"src":"1113/shots/probe-out-kb.jsonl","seq":3,"t":0.869,"scene":"0E7DBEB0","size":[466,678],"safe":[0,0,34,84],"bar":"trailing","div":[],"occ":[[399.667,29.333,37,37,true],[382,0,84,174,true]],"hinge":"closed"}
+{"src":"1113/shots/probe-out-kb.jsonl","seq":4,"t":2.342,"scene":"0E7DBEB0","size":[466,678],"safe":[0,0,304,84],"bar":"trailing","div":[],"occ":[[399.667,29.333,37,37,true],[382,0,84,174,true]],"hinge":"closed"}
+{"src":"1113/shots/probe-out-kb.jsonl","seq":5,"t":2.725,"scene":"0E7DBEB0","size":[466,678],"safe":[0,0,304,84],"bar":"trailing","div":[],"occ":[[399.667,29.333,37,37,true],[382,0,84,174,true]],"hinge":"closed"}

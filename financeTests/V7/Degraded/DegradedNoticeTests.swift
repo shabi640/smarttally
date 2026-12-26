@@ -5,6 +5,8 @@
 //  · 掌柜条上那一句告知（`KeeperBridge.placeholder` 的降级档）：逐字、中英、各档的先后顺序、不降级时各档逐字不变；
 //    `placeholderWraps` 只在降级那一档为真；改动前的 `STKeeperBarBefore`（从 6877f580 原样抄来）与新 `STKeeperBar(placeholderWraps: false)`
 //    对拍：别的提示渲出来逐字节相同；
+//  · 警告档（所有者答题 184-A · 稿图 208）：`placeholderIsWarning` 只在降级那一档为真；`STKeeperBar.isWarning` 默认假、为真时画得不一样；
+//    `STKeeperBar.shadowColor`（荧光黄 / 在想灰 / 降级橙，在想最优先）；
 //  · 泛泛的失败那句（`LedgerWriteGate.failureLine`、`ReceiptCopy.paperJam` / `BillCopy.paperJam` / `StickerCopy.paperJam` 等）与钱庄弹层
 //    （`BankErrors.text`）降级时改说现成的那句 `AssistantPreviewCopy.databaseUnavailable`，不降级时字一个不变；
 //    导出被拒说的是 `ExportCopy.unavailable`（手动导出 CSV / JSON 与报税 / 鞋盒导出共用）；
@@ -83,7 +85,7 @@ struct DegradedNoticeTests {
             #expect(degraded { bridge.placeholder } == Self.degradedZh)
 
             // 不降级：回到平常那句。
-            #expect(bridge.placeholder == "跟掌柜说一句：星巴克 32")
+            #expect(bridge.placeholder == "跟掌柜说一句：咖啡 32")
         }
     }
 
@@ -126,12 +128,74 @@ struct DegradedNoticeTests {
         }
     }
 
+    @Test("placeholderIsWarning（警告档）：当且仅当 placeholder 此刻摆的就是降级那一句；不降级各档恒为假；在想 / 掌柜那一句让位时为假；和 placeholderWraps 同进同出")
+    func placeholderIsWarningOnlyOnTheDegradedTier() {
+        for (lang, degradedLiteral) in [("zh-Hans", Self.degradedZh), ("en", Self.degradedEn)] {
+            withLanguage(lang) {
+                // 不降级：平常 / 页面换的 / 掌柜不在，都为假。
+                let chat = KeeperChat()
+                let bridge = KeeperBridge(presentsAsAvailable: true, chat: chat)
+                #expect(!bridge.placeholderIsWarning)
+                bridge.placeholderOverride = "跟掌柜说一句：一兰 1180"
+                #expect(!bridge.placeholderIsWarning)
+                #expect(!KeeperBridge(chat: KeeperChat()).placeholderIsWarning)
+                bridge.placeholderOverride = nil
+
+                // 降级：摆的就是降级那一句 ⇒ 为真（平常 / 页面换的 / 掌柜不在三档被它顶掉）。
+                #expect(degraded { bridge.placeholder } == degradedLiteral)
+                #expect(degraded { bridge.placeholderIsWarning })
+                bridge.placeholderOverride = "跟掌柜说一句：一兰 1180"
+                #expect(degraded { bridge.placeholderIsWarning })
+                bridge.placeholderOverride = nil
+                let out = KeeperBridge(chat: KeeperChat())
+                #expect(degraded { out.placeholderIsWarning })
+
+                // 降级：掌柜那一句压过降级 ⇒ 为假；用户一打字让位后又为真。
+                bridge.say("交接过期了")
+                #expect(!degraded { bridge.placeholderIsWarning })
+                #expect(!bridge.placeholderIsWarning)
+                bridge.userIsTyping()
+                #expect(degraded { bridge.placeholderIsWarning })
+
+                // 降级：在想压过一切 ⇒ 为假。
+                let turn = chat.begin(said: "上周花了多少", at: Date(), scrollsIntoView: false)
+                turn.isThinking = true
+                #expect(!degraded { bridge.placeholderIsWarning })
+                turn.isThinking = false
+                #expect(degraded { bridge.placeholderIsWarning })
+
+                // 现在两个判断同进同出（以后别的提示要折行时才会分开）。
+                #expect(degraded { bridge.placeholderIsWarning == bridge.placeholderWraps })
+                #expect(bridge.placeholderIsWarning == bridge.placeholderWraps)
+            }
+        }
+    }
+
+    @Test("STKeeperBar：isWarning 默认假（不降级时壳传的就是默认值）；shadowColor 荧光黄 / 在想灰 / 降级橙，在想最优先")
+    func keeperBarWarningDefaultsAndShadowColor() {
+        let bar = STKeeperBar(text: .constant(""), placeholder: "x")
+        #expect(!bar.isWarning)
+        #expect(!bar.placeholderWraps)
+        #expect(STKeeperBar(text: .constant(""), placeholder: "x", isWarning: true).isWarning)
+
+        #expect(STKeeperBar.shadowColor(isBusy: false, isWarning: false) == ST.Color.lime)
+        #expect(STKeeperBar.shadowColor(isBusy: true, isWarning: false) == ST.Color.ink3)
+        #expect(STKeeperBar.shadowColor(isBusy: false, isWarning: true) == ST.Color.orange)
+        #expect(STKeeperBar.shadowColor(isBusy: true, isWarning: true) == ST.Color.ink3)
+        #expect(ST.Color.orange != ST.Color.lime)
+
+        // 壳里的接法：不降级时（警告档为假）影子颜色就是改之前的那两种。
+        let bridge = KeeperBridge(presentsAsAvailable: true, chat: KeeperChat())
+        #expect(STKeeperBar.shadowColor(isBusy: bridge.isThinking, isWarning: bridge.placeholderIsWarning) == ST.Color.lime)
+        #expect(degraded { STKeeperBar.shadowColor(isBusy: bridge.isThinking, isWarning: bridge.placeholderIsWarning) } == ST.Color.orange)
+    }
+
     @Test("掌柜条：不降级时各档 placeholder 的字和改之前逐字一样（平常 / 页面换的 / 掌柜那一句 / 掌柜不在 / 在想，中英）")
     func keeperBarNormalTiersAreUnchanged() {
         withLanguage("zh-Hans") {
             let chat = KeeperChat()
             let bridge = KeeperBridge(presentsAsAvailable: true, chat: chat)
-            #expect(bridge.placeholder == "跟掌柜说一句：星巴克 32")
+            #expect(bridge.placeholder == "跟掌柜说一句：咖啡 32")
             bridge.placeholderOverride = "跟掌柜说一句：一兰 1180"
             #expect(bridge.placeholder == "跟掌柜说一句：一兰 1180")
             bridge.say("我只管记账")
@@ -144,7 +208,7 @@ struct DegradedNoticeTests {
         withLanguage("en") {
             let chat = KeeperChat()
             let bridge = KeeperBridge(presentsAsAvailable: true, chat: chat)
-            #expect(bridge.placeholder == "Tell the Keeper: Starbucks 32")
+            #expect(bridge.placeholder == "Tell the Keeper: Coffee 32")
             bridge.placeholderOverride = "Tell the Keeper: Ichiran 1180"
             #expect(bridge.placeholder == "Tell the Keeper: Ichiran 1180")
             bridge.say("I only do bookkeeping")
@@ -411,11 +475,12 @@ struct DegradedNoticeTests {
     static let probeDir = URL(fileURLWithPath: "/tmp/v7-fixdeg-probe")
 
     /// 把一条掌柜条（外面套成壳里那样：`width` 宽、左右各 `keeperBarInset`、高 `keeperBarHeight`、荧光黄硬影子）渲成 PNG 数据，`scale = 3`。
-    private func renderPNG<V: View>(_ bar: V, en: Bool, scheme: ColorScheme, width: CGFloat = ST.M.mockupWidth) -> Data? {
+    private func renderPNG<V: View>(_ bar: V, en: Bool, scheme: ColorScheme, width: CGFloat = ST.M.mockupWidth,
+                                    shadow: Color = ST.Color.lime) -> Data? {
         let view = bar
             .frame(height: ST.M.keeperBarHeight)
             .clipShape(Rectangle())
-            .stHardShadow(ST.Color.lime, 5)
+            .stHardShadow(shadow, 5)
             .padding(.horizontal, ST.M.keeperBarInset)
             .padding(.vertical, 14)
             .frame(width: width)
@@ -427,10 +492,11 @@ struct DegradedNoticeTests {
         return renderer.uiImage?.pngData()
     }
 
-    private func renderKeeperBar(placeholder: String, wraps: Bool, en: Bool, scheme: ColorScheme, width: CGFloat = ST.M.mockupWidth,
-                                 name: String) -> Bool {
-        let bar = STKeeperBar(text: .constant(""), placeholder: placeholder, isEditable: false, placeholderWraps: wraps)
-        guard let data = renderPNG(bar, en: en, scheme: scheme, width: width) else { return false }
+    private func renderKeeperBar(placeholder: String, wraps: Bool, warning: Bool = false, en: Bool, scheme: ColorScheme,
+                                 width: CGFloat = ST.M.mockupWidth, name: String) -> Bool {
+        let bar = STKeeperBar(text: .constant(""), placeholder: placeholder, isEditable: false, placeholderWraps: wraps, isWarning: warning)
+        let shadow = STKeeperBar.shadowColor(isBusy: false, isWarning: warning)
+        guard let data = renderPNG(bar, en: en, scheme: scheme, width: width, shadow: shadow) else { return false }
         do {
             try data.write(to: Self.probeDir.appendingPathComponent(name))
             return true
@@ -439,9 +505,11 @@ struct DegradedNoticeTests {
         }
     }
 
-    @Test("对拍：placeholderWraps == false 时，新 STKeeperBar 与改动前的 STKeeperBarBefore 渲出来逐字节相同（平常 / 页面换的 / 听写两种 / 掌柜不在 / 在想，中英 × 夜昼）")
+    @Test("对拍：placeholderWraps == false 时，灰字一行放得下的，新 STKeeperBar 与改动前的 STKeeperBarBefore 渲出来逐字节相同；放不下的单列（折两行、两行画全、没有省略号）")
     func keeperBarLooksTheSameAsBeforeWhenNotWrapping() {
-        var compared = 0
+        // 灰字可用宽（402）：条宽 − 内边距 3×2 − 「掌」50 − 麦克风 38 − 发送 50 − 灰字左右各 12；一行放得下的判据留 `STKeeperHint.slack`（和 `STKeeperHint` 自己的一样）。
+        let avail = ST.M.mockupWidth - 2 * ST.M.keeperBarInset - 6 - 50 - 38 - 50 - 24
+        var compared = 0, same = 0, wrapped = 0
         for en in [false, true] {
             let lang = en ? "en" : "zh-Hans"
             withLanguage(lang) {
@@ -460,13 +528,29 @@ struct DegradedNoticeTests {
                                             en: en, scheme: scheme)
                         let tag = "\(lang) \(scheme == .dark ? "夜" : "昼") \(label)"
                         DegradedTest.check(old != nil && new != nil, "\(tag)：没渲出来")
-                        DegradedTest.check(old == new, "\(tag)：placeholderWraps == false 时和改动前不一样")
                         compared += 1
+                        let fits = STMeasure.width(text, STKeeperHint.style) <= avail + STKeeperHint.slack
+                        if fits {
+                            DegradedTest.check(old == new, "\(tag)：一行放得下，placeholderWraps == false 时和改动前不一样")
+                            same += 1
+                        } else {
+                            // 放不下（子，2fa63f42 起所有宽都折）：画得和旧条不一样；折成两行、两行拼起来 = 原句（没少字、没有省略号）
+                            DegradedTest.check(old != new, "\(tag)：放不下一行，应该折成两行、不再和旧条一样")
+                            let rows = SmallFoldRows.rows(text, STKeeperHint.style, blocks: STKeeperHint.tail(of: text).map { [$0] } ?? [],
+                                                          in: avail, orphans: STKeeperHint.tail(of: text) == nil)
+                            DegradedTest.check(rows.count == 2, "\(tag)：折成 \(rows.count) 行，要两行")
+                            DegradedTest.check(rows.joined().replacingOccurrences(of: " ", with: "") == text.replacingOccurrences(of: " ", with: ""),
+                                               "\(tag)：两行拼起来不是原句")
+                            DegradedTest.check(!rows.contains { $0.contains("…") } || text.contains("…"), "\(tag)：画了省略号")
+                            DegradedTest.check(rows.allSatisfy { STMeasure.width($0, STKeeperHint.style) <= avail + STKeeperHint.slack }, "\(tag)：有一行还是放不下")
+                            wrapped += 1
+                        }
                     }
                 }
             }
         }
         #expect(compared == 24)
+        #expect(same > 0 && wrapped > 0, "量具不是空转：一行放得下的 \(same) 条、折两行的 \(wrapped) 条，两边都要有")
 
         // 量具不是空转：降级那一句（英文很长）折行时画得和不折行不一样。
         withLanguage("en") {
@@ -475,6 +559,10 @@ struct DegradedNoticeTests {
             let wrapped = renderPNG(STKeeperBar(text: .constant(""), placeholder: long, isEditable: false, placeholderWraps: true), en: true, scheme: .dark)
             #expect(flat != nil && wrapped != nil)
             #expect(flat != wrapped)
+            // 警告档（黑字）画得和不是警告档不一样；警告档不改折行（同一个 wraps 下，只有字色变）。
+            let warn = renderPNG(STKeeperBar(text: .constant(""), placeholder: long, isEditable: false, placeholderWraps: true, isWarning: true),
+                                 en: true, scheme: .dark)
+            #expect(warn != nil && warn != wrapped)
         }
     }
 
@@ -489,16 +577,17 @@ struct DegradedNoticeTests {
                 let bridge = KeeperBridge(presentsAsAvailable: true, chat: KeeperChat())
                 let degradedText = degraded { bridge.placeholder }
                 let wraps = degraded { bridge.placeholderWraps }
+                let warns = degraded { bridge.placeholderIsWarning }
                 let normalText = bridge.placeholder
                 for scheme in [ColorScheme.dark, .light] {
                     let tail = "\(langTag)-\(scheme == .dark ? "dark" : "light")"
-                    let jobs: [(String, String, Bool, CGFloat)] = [
-                        ("keeperbar-degraded-\(tail).png", degradedText, wraps, ST.M.mockupWidth),
-                        ("keeperbar-normal-\(tail).png", normalText, false, ST.M.mockupWidth),
-                    ] + (scheme == .dark ? [("keeperbar-degraded-\(tail)-393.png", degradedText, wraps, 393),
-                                            ("keeperbar-degraded-\(tail)-375.png", degradedText, wraps, 375)] : [])
-                    for (name, text, wrap, width) in jobs {
-                        if renderKeeperBar(placeholder: text, wraps: wrap, en: en, scheme: scheme, width: width, name: name) {
+                    let jobs: [(String, String, Bool, Bool, CGFloat)] = [
+                        ("keeperbar-degraded-\(tail).png", degradedText, wraps, warns, ST.M.mockupWidth),
+                        ("keeperbar-normal-\(tail).png", normalText, false, false, ST.M.mockupWidth),
+                    ] + (scheme == .dark ? [("keeperbar-degraded-\(tail)-393.png", degradedText, wraps, warns, 393),
+                                            ("keeperbar-degraded-\(tail)-375.png", degradedText, wraps, warns, 375)] : [])
+                    for (name, text, wrap, warn, width) in jobs {
+                        if renderKeeperBar(placeholder: text, wraps: wrap, warning: warn, en: en, scheme: scheme, width: width, name: name) {
                             written += 1
                         } else {
                             failed.append(name)

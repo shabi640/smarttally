@@ -150,7 +150,7 @@ enum HistoryModel {
     static func destination(for record: ChangeRecord, context: ModelContext) -> Destination? {
         guard let (kind, entityID) = HistoryEngine.entityRoute(for: record) else { return nil }
         switch kind {
-        case .addReceipt, .editAmount, .editTime, .editNote, .editShop, .deleteReceipt, .addSticker, .removeSticker:
+        case .addReceipt, .editAmount, .editTime, .editNote, .editPhoto, .editShop, .deleteReceipt, .addSticker, .removeSticker:
             guard let id = entityID, let tx = transaction(id, context) else { return nil }
             return receiptDestination(tx)
         case .closeDay, .reopenDay:
@@ -251,7 +251,7 @@ struct HistoryPage: View {
         let verdicts = HistoryEngine.undoVerdicts(shown, context: context)
         let h = HistoryModel.header(summary, lang: lang)
         STPage(full: true) {
-            STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.channel, lang: lang),
+            STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.backLabelChannel, lang: lang),
                          title: L("回执", "History", lang), onBack: { router.pop() })
             STBlackBlock(k: h.k, big: h.big, side: h.side, capL: STStripPart(h.capL)) {
                 STTag(h.tag, style: .ghost)
@@ -321,6 +321,11 @@ enum KeeperHistoryCopy {
 /// .tm mono 10/1.3 #666；.n 700 14/1.3（后面一个空格接谁做的标签 `tg(tag, 'ghost')`，vertical-align: middle）；
 /// small mono 10/1.4 #666；右列 =「撤销」ghost 标签 /「已撤销」paper 标签（稿里的 `amt`）。
 /// `.row.undone`：时间、标题、详情划掉，#999（标签不划）。
+/// 下一版 · 小屏（设计 DA §3 W1 / W2 / W3，D1 Q10，所有者已点头；窄屏 = 窗口宽 < 402 才生效，402 及更宽原来的视图一个像素不变）：
+///  · 说明行（`small`）一行放不下只在「 · 」后折（「·」留在上一行行尾、一段之内不断；没有「 · 」的整句末行不留孤字），放得下 = 原来的 `Text`（`STFoldText`，窄屏上的那一支用 `STRich.plain`：
+///    段尾接隐形字，系统不把上一行的末字挤下来）；
+///  · 标题一行放不下（连后面的谁做的标签）：按词折，金额不单独掉下去（W2：末行不留孤词 / 金额，把前一个词带下去），「 → 」前断、箭头跟着后面那一块（W3），
+///    标签跟在最后一个词后面（和最后一个词绑在一起、不单独掉一行）。读屏标签 = 原句。
 struct KeeperLogRow: View {
     var row: HistoryModel.Row
     var divider: Bool
@@ -337,22 +342,9 @@ struct KeeperLogRow: View {
                 .strikethrough(row.struck, color: grey)
                 .frame(width: 40, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .firstTextBaseline, spacing: 0) {
-                    Text(verbatim: row.title)
-                        .stType(.sans(.bold, 14, lh: 1.3))
-                        .foregroundStyle(row.struck ? grey : ST.Color.black)
-                        .strikethrough(row.struck, color: grey)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let tag = row.tag {
-                        // 名字后面一个空格再接标签（Noto 的空格 0.224em，同 STReceiptRow）
-                        STTag(tag, style: .ghost)
-                            .stInlineMiddle(14)
-                            .padding(.leading, 14 * 0.224)
-                    }
-                }
+                KeeperLogTitle(row: row)
                 if let detail = row.detail {
-                    Text(verbatim: detail)
-                        .stType(.mono(10, lh: 1.4))
+                    KeeperLogDetail(text: detail)
                         .foregroundStyle(row.struck ? grey : soft)
                         .strikethrough(row.struck, color: grey)
                         .fixedSize(horizontal: false, vertical: true)
@@ -388,6 +380,169 @@ struct KeeperLogRow: View {
         case .none:
             EmptyView()
         }
+    }
+}
+
+/// 一行的标题（后面接谁做的标签）：402 及更宽 = 原来的 `HStack`；窄屏一行放得下 = 同一个 `HStack`（`ViewThatFits` 的第一支），放不下 = `KeeperLogTitleFold`。
+struct KeeperLogTitle: View {
+    var row: HistoryModel.Row
+
+    @Environment(\.stNarrow) private var narrow
+
+    private static let style = STType.sans(.bold, 14, lh: 1.3)
+
+    var body: some View {
+        if narrow {
+            ViewThatFits(in: .horizontal) {
+                line(fixedHorizontally: true)
+                KeeperLogTitleFold(row: row)
+            }
+        } else {
+            line(fixedHorizontally: false)
+        }
+    }
+
+    /// 原来的写法：字（划线 / 灰色跟着已撤销）+ 一个空格宽（Noto 的空格 0.224em，同 STReceiptRow）+ 标签（行内居中）。
+    private func line(fixedHorizontally: Bool) -> some View {
+        let grey = ST.Color.hex(0x999999)
+        return HStack(alignment: .firstTextBaseline, spacing: 0) {
+            Text(verbatim: row.title)
+                .stType(Self.style)
+                .foregroundStyle(row.struck ? grey : ST.Color.black)
+                .strikethrough(row.struck, color: grey)
+                .fixedSize(horizontal: fixedHorizontally, vertical: true)
+            if let tag = row.tag {
+                STTag(tag, style: .ghost)
+                    .stInlineMiddle(14)
+                    .padding(.leading, 14 * 0.224)
+            }
+        }
+    }
+}
+
+/// 窄屏标题放不下一行：字一块一块摆（`STFold.flow`：W2 末行不留孤词 / 金额，「 → 」前断、箭头跟着后面那一块），标签跟在最后一行最后一个词后面（和最后一个词绑在一起排）。
+/// 读屏：第一块字的元素念整句标题（标签 = 原句），其余块字隐藏，标签照旧单独一个元素 —— 和原来的「标题一个元素、标签一个元素」一样。
+struct KeeperLogTitleFold: View {
+    var row: HistoryModel.Row
+
+    private static let style = STType.sans(.bold, 14, lh: 1.3)
+
+    var body: some View {
+        let grey = ST.Color.hex(0x999999)
+        let atoms = STFold.atoms(row.title, blocks: STFieldFold.blocks(row.title))
+        KeeperLogTitleLayout(atoms: atoms, space: STMeasure.width(" ", Self.style), tagGap: 14 * 0.224, hasTag: row.tag != nil) {
+            ForEach(atoms.indices, id: \.self) { i in
+                STFoldAtomText(atom: atoms[i], style: Self.style, rich: nil)
+                    .foregroundStyle(row.struck ? grey : ST.Color.black)
+                    .strikethrough(row.struck, color: grey)
+                    .accessibilityHidden(i > 0)
+                    .accessibilityLabel(Text(verbatim: row.title))
+            }
+            if let tag = row.tag {
+                STTag(tag, style: .ghost).stInlineMiddle(14)
+            }
+        }
+    }
+}
+
+/// `KeeperLogTitleFold` 的排版：子视图 = 每块字（和 `atoms` 一一对应）+ 可选的最后一个标签。
+/// 标签和最后一个词绑在一起（隔 `tagGap`，底线对齐字的基线、不会单独掉到一行）当一块排进 `STFold.flow`；W2（末行不留孤词 / 金额）只看字、不算标签：
+/// 「Logged Starbucks £32.00 [KEEPER]」→「Logged」/「Starbucks £32.00 [KEEPER]」（金额不单独掉下去，D1 Q10）。
+struct KeeperLogTitleLayout: Layout {
+    var atoms: [STFold.Atom]
+    var space: CGFloat
+    var tagGap: CGFloat
+    var hasTag: Bool
+
+    struct Cache {
+        var widths: [CGFloat] = []
+        var lineHeight: CGFloat = 0
+        var baseline: CGFloat = 0
+        var tagSize: CGSize = .zero
+        var tagBaseline: CGFloat = 0
+    }
+
+    func makeCache(subviews: Subviews) -> Cache {
+        var c = Cache()
+        let n = min(atoms.count, subviews.count - (hasTag ? 1 : 0))
+        guard n > 0 else { return c }
+        c.widths = (0..<n).map { subviews[$0].sizeThatFits(.unspecified).width }
+        let d = subviews[0].dimensions(in: .unspecified)
+        c.lineHeight = d.height
+        c.baseline = d[.firstTextBaseline]
+        if hasTag, let tag = subviews.last {
+            let td = tag.dimensions(in: .unspecified)
+            c.tagSize = CGSize(width: td.width, height: td.height)
+            c.tagBaseline = td[.firstTextBaseline]
+        }
+        return c
+    }
+
+    /// 每一行占哪几块字（标签在最后一行最后一个词后面）。`tagWidth == nil` = 没有标签。
+    static func rows(atoms: [STFold.Atom], widths: [CGFloat], space: CGFloat, tagWidth: CGFloat?, tagGap: CGFloat, maxWidth: CGFloat) -> [Range<Int>] {
+        let n = min(atoms.count, widths.count)
+        guard n > 0 else { return [] }
+        var w = Array(widths.prefix(n))
+        if let tagWidth { w[n - 1] += tagGap + tagWidth }
+        return STFold.flow(atoms: Array(atoms.prefix(n)), widths: w, space: space, maxWidth: maxWidth, avoidOrphan: true).ranges
+    }
+
+    private func rows(_ maxWidth: CGFloat, _ cache: Cache) -> [Range<Int>] {
+        Self.rows(atoms: atoms, widths: cache.widths, space: space, tagWidth: hasTag ? cache.tagSize.width : nil, tagGap: tagGap, maxWidth: maxWidth)
+    }
+
+    /// 带标签的那一行的上下探出：标签按基线对齐，比字的行盒高出来的部分撑高这一行。
+    private func extras(_ cache: Cache) -> (top: CGFloat, bottom: CGFloat) {
+        guard hasTag else { return (0, 0) }
+        let top = max(0, cache.tagBaseline - cache.baseline)
+        let bottom = max(0, (cache.tagSize.height - cache.tagBaseline) - (cache.lineHeight - cache.baseline))
+        return (top, bottom)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) -> CGSize {
+        let maxW = proposal.width.map { $0.isFinite ? $0 : CGFloat.greatestFiniteMagnitude } ?? CGFloat.greatestFiniteMagnitude
+        let rs = rows(maxW, cache)
+        var widest: CGFloat = 0
+        for (i, r) in rs.enumerated() {
+            var w = STFold.lineWidth(r, atoms: atoms, widths: cache.widths, space: space)
+            if hasTag, i == rs.count - 1 { w += tagGap + cache.tagSize.width }
+            widest = max(widest, w)
+        }
+        let e = extras(cache)
+        return CGSize(width: widest, height: CGFloat(rs.count) * cache.lineHeight + e.top + e.bottom)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) {
+        let rs = rows(bounds.width, cache)
+        let e = extras(cache)
+        var y = bounds.minY
+        for (row, r) in rs.enumerated() {
+            let isLast = row == rs.count - 1
+            if isLast { y += e.top }
+            var x = bounds.minX
+            for i in r {
+                subviews[i].place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: .unspecified)
+                x += cache.widths[i] + (atoms[i].gapAfter ? space : 0)
+            }
+            if isLast, hasTag, let tag = subviews.last {
+                // 标签的基线对齐字的基线；标签前面隔一个空格宽（`tagGap`）
+                tag.place(at: CGPoint(x: x + tagGap, y: y + cache.baseline - cache.tagBaseline), anchor: .topLeading, proposal: .unspecified)
+            }
+            y += cache.lineHeight
+            if isLast { y += e.bottom }
+        }
+    }
+}
+
+/// 一行的说明（`small`：mono 10 / 行高 1.4）：一行放不下只在「 · 」后折（所有宽都接，`wideJudged: true`：402 及更宽系统折得合规 / 判不准留原视图）（W1，没有「 · 」的整句末行不留孤字 W2）。
+struct KeeperLogDetail: View {
+    var text: String
+
+    private static let style = STType.mono(10, lh: 1.4)
+
+    var body: some View {
+        STFoldText(text, style: Self.style, avoidOrphan: !text.contains(" · "), naturalWrap: !text.contains(" · "),
+                   wideJudged: true, original: STRich.plain(text).stType(Self.style))
     }
 }
 

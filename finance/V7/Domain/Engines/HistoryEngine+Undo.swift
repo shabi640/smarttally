@@ -314,11 +314,13 @@ fileprivate final class UndoRun {
 
         case .restoreRule(let s):
             let rows = all(CategoryRule.self)
-            if let row = rows.first(where: { $0.id == s.id }) { s.apply(to: row) } else { s.insert(into: context) }
+            // 行还在：保留现在的「用过几次」；行已经没了：重建，用快照里的数（规则被删期间不存在，没有新用过）。
+            if let row = rows.first(where: { $0.id == s.id }) { s.apply(to: row, keepingHitCount: true) } else { s.insert(into: context) }
         case .deleteRule(let id):
             for row in all(CategoryRule.self) where row.id == id { remove(row) }
         case .patchRule(let s):
-            if let row = all(CategoryRule.self).first(where: { $0.id == s.id }) { s.apply(to: row) }
+            // 保留现在的「用过几次」：快照之后规则被记账用过的次数是真发生过的，撤销改动不倒回它。
+            if let row = all(CategoryRule.self).first(where: { $0.id == s.id }) { s.apply(to: row, keepingHitCount: true) }
 
         case .restoreTemplate(let s):
             let rows = all(RecurringTemplate.self)
@@ -349,6 +351,9 @@ fileprivate final class UndoRun {
             for row in all(WarrantyItem.self) where row.id == id { remove(row) }
         case .patchWarranty(let s):
             if let row = all(WarrantyItem.self).first(where: { $0.id == s.id }) { s.apply(to: row) }
+        case .patchWarrantyPhoto(let id, let after, let before):
+            // 只退「当时补进去的那一张」：这一格之后被别处换过 / 去掉了（保修页又拍了一张…）就不动它，只退小票那一半。
+            if let row = all(WarrantyItem.self).first(where: { $0.id == id }), row.photoFileName == after { row.photoFileName = before }
 
         case .restoreItemState(let s):
             // itemID 唯一：同 id 的行、或同一件东西的行，按快照写回；都没有才插（插同 itemID 会被唯一约束 upsert）。

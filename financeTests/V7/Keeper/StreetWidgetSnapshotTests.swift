@@ -89,6 +89,42 @@ struct StreetWidgetSnapshotTests {
         #expect(s.receipts.first?.id == MockupFixture.IDs.todayStarbucks)
     }
 
+    /// 系统「添加小组件」画廊里的预览（`StreetWidgetSample`，2026-12-16 起店名是普通词，RULINGS 第 225 条）和夹具快照**按位置对**：
+    /// 金额、币种、店（分类）、备注逐张一样；店名不比（夹具里是稿图的真店名，预览里是「街角咖啡 · 楼下超市 · 地铁」）。
+    @Test func sampleReceiptsLineUpWithTheFixtureByPosition() throws {
+        for lang in ["zh-Hans", "en"] {
+            let (_, ctx) = try world(lang: lang)
+            let fixture = snap(ctx, lang: lang).receipts
+            let sample = StreetWidgetSample.screen69(lang: lang).receipts
+            #expect(sample.count == fixture.count, "\(lang)")
+            for (i, pair) in zip(sample, fixture).enumerated() {
+                #expect(cents(pair.0.amount) == cents(pair.1.amount), "\(lang) #\(i) 金额")
+                #expect(pair.0.currency == pair.1.currency, "\(lang) #\(i) 币种")
+                #expect(pair.0.shopZh == pair.1.shopZh && pair.0.shopEn == pair.1.shopEn, "\(lang) #\(i) 店")
+                #expect(pair.0.note == pair.1.note, "\(lang) #\(i) 备注")
+            }
+        }
+        // 记了一笔之后（71 屏）：最近三张是后三张。
+        let (_, ctx) = try world()
+        try MockupFixture.seedPowerPlan(context: ctx)
+        try MockupFixture.seedAfterKeeperEntry(context: ctx, lang: "zh-Hans")
+        let after = snap(ctx).receipts
+        let sample71 = StreetWidgetSample.screen71().receipts
+        #expect(sample71.count == after.count)
+        for (i, pair) in zip(sample71, after).enumerated() {
+            #expect(cents(pair.0.amount) == cents(pair.1.amount), "71 #\(i) 金额")
+            #expect(pair.0.shopZh == pair.1.shopZh, "71 #\(i) 店")
+        }
+    }
+
+    /// 预览里的店名（文144）：逐字，中英。
+    @Test func sampleMerchantsAreOrdinaryWords() {
+        #expect(StreetWidgetSample.screen69().receipts.map(\.merchant) == ["街角咖啡", "楼下超市", "地铁"])
+        #expect(StreetWidgetSample.screen69(lang: "en").receipts.map(\.merchant) == ["Corner Café", "Corner Shop", "Metro"])
+        #expect(StreetWidgetSample.screen71().receipts.map(\.merchant) == ["楼下超市", "地铁", "街角咖啡"])
+        #expect(StreetWidgetSample.screen71(lang: "en").receipts.map(\.merchant) == ["Corner Shop", "Metro", "Corner Café"])
+    }
+
     @Test func bankMatchesScreen70() throws {
         let (_, ctx) = try world()
         let b = snap(ctx).bank

@@ -10,7 +10,7 @@
 //  样子和位置照小票行上「补记」那一枚摆的，M3 追加）。当天收的日结单不带，一个像素不变。
 //  数字：`DayClose`（张数 / 合计 / 收摊时电力剩多少）、那天的小票（去了哪几家 / 写了一句 / 补记 / 最大一张）、
 //  `RouteEngine`（站 / 公里 / 线上）、`DayCloseEngine.closeStreak`、`StampEngine`（那天的章 / 本期的封）、`PowerEngine.status`（节奏）。
-//  打印音 + 震动在 `StreetActions.closeDay` 里（收的那一下），这里只画。
+//  震动在 `StreetActions.closeDay` 里（收的那一下），这里只画。
 //
 
 import SwiftUI

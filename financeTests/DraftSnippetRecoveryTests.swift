@@ -128,7 +128,7 @@ struct DraftSnippetRecoveryTests {
     /// v7（T）：只做中英（用户决策 6），四语表已删 —— de / fr / es / pt 一律是英文那一句（1.0 这里钉的是四语各自的译文）。
     @Test("回落文案明确只指向打开App，不声称保存状态（中英；其余语言跟英文）", arguments: ["zh-Hans", "en", "de", "fr", "es", "pt"])
     func neutralCopy(_ lang: String) {
-        let zh = "这张卡片暂时无法显示。请打开 Smart Tally 查看。"
+        let zh = "这张卡片显示不了。请打开 Smart Tally 查看。"
         let en = "This card is unavailable. Open Smart Tally to check."
         #expect(DraftSnippetFallbackText.message(lang: lang) == (lang.hasPrefix("zh") ? zh : en))
     }

@@ -10,7 +10,14 @@ import Foundation
 import SwiftData
 @testable import finance
 
-@Suite(.v7Serial)
+// 整套标 @MainActor 的原因：`ItemsEngine.consumeArrivals()` 是全进程共用的一份内存队列，而测试宿主就是 App 本身 ——
+// 宿主里的 `StreetHome` 听着 `ModelContext.didSave`（任何库的存盘都算，含这里的内存库），在主线程的 `reload()` 里取走这份队列。
+// 测试体在别的线程上跑的话，主线程的 reload 能插在「亮满（noteArrivals）」和「取走」之间，测试取到 `[]`
+// （探针实测：非主线程上亮满后让出一下 / 发一次 didSave，40 / 40 次取到 `[]`，被取走的 61 次全是 `StreetHome.reload` 在主线程上取的；
+//  另一条线程每 5 ms 存一次盘当背景噪声时，这套没标 @MainActor 的「灯串四段」那条跑 200 次有 60 次在 295 行取到 `[]`、
+//  「handle 里程碑」那条 200 次有 14 次在 441 行取到 `[]`；标上之后同样的噪声下 200 + 200 + 60 次全过、宿主一次都没抢到。）
+// 体内整段在主线程上同步跑完，宿主的 reload 插不进来。⚠️ 体内别加 `await` 或转 run loop 的调用，否则这层保护就没了。
+@Suite(.v7Serial) @MainActor
 struct ItemsEngineTests {
 
     private let nov24 = MockupFixture.now   // 2026-11-24 周二 09:41

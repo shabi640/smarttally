@@ -3,7 +3,7 @@
 //  financeTests · v7 AI 接口批 · 单元 C2：propose_setting 与 propose_day_close（规格 §5.4、§6.4；稿图 91 第二张、92 第二张）
 //
 //  开关：确认小票 `tone: .irreversible` + 橙线「开关不进回执，撤销不了…」→ 好 → `SettingsToggle.set`，不记回执；
-//  ⛔ 联网同意绝不能经由这个接口改（各种叫法一律 unsupported；七项全按一遍「好」之后同意原样）；
+//  ⛔ 联网同意绝不能经由这个接口改（各种叫法一律 unsupported；六项全按一遍「好」之后同意原样）；
 //  结账日 / 主币种：预选好放槽、开现有弹层、立刻回 awaiting_user，弹层保存后预览了结（改了值 = edited_applied）、进 drainEvents；手上有活回 busy；
 //  收摊：按日历日（F1：没有营业日；不给 date = 22:00 前昨天没收先补收昨天）、卡上印日期、按「好」才收并出日结单覆盖层；未来 / 已收过 → invalid；摆着的时候那天变了 → failed。
 //
@@ -55,16 +55,18 @@ struct AIC2SettingDayCloseTests {
     @Test func toggleDeclineAndRefusalsLeaveEverything() async throws {
         try await AIC2Settings.keep {
             let w = try AIC1World()
-            StreetSettings.soundOn = true
+            StreetSettings.locationOnReceipts = true
             let before = w.fullDigest()
-            let (task, turn) = await w.start(setting, ["key": "sound", "value": false])
+            let (task, turn) = await w.start(setting, ["key": "location_on_receipts", "value": false])
             let card = try #require(AIC1World.confirmCard(turn))
             w.previews.decline(card.previewID)
             #expect(try #require(await task.value.value)["status"]?.stringValue == "declined")
             let cases: [(AssistantJSON, AssistantToolErrorCode)] = [
-                (["key": "sound", "value": true], .invalid),                 // 已经开着
-                (["key": "sound", "value": "yes"], .invalid),
-                (["key": "sound"], .invalid),
+                (["key": "location_on_receipts", "value": true], .invalid),  // 已经开着
+                (["key": "location_on_receipts", "value": "yes"], .invalid),
+                (["key": "location_on_receipts"], .invalid),
+                (["key": "sound", "value": false], .invalid),                // 1.1 拿掉的开关：和拼错的 key 同一路
+                (["key": "sound", "value": true], .invalid),
                 (["key": "billing_day", "value": 0], .invalid),
                 (["key": "billing_day", "value": 32], .invalid),
                 (["key": "billing_day", "value": 20.5], .invalid),
@@ -77,6 +79,27 @@ struct AIC2SettingDayCloseTests {
             for (input, code) in cases {
                 #expect(await w.call(setting, input).error?.code == code, "\(input.rendered())")
             }
+            #expect(w.previews.pendingIDs.isEmpty)
+            #expect(w.fullDigest() == before)
+        }
+    }
+
+    /// 1.1 拿掉了音效开关：模型要是还传 `key: "sound"`，走通用那一路（`unknownKey` 的 `invalid`「key 的取值不对。」），
+    /// 不是 `unsupported`、不进别的专门的路，也什么都不摆、不写。
+    @Test func theRetiredSoundKeyFallsIntoTheGenericInvalidPath() async throws {
+        try await AIC2Settings.keep {
+            let w = try AIC1World()
+            let before = w.fullDigest()
+            for value: AssistantJSON in [true, false] {
+                let result = await w.call(setting, ["key": "sound", "value": value])
+                #expect(result.error?.code == .invalid)
+                #expect(result.error?.message == AssistantWriteToolsChatCopy.badEnum("key", "zh-Hans"))
+            }
+            #expect(AssistantSettingKey(rawValue: "sound") == nil)
+            #expect(!AssistantSettingKey.allCases.map(\.rawValue).contains("sound"))
+            // 和一个拼错的 key 回的是同一句。
+            let typo = await w.call(setting, ["key": "colour", "value": true])
+            #expect(typo.error?.message == AssistantWriteToolsChatCopy.badEnum("key", "zh-Hans"))
             #expect(w.previews.pendingIDs.isEmpty)
             #expect(w.fullDigest() == before)
         }
@@ -95,7 +118,7 @@ struct AIC2SettingDayCloseTests {
                         #expect(AssistantConsentStore.current == start)
                     }
                 }
-                // 七项里没有它；五个开关全按一遍「好」，同意原样。
+                // 六项里没有它；四个开关全按一遍「好」，同意原样。
                 #expect(AssistantSettingKey.allCases.allSatisfy { k in !AssistantSettingKey.consentLike.contains { k.rawValue.contains($0) } })
                 for key in AssistantSettingKey.allCases {
                     guard let toggle = key.toggle else { continue }

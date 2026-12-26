@@ -23,6 +23,8 @@ struct ReceiptTextField: View {
     var tag: String? = nil
     /// 第三列的灰标签（「+1 章 · 已盖」「报税备注 · 可不写」）。
     var ghost: String? = nil
+    /// 320（`\.stTight`）上带灰标签时键和标签一行、输入框另起一行占满（题 619 A · T4）；39 改备注、64 贴纸、鞋盒的报税备注三处打开。
+    var stacksGhost: Bool = false
     var tight: Bool = false
     /// 一出现就进入输入（39 改备注）。
     var autoFocus: Bool = false
@@ -30,11 +32,15 @@ struct ReceiptTextField: View {
 
     @State private var editing = false
     @FocusState private var focused: Bool
+    @Environment(\.stTight) private var narrowest
+
+    /// 两行的排法：点开前后、打字前后一直是它（不按字放不放得下判，免得打到一半换排法）。
+    private var stacked: Bool { stacksGhost && narrowest && ghost != nil }
 
     var body: some View {
         Group {
             if editing {
-                STField(k: k, text: $text, placeholder: placeholder, tight: tight) { trailing(editing: true) }
+                input
                     .focused($focused)
                     .submitLabel(.done)
                     .onSubmit { focused = false; onCommit() }
@@ -45,7 +51,7 @@ struct ReceiptTextField: View {
                     }
             } else {
                 Button { editing = true } label: {
-                    STField(k: k, v: text, placeholder: placeholder, tight: tight) { trailing(editing: false) }
+                    resting
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(STPressStyle())
@@ -55,6 +61,24 @@ struct ReceiptTextField: View {
             if !now { editing = false }
         }
         .onAppear { if autoFocus { editing = true } }
+    }
+
+    /// 正在输入的样子。
+    @ViewBuilder private var input: some View {
+        if stacked {
+            STStackedField(k: k, text: $text, placeholder: placeholder, tight: tight) { trailing(editing: true) }
+        } else {
+            STField(k: k, text: $text, placeholder: placeholder, tight: tight) { trailing(editing: true) }
+        }
+    }
+
+    /// 没点开的样子。
+    @ViewBuilder private var resting: some View {
+        if stacked {
+            STStackedField(k: k, v: text, placeholder: placeholder, tight: tight) { trailing(editing: false) }
+        } else {
+            STField(k: k, v: text, placeholder: placeholder, tight: tight) { trailing(editing: false) }
+        }
     }
 
     @ViewBuilder private func trailing(editing: Bool) -> some View {

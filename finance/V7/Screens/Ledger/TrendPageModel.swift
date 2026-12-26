@@ -135,10 +135,10 @@ struct TrendPageModel {
             .chip(L("不算房子订阅", "Without home + subs", lang), id: noFixedID),
         ]
         let note = natural
-            ? L("占比按收完摊的整月算，本月还没过完先看 \(prevLabel)。房子和订阅占一大半是正常的，想看剩下的怎么分点「不算房子订阅」。",
-                "Shares use full months only; this month isn’t over, so this is \(prevLabel). Home and subs taking more than half is normal; tap “without home + subs” to see how the rest splits.", lang)
-            : L("占比按收完摊的整期算，本期还没过完先看 \(prevLabel)。房子和订阅占一大半是正常的，想看剩下的怎么分点「不算房子订阅」。",
-                "Shares use full periods only; this one isn’t over, so this is the \(prevLabel). Home and subs taking more than half is normal; tap “without home + subs” to see how the rest splits.", lang)
+            ? L("占比按收完摊的整月算，先看 \(prevLabel)。点「不算房子订阅」看剩下的怎么分。",
+                "Shares use full months, so this is \(prevLabel). Tap “without home + subs” to see how the rest splits.", lang)
+            : L("占比按收完摊的整期算，先看 \(prevLabel)。点「不算房子订阅」看剩下的怎么分。",
+                "Shares use full periods, so this is the \(prevLabel). Tap “without home + subs” to see how the rest splits.", lang)
 
         return TrendPageModel(
             natural: natural, currency: code,

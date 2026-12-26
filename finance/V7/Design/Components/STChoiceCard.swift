@@ -16,6 +16,24 @@
 
 import SwiftUI
 
+/// 选择卡的小字（mono 10 / 1.6、字距 .04em）：402 及更宽 = 原来的 `STRich.plain`；窄屏上带「 · 」的一行放不下，就只在「 · 」处折、「·」留在上一行行尾
+/// （W1，设计 DA §3 第一类、compact-switch D/answers.md 第 1 节：56 英「Just watch」卡 / 同屏「Set monthly power」卡 / 导出备份弹层 CSV · JSON 两张卡；
+/// 一段自己比一行还宽就在段里折，D1 Q12；段尾孤字 W2）。`STFoldText(judgeDots: true, hyphen: .whenSplit)`：系统自己折得合规（只在「 · 」后断、没拆整块、没留孤字）的，
+/// 还是原来那个 `Text`，一个像素不挪；读屏标签 = 原句。不带「 · 」的小字一律原视图（W1 管不到）。
+struct STChoiceSub: View {
+    let text: String
+
+    private static let style = STType.mono(10, lh: 1.6, em: 0.04)
+
+    var body: some View {
+        if text.contains(" · ") {
+            STFoldText(text, style: Self.style, hyphen: .whenSplit, judgeDots: true, wideJudged: true, original: STRich.plain(text).stType(Self.style))
+        } else {
+            STRich.plain(text).stType(Self.style)
+        }
+    }
+}
+
 struct STChoiceCard: View {
     var title: String
     var sub: String
@@ -42,8 +60,7 @@ struct STChoiceCard: View {
                 .stType(.sans(.black, en ? 16 : 17, lh: 1.3))
                 .foregroundStyle(on ? ST.Color.black : ST.Color.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            STRich.plain(sub)
-                .stType(.mono(10, lh: 1.6, em: 0.04))
+            STChoiceSub(text: sub)
                 .foregroundStyle(on ? ST.Color.hex(0x3A4A00) : ST.Color.ink2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)

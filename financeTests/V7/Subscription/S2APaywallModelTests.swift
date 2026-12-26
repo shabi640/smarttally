@@ -206,7 +206,7 @@ struct S2APaywallModelTests {
             #expect(text.contains("2.99") == false)
         }
         let zh = model(.offline)
-        #expect(zh.notice == .init(small: "OFFLINE · 连不上 App Store", text: "价钱要从 Apple 那儿取，取到之前不写数。", bold: []))
+        #expect(zh.notice == .init(small: "OFFLINE · 连不上 App Store", text: "连上网就能看到价钱。", bold: []))
         #expect(zh.cta.title == "再试一次")
         #expect(zh.note.hasPrefix("订阅会自动续，直到你取消。"))
         #expect(zh.exit == "先不订，进街区", "连不上也出得去")

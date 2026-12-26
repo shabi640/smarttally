@@ -40,8 +40,8 @@ p: follows
 z: CSV 是 7 列，旧的在前，列名随 App 的语言，最后有按店的小计和按币种的合计，范围的首尾两天都含。PDF 是 A4：第一页总览，之后一张小票一页，只导贴了「税」的小票。
 e: The CSV has 7 columns, oldest first, with column names in the app's language and subtotals by shop and totals per currency at the end; both end dates of a custom range are included. The PDF is A4: an overview first, then one receipt per page, and only receipts with the Tax sticker are exported.
 p: why
-z: 「附小票照片」目前没有照片可附：小票本身加不了照片（只有保修件能），所以导出弹层会写「这些小票都没拍照片」。
-e: "With photos" currently has no photos to attach: a receipt itself can't have a photo (only a warranty item can), so the export sheet says none of these receipts has a photo.
+z: 「附小票照片」是 PDF 小票合集，每张小票下面印上它的照片；没照片的那张照常一页。照片在小票页 PHOTO 那一行加。
+e: "with photos" is the PDF of receipts with each receipt's photo printed under it; receipts without one get their page as usual. Add photos on the receipt's PHOTO row.
 
 @ warranty.add | warranty | tax | warranties
 refs: warranty.add_from_receipt_sticker, warranty.add_manual, warranty-item, warranties, stickers.warranty_hook, receipts.keeper_set_warranty
@@ -56,8 +56,8 @@ p: follows
 z: 序列号、价格、发票照片都可以不填。保到的日子不能早于买的日子。从小票来的保修件，改小票上的保修日期时它会跟着变。撕掉小票上的「保」，保修柜里还在保的那一件也一起删掉（收起来的不动），在回执里撤销能一起回来。保修柜在账本页的第三个抽屉里。
 e: Serial number, price and invoice photo are optional. The end date can't be before the purchase date. For an item created from a receipt, changing the warranty date on the receipt changes it too. Removing the Warranty sticker from a receipt also deletes its item that's still in the cabinet (archived ones stay), and undoing that in History brings both back. The cabinet is the third drawer on the Ledger page.
 p: change
-z: 只有保修件能加发票照片（拍照或相册），小票本身没有加照片的入口。
-e: Only warranty items can have an invoice photo (taken with the camera or picked from your photos); a receipt itself has no way to add a photo.
+z: 发票照片在这一页 PHOTO 那一行拍或选。从小票来的那件，小票上的照片会一起过来。
+e: Take or pick the invoice photo on the PHOTO row here. For an item from a receipt, the receipt's photo comes along.
 p: why
 z: 也可以跟掌柜说「这笔保修三年」或「保到 2029 年 3 月」（取那个月的月底）：掌柜摆出确认小票，你点「好」才登记；保到的日子已经过去的，掌柜会拒绝。
 e: You can also tell the Keeper "three years warranty on this" or "warranty until March 2029" (taken as that month's end): it shows a confirmation slip and registers only when you tap OK, and a date that has already passed is refused.
@@ -94,15 +94,15 @@ e: It isn't sent if the item is archived, the reminder is off, or the reminder t
 @ receipt.photo_none | receipts | logging | -
 refs: photos.store_photo, photos.lifecycle, storage.photo_store
 related: warranty.add, tax.export, export.backup
-t: 能不能给小票加照片 || Can a receipt have a photo
+t: 小票照片 || Receipt photos
 kz: 小票加照片; 能不能拍小票; 添加照片; 发票照片; 照片存在哪; 照片会丢吗; 小票拍照; 备份带照片吗; 删小票照片还在吗
 ke: add a photo to a receipt; can I photograph a receipt; attach a photo; invoice photo; where are photos stored; will photos be lost; backup includes photos; photo after deleting receipt
 p: short
-z: 小票本身不能加照片，只有保修件能加发票照片（拍一张或从相册选）。想把单据存下来，就把它登记成一件保修。
-e: A receipt itself can't have a photo; only a warranty item can hold an invoice photo (take one or pick from your photos). To keep a document, register it as a warranty item.
+z: 小票页 PHOTO 那一行点「拍」或「选」，给这张小票加一张照片；有了照片点「看」，能换一张或不要了。保修件的发票照片在保修那一页加，做法一样。
+e: On a receipt, tap snap or pick on the PHOTO row to add a photo; once it has one, tap view to replace or remove it. A warranty item's invoice photo works the same way on its own page.
 p: follows
-z: 照片存在 App 的 Documents/Photos 里（JPEG，质量 0.85，不缩放），数据库里只记文件名；用「文件」App 能看到。撕掉贴纸、删保修件、删小票都不会删照片，为的是能撤销。
-e: Photos are kept in the app's Documents/Photos (JPEG at 0.85 quality, not resized), with only the file name in the database, and they're visible in the Files app. Removing a sticker, deleting a warranty item or deleting a receipt never deletes the photo, so that undo keeps working.
+z: 照片存在 App 的 Documents/Photos 里（JPEG，长边最多 3,000 像素），数据库里只记文件名，「文件」App 里看得到。加、换、去掉照片都记一条回执，能撤销。贴了「保」的小票，照片也在那件保修上。删掉的小票、去掉的照片，过了撤销的期限（App 只留最新 200 条回执）、别处也没用到，照片文件就清掉；换过整本账之后的 30 天里一张都不清。
+e: Photos are kept in the app's Documents/Photos (JPEG, at most 3,000 pixels on the long side) with only the file name in the database, and they're visible in the Files app. Adding, replacing or removing a photo leaves a History entry you can undo. A receipt with the Warranty sticker shares its photo with that warranty item. Once a deleted receipt or removed photo is past undo (the app keeps only the latest 200 History entries) and nothing else uses the photo, its file is cleared; for 30 days after you replace the whole ledger, nothing is cleared.
 p: why
-z: JSON 备份只带文件名、不带照片本身，换手机恢复后照片就没了。
-e: A JSON backup only carries the file names and not the photos themselves, so after restoring on a new phone the photos are gone.
+z: JSON 备份只带文件名、不带照片本身。拿备份恢复时，手机里还在的照片会接上；已经清掉的回不来，那几张小票就没有照片。只用 JSON 备份换手机，照片不会跟过去。
+e: A JSON backup carries only the file names, not the photos. When you restore one, photos still on the phone are linked back; ones already cleared don't come back, and those receipts show no photo. Moving to a new phone with just a JSON backup leaves the photos behind.

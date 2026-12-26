@@ -1,0 +1,153 @@
+{
+ "overlays": {
+  "currency.rates": {
+   "paras": {
+    "0": {
+     "en": "Exchange rates are used for the \"≈\" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); offline it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.",
+     "zh": "汇率用在外币街上「≈」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。"
+    }
+   }
+  },
+  "keeper.cloud_consent": {
+   "keysEn": [
+    "keeper uses Qwen",
+    "Qwen",
+    "Tongyi Qianwen",
+    "Alibaba Cloud",
+    "which model does the keeper use",
+    "filing number"
+   ],
+   "keysZh": [
+    "掌柜用千问",
+    "通义千问",
+    "千问",
+    "阿里云",
+    "掌柜用的什么模型",
+    "备案号"
+   ],
+   "paras": {
+    "0": {
+     "en": "If you agree to go online, the Keeper sends what you say via our server in the UK to Keeper AI in mainland China (Alibaba Cloud's Tongyi Qianwen model Qwen3.8-Flash{{CN_FILING}}) and can do more; if not, it takes a break while logging by hand works as usual. It asks once; switch it off any time in Settings.",
+     "zh": "掌柜有两种用法：你同意联网，它就把你的话经我们在英国的服务器发到中国内地，给云端的掌柜 AI 去理解（掌柜 AI 用的是阿里云的通义千问 Qwen3.8-Flash 模型{{CN_FILING}}），能办的事更多；不同意，掌柜先歇着，点招牌手记、搜索、账本照常。第一次用掌柜时问你一次，设置里能随时关掉。"
+    },
+    "2": {
+     "en": "Also sent, card payments with no rule: merchant name and your shop names, for Keeper AI to pick a shop.",
+     "zh": "会发出去的还有，刷卡记的账：没有规则的商家名和你的店名，给掌柜 AI 定店。"
+    },
+    "3": {
+     "en": "What is never sent: the whole ledger, backups and receipt photos; the coordinates saved on a receipt aren't sent either, only the place name. Sent to: Alibaba Cloud in mainland China (Beijing); on the way it goes through Cloudflare, a US firm, at its data centre nearest you, and then our server in the UK. Kept for: our server keeps none of it. Alibaba Cloud stores data from each request as laws and regulations require and never uses it for training. The full privacy policy is under About Smart Tally at the bottom of Settings.",
+     "zh": "不会发的有：整本账、备份和小票照片；小票上存的定位坐标也不发，地点只发名字。发到哪：中国内地的阿里云（北京）；路上先经过 Cloudflare（美国公司，在它离你最近的机房转发），再经过我们在英国的服务器。留多久：我们的服务器只转手，不留这些内容。阿里云按法律法规要求保存调用时产生的数据，不拿去训练模型。隐私政策的全文在设置最下面的「关于 Smart Tally」里。"
+    },
+    "4": {
+     "en": "If you tap Not now, the Keeper takes a break, while logging by hand works as usual. If you agreed but have no connection, it asks you to try again. With an App Store account in mainland China the app doesn't use the phone's AI model: the Board sets no AI task, Log by Sentence in Shortcuts and Siri doesn't work, and Scan & Log gives a plain recognition draft.",
+     "zh": "点「先不用」，掌柜就先歇着，手记照常。同意了但没网时，掌柜请你再试一次。App Store 账户在中国内地时，App 不用手机上的 AI 模型：告示不出 AI 题，快捷指令和 Siri 的一句话记账用不了，截图记账只出普通的识别草稿。"
+    }
+   }
+  },
+  "keeper.points_elsewhere": {
+   "paras": {
+    "0": {
+     "en": "Offline, settings that have their own pages are done on those pages: opening, renaming, merging and closing shops are in Settings · Shops; month start, main currency, fixed bills, savings goals, editing or deleting rules and export each have their own page under Settings; History and undo are on the History page.",
+     "zh": "没联网时，有专门页面的设置要到它们各自的页面去办：开店、改名、合并、关店在设置 · 店；结账日、主币种、固定账单的增改、存钱目标、规则的删改、导出都在设置里各有各的页；回执和撤销在回执页。"
+    },
+    "1": {
+     "en": "When the Keeper is online it can do most of these itself: it proposes the change or opens the page filled in, and nothing happens until you tap (see \"What the Keeper can do\"). Online or not, it can't switch the language: the app follows your phone's language, Chinese or English only.",
+     "zh": "联网时这些大多能直接办：掌柜提出来或把那一页填好，你点了才算（见「掌柜能办什么」）。联没联网，掌柜都不能替你换语言：语言跟着手机的系统语言走，只有中文和英文。"
+    }
+   }
+  },
+  "keeper.questions": {
+   "paras": {
+    "2": {
+     "en": "Online the Keeper can also compare with the same stretch a year ago or any stretch you name, give a daily average, and give a ≈ reference figure for a foreign amount at the rate cached on the phone; offline it can't. It doesn't forecast and can't look up a card balance.",
+     "zh": "联网时掌柜还能比去年同期、比你说的任意一段，给日均，外币按手机上缓存的汇率给一个「≈」参考数；没联网时这些都不行。掌柜不做预测，也查不到储值卡或卡的余额。"
+    }
+   }
+  },
+  "keeper.unavailable": {
+   "paras": {
+    "0": {
+     "en": "Two common reasons: you haven't agreed to go online (or aren't subscribed) and the sentence needs it; or you agreed but there's no connection or the request failed (it says it can't connect and offers Try again). Either way, logging by shop sign, Search and the Ledger keep working.",
+     "zh": "掌柜答不了，常见有两种：你没同意联网（或没订阅），而这句要联网才答得了；同意了但现在没网或请求失败（会写「现在连不上，这句我答不了」，点「再试一次」）。不管哪种，点招牌手记、搜索、账本都照常。"
+    },
+    "1": {
+     "en": "With an App Store account in mainland China the app doesn't use the phone's Apple Intelligence: offline the Keeper only understands a few set phrases (such as undo or closing up), and for a sentence that needs a model it says \"This one needs the Keeper online.\" Scan & Log in Shortcuts gives a plain recognition draft, and Apple Pay automatic logging uses Keeper AI to pick a shop for a merchant with no rule if you subscribe to Keeper online and agreed to it, otherwise files it under Other.",
+     "zh": "App Store 账户在中国内地时，App 不用手机自带的 Apple 智能：没联网时掌柜只认几种固定的说法（比如撤销、收摊），要模型的句子它会说「这句要联网才答得了」。快捷指令里的截图记账给普通的识别草稿；钱包自动记账遇到没有规则的商家，订了掌柜联网并同意过的用掌柜 AI 定店，不然落「其他」。"
+    },
+    "2": {
+     "en": "To have the Keeper understand more, put it online (it needs a subscription); see \"Where the Keeper's words go\".",
+     "zh": "想让掌柜听懂更多，就让它联网（要订阅），见「掌柜的话会发到哪里」。"
+    }
+   }
+  },
+  "keeper.what_i_can_do": {
+   "paras": {
+    "2": {
+     "en": "When the Keeper is online it can propose opening, renaming, merging or closing a shop, changing the month start or main currency, adding or editing fixed bills, adding fixed income, savings goals and vault moves, changing or deleting one income entry, repayment or vault move, and export, either on a slip or by opening the page filled in, and nothing happens until you tap. Offline, these are done on their own pages.",
+     "zh": "掌柜联网时，开店、改名、合并或关店、改结账日和主币种、加或改固定账单、加固定进账、存钱目标和存取、改或删一笔进账、一笔还款、一笔存取、导出，它都能直接提出来，或者把那一页填好带你过去，你点了才算；没联网时这些要到各自的页面去办。"
+    }
+   }
+  },
+  "rewards.board": {
+   "paras": {
+    "2": {
+     "en": "With an App Store account in mainland China the app doesn't use the phone's AI model, so the Keeper never sets the \"add the place to N receipts\" task.",
+     "zh": "App Store 账户在中国内地时，App 不用手机上的 AI 模型，所以掌柜不出「补上没写店名的 N 张」这道题。"
+    }
+   }
+  },
+  "settings.subscription": {
+   "paras": {
+    "0": {
+     "en": "The subscription covers one thing: putting the Keeper online. Without it, logging, closing up and the ledger work as usual and the Keeper takes a break (with an App Store account in mainland China the app doesn't use the phone's own AI). Subscribing, cancelling and the price are all on the Settings › Subscription page.",
+     "zh": "订阅只管一件事：让掌柜联网。不订也行，记账、收摊、账本照常，掌柜先歇着（App Store 账户在中国内地时 App 不用手机自带的 AI）。订、取消、看价格都在「设置 › 订阅」那一页。"
+    },
+    "2": {
+     "en": "To cancel: on Settings › Subscription, tap \"Cancel subscription\". It opens Apple's subscription sheet, where you cancel; you can also cancel in the iPhone's Settings › Apple Account › Subscriptions. After you cancel, the Keeper stays online until the end of the current period (cancel during the free month and it stays online free until that month ends), nothing more is charged, and then the Keeper takes a break. To keep it, tap \"Keep subscription\" at the bottom of the same page before the period ends.",
+     "zh": "怎么取消：在「设置 › 订阅」里点「取消订阅」，打开的是 Apple 的订阅管理弹层，在那里取消；也可以在 iPhone 的「设置 › Apple 账户 › 订阅」里取消。取消之后掌柜照样联网到这一期结束（首月免费里取消的，照样免费联网到免费期结束），之后不再扣钱，掌柜先歇着。想接着订，到期前在同一页点页底的「继续订」。"
+    },
+    "4": {
+     "en": "If a monthly charge fails: Apple allows a grace period first, and the Keeper stays online through it. On Settings › Subscription, tap \"Update payment method\" at the bottom; it opens Apple's subscription sheet; the payment method is changed under Apple Account › Payment & Shipping, and Apple then charges again. If the grace period ends without a charge, the Keeper takes a break; once the payment method is updated and the charge goes through, it comes back online. To stop instead, tap \"Cancel subscription\" and Apple stops retrying.",
+     "zh": "月费没扣成：Apple 会先留一段宽限期，这段时间掌柜照样联网；在「设置 › 订阅」页底点「去更新付款方式」，打开的是 Apple 的订阅管理弹层，付款方式在 Apple 账户的「付款与配送」里换，换好了 Apple 会自动补扣。宽限期过了还没扣成，掌柜联网先停、先歇着；付款方式更新好、补扣成了就接着联网。不想续了也可以点「取消订阅」，Apple 就不再重试。"
+    }
+   }
+  },
+  "shortcuts.errors": {
+   "paras": {
+    "0": {
+     "en": "When a Shortcut fails it shows a one-line reason; common ones are the database can't open and an amount of zero; with an App Store account in mainland China, an action that would use the phone's AI says AI wasn't used this time. The app has no place to see which step a Shortcut last reached, and the Keeper can't clear diagnostics.",
+     "zh": "快捷指令出错时会弹出一句原因，常见的有：数据库打不开、金额是 0；App Store 账户在中国内地时，要用手机上 AI 的那一项会说这次没用上 AI。App 里没有地方查看快捷指令上一次跑到哪一步，掌柜也不能清除诊断记录。"
+    }
+   }
+  },
+  "shortcuts.manual_wallet": {
+   "paras": {
+    "2": {
+     "en": "The currency comes from the parameter, then the sign, then your main currency; the category comes from your merchant rules first; with no rule, Keeper AI picks one of your open shops from the merchant name alone if you subscribe to Keeper online and agreed to it, otherwise it goes under Other; a shop Keeper AI picks is saved as a learned rule, so the same merchant then just follows the rule; the location comes from this path and is governed by Location on receipts. The same merchant, amount and currency within 60 seconds isn't saved twice.",
+     "zh": "币种按参数、再按符号、再按主币种取；分类先看你的商家规则；没有规则时，订了掌柜联网并同意过的，由掌柜 AI 只凭商家名给它定一家开着的店，不然落「其他」（App Store 账户在中国内地时不用手机自带的模型）；掌柜 AI 定下的店会记成一条「掌柜学的」规则，同一个商家以后直接按规则走；位置来自这条路径，受「小票带位置」开关控制。同商家同金额同币种 60 秒内重复不会记两遍。"
+    }
+   }
+  },
+  "shortcuts.scan": {
+   "paras": {
+    "0": {
+     "en": "Hook Scan & Log up in Shortcuts and hand it a screenshot or receipt photo: the app reads the text on the phone (with the phone's own text recognition, which detects the language); with an App Store account in mainland China it uses no AI model and puts together a plain recognition draft for you to confirm. The image itself isn't saved.",
+     "zh": "在快捷指令里接上 Scan & Log，把截图或小票照片交给它：App 会在手机上读出文字（用手机系统的文字识别，自动认语言）；App Store 账户在中国内地时不用 AI 模型，直接拼出一张普通的识别草稿让你确认。图片本身不会保存。"
+    },
+    "2": {
+     "en": "When the model isn't available it falls back to a plain recognition draft; if nothing can be recognised you can choose to open the app and log by hand. If the capture looks like Control Centre or the status bar (signal and battery, but no currency or amount), it says so and saves nothing: capture the payment page again, or choose to open the app and log it by hand.",
+     "zh": "模型用不了时，它退成普通的识别草稿；识别不了时可以选择打开 App 手动记。截到的像是控制中心或状态栏（只有信号、电量，看不出币种和金额），它会说「这张截图里没有付款信息」、什么都不记：回付款页重截，或点「打开 App 手动记一笔」。"
+    }
+   }
+  },
+  "shortcuts.sentence": {
+   "paras": {
+    "0": {
+     "en": "Telling Siri \"Log a spend in Smart Tally\" asks what you spent, but this action needs the phone's AI model to read the merchant and category; with an App Store account in mainland China the app doesn't use that model, so it doesn't work and shows a one-line reason. Go back to the app and tell the Keeper, or log by hand.",
+     "zh": "对 Siri 说「Log a spend in Smart Tally」，它会问你花了什么。这一项要用手机上的 AI 模型读商家和分类；App Store 账户在中国内地时 App 不用这个模型，所以这一项用不了，会弹出一句原因。请回到 App 对掌柜说，或手动记。"
+    }
+   }
+  }
+ },
+ "version": 1
+}

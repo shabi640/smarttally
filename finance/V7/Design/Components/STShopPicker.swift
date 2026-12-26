@@ -55,6 +55,8 @@ struct STShopPicker: View {
     /// kit.css `.pick { max-height: 420px }`（border-box）
     var maxHeight: CGFloat = 420
     var onSelect: (STShopPickItem) -> Void
+    /// 行加起来多高（只有放大显示的 320 上换店那张要，`STShopPickerCap`）；平时 nil。
+    var onRowsHeight: ((CGFloat) -> Void)? = nil
 
     @Environment(\.stEnglish) private var en
     @Environment(\.colorScheme) private var scheme
@@ -62,8 +64,9 @@ struct STShopPicker: View {
     @State private var contentHeight: CGFloat = 0
 
     init(items: [STShopPickItem], selected: String?, scrollable: Bool = true, maxHeight: CGFloat = 420,
-         onSelect: @escaping (STShopPickItem) -> Void = { _ in }) {
+         onRowsHeight: ((CGFloat) -> Void)? = nil, onSelect: @escaping (STShopPickItem) -> Void = { _ in }) {
         self.items = items; self.selected = selected; self.scrollable = scrollable; self.maxHeight = maxHeight
+        self.onRowsHeight = onRowsHeight
         self.onSelect = onSelect
     }
 
@@ -78,7 +81,7 @@ struct STShopPicker: View {
         Group {
             if scrollable {
                 ScrollView(.vertical) {
-                    rows.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                    rows.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0; onRowsHeight?($0) }
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
@@ -139,5 +142,30 @@ struct STShopPicker: View {
         }
         .buttonStyle(STPressStyle())
         .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// 放大显示的 320 上换店那张（题 619 A · 第 19 处，T7）：弹层中段放不下时让店列表变矮，开关那一行留在首屏、钮的上面；
+/// 列表照旧自己滑，外层不再需要滑。纯函数，单测钉。
+enum STShopPickerCap {
+    static let normal: CGFloat = 420
+    /// 不矮过这个（约三行）；还放不下时外层照旧能滑。
+    static let floor: CGFloat = 160
+
+    /// 列表现在画出来多高（框 + 行，行多时在框里滚）。
+    static func shown(rows: CGFloat, cap: CGFloat, border: CGFloat) -> CGFloat {
+        min(max(rows, 1), cap - 2 * border) + 2 * border
+    }
+
+    /// 弹层排版时中段会收到几次不同的高（试排的那几次比真的矮），只有放不下时给过的**最大**那个才是真的：
+    /// 记最大值；放得下的那几次（给的高 ≥ 内容的高）不记。
+    static func available(_ seen: CGFloat, content: CGFloat, given: CGFloat) -> CGFloat {
+        content > given + STSheetOverflow.tolerance ? max(seen, given) : seen
+    }
+
+    /// 中段还超出 `cut` ⇒ 列表的最高收到「现在画的高 − 超出量」，不小于 `floor`；不超出就保持（只往下走，不来回跳）。
+    static func next(cap: CGFloat, shown: CGFloat, cut: CGFloat) -> CGFloat {
+        guard cut > STSheetOverflow.tolerance, shown > 1 else { return cap }
+        return min(cap, max(floor, shown - cut))
     }
 }

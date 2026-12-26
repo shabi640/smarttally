@@ -6,12 +6,14 @@
 //  `STRoute.street(currency:)` 那一页（25 日元街：长得像根页，壳照样摆竖栏和掌柜条）。
 //  画什么全由 `StreetHomeModel` 定（数据决定状态，UI-SPEC §3.8）；这里只摆组件、接点击：
 //  · 章 → CH·02 告示（UI-SPEC §3.13「章 → 09」）；今天块 → CH·03 账本（§3.13「今天块 → 10」）；
-//  · 电力条 → `.power` 弹层（61）；店面 → `.shopPay(shopID:)`（06）；钱庄 → `.bank(.ious)`（20）；天上 / 牌子 → `.items`（22）；
+//  · 电力条 → `.power` 弹层（61）；店面点一下 → `.shopPay(shopID:)`（06）；钱庄 → `.bank(.ious)`（20）；天上 / 牌子 → `.items`（22）；
+//    店面长按（只在主街，钱庄除外；别的币种的街不挂）→ `.shop(id)`（12 / 13，所有者 2026-12-05 题 301 B / 330 A）—— 去哪见 `StreetShopRoutes`；
 //  · 「今天的小票 · 路线 ›」→ `.dayRoute`（26）；小票行 → `.receipt(id)`（14）；
 //  · 纸条：「收摊 11.23」/ 大钮「收摊 · 打日结单」→ `StreetActions.closeDay`（04）；「打这张」→ `.dueBill`（50）；
 //    「看看」→ `.warranty`（68）；「挂上」→ `ItemsEngine.hang`。
 //  什么时候重读：出现时、库存过盘（`ModelContext.didSave`：记账 / 收摊 / 撤销 / 改设置都会存）、每 30 秒看一眼钟
-//  （过 22:00、过零点要换状态）。
+//  （过 22:00、过零点要换状态）、主币种那一格变了（`StreetHomeWatch`：盯存储本身，不盯某一个写入口 ——
+//  设置 E5、备份恢复、新手引导写的都是同一格；备份恢复是先存库、后写这一格，只盯 `didSave` 会漏）。
 //
 
 import SwiftUI
@@ -31,6 +33,10 @@ struct StreetHome: View {
     @State private var rate: Double?
     @State private var shownHint: String?
     @State private var clockMark = ""
+    /// 上一次 `reload()` 读到的主币种（归一后）；和现在的主币种不一样 = 页面上的币种和数是旧的。
+    @State private var shownHome: String?
+    /// 主币种那一格（键 + store 见 `StreetHomeWatch`）：值变了 = 换了主币种，当场重读、重取另一条街的汇率。
+    @AppStorage(StreetHomeWatch.homeCurrencyKey, store: StreetHomeWatch.homeCurrencyStore) private var storedHome: String?
 
     init(currency: String? = nil) {
         self.currency = currency
@@ -46,7 +52,16 @@ struct StreetHome: View {
         .onDisappear { clearHint() }
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave).receive(on: RunLoop.main)) { _ in reload() }
         .task { await watchClock() }
-        .task(id: currency) { await loadRate() }
+        // 这个任务的 id 带着主币种那一格：值一变任务就重跑，`loadRate` 开头发现「读出来的主币种过时了」就当场重读（见 `loadRate`）。
+        // 不另挂 `.onChange`：2026-12-06 Debug 模拟器构建量 `StreetHome.o` 峰值，原文件 46,976 B，另挂一个 `.onChange` 那一版 55,376 B，
+        // 借已有的 `.task(id:)` 这一版 46,976 B（genD / opqD 都和原文件一样）。
+        .task(id: RateKey(currency: currency, home: storedHome)) { await loadRate() }
+    }
+
+    /// 汇率 / 主币种任务的 id：看哪条街 + 主币种那一格（`storedHome`）。
+    private struct RateKey: Hashable {
+        var currency: String?
+        var home: String?
     }
 
     // MARK: - 摆
@@ -70,17 +85,22 @@ struct StreetHome: View {
         }
         today(m)
         if let p = m.power {
-            STPowerBar(on: p.on, pace: p.pace, state: p.state, capL: p.capL, capR: p.capR)
-                .contentShape(Rectangle())
-                .onTapGesture { router.present(.power) }
-                .stMargin(top: 12)
+            // 写法照下面「天上」「牌子」（`STStreetScroller`）：按下去 0.8 透明，读屏当成一颗按钮（所有者 2026-12-05 题 305 A 顺带改的）。去处不变：E2。
+            Button { router.present(.power) } label: {
+                STPowerBar(on: p.on, pace: p.pace, state: p.state, capL: p.capL, capR: p.capR)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(STPressStyle())
+            .stMargin(top: 12)
         }
         SubscriptionStreetNote(enabled: currency == nil)      // 第三轮 S2b：订阅快到日子的那张纸条（稿图 108；只挂在主街）
         ForEach(m.notesBeforeStreet) { note in paperNote(note) }
         STStreetScroller(shops: m.shops, decorations: m.decorations, focusShopID: m.focusShopID,
                          onTapShop: { tapShop($0) },
                          onTapSky: { router.push(.items) },
-                         onTapPlaque: { router.push(.items) })
+                         onTapPlaque: { router.push(.items) },
+                         onHoldShop: currency == nil ? { holdShop($0) } : nil,
+                         canHoldShop: { StreetShopRoutes.hold(shopID: $0.id, onMainStreet: currency == nil) != nil })
         if m.isFirstDay {
             STKeeperBubble(StreetCopy.firstDayBubble(), paper: true)
             let how = StreetCopy.firstDayHow()
@@ -132,11 +152,12 @@ struct StreetHome: View {
     // MARK: - 点
 
     private func tapShop(_ shop: STShopFrontModel) {
-        if shop.id == StreetHomeModel.bankShopID {
-            router.push(.bank(.ious))
-        } else if let id = UUID(uuidString: shop.id) {
-            router.push(.shopPay(shopID: id, draft: nil))
-        }
+        if let route = StreetShopRoutes.tap(shopID: shop.id) { router.push(route) }
+    }
+
+    /// 长按店面：当场推这家店的店页（只在主街挂；钱庄不挂）。
+    private func holdShop(_ shop: STShopFrontModel) {
+        if let route = StreetShopRoutes.hold(shopID: shop.id, onMainStreet: currency == nil) { router.push(route) }
     }
 
     private func act(_ action: StreetHomeModel.Note.Action) {
@@ -174,6 +195,7 @@ struct StreetHome: View {
     // MARK: - 读
 
     private func reload() {
+        shownHome = StreetMoney.normalized(StreetSettings.homeCurrency)
         let fresh = StreetHomeModel.load(currency: currency, context: context, rate: rate)
         if fresh != model { model = fresh }
         // 东西到了：事件处理器已经先跑过 checkMilestones，这里只取走「刚拿到的」（E4-NOTES ⑤-6；取一次就清空，所以存在页面里）
@@ -212,8 +234,15 @@ struct StreetHome: View {
         "\(DayCloseEngine.currentDayKey(at: now))|\(DayCloseEngine.isCloseTime(now))|\(StreetDates.hm(now))"
     }
 
-    /// 另一条街的「≈ 只是参考」：先读缓存的汇率表（不打网），再按需刷新一次（单币种不打网 —— ExchangeRateService 的硬约束）。
+    /// 另一条街的「≈」：先读缓存的汇率表（不打网），再按需刷新一次（单币种不打网 —— ExchangeRateService 的硬约束）。
+    ///
+    /// 这个任务也管「换了主币种就当场重读」：`storedHome`（主币种那一格）变了任务重跑，开头发现页面上读到的主币种和现在的不一样
+    /// ⇒ 旧汇率（按旧主币种算的）作废、整页重读。首次出现时 `shownHome` 还是 nil 或刚被 `onAppear` 的 `reload()` 设成现在的，不会多读一遍。
     private func loadRate() async {
+        if let shown = shownHome, shown != StreetMoney.normalized(StreetSettings.homeCurrency) {
+            rate = nil
+            reload()
+        }
         guard let code = currency.map(StreetMoney.normalized) else { rate = nil; return }
         let home = StreetMoney.normalized(StreetSettings.homeCurrency)
         guard code != home else { rate = nil; return }
@@ -232,4 +261,12 @@ struct StreetHome: View {
             break
         }
     }
+}
+
+/// 街区首页盯的那一格：主币种的存储位置（键 + store）。⛔ 不另写死一份键名 ——
+/// 取自 `HomeCurrency.storageKey` 和 `StreetSettings.sharedSourceDefaults`（`StreetSettings.homeCurrency` 读写的就是它们），
+/// 单测钉着两边是同一格，以后谁挪了存储位置会红。
+enum StreetHomeWatch {
+    static let homeCurrencyKey = HomeCurrency.storageKey
+    static var homeCurrencyStore: UserDefaults { StreetSettings.sharedSourceDefaults }
 }

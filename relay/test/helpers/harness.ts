@@ -7,8 +7,9 @@ import { loadConfig, type Config } from '../../src/config.js';
 import { createLogger } from '../../src/log.js';
 import { Store } from '../../src/store.js';
 import { createAnthropicClient } from '../../src/keeper/upstream.js';
+import { createQwenClient } from '../../src/keeper/upstream-qwen.js';
 import { signSession } from '../../src/auth/token.js';
-import { FAKE_API_KEY, startFakeUpstream, type FakeUpstream } from './fakeUpstream.js';
+import { FAKE_API_KEY, FAKE_QWEN_KEY, startFakeUpstream, type FakeUpstream } from './fakeUpstream.js';
 import { FakeAppStore, makeStoreKitPki, signJws, txPayload, type StoreKitPki, type StoreKitPkiOptions, type TxOverrides } from './appstore.js';
 import { FakeDevice, makePki, sessionClientData, type TestPki } from './device.js';
 
@@ -30,6 +31,8 @@ export interface Harness {
   cfg: Config;
   store: Store;
   upstream: FakeUpstream;
+  /** 假的千问上游（独立的假 key）：只在 env 里 QWEN_ENABLED=true 时才起，否则 undefined。 */
+  qwenUpstream: FakeUpstream | undefined;
   logs: string[];
   clock: { now: number };
   /** 假的苹果：证书链与 App Store Server API。 */
@@ -46,10 +49,10 @@ export interface Harness {
   keeper: (body: unknown, token?: string, headers?: Record<string, string>) => Promise<Response>;
   /** 带逐请求签名发掌柜请求（真设备的走法）。 */
   signedKeeper: (session: TestSession, body: unknown, headers?: Record<string, string>) => Promise<Response>;
-  sessionTokenFor: (keyId: string, opts?: { ttl?: number; nowSec?: number; otid?: string; gen?: number }) => string;
+  sessionTokenFor: (keyId: string, opts?: { ttl?: number; nowSec?: number; otid?: string; gen?: number; up?: 'qwen' }) => string;
   addDevice: (keyId: string) => void;
   /** 不走 HTTP，直接在库里登记一台设备、记一笔订着的订阅、签一张票（测掌柜端点用）。 */
-  enroll: (opts?: { dev?: FakeDevice; otid?: string; ttl?: number }) => TestSession;
+  enroll: (opts?: { dev?: FakeDevice; otid?: string; ttl?: number; up?: 'qwen' }) => TestSession;
   /** 一份（假）苹果签名的交易 JWS。 */
   txJws: (otid?: string, overrides?: TxOverrides) => string;
   challenge: () => Promise<string>;
@@ -67,6 +70,9 @@ export async function makeHarness(
   opts: { rootCa?: X509Certificate; pki?: TestPki; subscriptions?: boolean; store?: Store; storeKit?: StoreKitPkiOptions } = {},
 ): Promise<Harness> {
   const upstream = await startFakeUpstream();
+  // 开千问（QWEN_ENABLED=true）时另起一个假上游（独立的假 key），并把千问的 key / 地址 / 汇率填成测试值（env 里写了的照写的）；没开就什么都不起、不建千问客户端。
+  const qwenOn = ['1', 'true', 'yes', 'on'].includes((env.QWEN_ENABLED ?? '').toLowerCase());
+  const qwenUpstream = qwenOn ? await startFakeUpstream({ apiKey: FAKE_QWEN_KEY }) : undefined;
   const cfg = loadConfig({
     ANTHROPIC_API_KEY: FAKE_API_KEY,
     APP_ID: TEST_APP_ID,
@@ -74,6 +80,7 @@ export async function makeHarness(
     UPSTREAM_BASE_URL: upstream.url,
     UPSTREAM_MAX_RETRIES: '0',
     DATABASE_PATH: ':memory:',
+    ...(qwenUpstream ? { QWEN_API_KEY: FAKE_QWEN_KEY, QWEN_BASE_URL: qwenUpstream.url, CNY_PER_USD: '7' } : {}),
     // 开发旁路只在非生产配置下存在：用旁路的测试默认把服务配成「只收开发设备」。
     ...(env.DEV_BYPASS_TOKEN !== undefined && env.APP_ATTEST_ENV === undefined ? { APP_ATTEST_ENV: 'development' } : {}),
     ...env,
@@ -91,6 +98,7 @@ export async function makeHarness(
     store,
     logger: createLogger((l) => logs.push(l)),
     anthropic: createAnthropicClient(cfg),
+    qwen: qwenUpstream ? createQwenClient(cfg) : undefined,
     rootCa: opts.rootCa ?? (opts.pki ? opts.pki.rootCert : undefined),
     subscriptions:
       opts.subscriptions === false ? undefined : appStore.verifier(expectations, undefined, { hostSet: cfg.appStoreApiLegacyHosts ? 'legacy' : 'current' }),
@@ -109,7 +117,7 @@ export async function makeHarness(
     const otid = o.otid ?? TEST_OTID;
     return signSession(
       cfg.sessionSecret,
-      { sub: keyId, env: 'production', otid, gen: o.gen ?? store.getSubscriptionGen(otid) },
+      { sub: keyId, env: 'production', otid, gen: o.gen ?? store.getSubscriptionGen(otid), ...(o.up ? { up: o.up } : {}) },
       nowSec,
       nowSec + (o.ttl ?? 3600),
     ).token;
@@ -120,6 +128,7 @@ export async function makeHarness(
     cfg,
     store,
     upstream,
+    qwenUpstream,
     logs,
     clock,
     storeKit,
@@ -151,7 +160,7 @@ export async function makeHarness(
         startMs: clock.now - 5 * 86_400_000,
         endMs: clock.now + 25 * 86_400_000,
       });
-      return { dev, otid, token: sessionTokenFor(dev.keyIdB64, { otid, ...(o.ttl !== undefined ? { ttl: o.ttl } : {}) }) };
+      return { dev, otid, token: sessionTokenFor(dev.keyIdB64, { otid, ...(o.ttl !== undefined ? { ttl: o.ttl } : {}), ...(o.up ? { up: o.up } : {}) }) };
     },
     txJws,
     challenge,
@@ -171,6 +180,7 @@ export async function makeHarness(
     close: async () => {
       if (!opts.store) store.close();
       await upstream.close();
+      await qwenUpstream?.close();
     },
   };
 }

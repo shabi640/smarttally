@@ -38,9 +38,10 @@ extension TransactionManager {
         return tx
     }
 
-    /// 改一张小票的几格（只改）。nil = 不动；`note` 传 `.some(nil)` = 清空。金额的符号跟着原来的走（退款还是退款）。
+    /// 改一张小票的几格（只改）。nil = 不动；`note` / `photoFileName` 传 `.some(nil)` = 清空。金额的符号跟着原来的走（退款还是退款）。
+    /// `photoFileName`（1.1，A6 的 PHOTO 一行）：只认一层文件名（`PhotoStore.isPlainFileName`），别的一律拒（备份可以手改，不让它指到容器外面去）。
     func patchReceipt(_ tx: Transaction, amount: Double? = nil, date: Date? = nil, note: String?? = nil,
-                      category: String? = nil) throws {
+                      category: String? = nil, photoFileName: String?? = nil) throws {
         guard !SharedModelContainer.shared.isDegraded else { throw LedgerIntentError.databaseUnavailable }
         if let amount {
             guard amount.isFinite, amount != 0, abs(amount) < 1e12 else { throw LedgerIntentError.invalidAmount }
@@ -51,6 +52,14 @@ extension TransactionManager {
             tx.date = date
         }
         if let note { tx.note = Self.normalizedNote(note) }
+        if let photoFileName {
+            if let name = photoFileName {
+                guard PhotoStore.isPlainFileName(name) else { throw LedgerIntentError.emptyInput }
+                tx.photoFileName = name
+            } else {
+                tx.photoFileName = nil
+            }
+        }
         if let category {
             let clean = category.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !clean.isEmpty else { throw LedgerIntentError.emptyInput }

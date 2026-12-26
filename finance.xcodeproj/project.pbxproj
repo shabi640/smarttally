@@ -553,11 +553,11 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Tally";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the receipt to keep in Warranties.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo to attach to a receipt or warranty item.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to dictate what you tell the Keeper.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick a receipt photo to keep in Warranties.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick a photo to attach to a receipt or warranty item.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Turns what you say into text, processed only on this phone.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
@@ -566,7 +566,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance;
 				PRODUCT_MODULE_NAME = finance;
 				PRODUCT_NAME = "smart tally";
@@ -592,11 +592,11 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Tally";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the receipt to keep in Warranties.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo to attach to a receipt or warranty item.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Used to dictate what you tell the Keeper.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick a receipt photo to keep in Warranties.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pick a photo to attach to a receipt or warranty item.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Turns what you say into text, processed only on this phone.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
@@ -605,7 +605,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance;
 				PRODUCT_MODULE_NAME = finance;
 				PRODUCT_NAME = "smart tally";
@@ -624,7 +624,7 @@
 				DEVELOPMENT_TEAM = 5A53683NH8;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-weak_framework",
@@ -648,7 +648,7 @@
 				DEVELOPMENT_TEAM = 5A53683NH8;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-weak_framework",
@@ -670,7 +670,7 @@
 				CURRENT_PROJECT_VERSION = 15;
 				DEVELOPMENT_TEAM = 5A53683NH8;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.personal.financeUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -687,7 +687,7 @@
 				CURRENT_PROJECT_VERSION = 15;
 				DEVELOPMENT_TEAM = 5A53683NH8;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.personal.financeUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -713,7 +713,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -740,7 +740,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = mingzhouli.paylog.personal.finance.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

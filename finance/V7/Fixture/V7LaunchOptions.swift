@@ -2,7 +2,7 @@
 //  V7LaunchOptions.swift
 //  finance · v7 夹具（P0-C1，契约 §3「启动参数」）
 //
-//  解析 `ProcessInfo.processInfo.arguments` 里的七个调试参数（成对出现：`-flag value`）：
+//  解析 `ProcessInfo.processInfo.arguments` 里的八个调试参数（成对出现：`-flag value`）：
 //    -v7Fixture mockup        内存库 + MockupFixture.seed（SharedModelContainer 第一次建容器时）
 //    -v7Screen <id>           开到某一屏的状态（P1-N / MockupScreenRegistry 用）
 //    -v7Lang zh|en            钉死语言（P0-A / P1-N 接到 AppLanguage）
@@ -10,6 +10,10 @@
 //    -v7Now <ISO8601>         钉死 StreetClock.now
 //    -v7Sub <档名>            订阅开在哪一档（第三轮 S0；只在 DEBUG 构建里认，见 SubscriptionLaunch；档名 = SubscriptionFixture）
 //    -v7SubScript <k=v,…>     订阅动作的结果（购买 / 恢复 / 兑码 / 管理弹层；只对假实现有用，见 SubscriptionLaunchScript）
+//    -v7Consent granted       夹具启动之后联网同意直接是「点过同意」（只在 DEBUG 构建里认，见 `financeApp.init`；界面测试用：订阅页 / 设置 › 订阅上点「开始订阅」「兑换」
+//                             要先过同意的闸，测纸条的那几条不想每次先走一遍同意卡；POST-1.0 1.8）。没给 = 夹具照旧从「没问过」开始
+//    -v7DebugCloseNoticeIn <秒>  页面地图 H7（通知）拍图用的调试口子（只在 DEBUG 构建 + 夹具模式下认，见本文件末尾；不进 `Parsed`）：
+//                             App 起来、启动维护跑完之后自己排一条真的 22:00 收摊通知、这么多秒后响（要通知权限，见 `NotificationEngine.scheduleDebugCloseNotice`）
 //  纯 Foundation，只读；全部是静态 `let`（进程内只解析一次）。
 //
 
@@ -26,6 +30,7 @@ enum V7LaunchOptions {
         var nowArgument: String?
         var sub: String?
         var subScript: String?
+        var consent: String?
 
         var isMockupFixture: Bool { fixture == "mockup" }
     }
@@ -42,6 +47,8 @@ enum V7LaunchOptions {
     static var sub: String? { parsed.sub }
     /// `-v7SubScript`：原样。
     static var subScript: String? { parsed.subScript }
+    /// `-v7Consent`：小写后的原样（现在只认 "granted"）。
+    static var consent: String? { parsed.consent }
 
     /// `-v7Fixture mockup`。
     static var isMockupFixture: Bool { parsed.isMockupFixture }
@@ -89,7 +96,8 @@ enum V7LaunchOptions {
                       theme: value(after: "-v7Theme")?.lowercased(),
                       nowArgument: value(after: "-v7Now"),
                       sub: value(after: "-v7Sub"),
-                      subScript: value(after: "-v7SubScript"))
+                      subScript: value(after: "-v7SubScript"),
+                      consent: value(after: "-v7Consent")?.lowercased())
     }
 
     static func appLanguage(for lang: String?) -> String? {
@@ -123,3 +131,25 @@ enum V7LaunchOptions {
         return nil
     }
 }
+
+#if DEBUG
+// MARK: - 调试口子（只在 DEBUG 构建里有，Release 编译期就没有）
+
+extension V7LaunchOptions {
+
+    static let debugCloseNoticeArgument = "-v7DebugCloseNoticeIn"
+
+    /// `-v7DebugCloseNoticeIn <秒>`：页面地图 H7（通知）拍图用。有值 = 启动之后排一条 22:00 收摊通知、这么多秒后响（`financeApp.startUp` 读它）。
+    /// 只在夹具模式（`-v7Fixture mockup`）下认；进程内只解析一次。
+    static let debugCloseNoticeSeconds: TimeInterval? = parseDebugCloseNotice(arguments: ProcessInfo.processInfo.arguments)
+
+    /// 纯函数（单测喂参数）：不是夹具模式 ⇒ nil；没给 / 值不是正数 / 不是有限的数 ⇒ nil；最小取 1 秒。
+    static func parseDebugCloseNotice(arguments: [String]) -> TimeInterval? {
+        guard parse(arguments).isMockupFixture,
+              let i = arguments.lastIndex(of: debugCloseNoticeArgument), i + 1 < arguments.count,
+              let seconds = Double(arguments[i + 1].trimmingCharacters(in: .whitespacesAndNewlines)),
+              seconds.isFinite, seconds > 0 else { return nil }
+        return max(1, seconds)
+    }
+}
+#endif

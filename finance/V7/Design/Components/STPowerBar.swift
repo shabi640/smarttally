@@ -11,6 +11,8 @@
 //  白天：.pwr { background: #FFFFFF; color: --black; border-color: --black }；.k → --lime-text；.cap → #4F4E4A；.cap b → --black；
 //        .segs i → #E3E1D9；.pwr.out { background: repeating-linear-gradient(135deg, #F1EFE8 0 7px, #FFFFFF 7px 14px) }
 //  英文：.pwr .k letter-spacing .14em
+//  下一版 · 小屏（设计 DA §3 R2，所有者已点头；窄屏 = 窗口宽 < 402 才生效，402 及更宽不变）：底下那一行两段 + 12 放不下 ⇒ 整段挪到下一行、都靠左、段内不折
+//  （一段自己还比一行长才只在「 · 」后折，W1）：`STCapRow`（黑块的底行同一件，见 `STBlackBlock.swift`）；放得下 = 原来的 `STFlexRow(gap: 0)`。
 //  没有百分比：段 = 剩多少占多少，字全是钱数。
 //  引导预览（D2，U11 提的，`obPreview: true`）：56 屏的预览条套在 `.ob` 里，kit.css `.ob .k { margin-top: 20px }`（本意是「PREVIEW · …」
 //  那行小标题）同时选中了条里的 `.pwr .k` ⇒ 稿图里条内「POWER · 本月电力」那行往下多 20（条顶两边都在 575pt、条底稿图低 19.5）。
@@ -71,11 +73,8 @@ struct STPowerBar: View {
             .padding(.top, obPreview ? 20 : 0)     // `.ob .k { margin-top: 20px }` 漏进条里（见文件头）
             STSegments(on: on, height: 10, onColor: state == .low ? ST.Color.orange : nil)
                 .stMargin(top: 8)          // .pwr .segs { margin-top: 8px }（覆盖 STSegments 自带的 10：用覆盖键，默认键是内层赢）
-            STFlexRow(gap: 0) {
-                cap(capL, capColor, capBold)
-                cap(capR, capColor, capBold)
-            }
-            .stDefaultMargin(top: 7)
+            STCapRow(capL: capL, capR: capR, color: capColor, bold: capBold, flexGap: 0)
+                .stDefaultMargin(top: 7)
         }
         .padding(.top, 12)
         .padding(.bottom, 13)
@@ -92,13 +91,5 @@ struct STPowerBar: View {
         .stBorder(3, ST.Color.black)
         .stHardShadow(state == .out ? ST.Color.hex(0x333333) : ST.Color.lime, 4)
         .stDefaultMargin(top: 12)
-    }
-
-    private func cap(_ p: STStripPart, _ c: Color, _ b: Color) -> some View {
-        let t = STType.mono(10, lh: 1.5, em: 0.04)
-        return STRich.text(STRich.runs(p.text, bold: p.bold), boldColor: b)
-            .stType(t)
-            .foregroundStyle(c)
-            .stMinContentWidth(STMeasure.minContent(p.text, t))
     }
 }

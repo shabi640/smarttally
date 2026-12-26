@@ -17,11 +17,17 @@ import Foundation
 @Suite(.v7Serial) @MainActor
 struct R7DConsentHelpTests {
 
-    /// 第 1 段（2026-11-18 起：写「掌柜 AI」并说清是美国 Anthropic 公司的 Claude）与最后一段 why（R7D 时的原句，逐字没动）。
+    /// 第 1 段（2026-11-18 起：写「掌柜 AI」并说清是美国 Anthropic 公司的 Claude）；最后一段 why 在下面（2026-12-10 换了新字）。
     private static let shortZh = "掌柜有两种用法：你同意联网，它就把你的话发给云端的掌柜 AI 去理解（掌柜 AI 用的是美国 Anthropic 公司的 Claude 模型），能办的事更多；不同意，它用手机自带的 Apple 智能，能办的少一些。第一次用掌柜时问你一次，设置里能随时关掉。"
     private static let shortEn = "The Keeper works in two ways: if you agree to go online, it sends what you say to Keeper AI in the cloud, which runs on Claude by Anthropic in the US, to understand it, and can do more; if you don't, it uses the phone's own Apple Intelligence and can do less. It asks you once the first time you use the Keeper, and you can switch it off any time in Settings."
-    private static let whyZh = "点「先不用」，掌柜就改用手机自带的 Apple 智能，没有的话掌柜暂时用不了，手记照常。同意了但没网时，掌柜不会自己换回手机自带的，而是请你再试一次。告示的 AI 题、Siri 和快捷指令的记账不受这个同意影响，仍用手机上的模型。"
-    private static let whyEn = "If you tap Not now, the Keeper uses the phone's own Apple Intelligence, and if there isn't one it is simply unavailable for now, while logging by hand works as usual. If you agreed but have no connection the Keeper doesn't switch to the phone's model by itself; it asks you to try again. The Board's AI task and logging through Siri and Shortcuts aren't affected by this consent and still use the model on the phone."
+    /// 2026-12-10：截图记账交给掌柜 AI 读（方案 §5.4 第 5 段，所有者批的字）后，最后一段 why 换了新字：加了「截图记账和刷卡记账也都只在手机上办」、
+    /// 「截图记账这时给普通的识别草稿」两处，「快捷指令的记账」收窄成「快捷指令里的一句话记账」；段数、标签、先后都没变。
+    private static let whyZh = "点「先不用」，掌柜就改用手机自带的 Apple 智能，没有的话掌柜暂时用不了，手记照常；截图记账和刷卡记账也都只在手机上办。同意了但没网时，掌柜不会自己换回手机自带的，而是请你再试一次；截图记账这时给普通的识别草稿。告示的 AI 题、Siri 和快捷指令里的一句话记账不受这个同意影响，仍用手机上的模型。"
+    private static let whyEn = "If you tap Not now, the Keeper uses the phone's own Apple Intelligence, and if there isn't one it is simply unavailable for now, while logging by hand works as usual; Scan & Log and card-tap logging stay on the phone too. If you agreed but have no connection, the Keeper doesn't switch to the phone's model by itself; it asks you to try again, and Scan & Log gives a plain recognition draft. The Board's AI task and Log by Sentence in Siri and Shortcuts aren't affected by this consent and still use the model on the phone."
+
+    /// 2026-12-10 起的第 3 段（会发出去的还有）：刷卡定店那句之后多了截图记账那半句（Apple 智能用不了时；方案 §5.0 的字）。
+    private static let thirdZh = "会发出去的还有：刷卡记的账，没有规则的商家名和你的店名，给掌柜 AI 定店；截图记账，Apple 智能用不了时，截图里认出的文字和你的店名，给掌柜 AI 读出这一笔（认得出的邮箱、电话、地址和长串号码先在手机上抹掉）。"
+    private static let thirdEn = "Also sent: card payments with no rule, merchant name and your shop names, for Keeper AI to pick a shop; and Scan & Log when Apple Intelligence isn't available, the text read from the screenshot and your shop names, for Keeper AI to read the payment (emails, phone numbers, addresses and long numbers the phone recognises are removed first)."
 
     private func section() throws -> AssistantHelpSection {
         try #require(AssistantHelpIndex.bundled.section("keeper.cloud_consent"))
@@ -37,13 +43,24 @@ struct R7DConsentHelpTests {
         #expect(labelsZh == ["一句话", "哪些跟着走", "哪些跟着走", "哪些跟着走", "为什么这样"])
     }
 
-    @Test func firstParagraphNamesKeeperAIAndTheLastIsUntouched() throws {
+    @Test func firstParagraphNamesKeeperAIAndTheLastIsTheCurrentWhy() throws {
         let s = try section()
         try #require(s.paras.count == 5)
         #expect(s.paras[0].body.zh == Self.shortZh)
         #expect(s.paras[0].body.en == Self.shortEn)
         #expect(s.paras[4].body.zh == Self.whyZh)
         #expect(s.paras[4].body.en == Self.whyEn)
+    }
+
+    /// 第 3 段整段钉原样（截图记账那半句是发给模型的字，也是同意卡第 6 行的帮助版）；第 4 段（不会发的有）开头说截图本身不发。
+    /// 第 4 段其余的字归 `R8CConsentHelpUSTests` 钉。
+    @Test func thirdParagraphSaysTheScreenshotTextGoesAndTheFourthSaysTheImageDoesNot() throws {
+        let s = try section()
+        try #require(s.paras.count == 5)
+        #expect(s.paras[2].body.zh == Self.thirdZh)
+        #expect(s.paras[2].body.en == Self.thirdEn)
+        #expect(s.paras[3].body.zh.hasPrefix("不会发的有：整本账、备份、小票照片和截图本身；"))
+        #expect(s.paras[3].body.en.hasPrefix("Never sent: the whole ledger, backups, receipt photos and the screenshot itself; "))
     }
 
     @Test func chineseSaysWhatIsSentAndHowLong() throws {

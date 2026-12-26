@@ -81,11 +81,15 @@ struct AssistantCloudResponse: Hashable, Sendable {
     var stopReason: StopReason
     /// 这次调用的用量（含压缩那一步）。
     var usage: AssistantUsage
+    /// 回包顶层的 `model`（实际答这一发的模型名）；回包里没有 = nil。评测要核「答的是不是要的那个模型」，
+    /// 只给「从回话里取、不从配置里抄」这一用途（截图记账评测的 `results.jsonl` 里的 `model`）；别的调用点用不着、也不改行为。
+    var model: String?
 
-    init(content: [AssistantJSON], stopReason: StopReason, usage: AssistantUsage = AssistantUsage()) {
+    init(content: [AssistantJSON], stopReason: StopReason, usage: AssistantUsage = AssistantUsage(), model: String? = nil) {
         self.content = content
         self.stopReason = stopReason
         self.usage = usage
+        self.model = model
     }
 
     /// 所有 `text` 块连起来（最终答句）。
@@ -144,6 +148,11 @@ enum AssistantTransportError: Error, Hashable, Sendable {
     /// 这笔订阅这一期（跟续费日走）的额度用完了（`subscription_period_quota_exceeded`）。
     /// `resetsAt` = 回包的 `error.resets_at`（下一次续费日）；没给 / 格式不对 = nil（那句话只说前半句）。
     case subscriptionPeriodQuotaExceeded(resetsAt: Date?)
+
+    /// 下一版 · 中国内地：服务器换票说的这一区（`to`）与用户同意时那张卡写的一区对不上。**这一次一句话都没发**——只换了票，
+    /// 换票只带设备签名和订阅凭据（没有用户说的话）。落点不是「连不上」：会话编排回到「没问过」、摆一张写着新一区的同意卡，
+    /// 押着这一句，答了「好」就在同一轮上接着办（`KeeperConversation.landRegionChanged`）。不给「再试一次」。
+    case consentRegionChanged(to: KeeperRegion)
 }
 
 /// 把一次请求送到转发服务再拿回回复。实现必须可以从任何隔离域调用。

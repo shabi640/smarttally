@@ -635,9 +635,9 @@ struct DestinationLabelTests {
         #expect(phrase(nil, "健身卡") == "用健身卡付")
         #expect(phrase(LedgerEntryKind.topUp.rawValue, "健身卡") == "充进健身卡")
         #expect(phrase(LedgerEntryKind.topUp.rawValue, nil) == "充进卡里")
-        #expect(phrase(LedgerEntryKind.savingsDeposit.rawValue, nil) == "存钱罐")
-        #expect(phrase(LedgerEntryKind.loanOut.rawValue, nil) == "欠账")
-        #expect(phrase(LedgerEntryKind.loanRepay.rawValue, nil) == "欠账")
+        #expect(phrase(LedgerEntryKind.savingsDeposit.rawValue, nil) == "金库")
+        #expect(phrase(LedgerEntryKind.loanOut.rawValue, nil) == "欠条")
+        #expect(phrase(LedgerEntryKind.loanRepay.rawValue, nil) == "欠条")
         #expect(phrase(LedgerEntryKind.reimbursable.rawValue, nil) == "等报销")
         // 认不出来的**未来档位串**原样印 —— 印一句「花掉」是假话，
         // 整行不印是把一个真实存在的值藏起来（与详情页那条既有裁定逐字同一条）。
@@ -723,7 +723,7 @@ struct DestinationLabelTests {
             // ① 表单那一格（P1 的修法）。
             let destinationWord = DestinationLabel.text(.savings, lang: lang)
             if destinationWord == seedCategory {
-                Issue.record("\(lang) 下「存钱罐」与分类「存钱」塌成同一个词了：\(destinationWord)")
+                Issue.record("\(lang) 下「金库」与分类「存钱」塌成同一个词了：\(destinationWord)")
             }
             // ② 仍在两个表面上的那个档位名（P3 的修法 —— 改的是译文本身）。
             let kindWord = LedgerKindLabel.text(.savingsDeposit, lang: lang)

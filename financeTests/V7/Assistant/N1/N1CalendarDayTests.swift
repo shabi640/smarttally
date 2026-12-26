@@ -137,18 +137,29 @@ struct N1CalendarDayTests {
         #expect(NotificationEngine.closeDayKey(identifier: "something-else", deliveredAt: at(24, 22)) == "2026-11-24")
         #expect(NotificationEngine.closeDayKey(identifier: "paylog.close.bad", deliveredAt: at(24, 22)) == "2026-11-24")
 
-        // 过了 0 点才按：收的是通知那一天（11.24），算补收。
+        // 过了 0 点才按：收的是通知那一天（11.24），算补收。钮现在打开 App：壳记下那一天、等启动跑完再收并摆日结单
+        // （整条路的详细断言在 `NotificationCloseHandoffTests`，这里只钉「收的是通知那一天」）。
         let w = try StreetWorld(now: at(25, 0, 30))
         defer { w.tearDown() }
         let key = NotificationEngine.closeDayKey(identifier: NotificationEngine.closePrefix + "2026-11-24", deliveredAt: at(24, 22))
-        try ShellNotificationActions().closeDay(dayKey: key, context: w.ctx)
+        let signal = NotificationCloseSignal()
+        let router = AppRouter()
+        let ctx = w.ctx
+        router.effects = AppRouterEffects(closeToday: { nil }, runMockScreen: { _, _ in false },
+                                          closeDay: { StreetActions.closeDayForNotification(dayKey: $0, context: ctx, feedback: false) })
+        signal.request(dayKey: key)
+        #expect(ShellHandoff.drainNotificationClose(router: router, startupDone: true, signal: signal))
         let slip = try #require(DayCloseEngine.dayClose(dayKey: "2026-11-24", context: w.ctx))
         #expect(slip.isLate)
         #expect(DayCloseEngine.dayClose(dayKey: "2026-11-25", context: w.ctx) == nil)
-        // 已经收过：什么都不做
+        #expect(router.overlay == .dayClosed(dayKey: "2026-11-24"))
+        // 已经收过：不再收（行数不变），只再摆一次那张日结单
+        router.hideOverlay()
         let count = try w.ctx.fetchCount(FetchDescriptor<DayClose>())
-        try ShellNotificationActions().closeDay(dayKey: key, context: w.ctx)
+        signal.request(dayKey: key)
+        #expect(ShellHandoff.drainNotificationClose(router: router, startupDone: true, signal: signal))
         #expect(try w.ctx.fetchCount(FetchDescriptor<DayClose>()) == count)
+        #expect(router.overlay == .dayClosed(dayKey: "2026-11-24"))
     }
 
     // MARK: - 小组件的收摊钮（总控 11-11 追加：同通知钮的规矩）

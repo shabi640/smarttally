@@ -28,7 +28,7 @@ python3 scripts/ailab/audit-corpus/compare_nomodel.py <改前目录> <改后目�
 
 ⚠️ **多轮那一份走另一条路**：`thread-multiturn.audit.json` 是 P10 的 `ThreadCorpus` 格式（一条 case 是一段
 `turns[]`、没有顶层 `text`），`trace/run.sh --file` 对它解出 **0 句**，`run_all.sh` 已按 `thread-*` 跳过。
-跑法（2026-10-19 订正，⛔ 不再盖写仓里的文件）：把 `scripts/ailab/corpus/` 整个复制到一个临时目录 `<副本>/corpus/`，把本文件拷成副本里的 `thread-multiturn.json`，再 `scripts/ailab/run.sh --only P10 --root <副本>`（run.sh 末行先传自己的 `--root`，后出现的那个覆盖它；报告模式不比 golden、不录 golden）。代码侧自检（零模型）走 `tools/threadcheck/run.sh --file thread-multiturn.audit.json`。2026-10-19 在 AFM 3 上首跑：对话级 78/88、句级 200/207、弃挂起落点 46/49、单格窄抽取 19/25（`docs/validation/multiturn-audit-afm3-2026-10-19/`）。
+跑法（2026-10-19 订正，⛔ 不再盖写仓里的文件）：把 `scripts/ailab/corpus/` 整个复制到一个临时目录 `<副本>/corpus/`，把本文件拷成副本里的 `thread-multiturn.json`，再 `scripts/ailab/run.sh --only P10 --root <副本>`（run.sh 末行先传自己的 `--root`，后出现的那个覆盖它；报告模式不比 golden、不录 golden）。代码侧自检（零模型）的 `tools/threadcheck` 2026-12-05 删了（它要的 `scripts/ailab/Sources/Corpus.swift` 已经不在，跑不起来）。2026-10-19 在 AFM 3 上首跑：对话级 78/88、句级 200/207、弃挂起落点 46/49、单格窄抽取 19/25（`docs/validation/multiturn-audit-afm3-2026-10-19/`）。
 
 ## 语料清单（`corpus/`）
 

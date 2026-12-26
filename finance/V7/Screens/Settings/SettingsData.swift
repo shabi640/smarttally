@@ -4,7 +4,7 @@
 //
 //  16 / 16b 的读与写：
 //  · `SettingsFacts.collect`：从引擎读出 `SettingsFacts`（只读；名字按语言取好）。
-//  · `SettingsToggle`：五个开关（键 = `StreetSettings.Key.*`），改完一律 `StreetEvents.post(.settingsChanged(key:))`
+//  · `SettingsToggle`：四个开关（键 = `StreetSettings.Key.*`），改完一律 `StreetEvents.post(.settingsChanged(key:))`
 //    （E7 回报：NotificationEngine 听 22:00 那个键重排 / 全撤）。
 //  · `SettingsActions.setHomeCurrency`：改主币种 + `settingsChanged(key: "homeCurrency")`（键名同 E6 备份恢复那一处）。
 //  ⛔ 视图里不直接改模型字段；设置只经 `StreetSettings`。
@@ -16,6 +16,14 @@ import SwiftData
 // MARK: - 读
 
 extension SettingsFacts {
+
+    /// 主币种以外的街（币种码）：`StreetEngine.currencies` 去掉主币种，按每条街第一张小票的日子、早的在上。
+    /// 设置「主币种」那一行的小字（`currencySmall`，「日元街 1 条」）和主币种弹层（E5）里「去 XX 街」的行用同一份，两边条数不会各算各的。
+    @MainActor
+    static func otherStreetCodes(home: String, context: ModelContext) -> [String] {
+        let main = CurrencyCatalog.normalized(home)
+        return StreetEngine.currencies(context: context).filter { CurrencyCatalog.normalized($0) != main }
+    }
 
     /// 从库里读出 16 / 16b 要的全部事实。`lang` 决定店名、规则举例用哪种语言写。
     @MainActor
@@ -65,8 +73,8 @@ extension SettingsFacts {
         f.billingDay = StreetSettings.billingDay
         f.payday = PeriodEngine.paydayAnchorDay(context: context)
 
-        // 主币种以外的街
-        f.otherStreets = StreetEngine.currencies(context: context).filter { CurrencyCatalog.normalized($0) != home }
+        // 主币种以外的街（设置那行小字和主币种弹层 E5 里「去 XX 街」的行共用 `otherStreetCodes`，条数才对得上）
+        f.otherStreets = otherStreetCodes(home: home, context: context)
 
         // 钱庄：工资模板、金库、欠条张数（两个方向相加，逐张 = 钱庄页黑块那一份；16b「5 张欠条」）
         let salary = groups.income.first { $0.isActive && $0.categoryName == IncomeSource.salary.rawValue }
@@ -101,17 +109,16 @@ extension SettingsFacts {
     }
 }
 
-// MARK: - 五个开关
+// MARK: - 四个开关
 
 enum SettingsToggle: CaseIterable, Hashable {
-    case closeReminder, boardWeekly, sound, location, lateStamps
+    case closeReminder, boardWeekly, location, lateStamps
 
     /// `settingsChanged(key:)` 里的键 = `StreetSettings.Key.*`（E6 备份恢复发的也是这几个）。
     var storageKey: String {
         switch self {
         case .closeReminder: return StreetSettings.Key.closeReminderOn
         case .boardWeekly: return StreetSettings.Key.boardWeeklyRefreshOn
-        case .sound: return StreetSettings.Key.soundOn
         case .location: return StreetSettings.Key.locationOnReceipts
         case .lateStamps: return StreetSettings.Key.lateEntryStamps
         }
@@ -121,7 +128,6 @@ enum SettingsToggle: CaseIterable, Hashable {
         switch self {
         case .closeReminder: return StreetSettings.closeReminderOn
         case .boardWeekly: return StreetSettings.boardWeeklyRefreshOn
-        case .sound: return StreetSettings.soundOn
         case .location: return StreetSettings.locationOnReceipts
         case .lateStamps: return StreetSettings.lateEntryStamps
         }
@@ -134,7 +140,6 @@ enum SettingsToggle: CaseIterable, Hashable {
         switch self {
         case .closeReminder: StreetSettings.closeReminderOn = on
         case .boardWeekly: StreetSettings.boardWeeklyRefreshOn = on
-        case .sound: StreetSettings.soundOn = on
         case .location: StreetSettings.locationOnReceipts = on
         case .lateStamps: StreetSettings.lateEntryStamps = on
         }
@@ -142,7 +147,7 @@ enum SettingsToggle: CaseIterable, Hashable {
         return true
     }
 
-    /// 现在五个开关的样子（视图的 @State 镜像，设置本身不是可观察的）。
+    /// 现在四个开关的样子（视图的 @State 镜像，设置本身不是可观察的）。
     static func snapshot() -> [SettingsToggle: Bool] {
         Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.isOn) })
     }
@@ -213,15 +218,22 @@ enum SettingsConsentToggle {
     @MainActor static var offerCard: (AppRouter) -> Void = { router in showCard(router: router, chat: .shared) }
 
     /// `offerCard` 默认做的那一下（单测传自己的会话流）。
-    @MainActor static func showCard(router: AppRouter, chat: KeeperChat, onDeviceReady: Bool = AIReadiness.current.isReady) {
-        router.go(.keeper)
-        router.popToRoot()
-        let waiting = chat.turns.last?.blocks.contains { block in
-            if case .consent(let card) = block { return card.decision == nil }
-            return false
-        } ?? false
-        guard !waiting else { return }
-        chat.begin(said: "", at: StreetClock.now()).add(.consent(KeeperConsentCardModel(onDeviceReady: onDeviceReady)))
+    /// 下一版 · 中国内地：`onDeviceReady` 默认走 `OnDeviceModelGate.ready`（内地店面 = false：不调手机上的 Apple 模型，卡上「先不用」那一行落「掌柜先歇着」）。
+    /// 下一版 · 订阅前先出同意卡（POST-1.0 1.8，`SubscribeConsentGate`）：`then` 是卡上记的「答应之后要替他做的那件事」，订阅页 / 设置 › 订阅上点了
+    /// 「开始订阅」「兑换」被送来的才带；设置里的开关、别处摆的一律不传 = nil，行为不变。
+    /// 最后一轮已经摆着一张还没答的卡：照旧不摆第二张；这次带了 `then`（用户刚点了「开始订阅」/ 兑码，意图明确）⇒ 把那张旧卡的 `then` 改成这次的，
+    /// 点「好，可以」之后照样替他按那颗钮（旧卡押着一句话时顺序也照旧：`answerConsent` 先出订阅页、订上了再接着办那一句）；这次没带 `then` ⇒ 不动那张卡。
+    @MainActor static func showCard(router: AppRouter, chat: KeeperChat, onDeviceReady: Bool = OnDeviceModelGate.ready, then: StoreAction? = nil) {
+        router.showKeeperChat()             // 两格时设置还留在掌柜层、会话流在左格多一张同意卡（Duo 契约 §3.2，Q2）
+        var waitingCard: KeeperConsentCardModel?
+        for block in chat.turns.last?.blocks ?? [] {
+            if case .consent(let card) = block, card.decision == nil { waitingCard = card; break }
+        }
+        if let waitingCard {
+            if let then { waitingCard.then = then }
+            return
+        }
+        chat.begin(said: "", at: StreetClock.now()).add(.consent(KeeperConsentCardModel(onDeviceReady: onDeviceReady, then: then)))
     }
 
     /// 设置页拨了开关（或点了没订阅那一行 = 往开拨）。返回做了哪一种。

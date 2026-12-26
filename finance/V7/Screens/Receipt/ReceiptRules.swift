@@ -30,7 +30,10 @@ struct AmountInput: Equatable {
 
     init(currency: String, prefill: Double? = nil) {
         fractionDigits = MoneyRounding.minorUnits(currency)
-        if let prefill, prefill.isFinite, prefill != 0 {
+        if let d = MockupLongSum.prefillDigits {   // 调试口子（长数）
+            text = d
+            pristine = false
+        } else if let prefill, prefill.isFinite, prefill != 0 {
             text = ReceiptFormat.editable(prefill, currency)
             pristine = true
         } else {

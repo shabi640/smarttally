@@ -26,9 +26,10 @@ struct R8CConsentHelpUSTests {
     private static let secondEn = "What is sent: what you say (this message and this chat's earlier turns); the records the Keeper looks up to answer (receipts with their merchant, amount, date, note, place name and card name; IOUs and the names on them; fixed bills; income; savings goals; items under warranty; rules; change history; settings) and the few numbers it uses; context each time (date, time and time zone, language, home currency, period start and dates, shop names, current page, latest receipt number, unconfirmed drafts); and your subscription's status and renewal or expiry date."
 
     /// 第 3 段（不会发的有 + 留多久 + 隐私政策入口）在 r7d 里是「前半 + 后半」，R8C 在中间插一句：前半停在「地点只发名字。」，后半从「留多久：」起。
-    private static let thirdZhBefore = "不会发的有：整本账、备份和小票照片；小票上存的定位坐标也不发，地点只发名字。"
+    /// 2026-12-10：两种语言的开头换成带「截图本身」的新字（方案 §5.4，所有者批的）；开头以后的字（含「留多久」）逐字没动。
+    private static let thirdZhBefore = "不会发的有：整本账、备份、小票照片和截图本身；小票上存的定位坐标也不发，地点只发名字。"
     private static let thirdZhAfter = "留多久：我们的服务器只转手，不留这些内容。Anthropic 那边默认 30 天内删掉；被它的自动审查判成违规的，最长留 2 年；法律要求时会更久。不拿去训练模型。隐私政策的全文在设置最下面的「关于 Smart Tally」里。"
-    private static let thirdEnBefore = "What is never sent: the whole ledger, backups and receipt photos; the coordinates saved on a receipt aren't sent either, only the place name. "
+    private static let thirdEnBefore = "Never sent: the whole ledger, backups, receipt photos and the screenshot itself; nor the coordinates saved on a receipt, only the place name. "
     private static let thirdEnAfter = "Kept for: our server keeps none of it. Anthropic deletes it within 30 days by default; up to 2 years if flagged for a policy violation; longer if required by law. Never used for training. The full privacy policy is under About Smart Tally at the bottom of Settings."
 
     /// R8C 插进去的那一句（中文前后不加空格；英文句前的空格是原来 "only the place name." 后面那个，在 `thirdEnBefore` 的末尾，句后另加一个空格再接 "Kept for:"）。
@@ -80,7 +81,7 @@ struct R8CConsentHelpUSTests {
         #expect(a.lowerBound < b.lowerBound)
         #expect(b.lowerBound < c.lowerBound)
         let en = s.paras[3].body.en
-        let ea = try #require(en.range(of: "What is never sent:"))
+        let ea = try #require(en.range(of: "Never sent:"))
         let eb = try #require(en.range(of: "Sent to:"))
         let ec = try #require(en.range(of: "Kept for:"))
         #expect(ea.lowerBound < eb.lowerBound)
@@ -103,7 +104,7 @@ struct R8CConsentHelpUSTests {
 
     // MARK: - 字数、引号
 
-    /// 第 3 段（现在的第 4 段）量到的字符数：中文 237、英文 595（上限 `AssistantHelpIndex.paraCharLimit` = 600）。
+    /// 第 3 段（现在的第 4 段）量到的字符数（2026-12-10 换了开头：Python `len`，`build-help.py` 校验时同一个数）：中文 242、英文 595（上限 `AssistantHelpIndex.paraCharLimit` = 600）。
     @Test func paragraphsStayWithinTheCharLimit() throws {
         let s = try section()
         try #require(s.paras.count == 5)
@@ -112,7 +113,7 @@ struct R8CConsentHelpUSTests {
             #expect(p.body.zh.count <= limit, "第 \(i + 1) 段中文 \(p.body.zh.count) 字，超过 \(limit)")
             #expect(p.body.en.count <= limit, "paragraph \(i + 1) English is \(p.body.en.count) characters, over \(limit)")
         }
-        #expect(s.paras[3].body.zh.count == 237)
+        #expect(s.paras[3].body.zh.count == 242)
         #expect(s.paras[3].body.en.count == 595)
     }
 

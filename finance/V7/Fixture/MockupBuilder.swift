@@ -525,7 +525,8 @@ final class MockupBuilder {
 
     private func buildYen() {
         func yen(_ d: Int, _ h: Int, _ m: Int, _ shop: String, _ merchant: String, _ amount: Int, _ note: String?) {
-            receipt(at(2026, 10, d, h, m), shop, merchant, pence: amount, note: note, currency: "JPY", minorUnits: 1)
+            let tx = receipt(at(2026, 10, d, h, m), shop, merchant, pence: amount, note: note, currency: MockupFixture.debugStreetCurrency ?? "JPY", minorUnits: 1)
+            MockupLongSum.keepAsIs(tx.id)   // 调试口子 `-STLongSum JPY`：日元街本来就是日元，不跟着放大
         }
         // 10.07（25 屏今天的小票，逐张照抄）。
         yen(7, 7, 50, "Grocery", t("セブン-イレブン", "7-Eleven"), 480, t("早饭", "breakfast"))

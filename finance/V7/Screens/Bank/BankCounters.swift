@@ -80,7 +80,7 @@ struct BankVaultCounter: View {
             STSectionHeader(L("目标", "Goals"),
                             right: L("\(model.goals.count) 个 · 右上 ＋ 加一个", "\(model.goals.count) · ＋ top right to add one"))
             if model.goals.isEmpty {
-                STNote(L("还没有目标。右上 ＋ 开一个，不急的就不填日期。", "No goals yet. ＋ top right to add one; no rush, no date."))
+                STNote(L("还没有目标。右上 ＋ 开一个。", "No goals yet. ＋ top right to add one."))
             } else {
                 ForEach(model.goals, id: \.id) { g in
                     Button { onGoal(g.id) } label: {

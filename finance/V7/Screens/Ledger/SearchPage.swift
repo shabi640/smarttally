@@ -68,8 +68,8 @@ struct SearchPage: View {
             } else {
                 STNote(L("没找到。换个词，或者少筛一点。", "Nothing found. Try another word or fewer filters.", lang))
             }
-            STNote(L("搜店名、备注、金额，筛店、月份、标记；关掉的店的小票也搜得到。跟掌柜说「星巴克这个月」也一样。",
-                     "Search by place, note or amount; filter by shop, month or tag; receipts from closed shops still show up. Telling the Keeper “Starbucks this month” does the same.",
+            STNote(L("搜店名、备注、金额，筛店、月份、标记；关掉的店的小票也搜得到。跟掌柜说「咖啡这个月」也一样。",
+                     "Search by place, note or amount; filter by shop, month or tag; receipts from closed shops still show up. Telling the Keeper “Coffee this month” does the same.",
                      lang))
         }
         .onAppear(perform: consumePrefill)

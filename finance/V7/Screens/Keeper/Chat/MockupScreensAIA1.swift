@@ -96,7 +96,7 @@ enum MockupScreensAIA1 {
         deleteCard.state = .applied
         deleteCard.outcome = KeeperStubCopy.done(
             stamp: KeeperChatCopy.stampDeleted(lang), title: L("删了 \(merchant) \(money)", "Deleted \(merchant) \(money)", lang),
-            sub: L("14:06 · 章收回 \(stamps) 个 · 电力退回 \(money)", "14:06 · \(stamps) stamps back · power +\(money)", lang),
+            sub: L("14:06 · 章收回 \(stamps) 个 · 电力退回 \(money)", "14:06 · \(stamps == 1 ? "1 stamp" : "\(stamps) stamps") back · power +\(money)", lang),
             recordID: record.id, link: .route(.history, channel: .keeper))
         t1.add(.confirm(deleteCard))
 

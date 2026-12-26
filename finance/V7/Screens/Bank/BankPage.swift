@@ -39,6 +39,8 @@ struct BankPage: View {
     @State private var openedInitial = false
     /// 库存了一次 +1（`BankDataVersion`），柜台每次画都从引擎现读。
     @State private var version = 0
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     @Environment(AppRouter.self) private var router
 
@@ -49,7 +51,7 @@ struct BankPage: View {
 
     var body: some View {
         STPage(full: true) {
-            STBackHeader(back: BankCopy.backLabel(path: router.path, channel: router.channel), title: BankCopy.title(), tool: "plus",
+            STBackHeader(back: BankCopy.backLabel(path: router.path, channel: router.channel, revealed: router.backLabelChannel), title: BankCopy.title(), tool: "plus",
                          onBack: { router.pop() }, onTool: plusTapped)
             STShopSign(icon: "swap", name: BankCopy.title(), small: BankCopy.signSmall())
                 .stMargin(top: -4)
@@ -59,16 +61,17 @@ struct BankPage: View {
             }
             BankCounterContent(counter: counter, version: version, onRow: open, onGoal: saveInto)
             if counter != .ious {
-                // 底部 dock 盖着的那一截：dock 54 高、离屏幕底 30；页面底部已经让过 home 条（34）。
-                Color.clear.frame(height: 54 + 30 + 12 - 34)
+                // 底部 dock 盖着的那一截：dock 54 高、离屏幕底 30（Duo 24，读 `stPane.dockBottom`）；页面底部已经让过 home 条（34）。
+                STDockTail()
             }
         }
         .overlay(alignment: .bottom) {
-            BankDock(counter: counter, onIncome: { router.present(.incomeAdd) },
+            BankDock(counter: counter, fades: scrollsDown, onIncome: { router.present(.incomeAdd) },
                      onTakeOut: { router.present(.vaultSave(goalID: nil, withdraw: true)) },
                      onSave: { router.present(.vaultSave(goalID: nil, withdraw: false)) })
                 .ignoresSafeArea(.container, edges: .bottom)
         }
+        .stScrollsDown($scrollsDown)
         .overlay { localSheetLayer }
         .modifier(BankDataVersion(version: $version))
         .onAppear {
@@ -152,6 +155,7 @@ private struct BankCounterContent: View {
 /// 42 / 43 底部的 dock（kit.css `.dock { left: 16px; right: 16px; bottom: 30px }`，`.dock .bt { width: 100% }`）。
 private struct BankDock: View {
     let counter: BankCounter
+    var fades: Bool
     var onIncome: () -> Void
     var onTakeOut: () -> Void
     var onSave: () -> Void
@@ -161,12 +165,12 @@ private struct BankDock: View {
         case .ious:
             EmptyView()
         case .income:
-            STDock {
+            STDock(fades: fades) {
                 STButton(L("记一笔进账", "Log income"), icon: "plus", style: .lime, expand: true, action: onIncome)
             }
         case .vault:
             // 43：`<div class="btrow" style="margin:0">` —— 两颗等宽、gap 10。
-            STDock {
+            STDock(fades: fades) {
                 HStack(spacing: 10) {
                     STButton(L("取出来", "Take out"), icon: "undo", style: .paper, expand: true, action: onTakeOut)
                     STButton(L("往金库存", "Save to vault"), icon: "pig", style: .lime, expand: true, action: onSave)

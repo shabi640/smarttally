@@ -298,10 +298,6 @@ enum AssistantWriteToolsChatCopy {
                           (L("通知", "Notifications", lang), L("系统会问一次，要你自己点「允许」", "the system asks once; you tap \"Allow\" yourself", lang))]
                        : [(later, L("晚上不再提醒", "no more evening reminder", lang)),
                           (L("收摊", "Close up", lang), L("照样能收 · 忘了第二天补也算", "you can still close · next-day closes count", lang))]
-        case .sound:
-            title = on ? L("打开音效 · 打小票的声音", "Turn on sound · receipt printer", lang)
-                       : L("关掉音效 · 打小票的声音", "Turn off sound · receipt printer", lang)
-            lines = [(later, on ? L("打小票有声音", "printing makes a sound", lang) : L("打小票不出声", "printing is silent", lang))]
         case .locationOnReceipts:
             title = on ? L("小票带位置", "Receipts keep a location", lang) : L("小票不再带位置", "Receipts stop keeping a location", lang)
             lines = [(later, on ? L("快捷指令传来的位置会存上", "locations sent by Shortcuts are kept", lang)
@@ -332,7 +328,6 @@ enum AssistantWriteToolsChatCopy {
     static func toggleSentence(_ key: AssistantSettingKey, on: Bool, _ lang: String) -> String {
         switch key {
         case .closeReminder: return on ? L("打开收摊提醒", "turn on the closing reminder", lang) : L("关掉收摊提醒", "turn off the closing reminder", lang)
-        case .sound: return on ? L("打开音效", "turn on sound", lang) : L("关掉音效", "turn off sound", lang)
         case .locationOnReceipts: return on ? L("小票带位置", "keep locations on receipts", lang) : L("小票不带位置", "stop keeping locations", lang)
         case .lateEntryStamps: return on ? L("补记也盖章", "stamp late entries", lang) : L("补记不盖章", "don't stamp late entries", lang)
         case .boardWeekly: return on ? L("打开周一换告示", "turn on the Monday board", lang) : L("关掉周一换告示", "turn off the Monday board", lang)

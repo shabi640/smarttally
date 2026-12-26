@@ -3,7 +3,7 @@
 //  financeTests · v7 AI 接口批第四轮 · 单元 W8：现成的数（审查清单 B3；对方第一步审计的 T2 / T4 / T5；总控追加的「已还」）
 //
 //  一条清单一条测试，先红后绿：每条在 1a5f3663（W8 的基准）上都是红的（新参数被门回 invalid、新的格不存在、新工具不认识），
-//  改完绿。期望值全是手算的（数据见 `W8World.seedSpending` 那张表），或者拿界面上印着的同一个数对拍（钱庄页黑块、外币街那句「≈ … 只是参考」、
+//  改完绿。期望值全是手算的（数据见 `W8World.seedSpending` 那张表），或者拿界面上印着的同一个数对拍（钱庄页黑块、外币街那句「≈ …」、
 //  欠条弹层那句「还了 £200」）。
 //  只用基准里就有的符号（新工具按名字调），基准上编得过 —— 红的那一趟就是这么跑的。
 //  跑法：`bash scripts/v7/test.sh financeTests/AIW8ChecklistTests`
@@ -175,7 +175,7 @@ struct AIW8ChecklistTests {
     // MARK: B3「汇率和折算后的金额（外币街上印着，工具不给）」
 
     /// 新的只读工具 `get_exchange_rate`：汇率表就是外币街那一处读的那张缓存（这里经外币街那条路写进去），
-    /// 那条街的「≈ £310 只是参考」逐字对得上。
+    /// 那条街的「≈ £310」逐字对得上。
     @Test func exchangeRateIsTheForeignStreetsCachedRate() async throws {
         let w = try B3World()
         defer { w.tearDown() }

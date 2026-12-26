@@ -264,7 +264,7 @@ scripts/ailab/
 │   ├── delta-config.json      # P1/P3/P4：85 句（held-out 19；2026-10-19 实数）× 真实能力 + 运行时词表 + today 锚点 ⚠️ 每格 fieldPlans 都要有正向期望（读者门 EvalCorpusReaderGateTests）
 │   ├── out-of-scope.json      # P2：6 句 + P2-B 用哪套 schema
 │   ├── intent-route.json      # P5：83 句（held-out 17）
-│   ├── capability-route.json  # P6：181 句（held-out 50；2026-10-19 实数）+ 候选全集 51 条（生产顺序；P10 / threadcheck / trace 同读这一份）
+│   ├── capability-route.json  # P6：181 句（held-out 50；2026-10-19 实数）+ 候选全集 51 条（生产顺序；P10 / trace 同读这一份；threadcheck 2026-12-05 已删）
 │   ├── ledger-query.json      # P7：87 句（held-out 14）+ 运行时词表 + today 锚点
 │   ├── ledger-edit.json       # P8：61 句（held-out 12）+ 运行时词表（分类 / 账户）
 │   ├── ledger-sentence.json   # P9：84 句（held-out 14；2026-10-14 实数）⚠️ financeTests 里有一份逐字节副本，见 §3 末「漂移闸」

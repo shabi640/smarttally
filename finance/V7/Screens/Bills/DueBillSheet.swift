@@ -8,6 +8,8 @@
 //  电力 不算（固定账单）/ 下一张 12.24 再问 · 想改成自动去固定账单 → 数字键盘 →「这月没有 · 跳过」+「就 £68.40 · 打小票」。
 //  打小票 → `BillsEngine.post`（记今天、前进一期、回执可撤销）→ `router.show(.printed(receiptID:))`（U2 的打印覆盖层，会收掉弹层）；
 //  跳过 → `BillsEngine.skipThisPeriod`。去路（UI-SPEC §3.13）：「打小票」「跳过」→ 02（弹层收起就是街区）；点暗幕 → 49。
+//  两颗钮永远并排、打数字时键盘不跳（题 619 A 第 20 处，`holdsRow`）：放不下时钮里的字在「 · 」后折两行。
+//  放大显示的 320 上（题 619 A · T2）数字键盘钉在两颗钮上面（`STBottomSheet(pad:, padSlot: .tightOnly)`），被截的是上面的小票说明；别的屏照旧在中段里。
 //  几条同一天到（UI-SPEC §3.14「弹层一张接一张」）：跳过 → 直接开下一张；打了 → 等打出来的小票收起再开下一张（`BillDueChain`）。
 //
 
@@ -43,6 +45,8 @@ private struct DueBillSheetBody: View {
 
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
+    @Environment(\.stPane) private var pane
+    @Environment(\.stTight) private var tight
 
     @State private var input: AmountInput
     @State private var failed: String?
@@ -55,7 +59,8 @@ private struct DueBillSheetBody: View {
     var body: some View {
         let value = input.value ?? 0
         let selected = model.chips.selected(for: input.value, currency: model.currency)
-        STBottomSheet(title: model.title, sub: model.sub) {
+        let slot = STNumPadFit.slotsPadInSheet(hasPad: true, pane: pane, only: .tightOnly, tight: tight)
+        STBottomSheet(title: model.title, sub: model.sub, padSlot: .tightOnly, holdsRow: true) {
             if let failed { STNote(failed, color: ST.Color.orange) }
             STAmountBox(currency: model.box, amount: input.display)
             STFilters(items: model.chips.map { STFilterItem.chip($0.label, id: $0.id) },
@@ -63,11 +68,13 @@ private struct DueBillSheetBody: View {
                 if let chip = model.chips.first(where: { $0.id == item.id }) { input.set(chip.value, currency: model.currency) }
             }
             STReceipt(lines: model.lines.map(\.pair))
-            STNumPad { input.press($0) }
+            if !slot { STNumPad { input.press($0) } }
+        } pad: {
+            if slot { STNumPad { input.press($0) } }
         } buttons: {
-            STButton(BillCopy.skipButton(), style: .paper, small: true, expand: true, action: skip)
+            STButton(BillCopy.skipButton(), style: .paper, small: true, expand: true, wrap: .side, action: skip)
             STButton(BillCopy.printButton(BillFormat.exact(value, model.currency)), icon: input.isPositive ? "check" : nil,
-                     style: input.isPositive ? .lime : .dim, small: true, expand: true, action: post)
+                     style: input.isPositive ? .lime : .dim, small: true, expand: true, wrap: .main, action: post)
         }
     }
 

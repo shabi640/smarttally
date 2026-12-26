@@ -120,6 +120,84 @@ struct KeeperEngineTests {
         #expect(d.ledgerEntryKind == .loanOut)
     }
 
+    /// 1.1（RULINGS 第 202–204 条）：没联网时「帮 / 替 X 垫」读出 X ⇒ 走借出草稿（和 Siri 同一个函数 `SiriSentenceJudge`）。
+    @Test func frontedForAPersonIsAnIOUOwedToMe() async throws {
+        let w = try KeeperWorld()
+        for (said, who, amount) in [("帮同事垫了 50", "同事", 50.0), ("替小王垫了 120", "小王", 120.0)] {
+            let out = await w.say(said)
+            guard let d = draft(out) else { return }
+            #expect(d.entry == .lent, "\(said)")
+            #expect(d.merchant == who, "\(said)")
+            #expect(d.signedAmount == amount, "\(said)")
+            #expect(d.ledgerEntryKind == .loanOut, "\(said)")
+            #expect(!d.stickers.contains(.claim), "\(said)")
+        }
+        let en = try KeeperWorld(lang: "en")
+        let out = await en.say("fronted 50 for Sam")
+        guard let d = draft(out) else { return }
+        #expect(d.entry == .lent && d.merchant == "Sam" && d.signedAmount == 50)
+    }
+
+    /// 1.1：「替 / 帮 X 垫付了 120」（带「付」字）改前被 1.0 收走金额、回「多少钱？」；现在和「垫了」一样读出金额、走借出。
+    @Test func frontedPayForAPersonReadsTheAmount() async throws {
+        let w = try KeeperWorld()
+        for said in ["替小王垫付了 120", "帮小王垫付了 120", "帮忙给小王垫付了 120", "幫小王墊付了 120"] {
+            let out = await w.say(said)
+            guard let d = draft(out) else { return }
+            #expect(d.entry == .lent, "\(said)")
+            #expect(d.merchant == "小王", "\(said)")
+            #expect(d.signedAmount == 120, "\(said)")
+            #expect(d.ledgerEntryKind == .loanOut, "\(said)")
+        }
+    }
+
+    /// 戊 1（2026-12-16 补，RULINGS 203）：没联网时「别人替你付」的句子不出草稿（1.0 的「垫」= 报销、方向记反），走「读不出就说要联网」。
+    @Test func paidForYouOfflineSaysItNeedsTheCloud() async throws {
+        let w = try KeeperWorld()
+        for said in ["小王给我垫了 24", "同事帮我们垫了 300", "室友垫了 60", "朋友替我墊付了 50", "我老公垫的 800", "老婆替我们付了 80"] {
+            let out = await w.say(said)
+            #expect(out.sayText == KeeperCopy.outOfScope("zh-Hans"), "\(said) → \(out.shape)")
+        }
+        let en = try KeeperWorld(lang: "en")
+        for said in ["Tom paid £20 for me", "Sam covered 12 for me", "My sister picked up the bill for us 80", "Tom fronted me 30"] {
+            let out = await en.say(said)
+            #expect(out.sayText == KeeperCopy.outOfScope("en"), "\(said) → \(out.shape)")
+        }
+    }
+
+    /// 我替别人垫的、名字读得出来的，照旧走借出（和上面那族分开）；名字只读到动作之前。
+    @Test func frontedNameStopsBeforeTheAction() async throws {
+        let w = try KeeperWorld()
+        for (said, who) in [("替同事买咖啡垫了 30", "同事"), ("帮小王买奶茶垫了 18", "小王"), ("给小王垫了 24", "小王"), ("替 Tom 垫了 30", "Tom"), ("我帮小王垫了 50", "小王")] {
+            let out = await w.say(said)
+            guard let d = draft(out) else { Issue.record("\(said) → \(out.shape)"); continue }
+            #expect(d.entry == .lent && d.merchant == who, "\(said) → \(out.shape)")
+        }
+    }
+
+    /// 句子里同时说了 AA：没联网的 AA 那条路本来就不认「别人付的」（路由先把它落成 `outOfScope`），所以也照样走「要联网」，不出草稿（2026-12-16 实测）。
+    @Test func paidForYouWithAAOfflineStillNeedsTheCloud() async throws {
+        let w = try KeeperWorld()
+        for said in ["小王垫了 96，四个人 AA", "小王给我垫了 96，我们 4 个人 AA"] {
+            let out = await w.say(said)
+            #expect(out.sayText == KeeperCopy.outOfScope("zh-Hans"), "\(said) → \(out.shape)")
+        }
+    }
+
+    /// 只说「垫了」、或说到公司 / 老板 / 报销 ⇒ 照旧等公司报销（贴「报销」、不是借出）。
+    @Test func frontedWithoutAPersonOrForTheCompanyStaysAClaim() async throws {
+        let w = try KeeperWorld()
+        for said in ["我先垫了 120", "帮老板垫了 200", "帮同事垫了 50，找公司报销"] {
+            let out = await w.say(said)
+            guard let d = draft(out) else { return }
+            #expect(d.stickers.contains(.claim), "\(said)")
+            #expect(d.entry != .lent, "\(said)")
+        }
+        let en = try KeeperWorld(lang: "en")
+        guard let d = draft(await en.say("fronted 50 for work")) else { return }
+        #expect(d.stickers.contains(.claim) && d.entry != .lent)
+    }
+
     @Test func borrowedIsAnIOUTheOtherWay() async throws {
         let w = try KeeperWorld()
         let out = await w.say("问小王借了 500")

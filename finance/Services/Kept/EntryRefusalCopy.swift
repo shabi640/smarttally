@@ -56,13 +56,13 @@ enum EntryRefusalCopy {
                      "The time you mentioned doesn’t match the last saved entry. Open the entry you want to change.",
                      lang)
         case .emptyLedger:
-            return L("账本里还没有账。说「星巴克 32」就能记一笔。",
-                     "Your ledger is empty. Say “Starbucks 32” to log an entry.",
+            return L("账本里还没有账。说「咖啡 32」就能记一笔。",
+                     "Your ledger is empty. Say “Coffee 32” to log an entry.",
                      lang)
         case .noMatch:
             // ⚠️ ⛔ 别说「说清楚是哪家店」——他**已经说了**，只是没对上。
-            return L("按你说的条件一笔都没对上。换个时段或者换家店试试，比如「上个月星巴克那笔」。",
-                     "Nothing matched what you described. Try another stretch of time or another shop — for example “that Starbucks entry last month”.",
+            return L("按你说的条件一笔都没对上。换个时段或者换家店试试，比如「上个月咖啡那笔」。",
+                     "Nothing matched what you described. Try another stretch of time or another shop — for example “that coffee last month”.",
                      lang)
         case .tooMany:
             return L("对上了 \(rejection.matchedCount) 笔。说个金额或日期缩到一笔。",
@@ -97,8 +97,8 @@ enum EntryRefusalCopy {
     static func entryEdit(_ refusal: EntryEditRefusal, lang: String) -> String {
         switch refusal {
         case .currencyChangeNotSupported:
-            return L("这里只能改金额。要改币种，请打开这笔账的详情页。",
-                     "Only the amount can be changed here. To change the currency, open the entry details.",
+            return L("币种改不了；记错了币种，删掉再记一次。",
+                     "The currency can’t be changed; if it’s wrong, delete the entry and log it again.",
                      lang)
         case .amountUnreadable:
             return L("我没读出要改成多少。用阿拉伯数字说一遍，比如「那笔应该是 4.5」。",
@@ -106,9 +106,9 @@ enum EntryRefusalCopy {
                      lang)
         case .amountOutOfRange:
             // ⚠️ 三种成因合成一句（0 / 已经是这个数 / 退款方向），而**下一步只有一条**：
-            //    换一个不是 0 的数再说一遍；要记退款去详情页。
-            return L("金额不能是 0，也不能和原来一样。换一个数再说；要改成退款，请到那一笔的详情页。",
-                     "The amount can’t be 0 or the same as before. Try another number; to make it a refund, open the entry itself.",
+            //    换一个不是 0 的数再说一遍；要改成退款去它的小票页贴「退款」（1.1：退款是小票上的一张贴纸）。
+            return L("金额不能是 0，也不能和原来一样。换一个数再说；要改成退款，到它的小票页贴「退款」。",
+                     "The amount can’t be 0 or the same as before. Try another number; to make it a refund, add the “Refund” sticker on its receipt page.",
                      lang)
         case .warrantyDateUnclear:
             // ⭐ AW4 ㉔（2026-11-01，AW5-F02 · 裁定 D-5 = 方案 A）：「N 年」那一句教的是**点名这一笔的整句**
@@ -126,8 +126,8 @@ enum EntryRefusalCopy {
             return L("那个日子已经过去了 —— 是不是年份说错了？",
                      "That date has already passed — did you mean a different year?", lang)
         case .notAnOpenClaim:
-            return L("那一笔不是还没报回来的垫付。要先把它标成垫付吗？",
-                     "That entry isn’t an outstanding claim. Mark it as a claim first?",
+            return L("那一笔不是还在等到账的报销。要报销，先在它的小票页贴「报销」。",
+                     "That entry isn’t a claim waiting to be paid back. To claim it, add the “Claim” sticker on its receipt page.",
                      lang)
         case .receivedUnreadable:
             return L("实收多少？用阿拉伯数字说一遍，比如「只报回来 30」。",
@@ -141,12 +141,12 @@ enum EntryRefusalCopy {
                      lang)
         case .noCounterparty:
             // ⚠️⚠️ **两句出路，缺一不可**（2026-09-02 本机实跑改的）：这一档有**两种**成因 ——
-            //   ① 句子里没点名（说个名字就好）；② 点了名，但「借出借入」里**根本没有
-            //   跟这个人的账**。而 ② 正是 B4-06 之前 `Zhang San paid me back 200`
+            //   ① 句子里没点名（说个名字就好）；② 点了名，但钱庄的借还里**根本没有
+            //   跟这个人的欠条**。而 ② 正是 B4-06 之前 `Zhang San paid me back 200`
             //   落在「记一笔」上时唯一被服务到的那一族用户 —— 只说「说个名字」
             //   等于把他们扔在半路（他们说的名字没错，错的是账本里没有那笔借出）。
             //   ⇒ 第二句把那条路补回来。
-            return L("我在「借出借入」里没找到跟这个人的账。说个名字试试，比如「老王把欠我的还了」；要记一笔新的借出，说「借给老王 200」。",
+            return L("我在钱庄的借还里没找到跟这个人的欠条。说个名字试试，比如「老王把欠我的还了」；要记一笔新的借出，说「借给老王 200」。",
                      "I couldn’t find an IOU with that person. Try naming them — for example “Wang paid me back” — or say “lent Wang 200” to log a new loan.",
                      lang)
         case .ambiguousCurrency:
@@ -156,9 +156,9 @@ enum EntryRefusalCopy {
                      lang)
         // ⭐ 落库那一步才看得出来的四档（⛔ 一句都不许再借 OCR 那句「没有检测到文本」）。
         case .alreadyFiled:
-            // ⚠️ 逐字复用 `IOUView.requestDoor` 那句现成的（⛔ 别另写一句）。
-            return L("这些账已经都收进已结清了。",
-                     "These entries are already filed under Settled.", lang)
+            // ⚠️ 与 `IOUSettleLedger.Refusal.nothingToFile` 那句逐字同一句（`AW4FixesTests` 钉着两份相等；⛔ 别另写一句）。
+            return L("这些欠条已经都结清了。",
+                     "These IOUs are already settled.", lang)
         case .entryGone:
             return L("那一笔在这中间已经不在账本里了，再说一次。",
                      "That entry left the ledger in the meantime — say it again.",
@@ -174,7 +174,7 @@ enum EntryRefusalCopy {
             // ⚠️ 逐字复用 `IOUView` 那句现成的措辞族（⛔ 别另写一句）。
             // ⚠️⚠️ 它与 `.alreadyFiled` / `.bucketGone`（这一族）、`.receiptGone`（定位那一族）是
             //    **这二十二句里仅有的四条没有下一步的**，而那是刻意的：四句都是**事实陈述**
-            //    （这个人已经两清了 / 已经全部收进已结清 / 那几笔不在了 / 那一笔不在了）——
+            //    （这个人已经两清了 / 那几张欠条已经全部结清了 / 那几笔不在了 / 那一笔不在了）——
             //    编一句「要不要记一笔新的借出」是把一个用户没提过的动作塞给他。
             //    `everyRefusalOffersAWayOut` 那条测试逐条豁免这四档并写着同一条理由。
             //    （2026-09-28 订正：这里原来写「十八句里仅有的两条」—— 落库那四档当时没数进去。）

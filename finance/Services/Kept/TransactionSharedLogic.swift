@@ -14,7 +14,7 @@ import Foundation
 /// 这一笔要不要、以及怎么写进规则表。
 ///
 /// ⚠️ 三态刻意分开，别合并回一个 `Bool`。
-/// `TransactionManager.swift:152-159` 记着合并版的下场：AI 的猜测和用户的确定意图
+/// `TransactionManager.upsertRule` / `learnRuleIfAbsent` 两个入口分开写，记着合并版的下场：AI 的猜测和用户的确定意图
 /// 走同一个「永不覆盖」的写入口，于是用户改了分类、规则表里那条错的还在，
 /// 同商户下次继续错 —— 账本「越用越错」就是这么来的。
 enum RuleIntent {
@@ -103,7 +103,10 @@ struct TransactionSharedLogic {
                               /// 与一句话记账那条路；值同样来自代码侧词表
                               /// （`LedgerSentenceRules.taxPolarity`）。
                               taxTag: String? = nil,
-                              presetEntryID: UUID? = nil) throws -> TransactionManager.SaveOutcome {
+                              presetEntryID: UUID? = nil,
+                              /// 这一笔从哪条路进来的（`ReceiptSource`：一句话记账 = `shortcut`，截图 = `ocr`，刷卡 = `shortcut`）。
+                              /// **有默认值**：没传 = 不写，别的调用点一个字节没动。原样递给 `TransactionManager.save(source:)`。
+                              source: String? = nil) throws -> TransactionManager.SaveOutcome {
         // 数据库降级时**不能**假装保存成功。内存容器里记的账一退出就没了，
         // 让用户以为记上了比直接报错更糟 —— 和 ContentView 拦住记账入口是同一条原则。
         guard !SharedModelContainer.shared.isDegraded else {
@@ -128,7 +131,7 @@ struct TransactionSharedLogic {
 
         // 2. 直接保存 (TransactionManager 内部会自动处理分类创建等逻辑)
         //
-        // ⚠️ 空分类必须还原成 nil，不能原样传空串。`TransactionManager.swift:36` 只认
+        // ⚠️ 空分类必须还原成 nil，不能原样传空串。`TransactionManager.save` 里「没分类」那道判据只认
         // `nil` 和 `"Uncategorized"` 两种「没分类」，传 `""` 会绕过规则查表、
         // 直接写出一条**分类是空字符串**的记录（列表和分析页都会多出一个无名分组）。
         // 手动表单允许分类留空，所以这条路是真会走到的。
@@ -152,18 +155,19 @@ struct TransactionSharedLogic {
             unit: unit,
             splitTag: splitTag,
             taxTag: taxTag,
-            presetID: presetEntryID
+            presetID: presetEntryID,
+            source: source
         )
         let savedTransaction = outcome.transaction
 
         // 2.5 幂等守卫的补丁。
         //
-        // `TransactionManager.swift:51-65` 在「同商户 + 同金额 + 同币种 + 60 秒内」时
+        // `TransactionManager.save` 里的幂等守卫在「同商户 + 同金额 + 同币种 + 60 秒内」时
         // 直接把**已存在**那一笔还回来。守卫本身是对的（防连点两次快捷指令），
         // 但它的去重键里没有分类 —— 于是「只改分类、不改金额」这个**最常见的纠错动作**
         // 会被它整个吞掉：用户在卡片上把分类改对了，存回来的却是改之前那一笔。
         // 这里显式纠正。走 `updateCategory` 是因为它是全 App 唯一的分类修改实现
-        // （带 trim + 判空 + ensureCategoryExists，见 TransactionManager.swift:217）。
+        // （带 trim + 判空 + ensureCategoryExists，见 `TransactionManager.updateCategory`）。
         //
         // ⚠️ **必须 `categoryIsExplicit` 才能改**。否则这个补丁自己会变成一个毒化路径：
         // 用户 30 秒前刚把这笔 Tesco 手工改成「日用」，此刻重跑一次快捷指令、

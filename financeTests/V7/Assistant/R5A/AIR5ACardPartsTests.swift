@@ -32,16 +32,16 @@ struct AIR5ACardPartsTests {
 
     // MARK: - 字（中文照稿图 187 / 188，英文照 i18n-en-9.js）
 
-    /// 187：大数下面那一行「另有 €40 · 1 张 · 不和英镑相加」/ "plus €40 · 1 IOU · kept apart from pounds"。
+    /// 187：大数下面那一行「另有 €40 · 1 张」/ "plus €40 · 1 IOU"。
     @Test func alsoLineMatchesMockup187() {
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(euroOthers(), "zh-Hans") == "另有 €40 · 1 张 · 不和英镑相加")
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(euroOthers(), "en") == "plus €40 · 1 IOU · kept apart from pounds")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(euroOthers(), "zh-Hans") == "另有 €40 · 1 张")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(euroOthers(), "en") == "plus €40 · 1 IOU")
         #expect(KeeperAnswerCurrencyCopy.alsoLine(nil, "zh-Hans") == nil)
-        // 几个币种（稿图没画）：一个币种一截，「、」/ ", " 隔开，末尾说一次。
+        // 几个币种（稿图没画）：一个币种一截，「、」/ ", " 隔开。
         let two = KeeperAnswerOthers(main: "GBP", items: [.init(code: "EUR", total: 40, count: 1), .init(code: "JPY", total: 5000, count: 2)],
                                      unit: .receipts)
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(two, "zh-Hans") == "另有 €40 · 1 张、¥5,000 · 2 张 · 不和英镑相加")
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(two, "en") == "plus €40 · 1 receipt, ¥5,000 · 2 receipts · kept apart from pounds")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(two, "zh-Hans") == "另有 €40 · 1 张、¥5,000 · 2 张")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(two, "en") == "plus €40 · 1 receipt, ¥5,000 · 2 receipts")
     }
 
     /// 187 / 188：小票里那道小标题。
@@ -52,7 +52,7 @@ struct AIR5ACardPartsTests {
         let yen = KeeperAnswerOthers.Item(code: "JPY", total: 5000, count: 1)
         #expect(KeeperAnswerCurrencyCopy.head(yen, unit: .payments, "zh-Hans") == ("JPY · 日元 · 另算", "1 笔 · ¥5,000"))
         #expect(KeeperAnswerCurrencyCopy.head(yen, unit: .payments, "en") == ("JPY · YEN · KEPT APART", "1 payment · ¥5,000"))
-        // 一个币种里钱的方向不止一个：不印合计，只印张数（不相加也不相抵）。
+        // 一个币种里钱的方向不止一个：不印合计，只印张数（几个方向的钱不加成一个数）。
         let mixed = KeeperAnswerOthers.Item(code: "JPY", total: nil, count: 2)
         #expect(KeeperAnswerCurrencyCopy.head(mixed, unit: .entries, "zh-Hans").right == "2 笔")
         #expect(KeeperAnswerCurrencyCopy.head(mixed, unit: .entries, "en").right == "2 entries")
@@ -62,15 +62,6 @@ struct AIR5ACardPartsTests {
     @Test func columnAlsoMatchesMockup188() {
         #expect(KeeperAnswerCurrencyCopy.columnAlso("¥5,000", count: 1, unit: .payments, "zh-Hans") == "另有 ¥5,000 · 1 笔")
         #expect(KeeperAnswerCurrencyCopy.columnAlso("¥5,000", count: 1, unit: .payments, "en") == "plus ¥5,000 · 1 payment")
-    }
-
-    /// 187 第 5 条：说名字，不说代号。
-    @Test func keptApartSaysTheName() {
-        #expect(KeeperAnswerCurrencyCopy.keptApart("GBP", "zh-Hans") == "不和英镑相加")
-        #expect(KeeperAnswerCurrencyCopy.keptApart("GBP", "en") == "kept apart from pounds")
-        #expect(KeeperAnswerCurrencyCopy.keptApart("jpy", "zh-Hans") == "不和日元相加")
-        #expect(KeeperAnswerCurrencyCopy.keptApart("HKD", "zh-Hans") == "不和港币相加")
-        #expect(KeeperAnswerCurrencyCopy.keptApart("EUR", "en") == "kept apart from euros")
     }
 
     // MARK: - 187 钱庄的卡（规则那条路 / `get_bank(show: true)` 同一张）
@@ -85,7 +76,7 @@ struct AIR5ACardPartsTests {
         let card = KeeperChatMapper.answerParts(a, lang: "zh-Hans").card
         #expect(card.others == euroOthers())
         #expect(card.big == "£286.00")
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans") == "另有 €40 · 1 张 · 不和英镑相加")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans") == "另有 €40 · 1 张")
         let s = KeeperAnswerSections.make(card, context: w.context, lang: "zh-Hans")
         #expect(s.rows.map(\.id) == [IDs.iouMing, IDs.iouZhou, IDs.iouLi, IDs.claimUber, euro].map(\.uuidString))
         #expect(s.heads == [euro.uuidString: KeeperSlipCurHeadModel(left: "EUR · 欧元 · 另算", right: "1 张欠条 · €40")])
@@ -95,12 +86,12 @@ struct AIR5ACardPartsTests {
         #expect(collapsed.map(\.id) == [IDs.iouMing, IDs.iouZhou, IDs.iouLi].map(\.uuidString))
     }
 
-    /// 「我还欠谁钱」那张卡（94，一张欠条一行）：Lucas €15 那张也上卡、排在后面、前面一道小标题；大数下面「另有 €15 · 1 张 · 不和英镑相加」。
+    /// 「我还欠谁钱」那张卡（94，一张欠条一行）：Lucas €15 那张也上卡、排在后面、前面一道小标题；大数下面「另有 €15 · 1 张」。
     @Test func iOweCardPutsTheEuroIOUAfterAHead() throws {
         let w = try KeeperWorld()
         let euro = try lucas(w.context, .iOwe, amount: 15)
         let card = try #require(KeeperIOUOweCard.card(context: w.context, now: MockupFixture.now, lang: "zh-Hans", home: "GBP"))
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans") == "另有 €15 · 1 张 · 不和英镑相加")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans") == "另有 €15 · 1 张")
         let s = KeeperAnswerSections.make(card, context: w.context, lang: "zh-Hans")
         #expect(s.rows.map(\.id) == [IDs.iouWangBorrowed, euro].map(\.uuidString))
         #expect(s.heads[euro.uuidString] == KeeperSlipCurHeadModel(left: "EUR · 欧元 · 另算", right: "1 张欠条 · €15"))
@@ -114,11 +105,11 @@ struct AIR5ACardPartsTests {
         let w = try KeeperWorld()
         _ = try lucas(w.context, .iOwe, amount: 15)
         #expect(KeeperIOUOweCard.say(context: w.context, lang: "zh-Hans", home: "GBP")
-                == "你欠着 1 张，一共 £300：小王 £300。另有 Lucas €15.00，不和英镑相加。")
+                == "你欠着 1 张，一共 £300：小王 £300。另有 Lucas €15.00。")
         let en = try KeeperWorld(lang: "en")
         _ = try lucas(en.context, .iOwe, amount: 15)
         #expect(KeeperIOUOweCard.say(context: en.context, lang: "en", home: "GBP")
-                == "You owe on 1 IOU, £300 in total: Wang £300. Plus Lucas €15.00, kept apart from pounds.")
+                == "You owe on 1 IOU, £300 in total: Wang £300. Plus Lucas €15.00.")
     }
 
     /// 只有一个币种：没有 `others`、行原样、没有小标题（84 / 94 的夹具）。
@@ -175,7 +166,7 @@ struct AIR5ACardPartsTests {
         let a = try #require(await w.say("谁还欠我钱").answer)
         let card = KeeperChatMapper.answerParts(a, lang: "zh-Hans").card
         let report = KeeperHeadlessCards.json(.answer(card), context: w.context, lang: "zh-Hans")
-        #expect(report["also"]?.stringValue == "另有 €40 · 1 张 · 不和英镑相加")
+        #expect(report["also"]?.stringValue == "另有 €40 · 1 张")
     }
 
     /// 190：欠条那两栏的卡下面，欠条本身那几行也带方向标（两个方向都有时每一行都带）。
@@ -221,13 +212,13 @@ struct AIR5ACardPartsTests {
         _ = try #require(await w.call(.showReceipts, [:]).b1OK)
         guard case .answer(let card)? = w.blocks.last else { throw Missing.card }
         #expect(card.split == nil)
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans") == "另有 \(STMoney.compact(yen.amount, "JPY")) · 1 张 · 不和英镑相加")
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans") == "另有 \(STMoney.compact(yen.amount, "JPY")) · 1 张")
         let s = KeeperAnswerSections.make(card, context: w.context, lang: "zh-Hans")
         #expect(s.heads[yen.id.uuidString]?.left == "JPY · 日元 · 另算")
         #expect(s.rows.last?.amount == STMoney.symbol("JPY") + STMoney.bare(yen.amount, "JPY"))
     }
 
-    /// `get_spending(show: true)`：10 月有日元街 —— 别的币种是一行「另有 ¥58,900 · 23 张 · 不和英镑相加」（数 = 返回里那一格的合计和张数）。
+    /// `get_spending(show: true)`：10 月有日元街 —— 别的币种是一行「另有 ¥58,900 · 23 张」（数 = 返回里那一格的合计和张数）。
     @Test func spendingCardHasTheAlsoLine() async throws {
         let w = try B3World()
         defer { w.tearDown() }
@@ -237,7 +228,7 @@ struct AIR5ACardPartsTests {
         let total = try #require(yen["total"]?.b3Number), count = try #require(yen["count"]?.intValue)
         #expect(card.others == KeeperAnswerOthers(main: "GBP", items: [.init(code: "JPY", total: total, count: count)], unit: .receipts))
         #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans")
-                == "另有 \(STMoney.compact(total, "JPY")) · \(count) 张 · 不和英镑相加")
+                == "另有 \(STMoney.compact(total, "JPY")) · \(count) 张")
     }
 
     /// 掌柜引擎那条路（没联网的规则）：「上个月呢」那张卡同样有大数下面那一行。
@@ -252,6 +243,6 @@ struct AIR5ACardPartsTests {
         #expect(others.items.first?.total == 1840)
         let card = KeeperChatMapper.answerParts(a, lang: "zh-Hans").card
         let line = try #require(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans"))
-        #expect(line.hasPrefix("另有 ¥1,840 · ") && line.hasSuffix(" 张 · 不和英镑相加"), "\(line)")
+        #expect(line.hasPrefix("另有 ¥1,840 · ") && line.hasSuffix(" 张"), "\(line)")
     }
 }

@@ -8,6 +8,7 @@
 //     ├─ 先让路：到点的预览作废 / 提醒（`expireDue`），上一句还停在卡上的工具调用回 `awaiting_user`（`yieldWaiting`）
 //     ├─ 切到掌柜频道、回到根页，开一轮（屏幕状态在切之前拍：`ref: on_screen` 指用户停着的那张小票页）
 //     ├─ 还没问过联网同意 → 这一轮先摆同意卡，这句话先押着；答完在同一轮上接着办（`answerConsent`）
+//     ├─ 同意了、订着、美国、点的是旧卡（版本 < 2）→ 同样先摆卡（页眉「新加了一行」）、押着这句话（再摆，`cardRepromptDue`）
 //     ├─ 选大脑（`AssistantBrainPolicy`，每一句现读同意）：同意 → 云端；不同意 → 端侧 / 只有规则
 //     ├─ 云端先过放手的闸（`KeeperHandoff`，RULINGS H1-78）：留给规则的一小撮交引擎（`reply(scope: .cloud)`），其余直接交工具循环
 //     │    （第四轮 W14 · H4-104 起联网时不再走抽取：引擎在 `.cloud` 一次模型都不问，规则没接住就升级 `cloudNoModel`）
@@ -59,6 +60,23 @@
 //  · 下一句改口模型重提一张草稿（跟进后的规矩，见 `supersededDrafts`）：线上只有一张 ⇒ 照改前顶掉；几张 ⇒ 只顶同商户的 / 认不出商户的，
 //    两边都写了商户、商户不同的留着（W18 第一版用的是整张 `sameEntry`，改日子 / 币种的改口会留下两张）。
 //    掌柜引擎自己摆草稿（`afterEngineReply`）那一支没动。
+//
+//  下一版 · 中国内地（所有者 2026-11-24）：同意按「区」分开记，同意卡上写的是哪一区（`KeeperConsentCardModel.region`），点「好，可以」时把这一区记下
+//  （`consentRegionWriter`；设置里那颗开关往开拨直接记回同意、⛔ 不写区；点「先不用」不动区）。转发服务换票说的一区与同意那一区对不上
+//  （`AssistantTransportError.consentRegionChanged`，这一次一句话都没发）⇒ `landRegionChanged`：回到没问过、这一轮摆一张写着新一区的同意卡、押着这一句，
+//  答了「好」照现成的 `answerConsent` 在同一轮上接着办；不放「再试一次」、不说「连不上」。
+//  手机上的 Apple 模型在内地店面不调（`OnDeviceModelGate.ready`，默认的 `onDeviceReady` 走它）：内地掌柜只走千问。
+//
+//  下一版 · 截图记账交给掌柜 AI 读（所有者 2026-12-06 题 490 / 491 = A、500；方案 §2.5）：同意卡多了一行、「不会发」带上「截图本身」（只美国那张卡），卡有了版本（`AssistantConsentStore.cardRev`，
+//  没有这个键 = 1）。在美国那张卡上点「好，可以」记 2（`answerConsent`，和记区同一处；设置里自己关掉的再打开不动版本）。同意了、订着、同意的那一区和显示用的那一区都是美国、版本 < 2 的人，
+//  下次对掌柜说话时（`submit`）照「没问过」那一支先摆卡（`KeeperConsentCardModel.reprompt`，页眉换字）、押着这句话；答「好」走现成的 `answerConsent` 在同一轮上接着办，答「先不用」= 关掉联网
+//  （和卡本来的意思一样）。**只挡 `submit`**，谁最后进 `submit` 谁就被挡：掌柜条回车 / →、深链、90 屏的例句（`KeeperBridge.submit`），
+//  贴纸（含 `ask_choice` 的贴纸）和别的 `.say` 去处（`actions.perform(.say)`，`KeeperConversationActions`）都会被再摆挡；
+//  「再试一次」（`retry`）找得到那一轮时不挡（原地 `run`），找不到那一轮退回 `submit` 时挡；
+//  「让掌柜联网」的重办（`offerConsent` → `rerun`）、答完卡之后接着办押着的那句（`answerConsent`）不挡。
+//  和换区重摆（`landRegionChanged`）两条路的先后：再摆在发之前判（`submit` 里），换区重摆要等发出去、服务器说了一区之后才知道（`landOffline`），一句话里先后不会同时成立 ——
+//  先再摆；答了「好」接着办那一发要是撞上换区，再走换区那一支（同意写回「没问过」，版本跟着清）。内地店面（显示用的那一区是内地）的老用户不再摆这一张（那张卡是内地卡，没有新那一行）。
+//  默认**不查**（`cardRevReader` 是 nil）：单测 / 无界面入口（`KeeperHeadless`）用假的同意读写，不该碰真的卡版本；App 里 `RootComposition.wire` 调 `useLiveCardRevision()` 接上真的。
 //
 //  第五轮新稿 R5B（稿图 186 · UI-SPEC §3.24；docs/v7/ai/R5B-NOTES.md）：重试也没用的那几种（`noRetryLine`）先办成了一张卡再撞上的，
 //  那一句排在卡后面（`KeeperChatBlock.line`），不再印在卡的上面；字照设计改了的那几句在 `KeeperConversationCopy`。
@@ -189,6 +207,23 @@ final class KeeperConversation {
     /// 无界面入口与单测换成自己的，⛔ 不碰用户的答复）。
     var consentReader: () -> AssistantConsent = { AssistantConsentStore.current }
     var consentWriter: (AssistantConsent, Date) -> Void = { AssistantConsentStore.set($0, now: $1) }
+    /// 同意卡上点「好，可以」时记下卡上写的那一区（下一版 · 中国内地；默认写 App Group 里那一份 `AssistantConsentStore.setRegion`）。
+    /// 只有 `answerConsent` 的「好」会调它；设置里那颗开关往开拨（`offerConsent` 里 `.grant` / `.grantAndPaywall` 那一支）⛔ 不调，点「先不用」也不调。
+    /// 无界面入口与单测换成自己的，⛔ 不碰用户的存储。
+    var consentRegionWriter: (KeeperRegion) -> Void = { AssistantConsentStore.setRegion($0) }
+    /// 同意的那一区读（再摆只看美国；默认读 App Group 里那一份 `AssistantConsentStore.consentRegion`）。只在 `cardRevReader` 接上之后才读。
+    var consentRegionReader: () -> KeeperRegion = { AssistantConsentStore.consentRegion }
+    /// 点头的那张卡的版本读 / 写（下一版 · 截图记账；`AssistantConsentStore.cardRev` / `setCardRev`）。**默认 nil = 不查、不记**：单测与无界面入口（`KeeperHeadless`、评测入口）
+    /// 用的是假的同意读写，不该碰用户的卡版本，也不该因为真存储里没有这个键（= 1）而被「再摆」拦下；App 里 `RootComposition.wire` 调 `useLiveCardRevision()` 接上真的。
+    /// 写：只有 `answerConsent` 在美国那张卡上点「好，可以」时调（记 `latestCardRev`）；设置里自己关掉的再打开、拨到关、点「先不用」都不调。
+    var cardRevReader: (() -> Int)?
+    var cardRevWriter: ((Int) -> Void)?
+
+    /// 把卡版本的读写接到 App Group 里真的那一份（`RootComposition.wire` 调一次，和 `listenForConsentChanges()` 放一起）。
+    func useLiveCardRevision() {
+        cardRevReader = { AssistantConsentStore.cardRev }
+        cardRevWriter = { AssistantConsentStore.setCardRev($0) }
+    }
     /// 订阅这一半过不过（F8-32：订阅只管掌柜联网）。默认读 App 里那一份；单测 / 无界面入口换成自己的，⛔ 不碰全局。
     var entitledReader: () -> Bool = { SubscriptionCenter.shared.snapshot.cloudEntitled }
     /// 上下文头里那两格订阅用的快照（第四轮 W15 · RULINGS H4-105：订没订、到哪天）。默认读 App 里那一份；单测 / 无界面入口换成自己的。
@@ -205,7 +240,7 @@ final class KeeperConversation {
     private var lastEntitled: Bool?
     /// 正在办的这一句是因为订阅没了才停的（落的那句话照实说）。
     private var stoppedByLapse = false
-    /// 收摊按「好」之后响一下、震一下（同 `StreetActions.closeDay`）；单测 / 无界面入口关掉。
+    /// 收摊按「好」之后震一下（同 `StreetActions.closeDay`）；单测 / 无界面入口关掉。
     var feedback = true
     /// 停在卡上时调（参数 = 预览 id）。无界面入口靠它「模拟用户怎么按」。
     var onParked: ((String) -> Void)?
@@ -252,7 +287,7 @@ final class KeeperConversation {
          registry: AssistantToolRegistry? = nil, clock: (() -> Date)? = nil, lang: (() -> String)? = nil,
          onDeviceReady: (() -> Bool)? = nil) {
         let env = Env(clock: clock ?? { StreetClock.now() }, lang: lang ?? { AppLanguage.current },
-                      onDeviceReady: onDeviceReady ?? { AIReadiness.current.isReady })
+                      onDeviceReady: onDeviceReady ?? { OnDeviceModelGate.ready })
         self.env = env
         let chat = chat ?? .shared
         let services = services ?? .shared
@@ -309,15 +344,29 @@ final class KeeperConversation {
         let now = env.clock()
         prepare(router: router, now: now)
         let screen = services.presenter.screenState()
-        router.go(.keeper)
-        router.popToRoot()
+        router.showKeeperChat()             // 两格时右格不动、只记最后碰的是掌柜格（Duo 契约 §3.2，Q2）
         let turn = chat.begin(said: said, at: now)
         if consentReader() == .undecided {
             // 第一次用掌柜：这一轮先问联网同意（稿图 88），那句话押着；答完在这一轮上接着办（契约 §2.7）。
             turn.add(.consent(KeeperConsentCardModel(onDeviceReady: onDeviceReady(), heldUtterance: said)))
             return
         }
+        if cardRepromptDue {
+            // 再摆（题 490 = A）：点过旧卡（没有「截图记账」那一行）、订着的人，更新后下次对掌柜说话时先摆新卡、押着这句话；答完在这一轮上接着办。
+            // 摆的一定是美国那张（`cardRepromptDue` 要求显示用的那一区是美国）；页眉换字（`reprompt: true`，题 491 = A）。
+            // 进到这里的是所有最后落进 `submit` 的入口（掌柜条、深链、例句、贴纸和别的 `.say` 去处，以及 `retry` 找不到那一轮时退回来的）；
+            // `retry` 找得到那一轮、`offerConsent` 的重办、`answerConsent` 之后接着办的不经过这里（文件头有清单）。
+            turn.add(.consent(KeeperConsentCardModel(onDeviceReady: onDeviceReady(), heldUtterance: said, region: .us, reprompt: true)))
+            return
+        }
         await run(said, turn: turn, router: router, context: context, screen: screen, mode: .fresh)
+    }
+
+    /// 这一句要不要先再摆一次同意卡（`AssistantConsentStore.repromptDue` 的五个条件，每一句现读）。`cardRevReader` 没接（nil）⇒ 不摆。
+    private var cardRepromptDue: Bool {
+        guard let cardRevReader else { return false }
+        return AssistantConsentStore.repromptDue(consent: consentReader(), entitled: entitledReader(), consentRegion: consentRegionReader(),
+                                                 displayRegion: KeeperRegion.current, cardRev: cardRevReader())
     }
 
     /// 「再试一次」（RULINGS E3）：原地重试 —— 还是那一轮，不多出一条「你」的话；「连不上」那一句和那颗钮收掉、换成「在想」，办完换成结果。
@@ -341,6 +390,11 @@ final class KeeperConversation {
     func answerConsent(_ card: KeeperConsentCardModel, granted: Bool, router: AppRouter, context: ModelContext) async {
         guard card.decision == nil else { return }
         let decision: AssistantConsent = granted ? .granted : .declined
+        // 下一版 · 中国内地：点「好，可以」就是对卡上写的那一区的同意 —— 先记区、再记同意；「先不用」不动区。
+        if granted { consentRegionWriter(card.region) }
+        // 下一版 · 截图记账：在美国那张卡上点「好，可以」= 点的是有「截图记账」那一行的卡 ⇒ 记卡版本（`latestCardRev`）；内地那张卡没有那一行，不记。
+        // 所有「卡上点好」都走这里（聊天里第一次摆的、再摆的、「让掌柜联网」重摆的、设置 / 订阅页前摆的、换区重摆的）；设置里自己关掉的再打开不走这里。
+        if granted, card.region == .us { cardRevWriter?(AssistantConsentStore.latestCardRev) }
         consentWriter(decision, env.clock())
         card.decision = decision
         consentChanged()
@@ -348,7 +402,11 @@ final class KeeperConversation {
         // F8-35：同意了、没订阅 ⇒ 再出订阅页；订阅页收起之后才往下走（已经订着的人这里当场回来、不出页）。
         var entitled = true
         if granted, !entitledReader() {
+            // 下一版 · 订阅前先出同意卡（POST-1.0 1.8）：卡上记着「答应之后要做的那件事」（没点过同意的人在订阅页 / 设置 › 订阅上点了「开始订阅」或兑码）⇒
+            // 订阅页一出来就替他按那颗钮（`PaywallAutoStart`，一次性；订阅页回来之后无论订没订上都清掉，没取走的也清）。点「先不用」走不到这里：什么都不设、不付款。
+            if let then = card.then { PaywallAutoStart.pending = then }
             entitled = await askPaywall(.consentCard)
+            PaywallAutoStart.pending = nil
             if entitled { consentChanged() }     // 刚订上：工具循环新开一段
         }
         guard let held = card.heldUtterance, let turn = turn(containing: card.id) else { return }
@@ -675,12 +733,22 @@ final class KeeperConversation {
     /// 端侧 / 只有规则：规则 → `LiveKeeperModel`（提示词 / schema 一个字不动）。办不了的回「这句要联网才答得了。」+「让掌柜联网」，
     /// 三处例外照 RULINGS E2：`unclear` 照旧追问、`elsewhere` 留着指路话再加钮、`cutFeature` 照旧一句。⛔ 不调工具循环、不碰传输。
     private func handleOnDevice(_ said: String, turn: KeeperChatTurn, router: AppRouter, ctx: AssistantToolContext) async {
+        // 题 529 A：「别人替你付」的句子（「小王帮我垫了 24」）没联网时答「在钱庄 · 借还记一张欠条…」（所有者批的两句，`KeeperCopy.paidByOther`），不再说要联网。
+        if KeeperIOUPhrases.paidByOther(said) {
+            turn.say = KeeperSay(KeeperCopy.paidByOther(ctx.lang))
+            return
+        }
         // N5 · RULINGS F7-28：同上那几种说法，没联网就照实说要联网（不过规则、不过端侧模型 —— 它们只会认成借入 / 花销）。
         if KeeperIOUPhrases.needsTools(said) {
             KeeperChatMapper.needsCloud(to: turn, lang: ctx.lang)
             return
         }
         let reply = await deviceEngine.reply(said, context: ctx.modelContext)
+        // 题 529 A 的另一条路：规则没认出来、引擎里 `SiriSentenceJudge` 认出是别人替你付（「Tom paid £20 for me」）落了域外 ⇒ 同一句。
+        if reply.escalation == .outOfScope, SiriSentenceJudge.isPaidForYou(said) {
+            turn.say = KeeperSay(KeeperCopy.paidByOther(ctx.lang))
+            return
+        }
         if let reason = reply.escalation, reason.promptsCloudOnDevice {
             if reason.keepsOnDeviceLine {
                 show(reply.outcome, engine: deviceEngine, turn: turn, router: router, ctx: ctx)
@@ -717,7 +785,6 @@ final class KeeperConversation {
             afterApply[card.previewID] = { [weak router] in
                 router?.show(.dayClosed(dayKey: dayKey))
                 if feedback {
-                    PrintSound.play()
                     Haptics.seal()
                 }
             }
@@ -789,6 +856,12 @@ final class KeeperConversation {
             landWithdrawn(turn: turn, lang: lang)
             return
         }
+        // 下一版 · 中国内地：服务器说的一区与同意那一区对不上（这一次一句话都没发）⇒ 不是「连不上」，回到同意卡。
+        // 排在看 `turnGuard.stopReason` 之前：这一发根本没出设备，不管是不是同时被叫停 / 到点，卡都要摆出来（押着的这一句不能丢）。
+        if case .consentRegionChanged(let region) = error {
+            landRegionChanged(region, said: said, turn: turn)
+            return
+        }
         // 停下来的（W7b · 稿图 169 / 170）：点了停 / 一分钟到点。不再借用「现在连不上…」那一句（没连上和办得慢是两回事）。
         switch turnGuard.stopReason {
         case .halted?:
@@ -829,6 +902,16 @@ final class KeeperConversation {
         landAfterDone(line, done: done, turn: turn)
         keepsEngineAsk = true                       // 回答引擎那一问的这一句没发成：「再试一次」还算回答（W7b · 172 的同类）
         turn.add(.picks(KeeperPicksModel([KeeperChip(AssistantConsentCopy.retry(lang), target: .retry(utterance: said))])))
+    }
+
+    /// 转发服务说的这一区（`region`）与同意那一区对不上（`AssistantTransportError.consentRegionChanged`）：这一次一句话都没发（只换了票）。
+    /// 回到「没问过」（`consentWriter(.undecided, …)` 走 `AssistantConsentStore.reset()`，同意的区一起清）→ 让工具循环那一段作废（`consentChanged`）→
+    /// 这一轮摆一张写着新一区的同意卡，押着这一句（`heldUtterance`）；答了「好」就走现成的 `answerConsent`（先记区、再记同意、在同一轮上接着办押着的那句）。
+    /// 不放「再试一次」、不说「连不上」、不设 `turn.say`。
+    private func landRegionChanged(_ region: KeeperRegion, said: String, turn: KeeperChatTurn) {
+        consentWriter(.undecided, env.clock())
+        consentChanged()
+        turn.add(.consent(KeeperConsentCardModel(onDeviceReady: onDeviceReady(), heldUtterance: said, region: region)))
     }
 
     /// 这一轮先办成了一张卡、之后才出事的那一句（R1-12 / F9-69 / B8）：排在办成的卡后面（`KeeperChatBlock.line`，同 169 / 170 停下之后那一句），

@@ -8,6 +8,7 @@
 
 import type { X509Certificate } from 'node:crypto';
 import { JwsError, verifyAppleJws } from './jws.js';
+import { STOREFRONT_SHAPE } from '../config.js';
 import { AppStoreApiError, type AppStoreEnvironment, type AppStoreServerApi } from './serverApi.js';
 
 export type SubscriptionRejectCode =
@@ -50,6 +51,11 @@ export interface TransactionFacts {
   expiresMs: number;
   /** 这笔交易的 purchaseDate（这一期从哪一刻起）；没有 / 不是正数 = undefined。只有苹果回的那笔要用它（定「这一期」）。 */
   purchaseMs: number | undefined;
+  /**
+   * 交易体的 `storefront`（App Store 店面，ISO 3166-1 三字母大写，用户账户所在的国家 / 地区）。没有 / 形状不是三个大写字母 = undefined（当没有）。
+   * 它是用户账户所在国家：**绝不写进日志**。只用来决定上游（见 app.ts 换票），不影响收不收这笔订阅。
+   */
+  storefront: string | undefined;
 }
 
 /** App 带来的那份凭据：多一条「它自己过没过期」。 */
@@ -69,6 +75,10 @@ export interface VerifiedSubscription {
   /** 眼下这一期（RULINGS F9-53）：苹果回的那笔最新交易的 purchaseDate → expiresDate。宽限期里那笔还是旧的（结束时刻已过）。 */
   periodStartMs: number;
   periodEndMs: number;
+  /** 苹果回的那笔最新交易的店面（形状同 TransactionFacts.storefront）；换票按它定上游。 */
+  storefront: string | undefined;
+  /** 手机带来的那份凭据与苹果回的那笔都有店面、而且不一样（以苹果回的为准；两份里有一份没有 = false）。 */
+  storefrontMismatch: boolean;
 }
 
 const ORIGINAL_ID = /^[0-9]{1,40}$/;
@@ -111,7 +121,8 @@ export function readTransaction(payload: Record<string, unknown>, expect: Subscr
   }
   const purchase = payload.purchaseDate;
   const purchaseMs = typeof purchase === 'number' && Number.isFinite(purchase) && purchase > 0 ? purchase : undefined;
-  return { originalTransactionId: otid, environment: env, expiresMs: expires, purchaseMs };
+  const storefront = typeof payload.storefront === 'string' && STOREFRONT_SHAPE.test(payload.storefront) ? payload.storefront : undefined;
+  return { originalTransactionId: otid, environment: env, expiresMs: expires, purchaseMs, storefront };
 }
 
 interface RenewalFacts {
@@ -239,6 +250,8 @@ export class SubscriptionVerifier {
       autoRenew: renewal.autoRenew,
       periodStartMs: latest.purchaseMs,
       periodEndMs: latest.expiresMs,
+      storefront: latest.storefront,
+      storefrontMismatch: facts.storefront !== undefined && latest.storefront !== undefined && facts.storefront !== latest.storefront,
     };
   }
 }

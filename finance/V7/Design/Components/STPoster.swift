@@ -12,6 +12,7 @@
 //  .poster .rw { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font: 700 11px/1 mono; letter-spacing: .06em }
 //  .poster.done { background: --lime }   .done .hd, .done .s { color: #3A4A00 }   .done .pr { background: rgba(0,0,0,.15) }
 //  英文：.t 15px；.rw { gap: 8px; font-size: 10px }，.rw 最后一段 text-align: right。
+//  504（下一版 · 小屏，所有者 501–508 题）：.s 说明行放不下时只在「 · 」处折（`STFoldText`），不再段里断 / 孤词 / 拆「no-spend」。
 //  没有白天覆盖（海报是纸，两种主题一样）。歪多少由 STCorkBoard 按序号定。
 //
 
@@ -50,10 +51,11 @@ struct STPoster: View {
 
             titleRow.padding(.top, 8)
 
-            STRich.plain(sub)
-                .stType(.mono(10, lh: 1.6))
+            // 504：说明行放不下一行时只在「 · 」处折、一段之内不拆（「no-spend」不拆）；一行放得下 / 系统折得合规 = 原来那个 `STRich.plain(sub)`
+            let subType = STType.mono(10, lh: 1.6)
+            STFoldText(sub, style: subType, hyphen: .whenSplit, judgeDots: true, wideJudged: true,
+                       original: STRich.plain(sub).stType(subType).fixedSize(horizontal: false, vertical: true))
                 .foregroundStyle(dim)
-                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
 
             if let pct {

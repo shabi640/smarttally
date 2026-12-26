@@ -108,17 +108,19 @@ struct AASplitDraft: Hashable, Codable, Sendable {
     static func even(total: Double, people: Int, currency: String, names: [String] = [],
                      payer: String? = nil) -> AASplitDraft {
         let n = max(1, people)
+        let total = MockupLongSum.ls(total, code: currency)   // 调试口子（长数）：Release 里原样返回
         var d = AASplitDraft(total: total, mine: AASplit.share(total: total, n: n, code: currency),
                              people: n, names: names, payer: payer)
         if d.paidBySomeoneElse {
             d.mine = AASplit.myShare(total: total, n: n, code: currency, payerIsMe: false)
         }
+        MockupLongSum.noteDerived([d.mine, d.othersOwe, d.othersOwe / Double(max(1, d.iouCount))])
         return d
     }
 
     /// 只知道我的那份（F3-12）：`total == mine`、`people = 1`、名字空。
     static func shareOnly(mine: Double, payer: String) -> AASplitDraft {
-        AASplitDraft(total: mine, mine: mine, people: 1, names: [], payer: payer)
+        AASplitDraft(total: MockupLongSum.ls(mine), mine: MockupLongSum.ls(mine), people: 1, names: [], payer: payer)   // 调试口子（长数）
     }
 
     /// 这份草稿写不写得下去（`ReceiptWriter.pay` 不会拒）：
@@ -165,7 +167,7 @@ struct ReceiptDraft: Hashable {
          incomeSource: IncomeSource? = nil, warrantyUntil: Date? = nil, shopName: String? = nil) {
         self.shopID = shopID
         self.merchant = merchant
-        self.amount = amount
+        self.amount = MockupLongSum.draftAmountOverride ?? MockupLongSum.ls(amount, code: currencyCode)   // 调试口子（长数）
         self.currencyCode = currencyCode
         self.date = date
         self.note = note
@@ -326,7 +328,7 @@ struct KeeperAnswer: Hashable {
     var note: String? = nil
     /// 卡底「去咖啡铺 ›」：问的是一家店时那家店；不是问店 = nil。
     var shop: KeeperAnswerShop? = nil
-    /// 别的币种（第五轮 R5A · 稿图 187，UI-SPEC §3.24）：卡上大数下面那行「另有 €40 · 1 张 · 不和英镑相加」与小票里的币种小标题；
+    /// 别的币种（第五轮 R5A · 稿图 187，UI-SPEC §3.24）：卡上大数下面那行「另有 €40 · 1 张」与小票里的币种小标题；
     /// `receiptIDs` 里它们的行排在主币种的后面。nil = 只有一个币种。问花了多少、钱庄的「谁 / 哪几张 / 收回还出」几支填。
     var others: KeeperAnswerOthers? = nil
 }

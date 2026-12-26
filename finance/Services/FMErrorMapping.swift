@@ -66,7 +66,7 @@ enum FMErrorMapping {
         // ⭐⭐ **2026-08-19 轮 R-Q：这一支从 `aiFailed` 里独立出来。**
         //    ⚠️ 它是这张表里**唯一一支「重试没有用」**的失败：Apple Intelligence
         //    支持哪些语言跟随**系统设置**，App 侧改不了 —— 套在 `aiFailed` 的宿主句
-        //    （「…可以稍后重试」）里等于指错出路。碑与文案在 `aiLanguageUnsupported`。
+        //    （「…稍后再试」）里等于指错出路。碑与文案在 `aiLanguageUnsupported`。
         //    旧 unsupportedLocale 半句无生产构造点，已退役；这里继续用独立系统设置出路。
         case .unsupportedLanguageOrLocale:
             return .aiLanguageUnsupported
@@ -130,7 +130,7 @@ enum FMErrorMapping {
             // `.concurrentRequests` = 旧族同名 case（→ busy）。`.transcriptMutationWhileResponding`
             // 同档：两支都是「session 正在答、这一刻又被碰了」（第二次 respond / 答到一半改 transcript），
             // 探针实测 debugDescription 自称 "This is a programmer error" —— 对用户而言等这一轮
-            // 答完再试就好，与 busy 的出路（宿主句「可以稍后重试」）一致；⛔ 不落 unknown：
+            // 答完再试就好，与 busy 的出路（宿主句「稍后再试」）一致；⛔ 不落 unknown：
             // 那是「没认出来」的兜底，这两支是认出来了。
             case .concurrentRequests, .transcriptMutationWhileResponding:
                 return .aiFailed(LedgerIntentError.AIFailureReason.busy.text)
@@ -169,7 +169,7 @@ enum FMErrorMapping {
         case .guardrailViolation, .refusal:
             return .aiGuardrail
         // 关联值走 `AIFailureReason`，碑在那个枚举上（裸中文字面量会印出半中半英的句子）。
-        // `.timeout` 归 busy：请求超时是暂态，宿主句的「可以稍后重试」是真出路。
+        // `.timeout` 归 busy：请求超时是暂态，宿主句的「稍后再试」是真出路。
         case .rateLimited, .timeout:
             return .aiFailed(LedgerIntentError.AIFailureReason.busy.text)
         // 独立成一句、⛔ 不进 `aiFailed`：重试没有用（R-Q 的碑在 `aiLanguageUnsupported`）。
@@ -179,7 +179,7 @@ enum FMErrorMapping {
         // （guidedGeneration / toolCalling …）/ transcript 里塞了它不认的条目。旧族里同性质的
         // `unsupportedGuide` 落的就是 badOutputFormat，这里照它；⛔ 不落 unknown（那是「没认出来」
         // 的兜底，这三支是认出来了）。⚠️ 「输出格式没解析出来」对后两支说得不够准（根本没到
-        // 输出那一步），但上屏的宿主句（「…可以稍后重试，或打开 App 手动记一笔」）三支同样适用，
+        // 输出那一步），但上屏的宿主句（「…稍后再试，或打开 App 手动记一笔」）三支同样适用，
         // 而加一条新半句要动四语表 —— 本批不开这个口。
         case .unsupportedGenerationGuide, .unsupportedCapability, .unsupportedTranscriptContent:
             return .aiFailed(LedgerIntentError.AIFailureReason.badOutputFormat.text)

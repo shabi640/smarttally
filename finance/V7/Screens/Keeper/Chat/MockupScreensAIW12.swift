@@ -3,8 +3,8 @@
 //  finance · v7 AI 接口批 · 第四轮 W12 的稿图屏注册（`-v7Screen <id>` / 夹具模式下的 `paylog://mock/<id>`）
 //
 //  174-chat-both-ways（设计补稿 · UI-SPEC §3.23「一张建议稿（174）」· 用户 11-13 定了照做，RULINGS H4-97）：
-//  · 「这个月的还款」：答案卡黑块里两个方向分开印（还出去 £200 · 1 笔 · 我欠的 ｜ 收回来 £24 · 1 笔 · 欠我的），底下「两个方向各算各的，
-//    不相加也不相抵」，不印相加出来的 £176；下面贴两张还款。查询照 `show_receipts(kinds: [repayment], period: this_period)` 那一份
+//  · 「这个月的还款」：答案卡黑块里两个方向分开印（还出去 £200 · 1 笔 · 我欠的 ｜ 收回来 £24 · 1 笔 · 欠我的），底下「两个方向各算各的」，
+//    不印相加出来的 £176；下面贴两张还款。查询照 `show_receipts(kinds: [repayment], period: this_period)` 那一份
 //    （`AssistantFilter` → `SearchModel.query` → `SearchEngine.run`，同 `AssistantReceiptQuery.run`），几栏由 `AssistantAnswerSplit`
 //    从 `byDir`（= 返回里的 `by_dir`）现算 —— ⛔ 不写死稿图的 £200 / £24；掌柜那句也照这两栏的数拼。
 //    小标题照稿图的字（同 79 / 80 / 84 几屏的做法；真的卡上小标题是筛选摘要，`AssistantFilter.title`）。

@@ -25,7 +25,7 @@
 //    还款论「笔」（payment），欠条论「张」（IOU）；报销照旧「笔」（claim）。见 `KeeperAnswerUnit`。
 //    后半「我欠的 / 欠我的」只在还款那两类有（欠条那两栏的栏名已经说了方向）。
 //  · 三栏、四栏（不筛资金类型时一个币种里四个方向都可能有）：两栏一排往下排，单出来的一栏占左半、右半空着（稿图 189）；
-//    底下那行小字两栏是「两个方向各算各的，不相加也不相抵」，三栏以上说「几个方向」。
+//    底下那行小字两栏是「两个方向各算各的」，三栏以上说「几个方向」。
 //  · 只有一个方向（`by_dir` 空）= nil：卡照旧（大数 + 那一句 + 口径小字，79 / 84 的样子）。
 //
 
@@ -51,7 +51,7 @@ struct KeeperAnswerSplit: Equatable, Sendable {
     }
 
     var columns: [Column]
-    /// 黑块底下那行小字（「两个方向各算各的，不相加也不相抵」）。
+    /// 黑块底下那行小字（「两个方向各算各的」）。
     var note: String
     /// 欠条那两栏（190：一栏「欠我的」、一栏「我欠的」）。出卡的一方拿它决定小标题要不要换成「IOU · 11 月新挂的」。
     var isIOUs = false
@@ -190,8 +190,8 @@ enum AssistantAnswerSplit {
 
     /// 黑块底下那行小字（稿图 174 / 189；英文 i18n-en-8.js / i18n-en-9.js）。
     static func note(_ columns: Int, _ lang: String) -> String {
-        columns > 2 ? L("几个方向各算各的，不相加也不相抵", "Kept apart · never added, never netted", lang)
-                    : L("两个方向各算各的，不相加也不相抵", "Kept apart · never added, never netted", lang)
+        columns > 2 ? L("几个方向各算各的", "Kept apart", lang)
+                    : L("两个方向各算各的", "Kept apart", lang)
     }
 
     /// 欠条那两栏的卡的小标题（190，RULINGS H5-116）：「IOU · 11 月新挂的」/ "IOUs · NEW IN NOV" —— 说清这是这一段时间里新挂的，

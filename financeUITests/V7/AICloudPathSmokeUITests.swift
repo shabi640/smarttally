@@ -38,7 +38,7 @@ final class AICloudPathSmokeUITests: XCTestCase {
         let p = "C1"
         // 任务书例句「今年的 Tesco 都列出来」抽取回来之后规则层就答了（不升级，单测 AISmoke2DebugScriptTests 钉着）；换一句会升级的。
         let said = "把 Tesco 的小票都翻出来"
-        let line = "Tesco 的小票都在上面这张卡里。"
+        let line = "Tesco 的小票都在下面这张卡里。"
         // 第四轮 W1b · WIN-028 二：这句一个数都没有 ⇒ 放手的闸直接交工具循环，不再先过一次抽取（脚本里去掉了 extractTeach）。
         launch(Script.steps([
             Script.tools([Script.call("tu_c1_1", "show_receipts", #"{"merchant":"Tesco"}"#)]),
@@ -490,13 +490,13 @@ final class AICloudPathSmokeUITests: XCTestCase {
         shot("\(p)-05-钱庄还剩200")
     }
 
-    // MARK: - C10 英文例句「This month's Tesco → Grocery」（S5，RULINGS F9-48）：点 90 屏的例句 → 规则放手、不发抽取 →
+    // MARK: - C10 英文例句「This month's supermarkets → Grocery」（2026-12-16 起 App 里的例句不用真店名；脚本里的假上游和夹具仍是 Tesco）（S5，RULINGS F9-48）：点 90 屏的例句 → 规则放手、不发抽取 →
     //         工具循环里摆批量换店的确认小票 → 按「好」才搬（原来这句被规则当成问账，回「Grocery this month is £…」，到不了这张卡）
 
     @MainActor
     func testC10EnglishArrowExampleGoesStraightToTheBulkMoveSlip() throws {
         let p = "C10"
-        let said = "This month's Tesco → Grocery"
+        let said = "This month's supermarkets → Grocery"
         let line = "Done: this month's Tesco is all in Grocery."
         launch(Script.steps([
             Script.tools([Script.call("tu_c10_1", "propose_bulk_edit",
@@ -676,6 +676,7 @@ final class AICloudPathSmokeUITests: XCTestCase {
                                "-v7Now", Self.pinnedNow]
         app.launchEnvironment["ST_DEBUG_ASSISTANT_SCRIPT"] = script
         app.launch()
+        app.waitForWindowToFillScreen()   // 等系统启动放大动画落完再往下走（UITestSettle.swift）
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App 30 秒没到前台")
         pause(3)
         let label = tallyLabel()

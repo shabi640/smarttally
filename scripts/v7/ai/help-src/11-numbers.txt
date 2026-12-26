@@ -11,8 +11,8 @@ p: why
 z: 借出去的钱以后要收回，垫付的钱以后要报销，存进金库的钱还是你的，这些钱只是换了个地方，所以只记在钱庄里，不混进花销。
 e: A loan comes back, a claim gets reimbursed and vault money is still yours: that money has only moved, so it is recorded in the Bank and kept out of spending.
 p: follows
-z: 固定账单自动打出的小票算花销，街区店面和月结单的合计都含它们；电力和按店额度不含，除非那条账单勾了「算进电力」。每个币种各算各的，永远不相加。
-e: Receipts that fixed bills print count as spending, so shop totals on the Street and the statement include them; power and shop limits leave them out unless the bill is set to count in power. Each currency is totalled separately and never added together.
+z: 固定账单自动打出的小票算花销，街区店面和月结单的合计都含它们；电力和按店额度不含，除非那条账单勾了「算进电力」。每个币种各算各的。
+e: Receipts that fixed bills print count as spending, so shop totals on the Street and the statement include them; power and shop limits leave them out unless the bill is set to count in power. Each currency is totalled separately.
 p: change
 z: 小票页贴「报销」，这一张就挪到钱庄、不再算花销；到了「不报了」再按原日期算回来。别的钱庄记录改不成花销。
 e: Put a Claim sticker on a receipt and it moves to the Bank and stops counting as spending; choosing "not claiming" counts it again on its original date. Other Bank entries can't be turned into spending.
@@ -27,8 +27,8 @@ p: short
 z: 搜索页的「一共多少」把找到的每一行带着正负号加起来，钱庄的行（进账、借还、金库）也在里面，退款和进账会抵掉。它不判断算不算花销，所以常和「花了多少」对不上。
 e: The "total" on the Search page adds up every row it finds with its sign, and Bank rows (income, IOUs, vault) are included, so refunds and income cancel out. It doesn't decide what counts as spending, which is why it often differs from "spent".
 p: follows
-z: 一共多少按币种分开列，不相加。想看花销，用街区、月结单，或直接问掌柜「这个月花了多少」。
-e: The total is listed per currency, never added across currencies. To see spending, use the Street, the statement, or ask the Keeper how much you spent this month.
+z: 一共多少按币种分开列。想看花销，用街区、月结单，或直接问掌柜「这个月花了多少」。
+e: The total is listed per currency. To see spending, use the Street, the statement, or ask the Keeper how much you spent this month.
 
 @ num.fixed_bills_in_totals | query | numbers | bills
 refs: num.shop_month_total, num.power_spent, num.shop_limit_spent_left, num.widget_month_total, bills.toggle_counts_in_power

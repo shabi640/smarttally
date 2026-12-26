@@ -31,7 +31,7 @@ extension KeeperConversation {
         actions.edit = { [weak self, weak router] previewID in
             guard let self, let router, !self.services.presenter.isBusy,
                   let route = self.services.previews.editRoute(previewID) else { return }
-            router.push(route)
+            router.pushCarried(route)       // 「改一下」开的进店页：两格时开在 App 格（Duo 契约 §3.2，G1-3）
         }
         // 回执卡的「撤销」撤这次办成记下的全部回执（顺手学的规则、一次改几样的后几样），后记的先撤；没撤完照实追加一行（FX-B · R1-3）。
         // 动手前整组预问、撤不了照实说，话落在这一只会话编排自己的那段会话流里（FX-E）。

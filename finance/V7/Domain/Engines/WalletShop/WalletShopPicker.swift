@@ -279,7 +279,8 @@ extension WalletShopPicker {
             context: context,
             transport: RelayTransport(allowed: { AssistantConsentStore.current == .granted && SubscriptionGate.cloudEntitled }),
             cloudPermitted: { await liveCloudPermission() },
-            deviceReady: { AIReadiness.current == .ready },
+            // 下一版 · 中国内地：内地店面不调手机上的 Apple 模型 ⇒ 这一跳不问（云端那一跳照旧；内地走千问，服务器说的一区与同意对不上时这一趟静默回落到「其他」）。
+            deviceReady: { KeeperRegion.onDeviceModelAllowed && AIReadiness.current == .ready },
             devicePick: { merchant, shops in try await liveDevicePick(merchant: merchant, shops: shops) })
     }
 

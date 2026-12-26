@@ -39,6 +39,8 @@ struct WarrantiesPage: View {
     @State private var openedInitial = false
     @State private var showArchived = false
     @State private var version = 0
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     init(sheet: WarrantyLocalSheet? = nil) {
         initialSheet = sheet
@@ -49,7 +51,7 @@ struct WarrantiesPage: View {
         let lang = AppLanguage.current
         let m = WarrantiesModel.load(context: context, now: StreetClock.now(), lang: lang)
         STPage(full: true) {
-            STBackHeader(back: router.channel.title(english: en), title: StickerCopy.warrantiesTitle(lang), tool: "plus",
+            STBackHeader(back: router.backLabelChannel.title(english: en), title: StickerCopy.warrantiesTitle(lang), tool: "plus",
                          onBack: { router.pop() }, onTool: { local = .new })
             STBlackBlock(k: m.key, big: m.big, side: m.side, capL: STStripPart(m.capL), capR: STStripPart(m.capR)) {
                 STTag(m.nudge, style: .ghost)
@@ -63,15 +65,16 @@ struct WarrantiesPage: View {
                 WarrantyList(rows: m.archived, off: true) { local = .item($0) }
             }
             STNote(StickerCopy.warrantiesNote(lang))
-            // 底部 dock 盖着的那一截（同 65）。
-            Color.clear.frame(height: 54 + 30 + 12 - 34)
+            // 底部 dock 盖着的那一截（同 65）。底钮离底手机 30 / Duo 24（`dockBottom`，kit.css 225 / 1180），手机上数不变。
+            STDockTail()
         }
         .overlay(alignment: .bottom) {
-            STDock {
+            STDock(fades: scrollsDown) {
                 STButton(StickerCopy.registerDock(lang), icon: "plus", style: .lime, expand: true) { local = .new }
             }
             .ignoresSafeArea(.container, edges: .bottom)
         }
+        .stScrollsDown($scrollsDown)
         .overlay { localSheetLayer }
         .onAppear {
             guard !openedInitial else { return }

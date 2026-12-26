@@ -78,6 +78,8 @@ enum ReceiptCopy {
         LedgerWriteGate.failureLine(otherwise: L("出票口卡纸了，再来一次", "The printer jammed, try again"))
     }
     static var deletedLine: String { L("删了，回执里能撤销", "Deleted. You can undo it in History") }
+    /// A6 PHOTO 一行有照片时的值（1.1）。没照片的灰字、〔拍〕〔选〕〔看〕、C10 三颗钮都是 C9 那套现成的（`StickerCopy` / `PhotoAttach`），不在这里重写。
+    static func photoValue(_ lang: String = AppLanguage.current) -> String { L("小票照片 · 1 张", "Receipt photo · 1", lang) }
     static var lateTag: String { L("补记", "LATE") }
     static var bigTag: String { L("大额", "BIG") }
     static var onlineWord: String { L("线上", "Online") }
@@ -290,6 +292,40 @@ enum ReceiptCopy {
             return L("还了 \(ReceiptFormat.exact(amount, currency)) → 钱庄", "Repay \(ReceiptFormat.exact(amount, currency)) → Bank", lang)
         case .gotBack:
             return L("收到 +\(ReceiptFormat.exact(amount, currency)) → 钱庄", "Got back +\(ReceiptFormat.exact(amount, currency)) → Bank", lang)
+        }
+    }
+
+    /// 付款钮放不下时的短说法（宽一，`STButton(fitting:)`；从长到短，都只是 `payTitle` 的原句删掉后半截，不造新词）：
+    /// 我付的 AA「付款 总额 → 店 我那份 · 欠条 ×N」→「付款 总额 → 店 我那份」→「付款 总额」；别人付的「记上 → 店 我那份 · 我欠某某 我那份」→「记上 → 店 我那份」→「记上 我那份」；
+    /// 普通一笔「付款 金额 → 店」→「付款 金额」；钱庄那几种去掉「→ 钱庄 / 进账」。
+    static func payTitleShorter(amount: Double, currency: String, shop: TransactionCategory?, entry: ReceiptEntry,
+                                split: AAMath.Split?, payerIsMe: Bool, payer: String?,
+                                lang: String = AppLanguage.current) -> [String] {
+        let shopShort = shop.map { shopName($0, lang: lang) } ?? ""
+        switch entry {
+        case .spend:
+            if let split {
+                let total = ReceiptFormat.trimmed(amount, currency)
+                let mine = ReceiptFormat.trimmed(split.mine, currency)
+                if payerIsMe {
+                    return [L("付款 \(total) → \(shopShort) \(mine)", "Pay \(total) → \(shopShort) \(mine)", lang),
+                            L("付款 \(total)", "Pay \(total)", lang)]
+                }
+                return [L("记上 → \(shopShort) \(mine)", "Log → \(shopShort) \(mine)", lang),
+                        L("记上 \(mine)", "Log \(mine)", lang)]
+            }
+            let money = ReceiptFormat.exact(amount, currency)
+            return [L("付款 \(money)", "Pay \(money)", lang)]
+        case .income:
+            return [L("记上 +\(ReceiptFormat.exact(amount, currency))", "Log +\(ReceiptFormat.exact(amount, currency))", lang)]
+        case .lent:
+            return [L("借出 \(ReceiptFormat.exact(amount, currency))", "Lend \(ReceiptFormat.exact(amount, currency))", lang)]
+        case .borrowed:
+            return [L("借入 \(ReceiptFormat.exact(amount, currency))", "Borrow \(ReceiptFormat.exact(amount, currency))", lang)]
+        case .repaid:
+            return [L("还了 \(ReceiptFormat.exact(amount, currency))", "Repay \(ReceiptFormat.exact(amount, currency))", lang)]
+        case .gotBack:
+            return [L("收到 +\(ReceiptFormat.exact(amount, currency))", "Got back +\(ReceiptFormat.exact(amount, currency))", lang)]
         }
     }
 

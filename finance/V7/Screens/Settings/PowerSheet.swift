@@ -7,6 +7,9 @@
 //    btns: 取消 · 就 £1,200 · 通电 })
 //  写入只在「就 £X · 通电」/「撤掉电力」之后（U-COMMON 做一屏的标准 4）：`PowerEngine.set(by: "me")` / `PowerEngine.remove`，
 //  回执与 `powerChanged` 由引擎记 / 发。数和上次一样就只关弹层（不记一条「£1,200 → £1,200」）。
+//  两颗钮永远并排、打数字时键盘不跳（题 619 A 第 20 处，`holdsRow`）：放不下时钮里的字在「 · 」后折两行。
+//  放大显示的 320 上（题 619 A · T2）数字键盘钉在两颗钮上面（`STBottomSheet(pad:, padSlot: .tightOnly)`），「没存进去」那句挪到金额框上面（和打这张一样，
+//  不然落在钉住的键盘后面看不见）；别的屏照旧。
 //  「不要电力」芯片先选中（橙字芯片变荧光黄、确认钮换成黑底橙字「撤掉电力」），再按一次才撤 —— 撤是危险操作，稿里没画第二步，U7 补的。
 //
 
@@ -17,6 +20,8 @@ struct PowerSheet: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Environment(\.stEnglish) private var en
+    @Environment(\.stPane) private var pane
+    @Environment(\.stTight) private var tight
 
     @State private var loaded = false
     @State private var current: Double?
@@ -30,8 +35,11 @@ struct PowerSheet: View {
 
     var body: some View {
         let chips = PowerChips.make(current: current, suggestion: suggestion?.plainAmount, currency: currency, lang: lang)
+        let slot = STNumPadFit.slotsPadInSheet(hasPad: true, pane: pane, only: .tightOnly, tight: tight)
         STBottomSheet(title: PowerCopy.title(lang: lang),
-                      sub: PowerCopy.sub(current: current, example: suggestion?.plainAmount, currency: currency, lang: lang)) {
+                      sub: PowerCopy.sub(current: current, example: suggestion?.plainAmount, currency: currency, lang: lang),
+                      padSlot: .tightOnly, holdsRow: true) {
+            if failed && slot { failureNote }
             STAmountBox(currency: PowerCopy.boxCurrency(currency, lang: lang), amount: off ? nil : input.display)
             if !chips.isEmpty {
                 STFilters(items: chips.map { $0.kind == .off ? .danger($0.title, id: $0.id) : .chip($0.title, id: $0.id) },
@@ -40,16 +48,12 @@ struct PowerSheet: View {
                 }
             }
             STReceipt(lines: PowerCopy.lines(suggestion, lang: lang))
-            STNumPad { key in
-                off = false
-                failed = false
-                input.apply(key)
-            }
-            if failed {
-                STNote(LedgerWriteGate.failureLine(otherwise: L("没存进去，再按一次试试", "Couldn't save, try again", lang), lang: lang), color: ST.Color.orange)
-            }
+            if !slot { STNumPad { press($0) } }
+            if failed && !slot { failureNote }
+        } pad: {
+            if slot { STNumPad { press($0) } }
         } buttons: {
-            STButton(L("取消", "Cancel", lang), style: .paper, small: true, expand: true) { router.dismissSheet() }
+            STButton(L("取消", "Cancel", lang), style: .paper, small: true, expand: true, wrap: .side) { router.dismissSheet() }
             confirmButton
         }
         .task {
@@ -58,14 +62,24 @@ struct PowerSheet: View {
         }
     }
 
+    private func press(_ key: STNumPad.Key) {
+        off = false
+        failed = false
+        input.apply(key)
+    }
+
+    private var failureNote: some View {
+        STNote(LedgerWriteGate.failureLine(otherwise: L("没存进去，再按一次试试", "Couldn't save, try again", lang), lang: lang), color: ST.Color.orange)
+    }
+
     @ViewBuilder private var confirmButton: some View {
         let title = PowerCopy.confirm(amount: input.value, off: off, currency: currency, lang: lang)
         if off {
-            STButton(title, icon: "check", style: .danger, small: true, expand: true) { commit() }
+            STButton(title, icon: "check", style: .danger, small: true, expand: true, wrap: .main) { commit() }
         } else if input.value == nil {
-            STButton(title, icon: "check", style: .dim, small: true, expand: true)
+            STButton(title, icon: "check", style: .dim, small: true, expand: true, wrap: .main)
         } else {
-            STButton(title, icon: "check", style: .lime, small: true, expand: true) { commit() }
+            STButton(title, icon: "check", style: .lime, small: true, expand: true, wrap: .main) { commit() }
         }
     }
 

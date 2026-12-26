@@ -72,10 +72,9 @@ enum MockupScreensAIR5A {
         let rows = AssistantAnswerCurrencies.mainFirst(mains + foreign, main: home, currency: \.currency)
 
         let t = turn(router, said: L("谁还欠我钱", "Who still owes me", lang), at: at(14, 20), reset: true)
-        // 掌柜那一句照稿图 187 的句式：「还有 4 张没收回，一共 £286。另有 Lucas €40，不和英镑相加。」
+        // 掌柜那一句照稿图 187 的句式：「还有 4 张没收回，一共 £286。另有 Lucas €40。」
         let names = foreign.map { "\($0.who) \(STMoney.compact($0.amount, $0.currency))" }.joined(separator: zh ? "、" : ", ")
-        let tail = names.isEmpty ? "" : L("另有 \(names)，\(KeeperAnswerCurrencyCopy.keptApart(home, lang))。",
-                                          " Plus \(names), \(KeeperAnswerCurrencyCopy.keptApart(home, lang)).", lang)
+        let tail = names.isEmpty ? "" : L("另有 \(names)。", " Plus \(names).", lang)
         t.say = KeeperSay(KeeperWords.tidy(L("还有 \(mains.count) 张没收回，一共 \(big)。", "\(mains.count) IOUs still out, \(big) in total.", lang) + tail))
         let count = L("\(mains.count) 张欠条", mains.count == 1 ? "1 IOU" : "\(mains.count) IOUs", lang)
         let card = KeeperAnswerCardModel(

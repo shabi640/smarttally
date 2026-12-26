@@ -4,7 +4,8 @@
 //
 //  假转发服务照 `relay/PROTOCOL.md` 回放（`AIF2FakeRelay`），App Attest 用假服务（`AIF2FakeAttest`），钥匙串用内存版。
 //  覆盖：没配置、首次握手三步各发了什么、令牌复用 / 过期前换新、401 重握手一次（再拒就报错）、登记 409 / 证明没过 / 设备没登记 / 停用、
-//  苹果服务连不上、开发旁路（DEBUG）、每种错误体 → 对的 `AssistantTransportError`、`upstream_bad_output` 重发一次、没网、并发只握一次手。
+//  苹果服务连不上、开发旁路（DEBUG）、每种错误体 → 对的 `AssistantTransportError`、`upstream_bad_output` 重发一次、没网、并发只握一次手、
+//  握手进行中任务被取消（截止已过）⇒ 掌柜那一发不出门（独立审查 P2-1）。
 //
 
 import Testing
@@ -323,5 +324,135 @@ struct AIF2RelayTransportTests {
         #expect(rig.relay.requests(to: "/v1/session").count == 1)
         #expect(rig.relay.requests(to: "/v1/keeper/messages").count == 3)
         #expect(rig.attest.generatedKeys == 1)
+    }
+
+    // MARK: 取消
+
+    /// 截止已过（调用方取消了任务）：等握手的那一跳（`task.value`）不响应取消，握手回来时任务早已被取消；`send` 在真正 `http.post` 之前再查一次取消，
+    /// 报 `cancelled`、掌柜那一路的请求桩收到 0 次。握手那一段是已经在路上的，不算。
+    /// 先后用续体控制（不睡 12 秒）：握手停在「换票」那一步的签名上 → 取消任务 → 放行握手。
+    @Test func aTaskCancelledDuringTheHandshakeSendsNoKeeperRequest() async {
+        let relay = AIF2FakeRelay.install()
+        let attest = AIF2GatedAttest()
+        let clock = AIF2Clock(Date(timeIntervalSince1970: 1_795_000_000))
+        let transport = RelayTransport(config: RelayConfig(baseURL: AIF2Rig.base, devBypassToken: nil), session: AIF2StubProtocol.session(),
+                                       attest: AppAttestClient(service: attest, keys: AIF2MemoryKeyStore()), clock: { clock.now },
+                                       subscription: AIF2FakeSubscription().access, allowed: { true },
+                                       consentRegion: { .us }, onServerRegion: { _ in })
+
+        let sending = Task { () -> AssistantCloudResponse in
+            try await transport.send(AIF2Rig.extractRequest())
+        }
+        await attest.gate.waitUntilArrived()    // 握手走到「换票」那一步的签名，停住了
+        sending.cancel()                        // 截止到了：任务被取消
+        attest.gate.open()                      // 握手继续、跑完
+        let outcome = await sending.result
+
+        switch outcome {
+        case .success:
+            Issue.record("已取消的任务不该拿到掌柜的回复")
+        case .failure(let error):
+            let transportError = error as? AssistantTransportError
+            #expect(transportError == AssistantTransportError.cancelled, "报取消，和循环开头那一道同一个错")
+        }
+        #expect(relay.requests(to: "/v1/session").count == 1, "握手那一发是已经在路上的")
+        #expect(relay.requests(to: "/v1/keeper/messages").isEmpty, "截止已过 ⇒ 掌柜那一发一个字节都没出门")
+    }
+
+    /// 反面：没取消的任务照旧发（同样停一下再放行，只是不取消）。
+    @Test func aTaskThatIsNotCancelledStillSendsAfterTheSameWait() async throws {
+        let relay = AIF2FakeRelay.install()
+        let attest = AIF2GatedAttest()
+        let clock = AIF2Clock(Date(timeIntervalSince1970: 1_795_000_000))
+        let transport = RelayTransport(config: RelayConfig(baseURL: AIF2Rig.base, devBypassToken: nil), session: AIF2StubProtocol.session(),
+                                       attest: AppAttestClient(service: attest, keys: AIF2MemoryKeyStore()), clock: { clock.now },
+                                       subscription: AIF2FakeSubscription().access, allowed: { true },
+                                       consentRegion: { .us }, onServerRegion: { _ in })
+
+        let sending = Task { () -> AssistantCloudResponse in
+            try await transport.send(AIF2Rig.extractRequest())
+        }
+        await attest.gate.waitUntilArrived()
+        attest.gate.open()
+        let response = try await sending.value
+        #expect(response.text == "好")
+        #expect(relay.requests(to: "/v1/keeper/messages").count == 1)
+    }
+}
+
+// MARK: - 取消测试用的件
+
+/// 一道门：被拦的一方 `pass()` 先报「到了」再等开门；测试这一头 `waitUntilArrived()` 等它到、`open()` 放行（门开着时 `pass()` 直接过）。
+private final class AIF2CancelGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var isOpen = false
+    private var hasArrived = false
+    private var closedWaiters: [CheckedContinuation<Void, Never>] = []
+    private var arrivalWaiters: [CheckedContinuation<Void, Never>] = []
+
+    func pass() async {
+        let toWake: [CheckedContinuation<Void, Never>] = self.lock.withLock {
+            self.hasArrived = true
+            let waiting = self.arrivalWaiters
+            self.arrivalWaiters = []
+            return waiting
+        }
+        for waiter in toWake { waiter.resume() }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let openNow: Bool = self.lock.withLock {
+                if self.isOpen { return true }
+                self.closedWaiters.append(continuation)
+                return false
+            }
+            if openNow { continuation.resume() }
+        }
+    }
+
+    func waitUntilArrived() async {
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let alreadyThere: Bool = self.lock.withLock {
+                if self.hasArrived { return true }
+                self.arrivalWaiters.append(continuation)
+                return false
+            }
+            if alreadyThere { continuation.resume() }
+        }
+    }
+
+    func open() {
+        let toWake: [CheckedContinuation<Void, Never>] = self.lock.withLock {
+            self.isOpen = true
+            let waiting = self.closedWaiters
+            self.closedWaiters = []
+            return waiting
+        }
+        for waiter in toWake { waiter.resume() }
+    }
+}
+
+/// 假 App Attest 的包装：第一次 `generateAssertion`（握手里「换票」那一步的签名）停在 `gate` 上，其余原样转给 `AIF2FakeAttest`。
+private final class AIF2GatedAttest: AppAttestService, @unchecked Sendable {
+    let gate = AIF2CancelGate()
+    private let inner = AIF2FakeAttest()
+    private let lock = NSLock()
+    private var assertionCalls = 0
+
+    var isSupported: Bool { inner.isSupported }
+
+    func generateKey() async throws -> String {
+        try await inner.generateKey()
+    }
+
+    func attestKey(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        try await inner.attestKey(keyId, clientDataHash: clientDataHash)
+    }
+
+    func generateAssertion(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        let call: Int = self.lock.withLock {
+            self.assertionCalls += 1
+            return self.assertionCalls
+        }
+        if call == 1 { await gate.pass() }
+        return try await inner.generateAssertion(keyId, clientDataHash: clientDataHash)
     }
 }

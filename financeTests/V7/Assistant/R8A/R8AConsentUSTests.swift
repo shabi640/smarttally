@@ -129,8 +129,8 @@ struct R8AConsentUSTests {
         #expect(labels(en) == ["Sent", "Never sent", "Sent to", "Kept for", "AI can be wrong", "Privacy policy", "Online needs", "Not now"])
         #expect(en[2].kind == .run)
         #expect(en[2].lines == [AssistantConsentCopy.sentTo("en").value])
-        // 「不会发」英文照旧（RULINGS H5-109）
-        #expect(en[1].value == "the whole ledger · backups · photos")
+        // 「不会发」英文：RULINGS H5-109 的 "the whole ledger · backups · photos"，美国那张卡再带上 "the screenshot itself"（下一版 · 截图记账，方案 §5.0 的定稿）
+        #expect(en[1].value == "the whole ledger · backups · photos · the screenshot itself")
     }
 
     @Test func sevenRowsWhenSubscribedOrAnswered() {

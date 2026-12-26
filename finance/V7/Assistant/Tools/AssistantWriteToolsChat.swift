@@ -3,7 +3,7 @@
 //  finance · v7 AI 接口批 · 写入预览：在聊天里用确认小票办的五个（单元 C2；规格 §5.4）
 //
 //  propose_bulk_edit · propose_budget · propose_rule · propose_setting · propose_day_close（P1）
-//  （`propose_setting` 的结账日 / 主币种用现有弹层预选好，五个开关用确认小票。）
+//  （`propose_setting` 的结账日 / 主币种用现有弹层预选好，四个开关用确认小票。）
 //
 //  五个接口共用契约 §2.12 的标准写法（照 C1 `AssistantWriteToolsReceiptEdit.swift` 的姿势）：
 //  1. 校验、解析对象；不合法 → 直接回错误，什么都不摆、不登记；

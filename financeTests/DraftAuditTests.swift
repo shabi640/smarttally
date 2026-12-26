@@ -677,7 +677,7 @@ struct RulePrecedenceTests {
         // 当前值（规则值）在第一位，且不再被误标成「AI」。
         #expect(cands.first?.value == "日用")
         #expect(cands.first?.evidenceZH == "你的规则")
-        // AI 的原值降级为候选，证据写明来源 —— 用户看到的选项是「分类改为 餐饮（AI 建议）」。
+        // AI 的原值降级为候选，证据写明来源 —— 用户看到的选项是「店改为 餐饮（AI 建议）」。
         let ai = cands.first { $0.value == "餐饮" }
         #expect(ai?.evidenceZH == "AI 建议")
     }
@@ -906,6 +906,34 @@ struct ReasonLineAfterFixTests {
         #expect(s.audit.candidates(.amount).map(\.value) == ["42.28"])   // 真的一个都点不动
         #expect(SmartLedgerImageIntent.fieldToOffer(s) == nil)
         #expect(SmartLedgerImageIntent.suspicionLine(s, lang: "zh-Hans").hasPrefix("⚠️ "))
+    }
+}
+
+// MARK: - 1.1 叫法：分类 → 店（文案补充小表文101 / 文102）
+
+/// 这一版的「分类」叫「店」（同一张确认框上 🏷️ 那一行印的就是店名）：截图记账确认列表里的候选行、
+/// 上面那行 ⚠️ 都跟着用这个叫法。
+struct ShopNamingInAuditCopyTests {
+
+    @Test("分类来自 AI 建议 ⇒ ⚠️ 那行说「店是 AI 建议的」，候选行说「店改为 …」/ “Change shop to …”")
+    func categoryDoubtIsCalledShop() throws {
+        let sentence = LedgerSentenceDraft(merchant: "Other Shop", amount: 27, amountCandidateCount: 1,
+                                           currency: "GBP", category: "Dining", categoryEvidence: .noEvidence)
+        let audit = DraftAudit.audit(draft: sentence.transactionDraft(today: Date()),
+                                     ocrText: "Other Shop £27", knownCategories: ["Dining"])
+        let suspicion = try #require(audit.suspicion(.category))
+        #expect(suspicion.kind == .noEvidence)
+        #expect(suspicion.reason("zh-Hans") == "店是 AI 建议的，请确认。")
+        #expect(suspicion.reason("en") == "This shop is an AI suggestion. Please confirm.")
+
+        #expect(DraftField.category.label("zh-Hans") == "店")
+        #expect(DraftField.category.label("en") == "Shop")
+        #expect(ConfirmChoiceMenu.candidateTitle(field: .category, value: "吃饭",
+                                         evidence: "（AI 建议）", lang: "zh-Hans")
+                == "店改为 吃饭（AI 建议）")
+        #expect(ConfirmChoiceMenu.candidateTitle(field: .category, value: "Food",
+                                         evidence: " (AI suggested)", lang: "en")
+                == "Change shop to Food (AI suggested)")
     }
 }
 

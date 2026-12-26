@@ -197,8 +197,7 @@ struct KeeperYouLine: View {
                 .stType(.mono(9, lh: 1, em: 0.24))
                 .foregroundStyle(ST.Color.hex(0x666666))
                 .padding(.bottom, 4)
-            STRich.plain(text)
-                .stType(.sans(.bold, en ? 13 : 14, lh: 1.4))
+            KeeperYouLineText(text: text, style: .sans(.bold, en ? 13 : 14, lh: 1.4))
                 .foregroundStyle(ST.Color.black)
         }
         .padding(.top, 6 + 3)
@@ -208,6 +207,18 @@ struct KeeperYouLine: View {
         .background(ST.Color.white)
         .stBorder(3, ST.Color.black)
         .stDefaultMargin(top: 9)
+    }
+}
+
+/// 你的那句话：一行放不下、系统折出来的样子末行留了孤字（一个汉字 / ≤ 6 个字母的词 / 一个金额）时，
+/// 把前面那个词带下去（W2，设计 D1 Q10「用户自己那一句也算」，`STFoldText`：折得合规还是原来那个 `Text`；读屏标签 = 原句）。
+/// 所有宽都接（小屏这一轮，505：`wideJudged: true`，402 及更宽系统折得合规 / 判不准 / 按规矩排要多占一行就留原视图，一行放得下时和原来逐点一样）。
+struct KeeperYouLineText: View {
+    let text: String
+    let style: STType
+
+    var body: some View {
+        STFoldText(text, style: style, avoidOrphan: true, wideJudged: true, original: STRich.plain(text).stType(style))
     }
 }
 
@@ -226,9 +237,7 @@ struct KeeperSayBubble: View {
         let size: CGFloat = en ? 12 : 12.5
         HStack(alignment: .top, spacing: 10) {
             STKeeperAvatar(side: 32, size: 14)
-            STRich.text(STRich.runs(say.text, bold: say.bold), boldFont: STType.sans(.black, size, lh: 1.5).font,
-                        boldColor: light ? ST.Color.limeText : ST.Color.lime)
-                .stType(.sans(.medium, size, lh: 1.5))
+            KeeperSayText(say: say, size: size, boldColor: light ? ST.Color.limeText : ST.Color.lime)
                 .foregroundStyle(light ? ST.Color.black : ST.Color.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 7 + 2)
@@ -242,6 +251,27 @@ struct KeeperSayBubble: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .stDefaultMargin(top: 7)
+    }
+}
+
+/// 掌柜那句话的字：原来的 `STRich.text`（加粗段 sans 900 + 亮色）；一行放不下时末行不留孤字（W2，`STFoldText` + `STFoldRich`：
+/// 一块一块摆时每块带着自己那段的字重 / 颜色；折得合规还是原来那个 `Text`；读屏标签 = 原句）。所有宽都接（`wideJudged: true`，同上一个件）。
+struct KeeperSayText: View {
+    let say: KeeperSay
+    let size: CGFloat
+    let boldColor: Color
+
+    private var style: STType { .sans(.medium, size, lh: 1.5) }
+    private var boldFont: Font { STType.sans(.black, size, lh: 1.5).font }
+
+    private func original() -> some View {
+        STRich.text(STRich.runs(say.text, bold: say.bold), boldFont: boldFont, boldColor: boldColor).stType(style)
+    }
+
+    var body: some View {
+        STFoldText(say.text, style: style, avoidOrphan: true,
+                   rich: say.bold.isEmpty ? nil : STFoldRich(say.text, bold: say.bold, color: boldColor, font: boldFont),
+                   wideJudged: true, original: original())
     }
 }
 
@@ -312,6 +342,9 @@ struct KeeperConsentRow: Equatable {
     /// （R8A：「同意之前请看：」+「到了美国怎么保护」）。
     var lines: [String]
     var kind: Kind
+    /// 这一行属于哪一区的卡（下一版 · 中国内地）。只有链接行用它：点了开哪一区的隐私政策那一节（`AssistantConsentCopy.privacyURL(_:_:)`）。
+    /// 区只决定取哪个网址，视图里不判断（类型深度纪律）。别的行不用，默认 us。
+    var region: KeeperRegion = .us
 
     /// 几小行连成一段（单测对照 `AssistantConsentCopy` 用）。
     var value: String { lines.joined(separator: "\n") }
@@ -361,22 +394,30 @@ enum KeeperConsentCardText {
     /// R8A（UI-SPEC §3.28 第 3、4 件）：多了「发到哪」（在「不会发」和「留多久」中间）；「隐私政策」那一行右边是 lead + link 两截。
     /// 2026-11-18 第八轮，设计 UI-SPEC §3.29 第 8 件，总控准（三件事加的字把英文卡撑出一屏）：「发到哪」「留多久」「AI 会出错」「先不用」改成行名打头接着排（`run`）；字一个没动。
     static func lines(_ model: KeeperConsentCardModel, lang: String) -> [KeeperConsentRow] {
-        let sent = AssistantConsentCopy.sent(lang)
-        let notSent = AssistantConsentCopy.notSent(lang)
-        let sentTo = AssistantConsentCopy.sentTo(lang)
-        let kept = AssistantConsentCopy.keptFor(lang)
+        // 下一版 · 截图记账：「会发出去」的第 6 小行和「不会发」的「截图本身」只在美国那张卡上（跟卡的区走）；内地那张卡一字不动。
+        let sent = AssistantConsentCopy.sent(model.region, lang)
+        let notSent = AssistantConsentCopy.notSent(model.region, lang)
+        // 发到哪 / 留多久 / 隐私政策三处跟这张卡写的那一区走（下一版 · 中国内地；`.us` = 原来那几句，一字不变）。
+        let sentTo = AssistantConsentCopy.sentTo(model.region, lang)
+        let kept = AssistantConsentCopy.keptFor(model.region, lang)
         let wrong = AssistantConsentCopy.canBeWrong(lang)
-        let privacy = AssistantConsentCopy.privacyPolicy(lang)
+        let privacy = AssistantConsentCopy.privacyPolicy(model.region, lang)
         let decline = AssistantConsentCopy.declineMeans(onDeviceReady: model.onDeviceReady, lang)
         return [
-            KeeperConsentRow(label: sent.label, lines: AssistantConsentCopy.sentLines(lang), kind: .stacked),
+            KeeperConsentRow(label: sent.label, lines: AssistantConsentCopy.sentLines(model.region, lang), kind: .stacked),
             KeeperConsentRow(label: notSent.label, lines: [notSent.value], kind: .sideBySide),
             KeeperConsentRow(label: sentTo.label, lines: [sentTo.value], kind: .run),
             KeeperConsentRow(label: kept.label, lines: [kept.value], kind: .run),
             KeeperConsentRow(label: wrong.label, lines: [wrong.value], kind: .run),
-            KeeperConsentRow(label: privacy.label, lines: [privacy.lead, privacy.link], kind: .link),
+            KeeperConsentRow(label: privacy.label, lines: [privacy.lead, privacy.link], kind: .link, region: model.region),
             KeeperConsentRow(label: decline.label, lines: [decline.value], kind: .run),
         ]
+    }
+
+    /// 页眉右边的字：再摆的那张卡「新加了一行 · 设置里能关」，第一次摆的照旧「只问这一次 · 设置里能关」（题 491 = A）。
+    /// 分支在 `AssistantConsentCopy.tag(reprompt:_:)` 里，卡的 body 只调这一个函数（类型深度纪律）。
+    static func tag(_ model: KeeperConsentCardModel, lang: String) -> String {
+        AssistantConsentCopy.tag(reprompt: model.reprompt, lang)
     }
 
     /// 答过之后钮那一行换成的小字（稿图没画答过的样子，A3 定：一行灰字说你选了哪个、在哪能改）。
@@ -393,7 +434,7 @@ enum KeeperConsentCardText {
 }
 
 /// 联网同意卡（稿图 88：确认小票的版式 —— kit.js `confirmCard({ tag, title, said, lines, btns })` / kit.css `.rc.confirm`）。
-/// 和确认小票（A1 `KeeperConfirmCardPaper`）同一张纸、同一套小件：页眉 `KeeperPaperHead`（右边 #666「只问这一次 · 设置里能关」）、
+/// 和确认小票（A1 `KeeperConfirmCardPaper`）同一张纸、同一套小件：页眉 `KeeperPaperHead`（右边 #666「只问这一次 · 设置里能关」；再摆的那张换成「新加了一行 · 设置里能关」，见 `KeeperConsentCardText.tag`）、
 /// 标题 + 灰字 `KeeperConfirmCardTitle`（900 15px/1.3，英文 14px；灰字这张卡用正文字）、一行一行 `KeeperConsentCardRow`
 /// （左右排的是 `KeeperCardKV`：键不折行、和值隔 12、值靠右 —— kit.css 末尾「单子的行」那三条）、两颗钮 `KeeperCardButtons`
 /// （`.cbtns.n2` = 1fr : 1.5fr、上 10、高 42）。答过之后钮那一行换成一行灰字。
@@ -414,8 +455,8 @@ struct KeeperConsentCardView: View {
     var body: some View {
         let lang = en ? "en" : "zh-Hans"
         VStack(alignment: .leading, spacing: 0) {
-            KeeperPaperHead(left: KeeperChatCopy.confirmHead(lang), right: AssistantConsentCopy.tag(lang))
-            KeeperConfirmCardTitle(title: KeeperConsentCardText.title(model, lang: lang), said: AssistantConsentCopy.said(lang),
+            KeeperPaperHead(left: KeeperChatCopy.confirmHead(lang), right: KeeperConsentCardText.tag(model, lang: lang), splitsAtAnyWidth: true)
+            KeeperConfirmCardTitle(title: KeeperConsentCardText.title(model, lang: lang), said: AssistantConsentCopy.said(model.region, lang),
                                    saidType: KeeperConsentType.said)
             ForEach(Array(KeeperConsentPriceLine.lines(model, lang: lang).enumerated()), id: \.offset) { _, row in
                 KeeperConsentCardRow(row: row)
@@ -423,11 +464,33 @@ struct KeeperConsentCardView: View {
             KeeperConsentFoot(model: model, lang: lang)
         }
         .modifier(Self.paperStyle)
+        .modifier(KeeperConsentFitAnchor(cardID: model.id))      // 小屏 N1：量卡高 + 卡顶放一个不画出来的锚（只给 `KeeperHome` 的 ⓪ 用）；必须在 stDefaultMargin 里面（onGeometryChange 套在外面会把外边距挡掉）
         .stDefaultMargin(top: 8)
     }
 
     /// 同意卡这张纸：同确认小票的纸，只是卡底留白 12（别的卡 16；`KeeperConsentType.paperBottom`）。
     static let paperStyle = KeeperConfirmPaperStyle(bottom: KeeperConsentType.paperBottom)
+}
+
+/// 同意卡上两样不画出来的东西（小屏 N1，设计答复 145；`KeeperHome` 页面刚建出来那一次读）：
+/// ① 量这张卡的高，报给 `KeeperConsentFitProbe`（⓪ 拿它跟可见区的高比，放得下滚到底、放不下对齐卡顶）；
+/// ② 卡顶放一个 `KeeperConsentFit.anchorHeight` 高的透明锚（`.background` 里、不占版面、不画任何东西），`scrollTo` 用它把卡顶停在可见区上沿下面 8
+/// （为什么不直接拿整张卡当目标见 `KeeperConsentFit`）。版面、像素都不变。
+struct KeeperConsentFitAnchor: ViewModifier {
+    let cardID: UUID
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                // 高只在变了的时候写（⓪ 判放不放得下读它）；位置每一帧都写（钉着的两颗钮读它，`KeeperConsentDockView`）。
+                KeeperConsentFitProbe.shared.record(cardID: cardID, frame: frame)      // 按卡的 id 分开存：屏幕上有两张同意卡时各写各的
+            }
+            .background(alignment: .top) {
+                Color.clear
+                    .frame(height: KeeperConsentFit.anchorHeight)
+                    .id(KeeperConsentFit.anchorID(cardID))
+            }
+    }
 }
 
 /// 同意卡上的一行。四种排法的分支放在这个小视图里（不在卡的 body 里），卡本身的视图类型不多一层条件（类型深度纪律）。
@@ -446,7 +509,7 @@ struct KeeperConsentCardRow: View {
         case .stacked:
             KeeperCardKVStack(label: row.label, lines: row.lines)
         case .link:
-            KeeperConsentLinkRow(label: row.label, lead: row.linkParts.lead, link: row.linkParts.link)
+            KeeperConsentLinkRow(label: row.label, lead: row.linkParts.lead, link: row.linkParts.link, region: row.region)
         case .run:
             KeeperConsentRunRow(label: row.label, value: row.value)
         }
@@ -524,12 +587,20 @@ enum KeeperConsentRunText {
     /// 叠层的对齐：行名那个 `Text` 和值那一段按首行基线对齐，左边齐。
     static let alignment = Alignment(horizontal: .leading, vertical: .firstTextBaseline)
 
+    /// 画的时候把「数字 + 空格 + 单位」里的空格换成不断开的空格（U+00A0，同 112 英标题的做法）：「最长留 2 / 年」「30 / days」不在数字和单位之间断。
+    /// 只用在画上：原文案串、读屏标签（`KeeperConsentRunRow` 上设的）、拿原文案做比对的地方都不变。单位只认天 / 年 / 月 / 周 / 小时 / 分钟 / 次 / 条 / 张和英文的 day / week / month / year / hour / minute。
+    static func glueNumberUnits(_ s: String) -> String {
+        let pattern = "(?<=\\d) (?=(?:(?:days?|weeks?|months?|years?|hours?|minutes?)\\b|个月|小时|分钟|[天周月年次条张]))"
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return s }
+        return re.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "\u{00A0}")
+    }
+
     static func attributed(label: String, value: String, english: Bool) -> AttributedString {
         var gap = AttributedString(gapCharacter)
         gap.foregroundColor = .clear
         gap.tracking = gapTracking(label: label, english: english)
         var all = gap
-        all += AttributedString(value)
+        all += AttributedString(glueNumberUnits(value))
         all += STRich.greedyTail
         return all
     }
@@ -558,8 +629,7 @@ struct KeeperCardKVStack: View {
                 .fixedSize()
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
-                    STRich.plain(line)
-                        .stType(KeeperConsentType.value(english: en))
+                    KeeperCardKVLineText(line: line, style: KeeperConsentType.value(english: en))
                         .foregroundStyle(ST.Color.black)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
@@ -577,6 +647,18 @@ struct KeeperCardKVStack: View {
     }
 }
 
+/// 上下排那一小行的字：原来的 `STRich.plain`；一行放不下时末行不留孤字（所有宽都接，`wideJudged: true`）（W2：一个汉字 / ≤ 6 个字母的词 / 一个金额，把前面那个词带下去；中文只数紧挨着的汉字，
+/// 「…给掌柜 AI 定店」只带「定」，排成「…给掌柜 AI」/「定店」，不拆「掌柜 AI」这个名字，设计 compact-switch D / 3；英文第 1 小行「…this chat's earlier」/「turns」同理）。
+/// `STFoldText`：折得合规还是原来那个 `Text`；读屏标签 = 原句；`hyphen: .whenSplit`：这几行里有带连字符的词时，系统折得合规就留原视图。
+struct KeeperCardKVLineText: View {
+    let line: String
+    let style: STType
+
+    var body: some View {
+        STFoldText(line, style: style, avoidOrphan: true, hyphen: .whenSplit, wideJudged: true, original: STRich.plain(line).stType(style))
+    }
+}
+
 /// 「隐私政策」那一行（左边行名同别的行，右边一句话「同意之前请看：到了美国怎么保护 ›」）：整行是一个 `Button`，点了开隐私政策网页第 11 节
 /// 「发到美国的数据」（`AssistantConsentCopy.privacyURL(_:)`：按卡的语言挑锚点，主机和路径和订阅页、关于页那两条同一处 `AboutInfo.privacyURL`；
 /// 视图里不写网址）。卡答过之后这一行照样能点（它只是开网页）。
@@ -586,13 +668,15 @@ struct KeeperConsentLinkRow: View {
     let label: String
     let lead: String
     let link: String
+    /// 这张卡写的是哪一区（下一版 · 中国内地）：点了开哪一区的隐私政策那一节。由行带进来（`KeeperConsentRow.region`），视图里不判断。
+    let region: KeeperRegion
 
     @Environment(\.openURL) private var openURL
     @Environment(\.stEnglish) private var en
 
     var body: some View {
         Button {
-            openURL(AssistantConsentCopy.privacyURL(en ? "en" : "zh-Hans"))
+            openURL(AssistantConsentCopy.privacyURL(region, en ? "en" : "zh-Hans"))
         } label: {
             KeeperConsentLinkLine(label: label, lead: lead, link: link)
                 .contentShape(Rectangle())
@@ -725,7 +809,7 @@ struct KeeperConsentFoot: View {
     }
 
     /// 两颗钮。同意卡上钮上面的空是 8（别的卡 10；`KeeperConsentType.buttonsTop`）。返回具体类型，免得 `body` 里多一层。
-    static func buttonsRow(model: KeeperConsentCardModel, lang: String) -> KeeperCardButtons {
+    static func buttonsRow(model: KeeperConsentCardModel, lang: String, top: CGFloat = KeeperConsentType.buttonsTop) -> KeeperCardButtons {
         KeeperCardButtons(items: [
             KeeperCardButtonSpec(AssistantConsentCopy.decline(lang), style: .paper) {
                 KeeperChatActions.shared.answerConsent(model, false)
@@ -733,7 +817,7 @@ struct KeeperConsentFoot: View {
             KeeperCardButtonSpec(AssistantConsentCopy.accept(lang), icon: "check", style: .lime) {
                 KeeperChatActions.shared.answerConsent(model, true)
             },
-        ], top: KeeperConsentType.buttonsTop)
+        ], top: top, stacksWhenCramped: true)     // 题 544 A：大字号 / 窄屏上一颗钮的字放不下就上下叠；钉着的那一条用同一排（`KeeperConsentDockView`）
     }
 }
 

@@ -47,14 +47,14 @@ enum DraftField: String, Codable, CaseIterable, Sendable {
     var labelZH: String {
         switch self {
         case .amount: return "金额"; case .currency: return "币种"; case .merchant: return "商户"
-        case .category: return "分类"; case .date: return "日期"
+        case .category: return "店"; case .date: return "日期"
         }
     }
 
     var labelEN: String {
         switch self {
         case .amount: return "Amount"; case .currency: return "Currency"; case .merchant: return "Merchant"
-        case .category: return "Category"; case .date: return "Date"
+        case .category: return "Shop"; case .date: return "Date"
         }
     }
 
@@ -531,8 +531,8 @@ struct DraftAudit: Sendable {
         } else if draft.categoryEvidence == .noEvidence, ruleSuggestion == nil {
             suspicions.append(FieldSuspicion(
                 field: .category, score: 0.3,
-                reasonZH: "分类来自 AI 建议，请确认。",
-                reasonEN: "This category is an AI suggestion. Please confirm.",
+                reasonZH: "店是 AI 建议的，请确认。",
+                reasonEN: "This shop is an AI suggestion. Please confirm.",
                 kind: .noEvidence))
         } else if ruleSuggestion == nil && !merchantBad {
             // 没有规则 = 这家店是第一次见 = 这一笔会成为规则表的新条目。
@@ -1291,6 +1291,20 @@ extension DraftAudit {
     /// ⛔ 想收窄它之前先想清楚代价：把页面级信号换成更严的判据会让 Amazon 购物车
     ///    那一族（全页无小数点、`£4228` = 真的 42.28）重新失守，而那一族是这个函数存在的理由。
     ///
+    /// ⚠️ **字母记号里的 `$` 不还原**（下一版 · 截图发 Claude 那一轮核出来的毛病，方案 §2.3a 第 6 条）：
+    /// `NT$285` / `HK$128` / `R$ 150` 里的 `$` 也匹配「符号后面紧跟数字」，上面那个「整页只有整数价」
+    /// 的口子对台币是整类币种都开着的（台币平时没有小数），所以 `NT$285` 会变成 `NT$2.85`。
+    /// 整数位还原现在跳过这样的匹配：`$` 前面紧挨着的那一串字母（向左取到非字母为止）**整串**是
+    /// `CurrencyMarks.unambiguous` 里某个「字母 + `$`」记号的字母部分（NT、HK、R、US、CA、A、S、NZ、MX、CDN、AUS、CAN……，
+    /// 以那张表为准，表里加了新的它自己跟着走）。别的字母串（`Was$4228`、`Tax$4228`、`TOTAL$4228`，识字吞掉空格后
+    /// 粘在 `$` 前的词）照旧还原、照旧提醒。页面级信号 `hasExplicitDecimals` 和 ° 形态的还原都不受影响。
+    /// ⚠️ 已知副作用：表里的 `US$` / `CA$` / `A$` / `S$` / `CDN$` 等后面的上标便士同样不再还原（静默按整数记）。
+    /// ⚠️ **这一笔还盖不住的**（单测 `knownUncoveredShapesAreStillRestored` 钉着今天的样子）：
+    ///   · `NT $285`（记号和 `$` 之间有空格）→ 照旧还原成 `NT $2.85`；
+    ///   · 台湾 / 香港页上裸的 `$285` → 还原成 `$2.85`（前面没有字母，认不出是哪种元）；
+    ///   · `TotalNT$285`（长词粘在记号前面）→ 字母串是 `TotalNT`、不在表里，还原成 `TotalNT$2.85`；
+    ///   · 表里没有的写法（`NTD$285`、`TWD$285`）同样还原。
+    ///
     /// - Returns: 还原后的文本，以及**是否真的改动过** —— 改动过要让确认卡片明说
     ///   「便士是我还原的」，因为这一步终究是个推断。
     static func normalizeSuperscriptPrices(_ text: String) -> (text: String, changed: Bool) {
@@ -1346,11 +1360,36 @@ extension DraftAudit {
         // 整数位还原：在（可能已被 ° 还原过的）文本上重新匹配。
         // ° 还原出的 `€50.00` 带分隔符、过不了 allSatisfy(isNumber)，不会被二次还原。
         let ns2 = result as NSString
+        // 「字母 + `$`」记号的字母部分（`NT`、`HK`、`R`、`US`……），取自 `CurrencyMarks.unambiguous`，不另抄一份。
+        var letterDollarMarks = Set<String>()
+        for entry in CurrencyMarks.unambiguous where entry.mark.hasSuffix("$") {
+            let head = String(entry.mark.dropLast())
+            if !head.isEmpty, head.allSatisfy({ $0.isASCII && $0.isLetter }) { letterDollarMarks.insert(head) }
+        }
+        let upperCase: ClosedRange<UInt16> = 0x41...0x5A
+        let lowerCase: ClosedRange<UInt16> = 0x61...0x7A
         for m in re.matches(in: result, range: NSRange(location: 0, length: ns2.length)).reversed() {
             let symbol = ns2.substring(with: m.range(at: 1))
             let digits = ns2.substring(with: m.range(at: 2))
             // 只还原「纯数字、3~7 位」的：1~2 位没有便士可分；分隔符已在上面排除了整页。
             guard digits.allSatisfy(\.isNumber), (3...7).contains(digits.count) else { continue }
+            // 字母记号里的 `$`（`NT$285`、`HK$128`、`R$ 150`）不是网页上标便士的版式，不还原。
+            // 台币平时就没有小数，港币、巴西雷亚尔的价签也常是整数；不挡的话整页没有带两位小数的价格时
+            // `NT$285` 会被还原成 `NT$2.85`，台湾的截图第一选择就是错的。
+            // 判据：`$` 前面紧挨着的那一串字母（向左取到非字母为止）**整串**是 `letterDollarMarks`（取自
+            // `CurrencyMarks.unambiguous`）里的一个。不是「前面有字母就跳过」：识字吞掉空格后粘在 `$` 前的词
+            // （`Was$4228`、`Tax$4228`、`TOTAL$4228`，见 `CurrencyMarks.letterBoundedPattern` 的注释）要照旧还原、照旧提醒。
+            if symbol == "$" {
+                let dollarAt = m.range(at: 1).location
+                var runStart = dollarAt
+                while runStart > 0 {
+                    let c = ns2.character(at: runStart - 1)
+                    guard upperCase.contains(c) || lowerCase.contains(c) else { break }
+                    runStart -= 1
+                }
+                let run = ns2.substring(with: NSRange(location: runStart, length: dollarAt - runStart))
+                if letterDollarMarks.contains(run) { continue }
+            }
             let cut = digits.index(digits.endIndex, offsetBy: -2)
             let restored = "\(symbol)\(digits[..<cut]).\(digits[cut...])"
             guard let range = Range(m.range, in: result) else { continue }
@@ -1445,7 +1484,7 @@ extension DraftAudit {
     /// （它给裸整数开门，必须窄）。2026-08-15 实测的两张真付款页就卡在这个矛盾上：
     /// `Turkcell 5G 87% / Ödeme Başarılı / TOPLAM ⇥ 1234 TL` 与
     /// `Viettel 5G 78% / … / Số tiền ⇥ 12000 ₫` 都被判成「疑似系统 UI 污染」，
-    /// 用户拿到的是「截到的可能是控制中心或系统界面，没有找到付款信息」。
+    /// 用户拿到的是「这张截图里没有付款信息」。
     /// 触发条件是四个同时成立：整数金额 + 币种记号不在表里 + 标签不命中 totalKeywords +
     /// 状态栏行同时有蜂窝制式和电量百分比 —— 目标市场（GBP/EUR/CHF）不受影响。
     ///

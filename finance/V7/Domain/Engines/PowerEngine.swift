@@ -255,7 +255,7 @@ enum PowerEngine {
         let record = try HistoryEngine.record(
             kind: .setPower, actor: setter == PowerPlan.setByKeeper ? .keeper : .me,
             title: title,
-            detail: ("不含房租订阅 · 按店额度不受影响", "Fixed bills not included · shop limits unchanged"),
+            detail: ("不含房租订阅", "Fixed bills not included"),
             undo: UndoPlan(.restorePowerPlan(before)), entityIDs: [row.id], context: context)
         StreetEvents.post(.powerChanged, context: context)
         return record

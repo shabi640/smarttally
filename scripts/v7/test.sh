@@ -89,6 +89,7 @@ echo "$$ $(basename "$PWD") $(date '+%H:%M:%S')" > "$LOCK/owner"
 rm -f "$TICKET"   # 拿到锁就退票
 trap 'rm -rf "$LOCK"' EXIT
 xcrun simctl bootstatus "$V7_SIM_UDID" -b >/dev/null 2>&1
+bash scripts/v7/sim-hwkbd.sh "$V7_SIM_UDID" off   # bootstatus -b 会顺手开机，开了就挂虚拟硬件键盘（不关就没有屏幕键盘，界面测试要碰运气）；坏了只打一行警告、exit 0
 TEST_RUNNER_TZ=Europe/London xcodebuild -project finance.xcodeproj -scheme finance -configuration Debug \
   -destination "platform=iOS Simulator,id=$V7_SIM_UDID" -derivedDataPath "$DD" -resultBundlePath "$XR" \
   -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO $QUIET $ITER_ARGS test-without-building "${ONLY[@]}"

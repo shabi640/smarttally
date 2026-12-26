@@ -24,6 +24,12 @@
 //  ⚠️ 词元化与打分和 `scripts/v7/ai/build-help.py` 的 `tokenize` / `HelpIndex` 逐步对应（单测拿那边算好的第一名对拍）；
 //  `toolSearch` / `toolResult` 对应那边的 `tool_search` / `tool_result`。改一边要改另一边。
 //
+//  中国内地这一路（下一版；App Store 账户在内地：掌柜联网走阿里云的通义千问、不调手机上的 Apple 模型，帮助里有几段说法在那一路不对）：
+//  · 随包另有一份 `Resources/AssistantHelpCN.json`（`build-help.py` 从 help-src 的 `z@cn` / `e@cn` / `kz@cn` / `ke@cn` 生成）：
+//    几节里的几段换成内地的说法、再追加几个检索键；段里的 `{{CN_FILING}}` 读入时换成 `CNMainlandFiling.modelClause`（备案名称与备案号，没填 = 空串）。
+//  · `bundledCN` = 基础那份套上这份覆盖（`applying`，纯函数）；`current` 按显示的这一区（`KeeperRegion.current`）取 `bundled` 或 `bundledCN`。
+//    ⛔ 非内地时 `current` 返回的就是 `bundled` 那一个对象：基础产物、检索、打分、`toolSearch` / `toolResult` 一字未动。
+//
 
 import Foundation
 
@@ -105,6 +111,14 @@ final class AssistantHelpIndex {
     /// 随 App 打包的那一份。
     static let bundled = AssistantHelpIndex(sections: AssistantHelpIndex.loadBundled())
 
+    /// 中国内地这一路：基础那份套上 `AssistantHelpCN.json`（读不到 / 解析不了 = 空覆盖 = 与基础相同的内容）；备案那一句取 `CNMainlandFiling.modelClause`。
+    static let bundledCN = AssistantHelpIndex(sections: AssistantHelpIndex.applying(
+        AssistantHelpIndex.loadOverlayCN() ?? .empty, to: AssistantHelpIndex.loadBundled(),
+        filingClause: { CNMainlandFiling.modelClause($0) }))
+
+    /// 此刻该用哪一份：显示的这一区是内地 ⇒ `bundledCN`，不然就是 `bundled` 那一个对象。每次取都看一眼（区会变）。
+    static var current: AssistantHelpIndex { KeeperRegion.current == .cn ? bundledCN : bundled }
+
     let sections: [AssistantHelpSection]
     private let byID: [String: AssistantHelpSection]
     private var engines: [String: Engine] = [:]
@@ -121,6 +135,59 @@ final class AssistantHelpIndex {
               let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(File.self, from: data) else { return [] }
         return file.sections
+    }
+
+    // MARK: 中国内地这一路的覆盖
+
+    static let overlayResourceName = "AssistantHelpCN"
+    /// 覆盖段里的备案记号：读入时换成 `CNMainlandFiling.modelClause(该段的语言)`（号码空着 ⇒ 空串）。与 build-help.py 的 `CN_MARK` 相同。
+    nonisolated static let filingMark = "{{CN_FILING}}"
+
+    /// `AssistantHelpCN.json`：`{"version": 1, "overlays": {节 id: {"paras": {段号: {zh, en}}, "keysZh": […], "keysEn": […]}}}`。
+    /// 段号是这一节里 `p:` 的先后（从 0 起，写成字符串）；用不到的格不写。
+    struct Overlay: Codable, Hashable, Sendable {
+        struct ParaOverride: Codable, Hashable, Sendable {
+            var zh: String
+            var en: String
+        }
+        struct SectionOverlay: Codable, Hashable, Sendable {
+            var paras: [String: ParaOverride]?
+            var keysZh: [String]?
+            var keysEn: [String]?
+        }
+        var version: Int
+        var overlays: [String: SectionOverlay]
+
+        /// 什么都不换的覆盖。
+        static let empty = Overlay(version: 1, overlays: [:])
+    }
+
+    /// 读 `AssistantHelpCN.json`；读不到 / 解析不了 ⇒ nil。
+    static func loadOverlayCN() -> Overlay? {
+        guard let url = Bundle(for: AssistantServices.self).url(forResource: overlayResourceName, withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let overlay = try? JSONDecoder().decode(Overlay.self, from: data) else { return nil }
+        return overlay
+    }
+
+    /// 把覆盖套到基础的节上（纯函数）：按节 id、段号换 `paras[i].body.zh / .en`（换之前把 `{{CN_FILING}}` 换成 `filingClause("zh-Hans")` / `filingClause("en")`），
+    /// `keysZh` / `keysEn` 追加在原有检索键后面；覆盖没提到的节、段原样不动；覆盖里的节 id / 段号在基础里找不到 ⇒ 跳过这一条。
+    static func applying(_ overlay: Overlay, to sections: [AssistantHelpSection],
+                         filingClause: (String) -> String) -> [AssistantHelpSection] {
+        let clauseZh = filingClause("zh-Hans"), clauseEn = filingClause("en")
+        return sections.map { base -> AssistantHelpSection in
+            guard let entry = overlay.overlays[base.id] else { return base }
+            var section = base
+            for (key, para) in entry.paras ?? [:] {
+                guard let index = Int(key), section.paras.indices.contains(index) else { continue }
+                section.paras[index].body = AssistantHelpText(
+                    zh: para.zh.replacingOccurrences(of: filingMark, with: clauseZh),
+                    en: para.en.replacingOccurrences(of: filingMark, with: clauseEn))
+            }
+            section.keysZh += entry.keysZh ?? []
+            section.keysEn += entry.keysEn ?? []
+            return section
+        }
     }
 
     func section(_ id: String) -> AssistantHelpSection? { byID[id] }

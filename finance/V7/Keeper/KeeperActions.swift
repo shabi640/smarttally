@@ -7,7 +7,7 @@
 //  · 默认实现一律抛「未接线」，掌柜照样能摆确认小票、按「好」时如实说一句「还没接上」；
 //  · 总控合流时注入真实实现：`KeeperEngine.sharedActions = …`（PowerEngine.set / remove、ShopsEngine.setLimit、
 //    BillsEngine.post、StampEngine.activeAwardIDs）与 `NotificationEngine.actions = …`
-//    （`DayCloseEngine.close(dayKey:)`，收的是那条通知所属的那一天）。
+//    （`ShellNotificationActions`：把「要收哪一天」交给壳记下，壳等启动那一趟跑完再收、摆日结单）。
 //
 //  ⚠️ 与简报的签名差一个 `context:` 参数：真实实现（`PowerEngine.set(amount:by:context:)` 那一族）都要 ModelContext，
 //     单测又用各自的内存库 —— 从调用方传进来比实现里自己去拿 `SharedModelContainer` 干净。
@@ -31,15 +31,17 @@ import SwiftData
     func activeAwardIDs(for receiptID: UUID, context: ModelContext) -> [UUID]
 }
 
-/// 通知动作要同步做的事。
+/// 通知动作要交给壳的事。
 @MainActor protocol NotificationActions {
-    /// 22:00 通知上的「☾ 收摊 · 打日结单」（后台执行，不开 UI）。`dayKey` = 那条通知所属的日历日（F1-3）：
-    /// 过了 0 点才按 = 收昨天那一摊，算补收（`isLate` 由 E1 按日历判）。已经收过就什么都不做。
-    /// 由总控注入 `DayCloseEngine.close(dayKey:context:)`。
-    func closeDay(dayKey: String, context: ModelContext) throws
+    /// 22:00 通知上的「☾ 收摊 · 打日结单」（钮带 `.foreground`：打开 App，锁着屏系统先要解锁）。**不在这里收**：
+    /// 冷启动时点钮的回调可能抢在引擎装好之前（发章的处理器还没装上），只请壳记下「要收哪一天」，壳在启动那一趟跑完之后
+    /// 收掉、摆出那一天的日结单（同小组件的「收摊」钮）。`dayKey` = 那条通知所属的日历日（F1-3）：
+    /// 过了 0 点才按 = 收那天那一摊，算补收（`isLate` 由 E1 按日历判）；那天已经收过 = 壳不再收、只再摆一次那张日结单。
+    /// 由壳注入 `ShellNotificationActions`（记在 `NotificationCloseSignal` 里）。
+    func requestClose(dayKey: String) throws
 }
 
-/// 还没接上的那一类写入。UI 拿到它就说一句「这件事掌柜还没接上」（`KeeperCopy.unwired`）。
+/// 还没接上的那一类写入。UI 拿到它就说一句「这件事在设置里改」（`KeeperCopy.unwired`）。
 struct KeeperUnwiredError: Error, Equatable {
     let action: String
 }
@@ -70,7 +72,7 @@ struct UnwiredKeeperActions: KeeperActions {
 struct UnwiredNotificationActions: NotificationActions {
     nonisolated init() {}
 
-    func closeDay(dayKey: String, context: ModelContext) throws {
-        throw KeeperUnwiredError(action: "closeDay")
+    func requestClose(dayKey: String) throws {
+        throw KeeperUnwiredError(action: "requestClose")
     }
 }

@@ -75,7 +75,7 @@ struct S2BSubscriptionManageTests {
                            .ledgerFee(small: "开着 · 12.01 起每月 1 号自动打一张 £2.99"),
                            .codes(small: "有码点「兑换」· 换了手机、重装点「恢复」"),
                            .legal])
-        #expect(m.note == "取消是在 Apple 的弹层里按，一步到位；我们不拦、不问为什么。不订了，记账、收摊、账本照常，掌柜改用手机自带的。")
+        #expect(m.note == "取消是在 Apple 的弹层里按，一步到位。不订了，记账、收摊、账本照常，掌柜改用手机自带的。")
         #expect(m.warn == nil)
         #expect(m.keeperLine == nil)
         #expect(m.dock == nil)
@@ -93,7 +93,7 @@ struct S2BSubscriptionManageTests {
         #expect(m.receipt?.totalLabel == "PAID SO FAR")
         #expect(m.rows.first == .cancel(small: "Cancel now: online free until 12.01, then no charge"))
         #expect(m.rows[1] == .ledgerFee(small: "On · from 12.01: £2.99 on the 1st"))
-        #expect(m.note == "You cancel on Apple's sheet, in one step; we don't block you or ask why. Without it, logging and the ledger work as usual; the Keeper goes on-device.")
+        #expect(m.note == "You cancel on Apple's sheet, in one step. Without it, logging and the ledger work as usual; the Keeper goes on-device.")
     }
 
     /// 月费开关关着：小字不带「开着 · 」。
@@ -345,7 +345,7 @@ struct S2BSubscriptionManageTests {
         #expect(m.receipt?.totalValue == "£8.97")
         #expect(m.rows.first == .cancel(small: "取消了优惠也跟着停；掌柜还能联网到 12.01"))
         #expect(m.rows[1] == .ledgerFee(small: "开着 · 每月 1 号自动打一张 · 扣多少记多少"))
-        #expect(m.note == "优惠码是在 Apple 的弹层里兑的，价钱以 Apple 的收据为准。优惠到期前 3 天提醒你一次，之后回到每月 £2.99。")
+        #expect(m.note == "优惠码在 Apple 的弹层里兑。优惠到期前 3 天提醒你一次，之后回到每月 £2.99。")
         let en = page(.promo, lang: "en")
         #expect(en.block.tag == "Offer on")
         #expect(en.block.side == "a month · next 3 charges\nthen £2.99 / month")
@@ -374,7 +374,7 @@ struct S2BSubscriptionManageTests {
         let rows = m.receipt?.rows ?? []
         #expect(rows.count == 5)
         #expect(rows[0] == SubscriptionManageModel.Row(id: "offer-next", tm: "12.01", n: "优惠价", s: nil, amount: "1.49", style: .soft))
-        #expect(m.note == "优惠码是在 Apple 的弹层里兑的，价钱以 Apple 的收据为准。")
+        #expect(m.note == "优惠码在 Apple 的弹层里兑。")
         #expect(!allText(m).contains("STREET50"))
     }
 

@@ -10,7 +10,7 @@ import SwiftUI
 
 extension STComponentGallery {
     @MainActor static var sections: [STGallerySection] {
-        chrome + main + board + lists
+        chrome + main + board + lists + duo
     }
 
     @MainActor static var chrome: [STGallerySection] {

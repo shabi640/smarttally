@@ -42,6 +42,7 @@ enum RouteDestinations {
         case .widgetsGallery(let page): WidgetsGalleryRoute(page: page)   // W：69 / 70 / 71 画廊（总控 11-09 接）
         case .about:            AboutPage()                                 // U7（总控 11-09 接）
         case .shortcutsGuide(let focus): ShortcutsGuidePage(focus: focus)    // 设置 › 快捷指令：截图记账 / 刷卡记账两段引导
+        case .restoreBackup:    RestoreBackupPage()                          // 设置 › 从备份恢复（POST-1.0 4.1 过渡版）
         case .street(let currency): StreetHome(currency: currency)                   // U1：25 日元街
         case .help(let id):     HelpPage(id: id)                               // AI 接口批 A3：89 帮助页
         case .paywall(let source): PaywallPage(source: source)                 // 第三轮 S2a：99 / 102 / 111 订阅页

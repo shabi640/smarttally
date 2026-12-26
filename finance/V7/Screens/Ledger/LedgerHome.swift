@@ -52,23 +52,33 @@ struct LedgerHome: View {
         // 两件事并在同一个 onChange 上（值 = 前后台 + 频道）：频道切换不会让根页再 onAppear（四个频道常驻、只换透明度），
         // 而多加 / 换修饰符会加深视图类型（2026-11-11 Debug 模拟器构建量 .o 峰值：原文件 21,664 B，换成 `.task(id:)` 那一版 28,848 B，
         // 现在这一版 21,664 B），所以不另加。
-        .onChange(of: LedgerHomeWake(phase: scenePhase, channel: router.channel)) { old, new in
+        // iPhone Duo（D5b）：两格时右格已经是账本根页，再来一次「打开那天」不改频道 ⇒ 值里多一格「请求序号」，两格时才读（一格恒 0，见 `LedgerHomeWake.current`）；
+        // 还是同一个 onChange、同一个值类型，只多一个字段。
+        .onChange(of: LedgerHomeWake.current(phase: scenePhase, router: router)) { old, new in
             if new.phase == .active && old.phase != .active { dataVersion &+= 1 }
-            if new.channel == .ledger && old.channel != .ledger { takeOpenDay() }
+            if new.shouldTakeOpenDay(after: old) { takeOpenDay() }
         }
         .onAppear { takeOpenDay() }
     }
 
     /// 取走「展开哪一天」：稿图 prepare 的 `LedgerMockupState.openDay`，以及掌柜「打开那天 ›」放的 `AssistantPrefill.ledgerOpenDay`。取走即清。
     private func takeOpenDay() {
-        if let key = LedgerMockupState.openDay {
+        if let key = Self.takeOpenDayKey() { openDay = key }
+    }
+
+    /// `takeOpenDay` 的纯部分（单测直接调）：两个槽都取走并清掉；两个都有时掌柜放的那个赢（和原来两个 `if` 先稿图、后掌柜、后赋值的赢一样）。
+    /// 清 `AssistantPrefill.ledgerOpenDay` 不会让请求序号 +1（只有放进一天才加），所以取走不会再触发一次。
+    @MainActor static func takeOpenDayKey() -> String? {
+        var key: String?
+        if let mock = LedgerMockupState.openDay {
             LedgerMockupState.openDay = nil
-            openDay = key
+            key = mock
         }
-        if let key = AssistantPrefill.ledgerOpenDay {
+        if let asked = AssistantPrefill.ledgerOpenDay {
             AssistantPrefill.ledgerOpenDay = nil
-            openDay = key
+            key = asked
         }
+        return key
     }
 
     private func tap(_ index: Int, _ m: LedgerHomeModel) {
@@ -79,7 +89,7 @@ struct LedgerHome: View {
     }
 
     /// 补收那一天：收摊 → 04 日结单覆盖层。
-    /// TODO(U1 合流)：换成 `StreetActions.closeDay(dayKey:)`（同一个动作函数，带打印音 / 震动）。
+    /// TODO(U1 合流)：换成 `StreetActions.closeDay(dayKey:)`（同一个动作函数，带震动）。
     private func close(_ dayKey: String) {
         do {
             _ = try DayCloseEngine.close(dayKey: dayKey, context: context)
@@ -93,10 +103,24 @@ struct LedgerHome: View {
     }
 }
 
-/// `LedgerHome` 的 onChange 看的那一个值：前后台 + 当前频道（见那一处的注释）。
+/// `LedgerHome` 的 onChange 看的那一个值：前后台 + 当前频道（见那一处的注释）+ 两格时的「打开那天」请求序号。
 struct LedgerHomeWake: Equatable {
     var phase: ScenePhase
     var channel: STChannel
+    /// 「打开那天」的请求序号（iPhone Duo · D5b）：两格时 = `AssistantPrefill.ledgerOpenDayRequest.serial`，一格恒 0。
+    var openRequest: Int = 0
+
+    /// 从环境读出这一刻的值。一格那一支只读 `router.arrangement` 与 `router.channel`（`channel` 的一格分支本来就读 `arrangement`），不读序号 ⇒
+    /// 手机上这个值和原来 `LedgerHomeWake(phase:channel:)` 逐个字段相同、观察的依赖也相同。
+    @MainActor static func current(phase: ScenePhase, router: AppRouter) -> LedgerHomeWake {
+        LedgerHomeWake(phase: phase, channel: router.channel,
+                       openRequest: router.arrangement == .dual ? AssistantPrefill.ledgerOpenDayRequest.serial : 0)
+    }
+
+    /// 这一次变化要不要去取「打开那天」：切进账本频道（原来的判据，一格逐字照旧），或两格时又来了一条新请求（序号变了）。
+    func shouldTakeOpenDay(after old: LedgerHomeWake) -> Bool {
+        (channel == .ledger && old.channel != .ledger) || openRequest != old.openRequest
+    }
 }
 
 /// 页眉：CH·03 账本 + 副标题 + 右上放大镜（→ 31）。副标题取第一种放得下的写法（`LedgerWall.headerSubVariants`），

@@ -122,7 +122,7 @@ extension STComponentGallery {
                         STShopFront(model: STShopFrontModel(.coffee, amount: "£120", times: e ? "19 visits" : "19 次", state: .out, left: e ? "£0 left" : "剩 £0"))
                     }
                     HStack(alignment: .bottom, spacing: 9) {
-                        STShopFront(model: STShopFrontModel(.home, amount: "1,200", times: e ? "electricity · due today" : "电费 · 今天到日子", state: .fixed,
+                        STShopFront(model: STShopFrontModel(.home, amount: "1,200", times: e ? "electricity · due today" : "电费 · 今天到日子", timesShort: e ? "due today" : "今天到日子", state: .fixed,
                                                             flag: e ? "DUE TODAY" : "到日子了", flagStyle: .orange))
                         STShopFront(model: STShopFrontModel(.sub, amount: "£16", times: "Netflix", state: .fixed, flag: e ? "FIXED" : "固定"))
                         STShopFront(model: STShopFrontModel(.go, amount: "£88", times: e ? "15 visits" : "15 次", state: .lit, window: "plant"))
@@ -186,7 +186,7 @@ extension STComponentGallery {
                                    bold: e ? ["12th", "£388"] : ["12", "£388"])
                     STPaperNote(small: e ? "HOW · HOW IT WORKS" : "HOW · 怎么玩",
                                 items: e ? ["One receipt = one stamp; a note adds one", "Close up at night = one seal"]
-                                         : ["记一张小票 = 盖一个章；写一句再加一个", "晚上收摊 = 一个封。没花钱也收摊，一样一个封"])
+                                         : ["记一张小票 = 盖一个章；写一句再加一个", "晚上收摊 = 一个封，没花钱也收摊"])
                 })
             },
             STGallerySection(id: "ask", title: "STQuestionCard · STAnswerBlock · STKeeperChips（15）", spine: true) {

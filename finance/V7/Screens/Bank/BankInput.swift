@@ -114,8 +114,8 @@ enum BankKeyboard {
 
 @MainActor
 enum BankShare {
-    /// 从最上面那个 ViewController 弹系统分享面板。
-    static func present(_ items: [Any]) {
+    /// 从最上面那个 ViewController 弹系统分享面板。`source` = 点它的那颗钮在全局坐标里的框（Duo 内屏 popover 指着它；nil = 照旧，见 `STShareSource`）。
+    static func present(_ items: [Any], source: CGRect? = nil) {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
         guard let root = scene?.keyWindow?.rootViewController ?? scene?.windows.first?.rootViewController else { return }
@@ -126,6 +126,7 @@ enum BankShare {
             pop.sourceView = top.view
             pop.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.maxY - 120, width: 1, height: 1)
         }
+        STShareSource.apply(source, to: vc, presenter: top)
         top.present(vc, animated: true)
     }
 }

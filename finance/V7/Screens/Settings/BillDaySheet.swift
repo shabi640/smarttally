@@ -45,7 +45,7 @@ struct BillDaySheet: View {
         Group {
             if missing {
                 STBottomSheet(title: L("这条账单找不到了", "This bill is gone", lang),
-                              sub: L("可能刚被删掉 · 回执里能撤销", "It may have just been deleted · undo it from History", lang)) {
+                              sub: L("回执里能撤销", "Undo it from History", lang)) {
                     EmptyView()
                 } buttons: {
                     STButton(L("好", "OK", lang), style: .paper, small: true, expand: true) { router.dismissSheet() }

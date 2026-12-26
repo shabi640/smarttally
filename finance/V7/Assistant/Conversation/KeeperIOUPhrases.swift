@@ -55,6 +55,15 @@ enum KeeperIOUPhrases {
         return someoneElsePaid(s) || oweInSplit(s) || namedRepay(s) || arrowOrMove(s) || iOweNamed(s) || asksWhichDay(s)
     }
 
+    /// 题 529 A：没联网时这句是「别人替你付」的 ⇒ 会话回「在钱庄 · 借还记一张欠条…」那两句（`KeeperCopy.paidByOther`），不再回「这句要联网才答得了」。
+    /// 两道都要过：放手的判据 `someoneElsePaid`（规整空白与撇号和 `needsTools` 一样；它对「垫」字很松，「替小王垫付了 120」= 我替别人垫的也会中）
+    /// 再加 Siri 那边同一个精确判据 `SiriSentenceJudge.isPaidForYou`（只认真的是别人替你付）；只中前一道的照旧回「这句要联网才答得了」。联网时一个字不动。
+    static func paidByOther(_ text: String) -> Bool {
+        let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "’", with: "'")
+        return !s.isEmpty && someoneElsePaid(s) && SiriSentenceJudge.isPaidForYou(s)
+    }
+
     // MARK: - 「X → Y」/ move … to …（第三轮 S5 · RULINGS F9-48）
 
     /// 换店的那两种说法：箭头连起两段字、英文句首 "move … to …"（不带金额、不是指着一张的）。

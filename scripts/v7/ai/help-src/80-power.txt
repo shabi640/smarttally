@@ -8,8 +8,8 @@ p: short
 z: 电力就是你给自己定的本月总额度，不含房租和订阅这类固定账单。设置里点「本月电力（总额度）」输个数，按「就 £… · 通电」；也可以跟掌柜说「这个月电力 1200」，掌柜摆出确认小票，你点「好」才设。
 e: Power is the total amount you set aside for the month, leaving out fixed bills such as rent and subscriptions. In Settings tap Monthly power (total), enter an amount and press the confirm button to power on; you can also tell the Keeper "power 1200 this month", and it only sets it when you tap OK on the confirmation slip.
 p: why
-z: 设了电力，街上就通电：多一条电力条，招牌上写还剩多少。不设也完全可以，就只看花了多少，记账、收摊、章和封两边一模一样；电力用完，街只是暗一下，章不扣。
-e: Once power is set the street is powered: there's a power bar and the signs show what's left. You don't have to set it; without it you just watch what you spend, and logging, closing up, stamps and seals work exactly the same. When power runs out the street only goes dark and no stamp is taken away.
+z: 设了电力，街上就通电：多一条电力条，招牌上写还剩多少。不设就只看花了多少；电力用完，街暗一下，章不扣。
+e: Once power is set the street is powered: there's a power bar and the signs show what's left. Without it you just watch what you spend. When power runs out the street goes dark and no stamp is taken away.
 p: follows
 z: 一期只有一条电力，金额按主币种，要大于 0；改数就是改这一条。弹层里有三个现成的选项：现在的数、「掌柜算的」、「不要电力」。掌柜算的 = 上一期的工资（没有工资行就用全部进账）减去在跑的固定账单和金库的自动存，再留 5% 余地，向下取整到 10。
 e: A period has one power amount, in your main currency and above zero, and changing it edits that one. The sheet offers ready-made choices: the current amount, the Keeper's figure, or no power. The Keeper's figure is last period's salary (or all income if there's no salary row) minus running fixed bills and the vault's automatic saving, with 5% left as headroom, rounded down to a multiple of 10.

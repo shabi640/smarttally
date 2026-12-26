@@ -10,6 +10,9 @@
 //  · D 路：同意卡（稿图屏 88）那一行价钱 —— 没订阅的人有、订着的人没有（F8-43）。
 //  · E 路（S4 收尾 · RULINGS F10-75）：设置里「再看一遍」—— 56 的钮写「看完了」、走完回设置；第一步就「跳过」也回设置；都不出订阅页。
 //  S4（新稿 383eaeea）：「先不订」挪到钮那一栏左边（`btrow2`）；同意卡的价钱是卡上第三行 kv「联网要订阅 | £2.99 / 月 · 首月免费」。
+//  下一版 · 订阅前先出同意卡（POST-1.0 1.8，RULINGS H5-150）：没点过联网同意的人在订阅页点「开始订阅」/「有优惠码？」先出同意卡，点了「好，可以」订阅页再出来、
+//  替他按那颗钮 —— B 路是这一整条（53 跳过 → 99 → 开始订阅 → 同意卡 → 好，可以 → 订阅页自动订 → 小票 → 回掌柜）。夹具启动时联网同意是「没问过」；
+//  C 路测的是订阅页上的纸条、不是同意，所以它的启动带 `-v7Consent granted`（调试构建专用：启动就是「点过同意」，购买照旧直接办）。
 //  每一步截图存成附件（keepAlways）。跑法：`bash scripts/v7/test.sh financeUITests/S2APaywallUITests`
 //
 
@@ -54,8 +57,10 @@ final class S2APaywallUITests: XCTestCase {
         shot("A-03-街区")
     }
 
+    /// B 路（下一版 · 订阅前先出同意卡）：夹具启动 = 没点过联网同意 ⇒ 点「开始订阅」不开付款，订阅页收起（引导照旧走完）、回掌柜摆同意卡；
+    /// 点「好，可以」⇒ 订阅页（来路 = 同意卡）出来、替他按「开始订阅」→ 假实现回「订上了」→ 订阅小票；从掌柜订上的，右钮写「回掌柜」。
     @MainActor
-    func testSkippingTheGuideThenSubscribingPrintsTheSlip() throws {
+    func testSkippingTheGuideThenSubscribingAsksConsentFirstThenPrintsTheSlip() throws {
         launch(screen: "53-ob-start")
         XCTAssertTrue(text(containing: "只管掌柜联网").waitForExistence(timeout: 15), "53 底下应有那一行价钱")
         shot("B-01-引导第一步")
@@ -68,19 +73,48 @@ final class S2APaywallUITests: XCTestCase {
         shot("B-02-订阅页")
         subscribe.tap()
 
-        XCTAssertTrue(text(containing: "订阅小票").waitForExistence(timeout: 10), "订上了应打一张订阅小票")
+        // 没点过联网同意：不开付款，先出同意卡；订阅页已收起、引导走完。
+        let accept = button(containing: "好，可以")
+        XCTAssertTrue(accept.waitForExistence(timeout: 10), "没点过联网同意：点「开始订阅」应先出同意卡")
+        XCTAssertFalse(text(containing: "订阅小票").exists, "点「好，可以」之前什么都没订")
+        XCTAssertTrue(waitUntil(5) { !self.button(containing: "开始订阅").exists }, "订阅页应已收起（同意卡在掌柜页上）")
+        XCTAssertFalse(text(containing: "GUIDE").exists, "引导照旧走完")
+        shot("B-03-同意卡")
+        tapRevealing(accept)
+
+        // 同意了、没订阅：订阅页出来、替他按「开始订阅」（假实现回「订上了」）→ 订阅小票。
+        XCTAssertTrue(text(containing: "订阅小票").waitForExistence(timeout: 15), "同意之后应替他订上、打一张订阅小票")
         XCTAssertTrue(text(containing: "订上了").exists)
         XCTAssertTrue(text(containing: "掌柜联网").exists)
         XCTAssertTrue(button(containing: "看订阅").exists)
-        shot("B-03-订上了")
+        shot("B-04-订上了")
 
-        let enter = button(containing: "进街区")
-        XCTAssertTrue(enter.exists)
-        enter.tap()
-        XCTAssertFalse(text(containing: "订阅小票").waitForExistence(timeout: 2), "「进街区」之后小票应收起")
-        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 10), "应在街区（掌柜条在）")
+        let back = button(containing: "回掌柜")
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "从掌柜订上的，右钮写「回掌柜」")
+        back.tap()
+        XCTAssertFalse(text(containing: "订阅小票").waitForExistence(timeout: 2), "「回掌柜」之后小票应收起")
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 10), "应在掌柜页（掌柜条在）")
         XCTAssertFalse(text(containing: "GUIDE").exists, "引导应已走完")
-        shot("B-04-街区")
+        shot("B-05-掌柜")
+    }
+
+    /// B 路的另一半：同意卡上点「先不用」⇒ 什么都不订、不出订阅页、不付款（同意卡留着答过的样子）。
+    @MainActor
+    func testSkippingTheGuideThenDecliningTheConsentCardPaysNothing() throws {
+        launch(screen: "53-ob-start")
+        XCTAssertTrue(text(containing: "只管掌柜联网").waitForExistence(timeout: 15))
+        button(containing: "跳过").tap()
+        let subscribe = button(containing: "开始订阅 · £2.99 / 月")
+        XCTAssertTrue(subscribe.waitForExistence(timeout: 10))
+        subscribe.tap()
+        XCTAssertTrue(button(containing: "好，可以").waitForExistence(timeout: 10), "先出同意卡")
+        let decline = button(containing: "先不用")
+        XCTAssertTrue(decline.exists, "同意卡上有「先不用」")
+        tapRevealing(decline)
+        XCTAssertFalse(text(containing: "订阅小票").waitForExistence(timeout: 3), "点了「先不用」：什么都没订")
+        XCTAssertFalse(button(containing: "开始订阅").exists, "「先不用」不出订阅页")
+        XCTAssertTrue(app.textFields.firstMatch.exists, "人在掌柜页（掌柜条在）")
+        shot("B-06-先不用")
     }
 
     // MARK: - C 路：订阅页上的几张纸条（假实现排演动作的结果：`-v7SubScript`）
@@ -88,7 +122,7 @@ final class S2APaywallUITests: XCTestCase {
     @MainActor
     func testNoticesAboveTheButton() throws {
         // 没订成：NOT DONE 纸条、钮变「再试一次」；「先不订，进街区」还点得到。
-        launch(screen: "99-paywall", script: "purchase=failed,restore=notfound")
+        launch(screen: "99-paywall", script: "purchase=failed,restore=notfound", consent: true)
         let subscribe = button(containing: "开始订阅 · £2.99 / 月")
         XCTAssertTrue(subscribe.waitForExistence(timeout: 15))
         subscribe.tap()
@@ -114,7 +148,7 @@ final class S2APaywallUITests: XCTestCase {
         app.terminate()
 
         // 等批准：WAITING 纸条，钮变灰。
-        launch(screen: "99-paywall", script: "purchase=pending")
+        launch(screen: "99-paywall", script: "purchase=pending", consent: true)
         let again = button(containing: "开始订阅 · £2.99 / 月")
         XCTAssertTrue(again.waitForExistence(timeout: 15))
         again.tap()
@@ -186,14 +220,17 @@ final class S2APaywallUITests: XCTestCase {
 
     // MARK: - 小工具
 
+    /// `consent: true` = 启动就是「点过联网同意」（`-v7Consent granted`，调试构建专用）；默认不给 = 夹具从「没问过」开始。
     @MainActor
-    private func launch(screen: String, sub: String = "never", script: String? = nil) {
+    private func launch(screen: String, sub: String = "never", script: String? = nil, consent: Bool = false) {
         XCUIDevice.shared.appearance = .dark
         app = XCUIApplication()
         app.launchArguments = ["-v7Fixture", "mockup", "-v7Screen", screen, "-v7Lang", "zh", "-v7Theme", "dark",
                                "-v7Now", "2026-11-24T09:41:00", "-v7Sub", sub]
         if let script { app.launchArguments += ["-v7SubScript", script] }
+        if consent { app.launchArguments += ["-v7Consent", "granted"] }
         app.launch()
+        app.waitForWindowToFillScreen()   // 等系统启动放大动画落完再往下走（UITestSettle.swift）
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App 30 秒没到前台")
     }
 
@@ -208,15 +245,30 @@ final class S2APaywallUITests: XCTestCase {
         return condition()
     }
 
+    /// 大小写不敏感（这台 Mac 开着 Accessibility Inspector 时，一些钮的读屏标签会变成全大写）。
     @MainActor
     private func button(containing label: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
     }
 
     @MainActor
     private func text(containing label: String) -> XCUIElement {
         // 不限元素类型：钮里面的字并进了钮的标签，`staticTexts` 里找不到。
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
+    }
+
+    /// 同意卡摆在会话流里，钮可能在掌柜条后面：点不到就往上滑几下（XCUITest 不会替 SwiftUI 的 ScrollView 自动滚），再点。
+    @MainActor
+    private func tapRevealing(_ element: XCUIElement) {
+        XCTAssertTrue(element.waitForExistence(timeout: 10), "要点的东西没出现：\(element)")
+        var tries = 0
+        while !element.isHittable && tries < 6 {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -250)))
+            RunLoop.current.run(until: Date().addingTimeInterval(0.6))
+            tries += 1
+        }
+        element.tap()
     }
 
     @MainActor

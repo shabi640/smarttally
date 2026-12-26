@@ -98,7 +98,7 @@ struct DayRouteModel: Equatable {
             head: L("按站 · \(StreetDates.md(day))", "BY STOP · \(StreetDates.md(day))", lang),
             rows: rows,
             totalValue: total,
-            note: L("只有线下的小票上图：记的时候顺手存一下位置，坐标只存在手机里，设置里能关。线上的（Amazon、Netflix 这类）标「线上」，不在图上。",
+            note: L("只有线下的小票上图：记的时候顺手存一下位置，坐标只存在手机里，设置里能关。线上的（网购、看片会员这类）标「线上」，不在图上。",
                     "Only in-person receipts are mapped; coordinates stay on this phone (off in Settings). Online ones aren't.",
                     lang),
             shareText: share.joined(separator: "\n"))
@@ -143,8 +143,10 @@ struct DayRoutePage: View {
 
 /// 系统分享（26 右上的分享钮）。只分享一段字：坐标只存在手机里，图不带出去（用户自己点了分享才出去这几行）。
 enum StreetShare {
+    /// `source` = 点它的那颗钮在全局坐标里的框（Duo 内屏 popover 指着它；nil = 照旧，见 `STShareSource`）。
+    /// 26 屏的分享钮是 `STBackHeader` 的工具钮、Duo 上会搬到条上，页面量不到它的框 ⇒ 页面这一单不传。
     @MainActor
-    static func present(text: String) {
+    static func present(text: String, source: CGRect? = nil) {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
                 .first(where: { $0.activationState == .foregroundActive }) ?? UIApplication.shared.connectedScenes
                 .compactMap({ $0 as? UIWindowScene }).first,
@@ -153,6 +155,7 @@ enum StreetShare {
         while let next = top.presentedViewController { top = next }
         let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         sheet.popoverPresentationController?.sourceView = top.view
+        STShareSource.apply(source, to: sheet, presenter: top)
         top.present(sheet, animated: true)
     }
 }

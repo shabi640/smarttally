@@ -33,11 +33,11 @@ enum MockupScreensAIS3 {
                 openShareOnly(router, context)
             },
             MockupScreen(id: "117-aa-split") { router, context in
-                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: 96, people: 4)
+                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: MockupLongSum.ls(96), people: 4)
                 openShareOnly(router, context)
             },
             MockupScreen(id: "118-aa-split-diff") { router, context in
-                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: 100, people: 4)
+                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: MockupLongSum.ls(100), people: 4)
                 openShareOnly(router, context)
             },
             MockupScreen(id: "119-entry-aa-other") { router, context in
@@ -58,11 +58,11 @@ enum MockupScreensAIS3 {
             },
             // —— 第三轮 S5：新稿 126–128「我的那份自己填」两个数框（UI-SPEC §3.20）——
             MockupScreen(id: "126-aa-split-self") { router, context in
-                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: 100, people: 4, mine: 24)
+                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: MockupLongSum.ls(100), people: 4, mine: MockupLongSum.ls(24))
                 openShareOnly(router, context)
             },
             MockupScreen(id: "127-aa-split-self-bad") { router, context in
-                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: 20, people: 4, mine: 24, focusTotal: true)
+                ShopPayModel.pendingMockupSheet = .init(sheet: .split, total: MockupLongSum.ls(20), people: 4, mine: MockupLongSum.ls(24), focusTotal: true)
                 openShareOnly(router, context)
             },
             MockupScreen(id: "128-entry-aa-split-self") { router, context in
@@ -159,7 +159,7 @@ enum MockupScreensAIS3 {
     /// 只说了我的那份的草稿（114 的卡 / 115 的页）：`propose_receipt` 收到 `{amount: 24, aa: {paid_by: 小李, amount_is: mine}}`。
     @MainActor private static func shareOnlyDraft(_ context: ModelContext, at when: Date) -> ReceiptDraft? {
         guard let eat = shop("eat", context),
-              let plan = try? AssistantReceiptAA.make(["paid_by": .string(li), "amount_is": "mine"], amount: 24,
+              let plan = try? AssistantReceiptAA.make(["paid_by": .string(li), "amount_is": "mine"], amount: MockupLongSum.ls(24),
                                                       currency: MockupFixture.currency, lang: lang) else { return nil }
         return ReceiptDraft(shopID: eat.id, amount: plan.amount, currencyCode: MockupFixture.currency, date: when,
                             stickers: [.aa], source: ReceiptSource.keeper, aa: plan.aa, shopName: eat.name)

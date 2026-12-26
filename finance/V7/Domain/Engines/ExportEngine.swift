@@ -161,19 +161,74 @@ enum ExportEngine {
     static func restore(from data: Data, context: ModelContext) throws -> BackupCounts {
         guard !SharedModelContainer.shared.isDegraded else { throw Failure.databaseUnavailable }
         let backup = try decodeBackup(data)
+        return try restoreVerified(backup, context: context, postsEvents: true)
+    }
+
+    /// 「核过的备份 → **先记下换账本的时刻** → 清空再导入进这个 context → save（失败 rollback 再抛）→ 写回设置 → 成功之后再记一次 →（`postsEvents` 时）发那几条事件」。
+    /// ⚠️ **不看降级**：`restore(from:context:)` 在它前面自己先看；它被拆出来是为了让「账本没打开时，在原路径新建一个库再把备份导进去」
+    /// （`LedgerRestore.rebuild`，POST-1.0 4.1）复用同一套清空 + 导入 + 回滚，不另写第二份。
+    /// 调用方负责：`backup` 是 `decodeBackup` 核过的；`context` 背后是一个能写的库。
+    /// `postsEvents == false`（只有 `LedgerRestore.rebuild` 这么用）：写回设置、不发事件 —— 那个 context 属于一个马上就放掉的新库，
+    /// 这一趟进程里的界面和引擎不会再用它，事件处理器拿它去读写没有意义；完全退出再打开之后，界面照新库重新算。
+    /// **换账本的时刻记两次**（`rememberLedgerReplaced`，和题 520 同一轮做的保守做法，`docs/v7/ai/RULINGS.md` 第 185 条）：一进来、删旧行之前先记一次，成功之后照旧再记一次。
+    /// 为什么先记：原来只在存盘成功、清三个记号、写回设置**之后**才记 —— 要是 `forgetRunMarkers()` 或 `backup.settings?.apply()` 那两步里出了事（比如一份手改坏的备份让 `apply` 崩），
+    /// 账已经换了、时刻没记，下次启动的维护就把原账本独有的照片当场清掉。现在换失败回滚的那一次也留着记号（只是多等 30 天才清，是安全的方向）。
+    /// 这是三条换账本的路（设置 › 从备份恢复「换掉」、新手引导第一步「导入备份」、账本打不开时的「重建」）**共同**经过的唯一一处，所以只在这里改。
+    /// - Parameter save: 把改动存盘的那一步，默认 `context.save()`；单测换成会抛错的，钉住「存盘失败回滚之后记号还在」。
+    @discardableResult
+    static func restoreVerified(_ backup: Backup, context: ModelContext, postsEvents: Bool,
+                                save: (ModelContext) throws -> Void = { try $0.save() }) throws -> BackupCounts {
+        rememberLedgerReplaced()     // 动手之前先记一次：后面哪一步出事（含存盘失败回滚）都不会落到「账换了、时刻没记」
         do {
             try replaceAll(with: backup, context: context)
-            try context.save()
+            try save(context)
         } catch {
             context.rollback()
             throw error
         }
+        forgetRunMarkers()
         let changedKeys = backup.settings?.apply() ?? []
+        rememberLedgerReplaced()     // 成功之后照旧再记一次（更准的一刻）；在 `apply()` 之后写：备份里的设置怎么写都盖不掉它
+        guard postsEvents else { return backup.counts }
         for event in [StreetEvent.shopsChanged, .billsChanged, .powerChanged, .awardsChanged, .historyChanged] {
             StreetEvents.post(event, context: context)
         }
         for key in changedKeys { StreetEvents.post(.settingsChanged(key: key), context: context) }
         return backup.counts
+    }
+
+    // MARK: - 换了账本就忘掉「这一周 / 这一期已经跑过」、记下换账本的时刻
+
+    /// 换了整本账（或重建出一本新账）之后，忘掉三个「已经跑过」的设备记号：`StreetSettings.lastBoardWeekKey`（告示这一周出过一批）、
+    /// `PowerEngine.lastRenewCheckAt`（电力这一期查过续期）、`BulletinEngine.aiWeekDefaultsKey`（告示的 AI 题这一周出过）。
+    /// 它们存在 UserDefaults 里、不在备份里，记的是**上一本账**的事：换进一本更旧的账之后，启动 / 回前台的维护照记号以为「这一周的告示出过了」
+    /// 「这一期的电力查过了」就不补，新账里这一周没有告示、这一期没有电力，要拖到下一周 / 下一期才有。清掉之后维护再跑，各个引擎自己按**新账里有什么**决定：
+    /// · 告示：这一周已经有一批就不再出（`BulletinEngine.refreshIfNeeded` 先看库里有没有这一周的题），没有才出；
+    /// · 电力：这一期已经有计划（含撤掉的）就不续（`PowerEngine.renewIfNeeded`），最近一条没撤的是上一期的才续出本期，最近一条是撤掉的就不续；
+    /// · AI 题：这一周的 AI 题已经在库里就原样返回（`BulletinEngine.aiTask` 先看库里，再看记号），记号只用来挡「出过又被撕」的那一周。
+    /// `RestoreRunMarkersTests` 逐条钉着「清了不会多出东西」。
+    /// 其余「上次跑到哪」的记号**不清**：`lastStampBackfillAt` 的本意就是不往前给导入的历史盖章（`StreetMaintenance` ④）；
+    /// `lastBillsRunAt` / `lastStatementPeriodKey` 只写不挡（账单补打看模板的下一个到期日，月结单补生成看库里最后一张的期末）；
+    /// `lastPaydayAt` 只往后挪。
+    /// 在 `save` 成功之后调：存不下去回滚时，记号一个都不动。`postsEvents` 为 false 的重建那条路也走这里：重开 App 那一趟的启动维护就会按新账补。
+    /// （另有一个记号 `StreetSettings.lastLedgerReplacedAt` 是「记」不是「清」，见 `rememberLedgerReplaced`，不在这三个里；它在动手之前就先记、存不下去回滚时也留着。）
+    private static func forgetRunMarkers() {
+        StreetSettings.lastBoardWeekKey = nil
+        PowerEngine.lastRenewCheckAt = nil
+        StreetSettings.defaults.removeObject(forKey: BulletinEngine.aiWeekDefaultsKey)
+    }
+
+    /// 换整本账（或重建出一本新账）时，**记下**这一刻：`StreetSettings.lastLedgerReplacedAt = Date()`。`PhotoSweep` 看它：离这一刻不满
+    /// `PhotoSweep.quietDaysAfterLedgerReplaced` 天，一张照片都不清 —— 换进一份旧备份时，原来账本用到、备份里没有的照片（含 1.0 就有的保修发票照片）
+    /// 当场清掉就找不回来了（照片不进备份），用户换回对的那份备份时小票还记着文件名、文件已经没了。
+    /// **时机：动手换之前先记一次**（`restoreVerified` 一进来、删旧行之前；账本打不开时的「重建」在把坏库挪走之前也先记一次，见 `LedgerRestore.rebuild`），**成功之后照旧再记一次**。
+    /// 和 `forgetRunMarkers` 的三个记号**不是**同一个时机：那三个要等 `save` 成功之后才清（存不下去回滚时一个都不动），这一个宁可多记：换失败回滚时它也留着，
+    /// 代价只是多等 30 天才清照片，是安全的方向。三条路都经过这里：设置 › 从备份恢复「换掉」、新手引导第一步「导入备份」
+    /// （都是 `ImportEngine.importBackup` → `restore(from:context:)` → `restoreVerified`），账本打不开时的「重建」（`LedgerRestore.rebuild` → `restoreVerified(postsEvents: false)`）。
+    /// 这个记号是设备上的事、⛔ 不进备份（`BackupSettings` 里没有它），成功之后那一次在 `backup.settings?.apply()` **之后**写：就算以后备份的设置清单多了别的格，也盖不掉它。
+    /// 写真实时钟 `Date()`，不用 `StreetClock`（`-v7Now` 钉死时它不走；这里量的是真实过了多少天）。
+    static func rememberLedgerReplaced() {
+        StreetSettings.lastLedgerReplacedAt = Date()
     }
 
     // MARK: - 内部

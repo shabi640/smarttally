@@ -86,8 +86,8 @@ p: short
 z: 金额模糊、≈ 符号开关、行密度、小组件柱子的粒度这几个显示设置，这一版都没有了。
 e: The display settings for blurring amounts, the ≈ sign switch, row density and widget bar size aren't in this version.
 p: instead
-z: 外币街上的「≈ 只是参考」一直会显示，不能关；其余金额也都按原样显示。
-e: The "≈ for reference only" line on a foreign street is always shown and can't be switched off, and all other amounts are shown as they are.
+z: 外币街上的「≈」一直会显示，不能关；其余金额也都按原样显示。
+e: The "≈" line on a foreign street is always shown and can't be switched off, and all other amounts are shown as they are.
 
 @ removed.control_center | removed | removed | widgets
 refs: intents_shortcuts.control_center_control, intents_shortcuts.app_shortcuts_registry
@@ -177,8 +177,8 @@ p: short
 z: 没有 iCloud 同步，也不能连接银行账户或从别的记账软件、Excel、CSV 导入。账本只在这部手机上。
 e: There's no iCloud sync, and you can't connect a bank account or import from another bookkeeping app, Excel or a CSV. The ledger lives on this phone only.
 p: instead
-z: 换手机用 JSON 备份导出再导入（设置 · 导出 / 备份，导入在新手引导第一步）。想让刷卡自动记账，可以用快捷指令里的「钱包交易」自动化。
-e: To change phones export a JSON backup and import it (Settings · Export / backup, with import in step 1 of the guide). For automatic logging when you pay by card, use the Wallet transaction automation in Shortcuts.
+z: 换手机用 JSON 备份导出再导入（设置 · 导出 / 备份；导入在新手引导第一步，或设置 · 从备份恢复）。想让刷卡自动记账，可以用快捷指令里的「钱包交易」自动化。
+e: To change phones export a JSON backup and import it (Settings · Export / backup; import in step 1 of the guide or in Settings · Restore from backup). For automatic logging when you pay by card, use the Wallet transaction automation in Shortcuts.
 
 @ keeper.off_topic | keeper | keeper | keeper
 related: keeper.what_i_can_do, keeper.questions
@@ -191,5 +191,5 @@ p: short
 z: 掌柜只管这本账：记一笔、问账、改账。预测下个月花多少、投资和理财建议、闲聊、别的 App 的事，它都不做，会直接说帮不上。
 e: The Keeper only looks after this ledger: logging, looking up and fixing receipts. It doesn't forecast next month's spending, give investment or financial advice, make small talk or help with other apps, and it says so plainly.
 p: follows
-z: 它也不替你定「少花钱」的目标：电力用完，街只是暗一下，章一个不扣。想看过去的花销，可以问「这个月花了多少」「比上个月多吗」。
-e: It doesn't set "spend less" targets for you either: when power runs out the street just dims and no stamp is taken. To look back at your spending you can ask "how much this month" or "more than last month?".
+z: 它也不替你定「少花钱」的目标：电力用完，街暗一下。想看过去的花销，可以问「这个月花了多少」「比上个月多吗」。
+e: It doesn't set "spend less" targets for you either: when power runs out, the street dims. To look back at your spending you can ask "how much this month" or "more than last month?".

@@ -60,6 +60,8 @@ enum ReceiptWriter {
                     context: ModelContext, now: Date = StreetClock.now()) throws -> Payment {
         guard let amount = draft.amount, amount.isFinite, amount > 0 else { throw WriteError.noAmount }
         let actor: ChangeActor = draft.source == ReceiptSource.keeper ? .keeper : .me
+        // 规则「用过 N 次」：写**之前**问「这一笔的店是不是规则给的」（写完下面还会学规则，问晚了会把刚学的那条算进去）。
+        let ruleUsed = ruleThatPlaced(draft, shop: shop, context: context)
         let payment: Payment
         switch draft.entry {
         case .spend:
@@ -83,6 +85,9 @@ enum ReceiptWriter {
             payment = try payRepayment(draft, amount: amount, actor: actor, context: context, now: now)
         }
 
+        // 写成功了才算一次（AA / 别人付的也只算一次）。撤销不减（`TransactionManager.bumpRuleHit` 的注释）。
+        if let ruleUsed { TransactionManager(context: context).countRuleUse(ruleUsed) }
+
         // 07 LEARN：以后「星巴克」都记到咖啡铺（掌柜学的；⛔ 不覆盖你定的、什么都没变就不写回执）。
         var final = payment
         if learn, draft.entry == .spend, let shop,
@@ -96,6 +101,18 @@ enum ReceiptWriter {
         }
         lastPayment = final
         return final
+    }
+
+    /// 这一笔店里的小票，店是不是商家规则给的（该不该算那条规则用过一次）：
+    /// 店里的普通小票 / 报销；商家是用户或草稿填的（空商家时小票上印的是店名顶上去的，⛔ 不拿它去查规则）；
+    /// 草稿是掌柜 / 快捷指令 / 截图带来的（`source != manual`：手填进店时店是用户自己点的，规则没参与）；
+    /// 而且最后选定的店 = 规则此刻指向的店（`TransactionManager.ruleThatPlaced`）。用户在卡上 / 进店页换成别家 ⇒ nil。
+    private static func ruleThatPlaced(_ draft: ReceiptDraft, shop: TransactionCategory?, context: ModelContext) -> CategoryRule? {
+        guard draft.entry == .spend, draft.source != ReceiptSource.manual, let shop,
+              let merchant = cleanMerchant(draft.merchant) else { return nil }
+        let kind = draft.ledgerEntryKind
+        guard kind == nil || kind == .reimbursable else { return nil }
+        return TransactionManager(context: context).ruleThatPlaced(merchant: merchant, in: shop.name)
     }
 
     private static func cleanMerchant(_ raw: String?) -> String? {
@@ -379,6 +396,50 @@ enum ReceiptWriter {
                                  detail: detail, context: context)
     }
 
+    /// A6 PHOTO 一行：加 / 换 / 去掉小票的照片（1.1；`photo` 是已经存进 `PhotoStore` 的新文件名，nil = 去掉）。
+    /// 照 `editNote` 的姿势：快照 → 改 `photoFileName` → `commitPatched` → 回执（载荷 `.patchTransaction(before:)`，撤销照片跟着快照回来）。**不发章**。
+    /// 回执标题三种：原来没照片（nil 或文件已经不在）= 「加照片」；原来有、换成新的 =「换照片」；去掉 =「去掉照片」。
+    /// 旧照片文件**不删**（撤销要拿得回来；以后由清理那一步管）。写不进去的调用方负责删这一趟刚存的那张（`ReceiptPhotoRow.commit`）。
+    /// 题 366 B：加 / 换成新照片时，这张小票贴着「保」、指回它的保修件还没有照片（nil 或文件不在）⇒ 同一趟把同一个文件名补给它，
+    /// 记在同一条回执里（`.patchWarrantyPhoto`，撤销一起退；不看过没过保修期、收没收起）；保修件已经有照片不动，去掉小票照片也不动保修件。
+    /// 题 462 B：换照片时，保修件拿的正好是小票原来那张（文件名相同）⇒ 也跟着换成新的（同一条回执、同一种载荷，撤销一起退）；保修件是别的照片不动。
+    @discardableResult
+    static func editPhoto(_ tx: Transaction, to photo: String?, context: ModelContext) throws -> ChangeRecord? {
+        let clean = photo?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let new = (clean?.isEmpty ?? true) ? nil : clean
+        guard new != tx.photoFileName else { return nil }
+        let had = PhotoAttachState.resolve(tx.photoFileName).hasPhoto
+        let old = tx.photoFileName                      // 换之前小票上那张（题 462 B：保修件拿的正好是它 ⇒ 跟着换）
+        let before = TransactionSnapshot(tx)
+        try TransactionManager(context: context).patchReceipt(tx, photoFileName: .some(new))
+        var fills: [WarrantyPhotoFill] = []
+        if let new, tx.warrantyUntil != nil {
+            let linked = (try? context.fetch(StickerEngine.warrantyDescriptor(forReceipt: tx.id))) ?? []
+            for item in linked where !PhotoAttachState.resolve(item.photoFileName).hasPhoto || (old != nil && item.photoFileName == old) {
+                fills.append(WarrantyPhotoFill(item: item, before: item.photoFileName, after: new))
+                item.photoFileName = new
+            }
+        }
+        let money = moneyText(tx)
+        let title: (zh: String, en: String)
+        if new == nil {
+            title = (zh: "去掉照片 \(tx.merchant) \(money)", en: "Photo removed · \(tx.merchant) \(money)")
+        } else if had {
+            title = (zh: "换照片 \(tx.merchant) \(money)", en: "Photo replaced · \(tx.merchant) \(money)")
+        } else {
+            title = (zh: "加照片 \(tx.merchant) \(money)", en: "Photo added · \(tx.merchant) \(money)")
+        }
+        return try commitPatched(tx, before: before, kind: .editPhoto, title: title, detail: nil, fills: fills, context: context)
+    }
+
+    /// 题 366 B：同一趟补了照片的保修件（记下它原来那一格，撤销只退这一格；失败时退回去）。
+    private struct WarrantyPhotoFill {
+        let item: WarrantyItem
+        let before: String?
+        let after: String
+        var undo: UndoOp { .patchWarrantyPhoto(id: item.id, after: after, before: before) }
+    }
+
     /// 58 换店：小票换到 `shop`；`remember` 开着再记一条你定的规则（`RulesEngine.set(userDefined: true)`，各自一条回执）。
     /// 返回记下的回执（换店那条在前）。什么都没变返回空。
     @discardableResult
@@ -408,20 +469,23 @@ enum ReceiptWriter {
     /// 改过的收尾：发 `receiptPatched` → 收这一下新发的章（写了一句）→ 记回执 → `historyChanged`。失败把字段退回去。
     private static func commitPatched(_ tx: Transaction, before: TransactionSnapshot, kind: ChangeKind,
                                       title: (zh: String, en: String), detail: (zh: String, en: String)? = nil,
-                                      follow: FollowUp = FollowUp(), context: ModelContext) throws -> ChangeRecord {
+                                      follow: FollowUp = FollowUp(), fills: [WarrantyPhotoFill] = [],
+                                      context: ModelContext) throws -> ChangeRecord {
         let had = Set(StampEngine.activeAwardIDs(sourceID: tx.id, context: context))
         do {
             StreetEvents.post(.receiptPatched(tx), context: context)
             for (row, _) in follow.rows { StreetEvents.post(.receiptPatched(row), context: context) }
             let issued = StampEngine.activeAwardIDs(sourceID: tx.id, context: context).filter { !had.contains($0) }
-            var ops: [UndoOp] = [.patchTransaction(before: before)] + follow.undo
+            var ops: [UndoOp] = [.patchTransaction(before: before)] + follow.undo + fills.map(\.undo)
             if !issued.isEmpty { ops.append(.revokeAwards(issued)) }
             let record = try HistoryEngine.record(kind: kind, actor: .me, title: title, detail: detail,
-                                                  undo: UndoPlan(ops: ops), entityIDs: [tx.id] + follow.entityIDs, awardIDs: issued,
+                                                  undo: UndoPlan(ops: ops),
+                                                  entityIDs: [tx.id] + follow.entityIDs + fills.map(\.item.id), awardIDs: issued,
                                                   context: context)
             StreetEvents.post(.historyChanged, context: context)
             return record
         } catch {
+            for fill in fills { fill.item.photoFileName = fill.before }
             follow.revert()
             before.apply(to: tx)
             try? context.save()

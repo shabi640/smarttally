@@ -14,6 +14,8 @@
 //  · 开关上的数 = 选中的店定下来之后真会搬几张（E5 `historyPreview(merchant:to:)`）；一张都没有就灰着、说没有要搬的。
 //  · 「就这家」= `RulesEngine.set(…, userDefined: true, moveHistory:)`（你定的、可撤销）；店没换、也不搬 = 什么都不写直接关。
 //  · 底下橙字 = `RulesEngine.delete`（可撤销；稿里是橙色小字，按一下就删，后悔了去回执撤销）。
+//  题 400（所有者选 A，设计 D2 第 8 条）：「取消 / 就这家」进 `STBottomSheet` 的钮行（`buttons:`）、底下橙字进 `footParts:`，一起钉在弹层底（同 32 改名）；
+//  键盘起来时钮行落在键盘顶上（原来在中段最下面，键盘一起来就被盖住）。没键盘时（402 放得下）一个像素不变。
 //  ⚠️ 契约把 59 列成 `STRoute.rule(UUID)`（push 页），稿图是弹层：这张弹层由 57 页自己盖上（`RulesPage`），
 //     `.rule(id)` 路由开的是「57 + 这条的弹层已经打开」（`RulePage`）。总控若给 `STSheet` 加一档，这个视图可以直接挂（U6-NOTES ②）。
 //
@@ -155,7 +157,8 @@ struct RuleEditSheet: View {
         }
         STBottomSheet(title: RuleEditModel.title(merchant: rule?.merchantKeyword, lang: lang),
                       sub: RuleEditModel.sub(shopName: current.map { ShopNaming.displayName($0, lang: lang) },
-                                             userDefined: rule?.isUserDefined ?? true, hits: rule?.hitCount ?? 0, lang: lang)) {
+                                             userDefined: rule?.isUserDefined ?? true, hits: rule?.hitCount ?? 0, lang: lang),
+                      footParts: deleteFoot(rule, lang: lang)) {
             if rule == nil {
                 STFields {
                     STField(k: "PLACE", text: $merchantText, placeholder: L("商家，比如 Gail's", "A place, e.g. Gail's", lang)) { EmptyView() }
@@ -170,19 +173,11 @@ struct RuleEditSheet: View {
             if let failure {
                 STNote(failure, color: ST.Color.orange)
             }
-            STButtonRow {
-                STButton(L("取消", "Cancel", lang), style: .paper, small: true, expand: true) { onClose() }
-                STButton(L("就这家", "This one", lang), icon: "check", style: .lime, small: true, expand: true) {
-                    save(rule: rule, current: current, merchant: merchant, target: selectedShop, moveCount: moveCount)
-                }
-            }
-            if let rule {
-                Button { delete(rule) } label: {
-                    STNote(RuleEditModel.deleteLine(merchant: rule.merchantKeyword, lang: lang), center: true, color: ST.Color.orange)
-                }
-                .buttonStyle(STPressStyle())
-                .stTouchTarget()
-                .stMargin(top: 12)
+        } buttons: {
+            // 取消 / 就这家钉在弹层底（题 400 A，同 32 改名）：键盘起来时落在键盘顶上，不用先收键盘
+            STButton(L("取消", "Cancel", lang), style: .paper, small: true, expand: true) { onClose() }
+            STButton(L("就这家", "This one", lang), icon: "check", style: .lime, small: true, expand: true) {
+                save(rule: rule, current: current, merchant: merchant, target: selectedShop, moveCount: moveCount)
             }
         }
         .onAppear {
@@ -191,9 +186,9 @@ struct RuleEditSheet: View {
             selectedID = current?.shopID.uuidString
         }
         .onChange(of: merchantText) { _, text in
-            // 加一条：边打边猜店（只看不算命中次数）；用户自己点过店就不再改。
+            // 加一条：边打边猜店（`guess` 只看不算命中次数）；用户自己点过店就不再改。
             guard rule == nil, selectedID == nil || guessedID == selectedID else { return }
-            let guess = RulesEngine.guess(merchant: text, countHit: false, context: context)
+            let guess = RulesEngine.guess(merchant: text, context: context)
             guessedID = guess?.shopID.uuidString
             selectedID = guessedID
         }
@@ -201,6 +196,12 @@ struct RuleEditSheet: View {
     }
 
     @State private var guessedID: String?
+
+    /// 底下那行橙字「删这条规则 · 以后 Pret 掌柜重新猜」：有规则才有（加一条没有），按一下就删；和钮行一起钉在弹层底（题 400 A，`STBottomSheet(footParts:)`）。
+    private func deleteFoot(_ rule: CategoryRule?, lang: String) -> [STSheetFootPart] {
+        guard let rule else { return [] }
+        return [STSheetFootPart(id: "delete", text: RuleEditModel.deleteLine(merchant: rule.merchantKeyword, lang: lang), orange: true, wraps: true) { delete(rule) }]
+    }
 
     private func save(rule: CategoryRule?, current: TransactionCategory?, merchant: String,
                       target: TransactionCategory?, moveCount: Int) {

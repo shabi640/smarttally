@@ -4,6 +4,7 @@
 > 协议版本 **1**（`GET /healthz` 返回 `"protocol": 1`；路径前缀 `/v1`）。不兼容的改动会换成 `/v2`，v1 保留到 App 全部升级为止。
 > （2026-11-12 的订阅修订对线上格式是不兼容的改动；App 没上架过、服务器没部署过，世上没有旧客户端，所以仍叫 v1，见 §13。）
 > 依据：`docs/v7/ai/RULINGS.md`（A2 / A5 / A6 / B 段；**F8-46 五层验订阅、F8-47 沙盒**）。实现：`relay/src/`。
+> 2026-11-24 起多一条可选的上游：订阅店面在内地的用户，掌柜联网改走阿里云百炼的通义千问（`QWEN_ENABLED`，默认关）。Anthropic 那一路的请求、响应、错误一个字节没变；换票回包多一格 `upstream_region`；千问路另有 §8.2a / §8.3 / §8.5 / §9 写的那些不同（§13）。
 
 ## 0. 总览
 
@@ -165,6 +166,10 @@ let assertion = try await service.generateAssertion(keyId, clientDataHash: clien
    问完记下**这一期**（每期限额按它算，§8.5）：苹果回的那笔最新交易的 `purchaseDate` → `expiresDate`。开始时刻比记着的晚（续订了，苹果回的是新一期的交易）
    ⇒ 换成新的一期、花费从零记；开始时刻一样（同一期，或者扣款没成、宽限期里苹果回的还是旧的那笔）⇒ 花费接着记。
    那笔交易没有 `purchaseDate`（定不了这一期、封不了顶）或开始晚于结束 ⇒ 403 `subscription_invalid`。
+   **读店面、定上游**（2026-11-24 起，只在服务器开了 `QWEN_ENABLED` 时；关着时店面不读不比、不写任何日志）：苹果回的那笔最新交易体里有 `storefront`（App Store 店面，ISO 3166-1 三字母大写码，是用户账户所在的国家 / 地区）。
+   它在 `CN_STOREFRONTS`（默认 `CHN`）里 ⇒ 这笔订阅的掌柜走通义千问（`upstream_region: "cn"`），否则走 Anthropic（`"us"`）。依据只认**苹果回的那一笔**，手机带来的那份凭据里的 `storefront` 只拿来对照
+   （两份都有且不同 ⇒ 记一条 `storefront_mismatch`，以苹果的为准）；苹果回的交易缺 `storefront` 或形状不是三个大写字母 ⇒ 走 Anthropic 并记 `storefront_missing`
+   （缺字段时走老路，不会把外区的人送去内地）。店面**不影响收不收**这笔订阅，只决定上游。⛔ 两条告警只带请求号、订阅 hash 与固定文字，日志里绝不写店面的值。
 4. **设备名额**（RULINGS F9-52：**按一天算**）：这笔订阅名下最近 `SUBSCRIPTION_DEVICE_WINDOW_SECONDS`（默认 86,400 秒 = 一天）里换过票的设备，
    算上这一台不超过 `SUBSCRIPTION_MAX_DEVICES`（默认 3）。每换一次票，这台设备的名额占到「此刻 + 窗口」，续期只往后延、不往前缩；
    已经占着名额的设备续票不受限。名额不跟票走：票最长一小时就过期，名额照样占到满一天。苹果的收紧类通知（§12）清掉这笔订阅的全部名额。
@@ -173,9 +178,11 @@ let assertion = try await service.generateAssertion(keyId, clientDataHash: clien
 成功 `200`：
 
 ```json
-{"token": "st2.eyJ2Ijoy….kq3…", "token_type": "Bearer", "expires_in": 3600, "expires_at": "2026-11-11T13:00:00.000Z", "server_time": 1794393600000}
+{"token": "st2.eyJ2Ijoy….kq3…", "token_type": "Bearer", "expires_in": 3600, "expires_at": "2026-11-11T13:00:00.000Z", "server_time": 1794393600000, "upstream_region": "us"}
 ```
 
+- `upstream_region`（2026-11-24 起，**总是带**，服务器没开千问时也带 `"us"`；旧 App 忽略这一格）：这张票的掌柜走哪家上游。`"us"` = Anthropic 那一路（与 `INFERENCE_GEO` 无关），`"cn"` = 阿里云百炼的通义千问（北京）。
+  票绑着它（§6），同一笔订阅换区 / 换配置之后下一次换票才会变；App 看到它变了就该按新的上游重新摆同意（同意卡与上游是一对）。
 - `expires_in` = `SESSION_TTL_SECONDS`（默认 3600，最长也只能 3600）与「这笔订阅眼下保证能用到的时刻」（本期到期日；宽限期里是宽限期截止）两者取早的那个：**票不会活过订阅**。
   所以它可能比一小时短得多（沙盒的订阅周期只有几分钟，票也就几分钟）。
 - `server_time`：服务器此刻的钟（Unix 毫秒）。App 记下「服务器的钟 − 本机的钟」，之后逐请求签名的时间戳都按服务器的钟写（§8.0）——用户手机的钟不准也不会被拒。
@@ -202,6 +209,9 @@ let assertion = try await service.generateAssertion(keyId, clientDataHash: clien
 - 不透明字符串，形如 `st2.<base64url>.<base64url>`（HMAC-SHA256 签名，只有服务器能验）。App **不要解析**，只存在内存里，原样放进 `Authorization: Bearer <票>`。
 - **绑着两样东西**：换票的那把设备钥匙（之后每个请求都得再用它签名，§8.0——别的设备拿到票也用不了）；那笔订阅的原始交易号和它的「代」。
   苹果的退款 / 撤销 / 到期通知一到（§12），这笔订阅的代数加一，**之前发的票当场全部作废**（下一次用就是 401 `token_invalid`）。
+- **第三样：上游**（2026-11-24 起）。票的 payload 里只在这笔订阅走通义千问时多一格 `"up": "qwen"`；没有 `up` = Anthropic。所以千问总开关关着时发出的票与以前**逐字节相同**、旧票照常能用（旧票全是 Anthropic 的），票仍是 `st2` / `v: 2`。
+  带了 `up` 而值不是 `"qwen"` ⇒ 票无效（401 `token_invalid`）。掌柜端点按票上的上游走，**不再问苹果**；票说 `qwen` 而服务器现在没开千问（`QWEN_ENABLED=false`，重启之后）⇒ 401 `token_invalid`，
+  App 照常重握手、拿到 `upstream_region: "us"` 的新票。⛔ 绝不把一张千问票的话转给 Anthropic，反之亦然。
 - 有效期见 §5 的 `expires_in`（最长 1 小时，不会活过订阅）。建议在过期前 1 分钟主动换新，**但提前量不超过这张票寿命（`expires_in`）的四分之一**：
   票不会活过订阅，一期最后一分钟里发的票只有几十秒（沙盒的一期只有几分钟，更常见）——固定提前 1 分钟会让这种票一拿到就「该换了」，
   每个请求都换一次票，一分钟第 7 次撞上 §5 第 1 步「每把钥匙每分钟 6 次」的换票限速（第四轮 W6，审查清单 B4）。收到 401（`token_expired` / `token_invalid` / `request_signature_invalid`）时
@@ -218,6 +228,7 @@ let assertion = try await service.generateAssertion(keyId, clientDataHash: clien
   **生产配置下没有旁路**：设了 `DEV_BYPASS_TOKEN` 也不生效，而且服务拒绝启动；没有任何开关能在生产配置下打开它（以前的 `DEV_BYPASS_ALLOW_IN_PRODUCTION` 取消了）。
 - 开着时，`Authorization: Bearer <DEV_BYPASS_TOKEN>` 直接被当作一台叫 `dev-bypass` 的设备：**不验设备、不验订阅、不要逐请求签名**（模拟器没有设备钥匙，
   本地 StoreKit 配置文件造的交易也不是苹果签的，验不了）。所有旁路请求共用一份**单独的小配额**（默认每天 50 次、50 万 token），不记在任何订阅名下，全局日预算照管，日志里每条都标 `"auth":"bypass"`。
+- 旁路走哪家上游：`DEV_BYPASS_UPSTREAM=anthropic|qwen`（只认这两个值；没设 = anthropic）。`qwen` 要 `QWEN_ENABLED=true`（否则配置错，服务起不来）；**生产配置下设了它（任何非空值）服务拒绝启动**，同 `DEV_BYPASS_TOKEN` 的写法。
 - 旁路只开掌柜端点这一个口子：换会话票（§5）照样要设备签名 + 订阅凭据 + 问苹果，旁路令牌换不出票。
 - App 里这串字符只能来自 DEBUG 构建的本地配置（例如 scheme 的环境变量），不能编进 Release 包。
 - 没开时拿任何字符串当旁路令牌，都按伪造的票回 401 `token_invalid`。
@@ -330,6 +341,22 @@ Content-Type: application/json
 服务器给每个转给上游的消息请求加顶层 `inference_geo`（`INFERENCE_GEO`，默认 `"us"` = 只在美国运行；2026-11-17 起，硬闸的计数请求不带）。它不在上表「静默剥掉」的名单里：App 不带、也不需要带，带了照下一句回 400 `field_not_allowed`。
 服务器**不加** `fallbacks`（Haiku 5.5 没有服务端回退）。除上面两张表以外的任何字段（如 `metadata`、`stop_sequences`、`fallbacks`、`output_config.task_budget`、顶层多余的键）都回 400 `field_not_allowed`，`error.fields` 列出是哪些。
 
+#### 8.2a 千问路（票上是 `up:"qwen"`，§6）钉死的字段
+
+允许客户端决定的字段、被剥掉的字段、`field_not_allowed` 的规则与上面完全相同（同一个 `sanitizeKeeperBody`）；不同的只是服务器转给上游的参数（`relay/src/keeper/upstream-qwen.ts` 的 `buildQwenParams`）。
+用**非 beta** 的 `messages.stream`，不带 `betas`、不发 `anthropic-beta` 头；请求头里的 key 是 `QWEN_API_KEY`（SDK 把它放在 `Authorization: Bearer`）；路径 `{QWEN_BASE_URL}/v1/messages`。开着千问时服务器环境里不能有 `ANTHROPIC_CUSTOM_HEADERS`（SDK 会无条件把它里面的头并进每个请求，千问客户端也会发给百炼）：设了服务拒绝启动、探针拒绝运行；千问客户端总是传非 null 的 apiKey，所以 SDK 不读环境里的 Anthropic 凭据。
+
+| 字段 | 千问路的值（默认） |
+|---|---|
+| `model` | `qwen3.8-flash`（`QWEN_MODEL`） |
+| `thinking` | extract `{"type":"disabled"}`（`QWEN_EXTRACT_THINKING`）/ tools `{"type":"enabled"}`（`QWEN_TOOLS_THINKING`）；工具路线设了 `QWEN_TOOLS_THINKING_BUDGET` 才带 `budget_tokens`。千问没有 `adaptive` |
+| `max_tokens` | extract 8,000 / tools 12,000（`QWEN_EXTRACT_MAX_TOKENS` / `QWEN_TOOLS_MAX_TOKENS`，起步值）。对非 qwen4 模型「max_tokens 不限制思考长度」（兼容页原话） |
+| `system` / `tools` / `tool_choice` / `messages` | 原样（块里的 `cache_control` 原样转发 = 显式缓存） |
+| `output_config` | 只在有 `format` 时带 `{"format": …}`；**不带 `effort`**（qwen3.8-flash 能取哪些值没查到） |
+| 不带 | `inference_geo`（运行地点由接入点决定：北京）、`betas`、`context_management`（千问没有压缩：长对话到硬闸就回 `context_too_large`，App 新开一段）、顶层 `cache_control`（兼容页只提块级；隐式缓存本来自动开）、`temperature` / `top_p` / `top_k` |
+
+兼容页没写清的几处（`budget_tokens` 还收不收、错误体的形状、`DataInspectionFailed` 的 HTTP 状态、限流回不回 `Retry-After`、顶层 `cache_control`）靠接口探针在真接口上核一次，核出来对不上的在适配层补。
+
 ### 8.3 响应
 
 **非流式（默认）**：`200`，body 是上游返回的**完整 message，原样**：
@@ -352,6 +379,14 @@ Content-Type: application/json
 - 服务器每 15 秒插一个 `event: ping` / `data: {"type":"ping"}`，忽略即可（上游自己的 ping 不转发）。
 - **连接阶段出错**（鉴权、配额、硬闸、上游第一个事件之前就失败）照常回 JSON 错误和对应 HTTP 状态码，不是 SSE。
 - **流开始后出错**：发一个 `event: error`，`data` 是 `{"type": "error", "error": {"code": "upstream_busy", …}, "request_id": "req_…"}`（code 同 §9），然后断开。App 丢弃这次的半截回复，按 code 处理。
+
+**千问路**（票上是 `up:"qwen"`）的回包与上面不同的四处——服务器**一律先收整条**（`finalMessage()`）再回，所以上游的错误都发生在回包之前、一律回 JSON 错误和对应状态码（千问路没有「流开始后出错」的 `event: error`）：
+1. **没有思考块**：回包里的 `thinking` / `redacted_thinking` 块被剥掉。qwen3.8-flash 的思考块没有签名（只有 qwen4-max 有），原样回去的话，App 把它接进历史、下一轮会撞「`thinking` 要 `signature`」的 400；千问也不需要回传思考。其余块（`text`、`tool_use`…）、`usage`、`stop_reason` 原样（`stop_sequence` / `stop_details` 没给的补 `null`）。回给 App 的 `usage` 是千问报的那四项。
+2. **`"stream": true` 回的是合成的 SSE**：先收整条、剥掉思考块，再按标准序列合成——`message_start`（`content` 空、`usage.output_tokens` 为 0）→ 每个块 `content_block_start` / `content_block_delta` / `content_block_stop`（`text` 块一个 `text_delta` 装全文；`tool_use` 块一个 `input_json_delta`，`partial_json` 是 `input` 的 JSON；认不得的块类型只发 start（带整块）+ stop）→ `message_delta`（`stop_reason`、`stop_sequence`、`stop_details`、`usage`）→ `message_stop`。用标准 SDK 能拼回同一条 message。服务器不插 `ping`。
+3. **内容审查拦截是 200 的拒答，不是错误**：上游回 `DataInspectionFailed` / `data_inspection_failed`（任一层的错误码，或错误文字里有 `inappropriate content`；DashScope 式 `{"code":…,"message":…}` 与 Anthropic 式 `{"type":"error","error":{…}}` 两种错误体、HTTP 错误或流里的 `error` 事件都认）⇒ 服务器回 **200** 与合成的 message：
+   `{"id": "msg_relay_<随机>", "type": "message", "role": "assistant", "model": "qwen3.8-flash", "content": [], "stop_reason": "refusal", "stop_sequence": null, "stop_details": {"type": "refusal", "category": "content_inspection", "explanation": null}, "usage": {全 0}}`
+   （`stream:true` 时同样合成 SSE：`message_start` → `message_delta` → `message_stop`）。App 现成的拒答落点（工具循环 `refusal`、抽取路 = 这一跳弃权）接得住；**不能**落到 `upstream_invalid_request`——App 会当成「历史太长」新开一段、原样重发、再被拦一次。服务器日志里 `code=upstream_content_blocked`、`stop=refusal`（§9）。记不记账照现有规则（§8.5）。
+4. **日志的 `geo`** 写常量 `cn-beijing`（不是回包报的）；`inference_geo_mismatch` 告警只对 Anthropic 路。
 
 ### 8.4 App 必须遵守的会话规则（否则上游会拒绝或丢掉推理）
 
@@ -391,6 +426,16 @@ Content-Type: application/json
   所以压缩线必须低到「压缩线下面最高的一轮加满一步（单步 ≤ 20,000）也到不了硬闸」，否则那一步量到的是压缩前的数 ⇒ 不压缩就 422，App 新开一段、丢上下文（不花钱）。
   默认压缩线因此是 **74,000**（RULINGS H3-83，原来 80,000；= 95,000 − 20,000 − 1,000 余量），这个窗口没有了；部署的人把 `COMPACT_TRIGGER_TOKENS` 调回 75,000 以上，窗口就回来（第四轮 W6，审查清单 E3 第四项）。
   **代价**：每次计数是服务器到 Anthropic 计数接口多一次往返——不计费，但这一轮的时延多一段（多少没量过），计数出错或超时这一轮就不转发（回对应的上游错误）。压缩之后请求体不缩（整段原样发），所以越过字节阈值的长会话之后每轮都会先数；App 看到的只是这些轮次稍慢。
+- **千问路的硬闸**（票上是 `up:"qwen"`）：千问**没有 token 计数接口**，所以不数 token（不设 `X-Relay-Prompt-Tokens`），改成两条，任一成立就不转发、回 422 `context_too_large`（只为封成本，千问上下文 100 万）：
+  ① 请求体 ≥ `QWEN_MAX_PROMPT_BYTES`（默认 285,000 = 3 × 95,000：中文一个字 3 字节，按字节卡 95,000 会把对话砍到三分之一长），`error.prompt_bytes`、`error.limit_bytes`；
+  ② `tools` 路线、带 `conversation_id`，同一会话上一轮的真实规模（输入三项 + 输出）≥ `QWEN_MAX_PROMPT_TOKENS`（默认 95,000），`error.prompt_tokens`、`error.limit`。
+  代价：服务器重启后第一轮只靠字节卡；成本上界 ≈ 285,000 × 0.8 元 ÷ 百万 ≈ 0.23 元一次。`hard_gate_miss` 告警对千问路比的是 `QWEN_MAX_PROMPT_TOKENS`。千问没有压缩：长对话比外区早一点「新开一段」。
+- **千问路的记账**：同一个 `priceOf` / `RequestMeter`，换一张价目——官方人民币价（`QWEN_PRICE_*_PER_MTOK_CNY`，默认输入 0.8、输出 2.7、缓存命中 0.1、缓存创建 1.25）÷ `CNY_PER_USD` 换成美元；地点倍数 1、没有长上下文档。记进同一份美元账：设备日 token、订阅每天 / 每期花费、全局日预算与 Anthropic 路**合计**。
+  没拿到最终用量的补记同样三档；输出上界 = 路线 `max_tokens` ＋ 思考的那一份（这条路线思考关 ⇒ 0；开且设了 `QWEN_TOOLS_THINKING_BUDGET` ⇒ 预算；开且没设 ⇒ 262,144，最大思维链）；连 `message_start` 都没收到而要记时，输入 = min(`QWEN_MAX_PROMPT_BYTES`, max(请求体字节数, 会话记忆))。
+  **内容审查拦截**：没收到 `message_start` 就被拦 ⇒ 不记（上游没干活）；收到 `message_start` 之后才被拦 ⇒ 按中止补记那一档记（上游已经干了活，日志带 `est`）。
+- **内地这一路的花费上限单独配**（所有者定内地订阅 3.99 元 / 月，现行 $3 / 期、$1 / 天对它太高，**具体数待所有者定**）：`CN_SUBSCRIPTION_DAILY_BUDGET_CNY` / `CN_SUBSCRIPTION_PERIOD_BUDGET_CNY`（人民币元）。
+  只对票上是千问的请求生效；不填 = 与 `SUBSCRIPTION_DAILY_BUDGET_USD` / `SUBSCRIPTION_PERIOD_BUDGET_USD` 相同；填了就必须有 `CNY_PER_USD`，比较时换成微美元 `round(元 ÷ CNY_PER_USD × 1e6)`。
+  到顶的码、`error.resets_at`、`Retry-After` 与上面完全相同（`subscription_period_quota_exceeded` / `subscription_quota_exceeded`）。设备日额度、订阅的日次数 / 日 token、全局日预算**不分上游、合计**；开发旁路没有订阅，不受这两道影响。
 - **设备日 token 数**按上游 `usage` 记：`input + cache_creation + cache_read + output`，再加上压缩那一步（`usage.iterations` 里 `type: "compaction"` 的条目）的同样四项。上游一发出 `message_start` 就先记输入侧。
   **没拿到最终用量（上游的 `message_delta`）就结束的请求**按下面三档补记（第四轮 W6，审查清单 E1；对方用真上游复查之后收紧过一次）：
   - **收到过 `message_start`**（之后客户端断开、`UPSTREAM_TIMEOUT_MS` 到点、流中途出错）：输入照 `message_start`；
@@ -445,7 +490,7 @@ Content-Type: application/json
 | 409 | `device_already_registered` | key 已登记 | 直接换令牌 | — |
 | 413 | `payload_too_large` | 请求体超过上限（掌柜端点默认 4 MiB；登记 / 换票、苹果通知 256 KiB，§1）；`error.limit_bytes` | **新开一段对话**再发（与 `context_too_large` 同一个落点；登记 / 换票上出现只可能是客户端 bug） | 是（新对话） |
 | 415 | `unsupported_media_type` | 不是 `application/json` | 客户端 bug | 否 |
-| 422 | `context_too_large` | 输入超过 `MAX_PROMPT_TOKENS`（默认 95,000）token；`error.prompt_tokens`、`error.limit` | **新开一段对话**再发 | 是（新对话） |
+| 422 | `context_too_large` | 输入超过 `MAX_PROMPT_TOKENS`（默认 95,000）token；`error.prompt_tokens`、`error.limit`。**千问路**（§8.5）不数 token：请求体字节超过 `QWEN_MAX_PROMPT_BYTES` 时错误体是 `error.prompt_bytes`、`error.limit_bytes`；同会话上一轮的规模超过 `QWEN_MAX_PROMPT_TOKENS` 时同样是 `error.prompt_tokens`、`error.limit` | **新开一段对话**再发 | 是（新对话） |
 | 429 | `rate_limited` | 每分钟的次数超了：掌柜端点按这台设备（`DEVICE_REQUESTS_PER_MINUTE`）；换票按这把钥匙 / 这笔订阅（§5 第 1、2 步）。都不看 IP | 按 `Retry-After` 等 | 是 |
 | 429 | `too_many_concurrent` | 同一设备同时进行的请求太多（默认 2） | 等前一个结束 | 是 |
 | 429 | `quota_requests_exceeded` | 今天的请求次数用完；`Retry-After` = 到 UTC 零点的秒数 | 提示明天再来 | 次日 |
@@ -458,8 +503,14 @@ Content-Type: application/json
 | 502 | `upstream_unreachable` | 连不上 Anthropic（**连不上**） | 稍后再试 | 是 |
 | 504 | `upstream_timeout` | Anthropic 超时 | 稍后再试 | 是 |
 | 502 | `upstream_bad_output` | 上游输出解析不了（如工具参数 JSON 坏了） | 重发一次 | 是（一次） |
+| 200（不是错误） | `upstream_content_blocked` | **只进服务器日志**（千问路，§8.3 第 3 条）：千问的内容审查拦下了这一句。App 收到的是 **200** + `stop_reason: "refusal"` 的合成 message，不是错误体 | 按拒答处理（现成的 `refusal` 落点） | — |
 | 502 / 503 | `relay_misconfigured` | 服务器的 key / 计费 / 模型名 / 根证书有问题 | 提示「现在连不上」 | 否 |
 | 500 | `internal_error` | 服务器内部错误 | 稍后再试 | 是 |
+
+千问路的上游错误（票上是 `up:"qwen"`，`mapQwenError`；错误码取自错误体的 `error.error.type` / `error.error.code` / `error.code` / `error.type`，两种错误体形状都认）落到同一批码：
+403 欠费（`Arrearage` / `AllocationQuota.FreeTierOnly`，另记一条告警）、401、404 ⇒ `relay_misconfigured`；429 与各种 `Throttling*`（`Throttling.ServiceOverloaded` 除外）⇒ `upstream_rate_limited`（没有 `Retry-After` 用 30）；
+503、`Throttling.ServiceOverloaded` ⇒ `upstream_busy`（没有 `Retry-After` 用 15）；500（含 `RequestTimeOut`）与其余 5xx ⇒ `upstream_unavailable`；其余 400 ⇒ `upstream_invalid_request`；连不上 / 超时 / 中止与 Anthropic 路共用同一批码。
+进日志的 `upstream_type` 只收 `[A-Za-z0-9._-]{1,64}`，别的写 `other`。**内容审查拦截不在其中**——它回 200（§8.3）。
 
 对用户的说法：凡是「连不上 / 忙 / 被限流 / 超时 / 预算用完 / 配置错」都落到稿图 88 那句「现在连不上，这句我答不了……」+「再试一次」；不自动退回端侧（RULINGS A4）。
 订阅类的码（RULINGS F9-50 / 51 / 53，第三轮 RS2）：`subscription_quota_exceeded` =「今天的次数用完了」（现成的那句）；`subscription_check_unavailable` =「现在连不上」+「再试一次」；
@@ -480,11 +531,13 @@ Content-Type: application/json
 
 ## 11. 服务器记录什么
 
-只记：请求号、设备号的哈希（不可逆）、订阅（原始交易号）的哈希、路线、是否流式、token 数、估算花费、耗时、状态码、错误码与上游错误类型、上游回包报的模型运行地点（`geo`，2026-11-17 起）；
+只记：请求号、设备号的哈希（不可逆）、订阅（原始交易号）的哈希、路线、是否流式、token 数、估算花费、耗时、状态码、错误码与上游错误类型、上游回包报的模型运行地点（`geo`，2026-11-17 起；千问路写常量 `cn-beijing`）、
+这次请求走哪家上游（`upstream`：`anthropic` / `qwen`，换票端点与掌柜端点都写；**只在千问总开关开着时写**，关着时日志与没有这一路时逐行相同）；
+**绝不记订阅店面的值**（那是用户账户所在的国家）：`storefront_missing` / `storefront_mismatch` 两条告警只带请求号、订阅 hash 与固定文字；
 订阅被拒 / 签名被拒 / 通知被拒的原因（本服务自己写的固定文字）。**不记**任何请求 / 响应正文、上游错误原文、访客的 IP（服务器根本不读它，§8.5 末尾）、key id 原值、票、订阅凭据（JWS）、原始交易号原值。
 前面的 Caddy 不开访问日志；它的默认日志里会带访客 IP 的三类条目——处理出错的 `http.log.error`（带整个请求，含请求头）、Go 标准库 HTTP 服务的 `http.stdlib`
 （panic 那一种带来源地址）、反向代理自己的 `http.handlers.reverse_proxy`（有的条目带请求）——在 `Caddyfile` 的全局选项里排除了（第四轮 W6，审查清单 E2；依据是 Caddy 的源码，没在 Caddy 上起过验证）。
-没有任何遥测外发；服务器往外只连两处：Anthropic 的 API、苹果的 App Store Server API。详见 `README.zh-CN.md`「它记录什么」。
+没有任何遥测外发；服务器往外只连两处：Anthropic 的 API、苹果的 App Store Server API（开了千问总开关时多一处：阿里云百炼，`QWEN_BASE_URL`）。详见 `README.zh-CN.md`「它记录什么」。
 **保留期**（所有者 2026-11-16 定，服务每 60 秒清一次）：设备那一行 90 天没来就删（`DEVICE_RETENTION_DAYS`；「来过」= 登记或设备签名验过）；订阅那一行到期或退款之后 90 天删（`SUBSCRIPTION_RETENTION_DAYS`）。
 删了之后 App 不用做任何新的事：设备再来换票是 403 `device_unknown`（照 §5 那张表新建 key 重新登记），订阅再来服务器照常去问苹果。
 **部署**（2026-11-17 起默认）：App 的请求经 Cloudflare 隧道进来（README 第 2B 节）；Cloudflare 那一层解得开请求、看得到访客的 IP，并把 IP 放进 `CF-Connecting-IP` / `X-Forwarded-For` 两个头转过来——本服务不读、不记它们。
@@ -514,6 +567,15 @@ Cloudflare 自己回的错误（例如被它质询拦下的 403、等源站超�
 
 ## 13. 变更记录
 
+- v1 修订（2026-11-24，内地店面 + 通义千问：`QWEN_ENABLED`，默认关）。不升版本号。**Anthropic 那一路的请求、响应、错误一个字节没变**（总开关开着、订阅店面不在 `CN_STOREFRONTS` 里的用户同样；对拍守门：`test/cn/qwen-parity.test.ts`）。变的是：
+  - **换票成功的回包多一格 `upstream_region`**（`"us"` / `"cn"`，总是带，总开关关着也带 `"us"`；旧 App 忽略它）（§5）。
+  - **千问路**（订阅店面在 `CN_STOREFRONTS` 里的用户，总开关开着才有）另有这些不同：钉死字段（§8.2a）；先收整条再回、剥掉思考块、`stream:true` 回合成的 SSE、内容审查拦截回 200 的合成拒答（§8.3）；
+    不数 token 的硬闸（**422 `context_too_large` 的错误体多 `prompt_bytes` / `limit_bytes` 两格**）、记账与单独配的内地花费上限（§8.5）；上游错误映射（§9）；日志多 `upstream`、`geo` 写常量（§11）。
+  - **§9 的错误码表多一行 `upstream_content_blocked`**：只进服务器日志，App 收到的是 200 的合成拒答，不是错误体。
+  - 会话票：仍是 `st2` / `v:2`，只在千问时多一格 `up:"qwen"`（带了别的值一律无效）；千问票而服务器没开千问 ⇒ 401 `token_invalid`，App 重握手拿到 `upstream_region:"us"`（§6）。
+  - 换票读店面（§5 第 3 步）；开发旁路多 `DEV_BYPASS_UPSTREAM`（§7）；新配置：`QWEN_*`、`CN_STOREFRONTS`、`CNY_PER_USD`、`CN_SUBSCRIPTION_*_BUDGET_CNY`、`DEV_BYPASS_UPSTREAM`（`.env.example`）；开着千问时环境里有 `ANTHROPIC_CUSTOM_HEADERS` ⇒ 拒绝启动。
+  **总开关关着（默认）时**：千问的代码一行不进、不建千问客户端；会话票与以前逐字节相同（不带 `up`，旧票照常可用）；请求日志与以前逐行相同（`upstream` 一格只在总开关开着时写）；线上只多换票回包的 `upstream_region` 一格。
+  接口事实的出处与「没查到」清单在 `DESIGN.md`（cn-qwen-20261124）A 段；没查到的几处靠接口探针（`src/probe-qwen.ts`，真跑要所有者点头）在真接口上核。
 - v1 修订（2026-11-17，R8b：模型运行地点固定在美国，`docs/v7/ai/R8B-INFERENCE-US-NOTES.md`）。**线上格式一个字节没变**（App 发的请求、收到的响应、错误码表都没变），不升版本号，App 不用改。服务器转给上游的消息请求多了顶层 `inference_geo: "us"`（§8.2）；`us` 时花费估算 ×1.1，所以「今天 / 这一期的额度用完了」会比原来早一成来（三道上限的数没变）。
 - v1 修订（2026-11-17，上架前那一批：`docs/v7/ai/SHIP-RELAY-NOTES.md`）。**线上格式一个字节没变**（请求体、响应体、错误码表都没变），不升版本号，App 不用改。变的是：
   - 苹果说「暂时查不到、可以再试」的两种 404：服务器在 `APPSTORE_TIMEOUT_MS` 里自己重试，重试完仍是这样回 503 `subscription_check_unavailable`（原来一律 403 `subscription_invalid`，App 会说「订阅没通过验证」、不给再试）。§5、§9。

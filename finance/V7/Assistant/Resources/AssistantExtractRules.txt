@@ -24,12 +24,12 @@ query, the one question about their own money:
 - category: the one entry of "categories" the question is limited to, only when the question names a category.
 - currency: the ISO 4217 code the question is limited to, only when the question names a currency.
 - merchant: the shop the question is limited to, copied word for word, only when the question names a shop.
-- kind: reimbursable = money they fronted for someone else and expect back. loan = money lent to or borrowed from a person. topUp = money loaded onto a stored-value card. savingsDeposit = money moved into savings. plain = an ordinary purchase. Only when the question names one of these.
+- kind: reimbursable = money they paid for work (for their company or boss) and expect back. loan = money lent to or borrowed from a person, including money they fronted for a named person. topUp = money loaded onto a stored-value card. savingsDeposit = money moved into savings. plain = an ordinary purchase. Only when the question names one of these.
 - settleState: outstanding = not paid back yet. settled = already paid back. Only together with kind reimbursable or loan, and only when the question asks about it.
 Most questions are about all of their spending: then category, currency and merchant stay "".
 
 edit, the one change to entries that are already in the ledger:
-- action: recategorize = move them to a different category. setKind = change what kind of money movement they are (a claim they fronted, a loan, a card top-up, a savings deposit or an ordinary purchase). settle = mark them as paid back or squared up. setAccount = change which stored-value card they belong to, or take them off a card. setSplit = mark them as shared or split with someone, or take that mark off. setTaxTag = mark them as needed for the tax return, or take that mark off. delete = remove them from the ledger for good.
+- action: recategorize = move them to a different category. setKind = change what kind of money movement they are (a claim they paid for work, a loan, a card top-up, a savings deposit or an ordinary purchase). settle = mark them as paid back or squared up. setAccount = change which stored-value card they belong to, or take them off a card. setSplit = mark them as shared or split with someone, or take that mark off. setTaxTag = mark them as needed for the tax return, or take that mark off. delete = remove them from the ledger for good.
 - period: the stretch of time the entries are in, with the same values as query period.
 - merchant: the shop whose entries are being changed, copied word for word.
 - category: the entry of "categories" the entries are in right now, only when the message says so.

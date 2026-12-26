@@ -8,7 +8,9 @@
 //    ⚠️ 不顺着 1.0 `upsertRule` 的模糊分支改到**另一条**规则上：「Pret A Manger」新建自己的一条，原来的「Pret」不动
 //    （`match` 的精确 / 归一化两级排在包含级前面，新的那条对它自己的商家先命中）。
 //  · `category` 存店在库里的名字（`TransactionCategory.name`：默认店是英文规范名，显示走 `ShopNaming`）。
-//  · `isUserDefined`：你定的（57 ＋ / 59 改 / 58 开关由调用方定）/ 掌柜学的；`hitCount`：`guess` 每命中一次 +1。
+//  · `isUserDefined`：你定的（57 ＋ / 59 改 / 58 开关由调用方定）/ 掌柜学的；`hitCount`：记账时规则替你定了店，就 +1（57 屏「用过 41 次」）。
+//    数的地方只有三个「真落库」的写入口（`TransactionManager.save`、`ReceiptWriter.pay`、`BillsEngine.postPeriod`），判据见
+//    `TransactionManager.ruleThatPlaced`；⛔ `guess` 这类猜店 / 预填的函数不数。撤销不减，规则的撤销也不把数倒回去（`RuleSnapshot.apply(to:keepingHitCount:)`）。
 //  · 掌柜学的⛔ 不覆盖你定的（1.0 的铁律：猜的不压过用户的判断）：`set(userDefined: false)` 撞上你定的、指向别家的同商家规则
 //    → `.userRuleExists`。你定的可以改掌柜学的（之后它就是你定的）。
 //  · 搬历史（59「过去 9 张 Pret 也搬过去」）：这条规则从今往后会管到的店里的小票（判据见
@@ -221,19 +223,19 @@ enum RulesEngine {
     // MARK: - 猜
 
     /// 这个商家该进哪家店（掌柜带路 07、进店页预填）。找不到返回 nil（UI 落「其他」）。
-    /// ① 规则（1.0 的三级匹配：精确 → 归一化 → 包含）命中、且那家店开着 → 它；命中一次 `hitCount + 1`
-    ///    （`countHit: false` = 只看不算，给边打字边预览的地方用）；
+    /// ① 规则（1.0 的三级匹配：精确 → 归一化 → 包含）命中、且那家店开着 → 它；
     /// ② 按名字猜：这个商家以前的小票最常在哪家（开着的）店；
     /// ③ 商家名本身就是一家开着的店（「咖啡」「健身」）。
-    /// 关掉的店不猜（招牌收起来了，小票不该再往里记）。`hitCount` 只改对象、不 save，随下一次 save 落库。
-    static func guess(merchant: String, countHit: Bool = true, context: ModelContext) -> TransactionCategory? {
+    /// 关掉的店不猜（招牌收起来了，小票不该再往里记）。
+    /// ⚠️ 只看不算：这里**不**改规则的 `hitCount`（边打字边预览的地方会调好几次）。「用过 N 次」只在真落库的写入口里数
+    /// （`TransactionManager.ruleThatPlaced` 文档）。
+    static func guess(merchant: String, context: ModelContext) -> TransactionCategory? {
         let clean = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { return nil }
         let manager = TransactionManager(context: context)
         let rules = manager.allRules().filter { !$0.isDeleted }
         if let rule = TransactionManager.match(clean, in: rules),
            let shop = openShop(named: rule.category, context: context) {
-            if countHit { manager.bumpRuleHit(rule) }
             return shop
         }
         if let name = manager.usualShop(forMerchant: clean),

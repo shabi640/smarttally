@@ -9,6 +9,7 @@
 3. 每台设备、每笔订阅每天限量，每笔订阅按花费封顶（每天 $1、每一期 $3），同一笔订阅一天内最多 3 台设备，每分钟限速，外加全局每天的美元预算；
 4. **10 万 token 硬闸**：一次请求的输入（量出来）超过 95,000 token 就不转发（留 5,000 余量给计数误差，保证实际计费不过 10 万），让 App 新开一段对话；
 5. 用你自己的 Anthropic API key 转发给 Claude（`claude-haiku-5-5`）。**key 只在这台服务器上，App 包里没有。**
+   （2026-11-24 起另有一条**默认关着**的可选上游：订阅店面在内地的用户改走阿里云百炼的通义千问，见第 7 节「中国内地店面 · 通义千问」；关着时一切与以前一样。）
 
 接口细节（给写 App 的人看）在 `PROTOCOL.md`。这页只讲怎么部署和运维。
 
@@ -384,6 +385,20 @@ docker compose exec relay node dist/admin.js subscriptions    # 订阅列表（�
 
 **去 Anthropic 后台设消费上限**（必须做）：本服务的「全局日预算」只是按单价估算的刹车，不是账单，也挡不住 key 泄露后被别处使用。请在 Claude Console 的 Limits / Billing 设置里给这个 workspace（或整个组织）设一个**月度消费上限**，并打开额度提醒邮件。
 
+### 中国内地店面 · 通义千问（默认关）
+
+- **是什么**：订阅交易的店面（苹果交易里的 `storefront`，服务器自己去问苹果时读的那笔最新交易）在 `CN_STOREFRONTS`（默认 `CHN`）里的用户，掌柜联网改走阿里云百炼的通义千问 `qwen3.8-flash`（它的 Anthropic 兼容接口）；其他地区照旧走 Anthropic。
+  设计稿 2026-11-24 的 `cn-qwen` DESIGN.md，线上协议见 `PROTOCOL.md`（§5 §6 §8.2a §8.3 §8.5 §9 §13）。
+- **默认关**（`QWEN_ENABLED=false`）。关着时千问的代码一行不进、不建千问客户端，会话票、日志与 Anthropic 那一路都与以前一样；线上只多一处：换票成功的回包多一格 `upstream_region`（`"us"`，旧 App 忽略它）。
+- **开它要填**：`QWEN_ENABLED=true`、`QWEN_API_KEY`（阿里云百炼的 key，**密钥**，只放在这份 `.env`）、`CNY_PER_USD`（一美元兑多少人民币，部署时填当时汇率）——开着时缺了任何一个服务都起不来；
+  可选：`CN_STOREFRONTS`（哪些店面走千问）、`QWEN_BASE_URL`（生产推荐换成百炼的业务空间专属域名）、`QWEN_*_THINKING` / `QWEN_*_MAX_TOKENS` / `QWEN_MAX_PROMPT_*`、四个 `QWEN_PRICE_*_PER_MTOK_CNY`、
+  内地订阅自己的花费上限 `CN_SUBSCRIPTION_DAILY_BUDGET_CNY` / `CN_SUBSCRIPTION_PERIOD_BUDGET_CNY`（人民币元；**数待所有者定**，不填 = 与上面 `SUBSCRIPTION_DAILY_BUDGET_USD` / `SUBSCRIPTION_PERIOD_BUDGET_USD` 相同）。每一项的详细说明在 `.env.example` 千问那一节。
+- **开着千问时 `.env` 里不能有 `ANTHROPIC_CUSTOM_HEADERS`**：Anthropic 的 SDK 会无条件读它、把里面的头并进每个请求，千问的客户端也会把这些头发给百炼，所以设了它服务拒绝启动。
+- **往外多连一处**：开着时服务器除了 Anthropic、苹果之外还会连阿里云百炼（`QWEN_BASE_URL`）；请求日志多一格 `upstream`（`anthropic` / `qwen`，只在千问开着时写）；日志里绝不写店面的值（那是用户账户所在的国家）。
+- **去百炼后台设消费预警**（开千问前必须做）：和上面 Anthropic 那条一样，本服务的「全局日预算」只是估算的刹车，不是账单。
+- **接口探针**（把设计稿里「没查到」的几处在真接口上核一次，只打印字段级结论、不打印 key 和任何回答原文）：`npm run build && QWEN_API_KEY=… node dist/probe-qwen.js [--fixture <relay/test/review2/fixtures/tools-round1.body.json>]`。
+  **要所有者点头才跑，key 由他自己填**（约 16 次调用）；详细步骤见 `docs/v7/ai/CN-QWEN-RELAY-NOTES.md`。
+
 ## 8. 开发旁路（`DEV_BYPASS_TOKEN`）
 
 模拟器不支持 App Attest，本地 StoreKit 配置文件造的订阅也不是苹果签的，自动化测试更拿不到设备证明。设了 `DEV_BYPASS_TOKEN` 之后，`Authorization: Bearer <这串字符>` 可以直接调用掌柜——
@@ -401,7 +416,7 @@ docker compose exec relay node dist/admin.js subscriptions    # 订阅列表（�
 ## 9. 它记录什么 / 不记录什么
 
 **记录**（标准输出，由 Docker 收集，compose 里 relay 这个容器最多保留 5 × 10 MB，按体积滚动、不按天数）：
-请求号、时间、路径、HTTP 状态、耗时、设备号的**哈希**（12 位，不可逆，换 `SESSION_SECRET` 后会变）、鉴权方式、路线、是否流式、token 数（输入 / 输出 / 缓存读写 / 压缩次数）、估算花费、`stop_reason`、本服务的错误码、上游错误的类型名（如 `overloaded_error`）、Anthropic 回包报的模型运行地点（`geo`，如 `us`；回包没报就没有这一格）。
+请求号、时间、路径、HTTP 状态、耗时、设备号的**哈希**（12 位，不可逆，换 `SESSION_SECRET` 后会变）、鉴权方式、路线、是否流式、token 数（输入 / 输出 / 缓存读写 / 压缩次数）、估算花费、`stop_reason`、本服务的错误码、上游错误的类型名（如 `overloaded_error`）、Anthropic 回包报的模型运行地点（`geo`，如 `us`；回包没报就没有这一格；千问路写常量 `cn-beijing`）、开着千问时这次请求走哪家上游（`upstream`：`anthropic` / `qwen`；千问关着时没有这一格）。
 日志只收白名单里的字段（`src/log.ts`），类型上就塞不进请求头、IP、正文。
 
 **存进 SQLite**（卷 `relay-data`）：每把 App Attest key 的 key id、公钥、计数器、环境、登记 / 最近一次验过签名的时间、是否停用，以及登记时苹果给的 receipt（留着以后查风险指标用）；每把 key 每天的请求数与 token 数（只留今天和昨天）；全局每天的请求数、token 数、估算花费与新登记数；用过的挑战（到过期为止，最长 5 分钟）。
@@ -435,9 +450,10 @@ relay 连不上 / 回 5xx 时的 `http.log.error`（带 `remote_ip`、`client_ip
 
 **不记录**：任何请求或响应的正文（用户说的话、小票、模型的回答、工具定义、系统提示）、上游错误的原文、JSON 解析错误的原文、IP 地址（服务根本不读它）、key id 原值（日志里只有哈希）、
 原始交易号原值（日志里只有哈希，字段 `sub`）、订阅凭据、会话票、任何 key 与私钥。Caddy 没开访问日志，默认日志里带请求的三类条目也排除了（见上一段）。没有任何遥测或统计外发——服务往外只连两处：Anthropic 的 API、苹果的 App Store Server API
-（给苹果的只有原始交易号和服务器自己的 API 凭据）。旁边的 cloudflared 容器另外往外连 Cloudflare（隧道本身就是这条连接）。
+（给苹果的只有原始交易号和服务器自己的 API 凭据；开了千问总开关时多一处：阿里云百炼，`QWEN_BASE_URL`）。旁边的 cloudflared 容器另外往外连 Cloudflare（隧道本身就是这条连接）。
 
-（注意：请求正文会发给 Anthropic 处理，按 Anthropic 的数据政策留存；这一点要写进 App 的隐私说明，见 RULINGS A7 / C 段。）
+（注意：请求正文会发给 Anthropic 处理，按 Anthropic 的数据政策留存；这一点要写进 App 的隐私说明，见 RULINGS A7 / C 段。开了千问时，店面在内地的订阅的请求正文改发给阿里云百炼处理，
+留存与训练政策是另一家的（中国站北京地域留多久设计稿里没查到）；这一点同样要写进 App 的隐私说明。）
 
 ## 10. 上线前自查清单
 
@@ -448,6 +464,7 @@ relay 连不上 / 回 5xx 时的 `http.log.error`（带 `remote_ip`、`client_ip
 - [ ] `ANTHROPIC_API_KEY` 是专门为这个服务建的 key，在独立 workspace 里。
 - [ ] Anthropic Console 里已设**月度消费上限**和提醒。
 - [ ] `SESSION_SECRET` 是 `openssl rand` 生成的，不是手写的。
+- [ ] 千问总开关 `QWEN_ENABLED` 没打算开就保持 `false`（默认）；要开才照第 7 节「中国内地店面 · 通义千问」那一小节填 key 与汇率，先在百炼后台设好消费预警，且 `.env` 里没有 `ANTHROPIC_CUSTOM_HEADERS`。
 - [ ] `DEV_BYPASS_TOKEN` **没有设**（生产配置下设了服务根本起不来；`docker compose logs relay | grep dev_bypass_enabled` 应该什么都没有）。
 - [ ] `APPSTORE_ISSUER_ID` / `APPSTORE_KEY_ID` / `APPSTORE_PRIVATE_KEY_PATH` 填了，私钥文件在 `relay/secrets/` 下、容器里的用户读得到、没有被 git 跟踪（2A ①）。
 - [ ] 已核对并填写 `APPSTORE_ROOT_CA_SHA256`（Apple Root CA - G3；`docker compose logs relay | grep appstore_root_loaded` 末尾的指纹与你填的一致）。

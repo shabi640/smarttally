@@ -500,8 +500,8 @@ enum DestinationLabel {
         // 孤儿充值（充值而没有卡名）：⛔ 不许印成「花掉」（那是假话），也⛔ 不许不印。
         // 它在 P2 的口袋页上会有一行「没写卡名的充值 · N 笔」把自己领回去。
         case (.topUp, nil):            return L("充进卡里", "Into a card", lang)
-        case (.savingsDeposit, nil):   return L("存钱罐", "Savings jar", lang)
-        case (.loan, nil):             return L("欠账", "IOU", lang)
+        case (.savingsDeposit, nil):   return L("金库", "Vault", lang)
+        case (.loan, nil):             return L("欠条", "IOU", lang)
         case (.reimbursable, nil):     return L("等报销", "Awaiting claim", lang)
         // 剩下三档带着卡名：菜单里造不出来（今天只可能来自导入/批量编辑/更早的表单）。
         // 两件事都是真的，就都说出来 —— ⛔ 别挑一件说。

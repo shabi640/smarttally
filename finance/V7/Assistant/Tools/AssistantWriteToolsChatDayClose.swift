@@ -8,7 +8,7 @@
 //  · 未来的日子、已经收过的 → `invalid`（规格「出错时回」）。⛔ 不像 `paylog://close` 那样打开即写：按「好」才收。
 //  · 只收手动页面收得了的那几天（用户裁定 RULINGS H3-89）：今天、昨天、这一期里过去的日子；别的 → `invalid`，话里指去账本（`notClosableByHand`）。
 //  · 按「好」= `DayCloseEngine.close`（同 `StreetActions.closeDay` 的那一下，操作者记成掌柜），再出日结单覆盖层（04，`STOverlay.dayClosed`）。
-//    打印音和震动由卡的视图放（A1-NOTES ⑦），这里不再放（所以不直接调 `StreetActions.closeDay`，它会再响一次）。
+//    震动由卡的视图放（A1-NOTES ⑦；1.1 起没有声音了），这里不再放（所以不直接调 `StreetActions.closeDay`，它会再震一次）。
 //  · 摆着的时候那天又多了 / 少了小票（张数、各币种合计变了）⇒ `failed`，不硬收。
 //
 
@@ -83,7 +83,7 @@ struct ProposeDayCloseTool: AssistantTool {
             let (slip, _) = try DayCloseEngine.close(dayKey: dayKey, actor: .keeper, env: env, context: context)
             let record = AssistantSettingSheets.records(kind: .closeDay, context: context).first { $0.entityIDs.contains(slip.id) }
             if let record { AssistantWriteToolsChat.markKeeper(record, utterance: utterance, context: context) }
-            // 出日结单（04）：同 `StreetActions.closeDay` 的那一下；声音和震动由卡的视图放。
+            // 出日结单（04）：同 `StreetActions.closeDay` 的那一下；震动由卡的视图放。
             router?.show(.dayClosed(dayKey: dayKey))
             var fields: [String: AssistantJSON] = AssistantJSON.compact(base).objectValue ?? [:]
             if let record { fields["record_id"] = .string(AssistantShortID.record(record.id)) }

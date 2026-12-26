@@ -13,6 +13,7 @@
 
 import SwiftUI
 import SwiftData
+import UIKit
 
 /// 掌柜频道页眉的稿图开关（只在夹具 / 实拍里用）：稿图 76 / 78 / 88 / 91 / 92 的 `chat(…, { sub: '' })` 没有副标题，
 /// 那几屏的 prepare 设成 true（App 里一律印副标题；不是夹具时这一格不看）。
@@ -27,6 +28,10 @@ struct KeeperHome: View {
     @Environment(AppRouter.self) private var router
     @Environment(KeeperBridge.self) private var bridge
     @Environment(\.modelContext) private var context
+    /// 账本没打开时钉在掌柜条上面的去处条出着，会话流底下多留的高（`RestoreDock.reserve`，壳写环境值；平常 0）。
+    @Environment(\.stDockReserve) private var dockReserve
+    /// 这一格的度量（手机 = `.phone`；折叠屏 = 壳给掌柜那一格的，底下那块的高照它算，见 `footReserve`）。
+    @Environment(\.stPane) private var pane
 
     /// 库存了东西就 +1（只用来让 body 重算：回执卡上的「撤销」状态、命中的小票改了）。
     @State private var dataVersion = 0
@@ -38,6 +43,26 @@ struct KeeperHome: View {
     /// （只剩右边一道荧光黄，SMOKE-NOTES L3）。
     private static let shadowRoom: CGFloat = 4
 
+    /// 会话流底下那一格（`bottomID`）的高：foot（掌柜条 + 条下那截）+ `barLift` + 硬影余量 + 键盘盖住的那一截 + 去处条出着时多留的一截（`dockReserve`，平常 0）。
+    /// 加的先后次序同原来 `body` 里那一行，一个数不变（手机：104 + 8 + 4 = 116）。`pane` 见 `footReserve`（不给 = 手机）。
+    static func bottomSpacerHeight(keyboard: CGFloat, dockReserve: CGFloat, pane: STPaneMetrics = .phone) -> CGFloat {
+        footReserve(pane) + shadowRoom + keyboard + dockReserve
+    }
+
+    /// 同意卡判「可见区」要扣的底下那块（`KeeperConsentFit.plan` 的 `bottomReserve`）= 上面那一格减掉 `shadowRoom`（硬影余量不算遮住内容的）。
+    /// 去处条（`RestoreDock`）出着时它盖着页面内容最底下的一截，这一格里留了 `dockReserve`，这里也得扣：两边对同一块底一样算（平常 `dockReserve` = 0，数不变）。
+    static func consentBottomReserve(keyboard: CGFloat, dockReserve: CGFloat, pane: STPaneMetrics = .phone) -> CGFloat {
+        footReserve(pane) + keyboard + dockReserve
+    }
+
+    /// 掌柜条底下那块页底色（条摆着「内容由 AI 生成」时）有多高：
+    /// 手机（`pane.kind == .phone`）= `pane.footHeight + KeeperAILabel.lift(pane)`（手机 104 + 8；SE 88 + 15，题 590 A：没有横条再抬 7）；
+    /// 折叠屏那一格 = 壳摆字时给条和 foot 的那一份（`DuoShellPlan.footMetrics(pane, labeled: true).footHeight`：Duo 92 + 抬高 12 = 104）。
+    /// 折叠屏第 ④ 轮（题 580）起这样读：原来折叠屏上也读手机的 104 + 8，滚到底时最后一块离 foot 顶多空 8（116 − 4 − 104）；同意卡钉着的两颗钮（`KeeperConsentDock`）读同一个数，交接不变。
+    static func footReserve(_ pane: STPaneMetrics) -> CGFloat {
+        pane.kind == .phone ? pane.footHeight + KeeperAILabel.lift(pane) : DuoShellPlan.footMetrics(pane, labeled: true).footHeight
+    }
+
     init() {}
 
     var body: some View {
@@ -48,7 +73,8 @@ struct KeeperHome: View {
         ScrollViewReader { proxy in
             ScrollView(.vertical) {
                 STFlow {
-                    KeeperHomeHeader(lang: lang, onHistory: { router.push(.history) }, onSettings: { router.push(.settings) })
+                    // 两格时这两颗方钮开在 App 格（压进掌柜栈、掌柜层显示；Duo 契约 §3.2，G1-3）
+                    KeeperHomeHeader(lang: lang, onHistory: { router.pushCarried(.history) }, onSettings: { router.pushCarried(.settings) })
                     SubscriptionLapseNote()      // 第三轮 S2b：订阅到期后那张「续上」纸条（F8-36、45；只出一次、能叉掉）
                     if !bridge.showsAvailable {
                         STPaperNote(text: STStripPart(KeeperFormat.outNote(lang: lang)))
@@ -63,14 +89,16 @@ struct KeeperHome: View {
                     // 对齐屏幕底，最后一块停在掌柜条上面。（原来底下这截是 `.padding(.bottom, footHeight)`、锚是最后一块下面高 0 的一格，
                     // `scrollTo(anchor: .bottom)` 对齐的是最后一块的下沿、不含那 104。）
                     // 这一页的掌柜条比别的页高 `KeeperAILabel.barLift`（条下面要放「内容由 AI 生成」），所以这一格也加上它：最后一块离条的距离照旧。
+                    // 账本没打开时掌柜条上面钉着一条去处条（`RestoreDock`）：它出着时再多留它的高 + 8（`dockReserve`），最后一块不被它挡；平常 0。
                     // 键盘（UX1 · D1）：壳给频道根页加了 `.ignoresSafeArea(.keyboard, edges: .bottom)`（根页不跟键盘缩，条自己浮在
                     // 键盘上），会话流不会替键盘让位 —— 这里自己把键盘高度加进底部留白，只动掌柜频道这一页，别的三个频道照旧。
-                    Color.clear.frame(height: ST.M.footHeight + KeeperAILabel.barLift + Self.shadowRoom + keyboard.height)
+                    Color.clear.frame(height: Self.bottomSpacerHeight(keyboard: keyboard.height, dockReserve: dockReserve, pane: pane))
                         .id(Self.bottomID)
                 }
                 .stPagePadding(full: false)
             }
             .scrollIndicators(.hidden)
+            .modifier(KeeperHomeFrameProbe())      // 量滚动区的可见高（小屏 N1：⓪ 判同意卡放不放得下用），挂在 ignoresSafeArea 里面 = 量到的是它真正拿到的高
             // 上下两头的安全区都不让（含键盘那一块）：原来只写 `.container`，键盘起来时滚动区多出一截 34pt 的底部内边距、
             // 可见高从 874 缩成 840（UX1 冒烟里 `onScrollGeometryChange` 量的），滚到底时最后一块比该停的地方高出 34。
             .ignoresSafeArea(edges: .vertical)
@@ -78,27 +106,64 @@ struct KeeperHome: View {
             .onChange(of: KeeperHomeScrollTrigger(chat: KeeperHomeScroll(chat), keyboardShown: keyboard.didShowCount), initial: true) { old, new in
                 // ⓪ 页面刚建出来（`initial: true` 时只有这一次 `old == new`）：只有最后一轮摆着没答的同意卡时滚到底（原因见 `KeeperHomeScroll`），
                 // 推到下一轮主线程、等新建的页面先排好版；别的情形什么都不做，照旧从页顶看。
+                // 小屏 N1（设计答复 145）：卡比可见区还高（小屏 / 英文）时不滚到底，改成卡顶停在可见区上沿下面 8（`landOnAppear`）；放得下照旧滚到底。
                 if old == new {
                     if new.chat.scrollsOnAppear {
-                        DispatchQueue.main.async { proxy.scrollTo(Self.bottomID, anchor: .bottom) }
+                        DispatchQueue.main.async { MainActor.assumeIsolated { landOnAppear(proxy) } }
                     }
                     return
                 }
                 // ① 新的一轮进来、这一轮多了话 / 卡（说了一句、点了贴纸、答句到了）；稿图 prepare 塞进来的那一轮不滚（照稿从页顶看）。
                 if new.chat.isAfter(old.chat) {
                     guard new.chat.lastScrollsIntoView else { return }
+                    // 小屏 N1 补（设计答复 145）：这一轮摆着没答的同意卡（订阅页「开始订阅」被同意闸送回来、设置里拨开关，都走这一支）时，
+                    // 同 ⓪ 判卡放不放得下：放不下就滚到卡顶锚（卡顶停在可见区上沿下面 8），放得下照旧滚到底。卡刚插进来、高还没量到，
+                    // 所以同 ⓪ 推到下一轮主线程再判（量不到照旧滚到底）；动画照旧 0.22。别的情形（没有没答的同意卡）一个字没动。
+                    if KeeperHomeScroll.pendingConsentID(chat) != nil {
+                        DispatchQueue.main.async { MainActor.assumeIsolated { landOnNewConsent(proxy) } }
+                        return
+                    }
                     withAnimation(.easeOut(duration: 0.22)) { proxy.scrollTo(Self.bottomID, anchor: .bottom) }
                     return
                 }
                 // ② 键盘起完了（点回掌柜条接着打字，UX1 · D1）：掌柜上一轮回的东西停在浮在键盘上的条上面。等「起完」不等「要起」：
                 // 键盘往上升的那段动画里发的滚动会被吞掉（见 `STKeyboard.didShowCount`）。只在这一页正摆在前面时滚
                 //（别的频道 / 子页 / 弹层里起的键盘只让底部留白变长，不动滚动位置）。
-                guard new.keyboardShown != old.keyboardShown, keyboard.height > 0, router.channel == .keeper,
-                      router.path(for: .keeper).isEmpty, router.sheet == nil else { return }
+                guard new.keyboardShown != old.keyboardShown, keyboard.height > 0, (router.arrangement == .single ? router.keeperChatVisible : router.lastTouched == .keeper),   // 一格 = 掌柜频道根页（逐字原判据）；两格 = 最后碰的是掌柜格（壳的按下探测 / 掌柜条拿到焦点写的，Duo 契约 §3.2 末）
+                      router.sheet == nil else { return }
                 withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(Self.bottomID, anchor: .bottom) }
             }
         }
+        .overlay(alignment: .bottom) { KeeperConsentDockView(chat: chat) }     // 题 544 A：同意卡的两颗钮不在可见区里时钉在掌柜条上面
         .onKeeperDataChange { dataVersion &+= 1 }
+    }
+
+    /// 同意卡该滚到哪：最后一轮摆着没答的同意卡，卡的高 > 可见区的高就是卡顶锚（卡顶停在可见区上沿下面 8），否则是底（判据 `KeeperConsentFit.plan`）。
+    /// 可见区 = 滚动区的高 − 顶部安全区 − 底下那块（foot + 条下面那行字抬高的 `barLift` + 键盘 + 去处条出着时多留的 `dockReserve`，就是 `bottomID` 那一格减掉 `shadowRoom`，见 `consentBottomReserve`）。
+    /// 卡的高、滚动区的高都是量出来的（`KeeperConsentFitProbe`）；量不到（nil / 不是这一张卡的）就当放得下、滚到底，同改之前。
+    private func consentLanding() -> (id: String, anchor: UnitPoint) {
+        let probe = KeeperConsentFitProbe.shared
+        let pending = KeeperHomeScroll.pendingConsentID(chat)
+        let cardHeight = pending.flatMap { probe.height(of: $0) }
+        let plan = KeeperConsentFit.plan(cardHeight: cardHeight, containerHeight: probe.containerHeight,
+                                         topInset: KeeperConsentFit.topInset(containerMinY: probe.containerMinY),
+                                         bottomReserve: Self.consentBottomReserve(keyboard: STKeyboard.shared.height, dockReserve: dockReserve, pane: pane))
+        if case .alignCardTop(let anchorY, _) = plan, let pending {
+            return (KeeperConsentFit.anchorID(pending), UnitPoint(x: 0.5, y: anchorY))
+        }
+        return (Self.bottomID, .bottom)
+    }
+
+    /// ⓪ 页面刚建出来那一次怎么停（不带动画）。
+    private func landOnAppear(_ proxy: ScrollViewProxy) {
+        let target = consentLanding()
+        proxy.scrollTo(target.id, anchor: target.anchor)
+    }
+
+    /// ① 新的一轮里摆出了没答的同意卡时怎么停（带 ① 原来那条 0.22 秒的动画）。
+    private func landOnNewConsent(_ proxy: ScrollViewProxy) {
+        let target = consentLanding()
+        withAnimation(.easeOut(duration: 0.22)) { proxy.scrollTo(target.id, anchor: target.anchor) }
     }
 
     /// 例句：当作输入发给掌柜（同掌柜条的 →；有会话编排时桥整句转过去）。
@@ -169,10 +234,132 @@ struct KeeperHomeScroll: Equatable {
     /// 页面刚建出来那一刻要不要滚到底：最后一轮摆着没答的同意卡、且这一轮本来就是要滚进来的（不是稿图屏塞的）。
     var scrollsOnAppear: Bool { lastScrollsIntoView && lastPendingConsent }
 
+    /// 最后一轮里还没答的那张同意卡（有几张取最后一张）的 id；没有 = nil。⓪ 判卡放不放得下时按它找量到的卡高（`KeeperConsentFitProbe.card`）。
+    @MainActor static func pendingConsentID(_ chat: KeeperChat) -> UUID? {
+        let ids = (chat.turns.last?.blocks ?? []).compactMap { (block: KeeperChatBlock) -> UUID? in
+            if case .consent(let card) = block, card.decision == nil { return card.id }
+            return nil
+        }
+        return ids.last
+    }
+
+    /// 同上，取那张卡本身（钉着的两颗钮要用它的 `answerConsent`、区、有没有 Apple 智能）。
+    @MainActor static func pendingConsentCard(_ chat: KeeperChat) -> KeeperConsentCardModel? {
+        let cards = (chat.turns.last?.blocks ?? []).compactMap { (block: KeeperChatBlock) -> KeeperConsentCardModel? in
+            if case .consent(let card) = block, card.decision == nil { return card }
+            return nil
+        }
+        return cards.last
+    }
+
     /// 比 `old` 多出东西了（多一轮，或同一轮多了块 / 话 / 在想）。
     func isAfter(_ old: KeeperHomeScroll) -> Bool {
         if turns != old.turns { return turns > old.turns }
         return lastBlocks > old.lastBlocks || (lastSays && !old.lastSays) || (lastThinking && !old.lastThinking)
+    }
+}
+
+/// 同意卡比可见区还高时，⓪ 一进来怎么停（小屏 N1，设计答复 145 第 1–3 条，所有者点了头）。
+/// 判据：卡的高 > 可见区的高（可见区 = 滚动区的高 − 顶部安全区 − 底下那块 `bottomReserve`）⇒ 卡顶停在可见区上沿（= 顶部安全区下沿）下面 8；
+/// 否则（放得下、或量不到卡高 / 滚动区高）⇒ 照旧滚到底。纯函数，单测直接测。
+///
+/// 「卡顶停在离屏幕顶 d」怎么用 `scrollTo(_:anchor:)` 做：滚动区忽略了上下安全区，所以它的上沿 = 屏幕顶；`scrollTo` 把「目标视图上 anchor 那一点」
+/// 对齐到「滚动区上同一个 anchor 的那一点」。拿整张卡当目标时，卡比滚动区高 / 矮、anchor 会落到 [0, 1] 之外或在 `滚动区高 − 卡高 → 0` 处发散，
+/// 所以另在卡顶放一个 `anchorHeight` 高的不画出来的小条（`KeeperConsentFitAnchor`，`.background` 里、不占版面），拿它当目标：
+/// 小条上沿对齐到 `anchorY × 滚动区高` 处，要它落在屏幕顶下 d ⇒ `anchorY = d / (滚动区高 − anchorHeight)`，d = 顶部安全区 + `topGap`。
+enum KeeperConsentFit {
+    /// 卡顶离可见区上沿的距离（设计 145：8）。
+    static let topGap: CGFloat = 8
+    /// 卡顶那个不画出来的锚的高。
+    static let anchorHeight: CGFloat = 1
+    /// 浮点余量：卡高只超出可见区这么多当作放得下（同 `STSheetOverflow.tolerance`）。
+    static let tolerance: CGFloat = 0.5
+
+    enum Plan: Equatable {
+        /// 放得下（或量不到）：滚到底，同改之前。
+        case scrollToBottom
+        /// 放不下：卡顶锚 `scrollTo(anchor: UnitPoint(x: 0.5, y: anchorY))`；`offset` = 卡顶离屏幕顶的距离 = 顶部安全区 + 8。
+        case alignCardTop(anchorY: CGFloat, offset: CGFloat)
+    }
+
+    /// - cardHeight：这张卡的高（量不到 = nil，当放得下）；containerHeight：滚动区的高（量不到 = nil，当放得下）；
+    /// - topInset：顶部安全区的高；bottomReserve：底下那块的高（`KeeperHome.consentBottomReserve`：`ST.M.footHeight + KeeperAILabel.barLift + 键盘高 + 去处条出着时的 dockReserve`）。
+    static func plan(cardHeight: CGFloat?, containerHeight: CGFloat?, topInset: CGFloat, bottomReserve: CGFloat) -> Plan {
+        guard let cardHeight, let containerHeight, cardHeight.isFinite, containerHeight.isFinite else { return .scrollToBottom }
+        let visible = containerHeight - topInset - bottomReserve
+        guard cardHeight > visible + tolerance else { return .scrollToBottom }
+        let span = containerHeight - anchorHeight
+        guard span > 0 else { return .scrollToBottom }
+        let offset = topInset + topGap
+        return .alignCardTop(anchorY: min(max(offset / span, 0), 1), offset: offset)
+    }
+
+    /// 卡顶那个锚的 id（`KeeperConsentFitAnchor` 打上、`scrollTo` 找它）。
+    static func anchorID(_ card: UUID) -> String { "keeper-consent-top-\(card.uuidString)" }
+
+    /// 滚动区上沿被顶部安全区盖住的那一截：窗口的顶部安全区 − 滚动区上沿离窗口顶多远（不小于 0；量不到滚动区 = 当 0）。
+    /// 手机上滚动区上沿就是屏幕顶（0）⇒ 就是 `windowTopInset()`，一个数不变；折叠屏竖着时掌柜在下格（上沿 = 折痕下缘），顶部安全区盖不到它 ⇒ 0（折叠屏第 ④ 轮）。
+    @MainActor static func topInset(containerMinY: CGFloat?) -> CGFloat {
+        clippedTopInset(windowTop: windowTopInset(), containerMinY: containerMinY)
+    }
+
+    /// `topInset(containerMinY:)` 的纯函数那一半（单测直接测）。
+    static func clippedTopInset(windowTop: CGFloat, containerMinY: CGFloat?) -> CGFloat {
+        max(0, windowTop - max(0, containerMinY ?? 0))
+    }
+
+    /// 顶部安全区的高（取前台那个窗口的 `safeAreaInsets.top`；取不到 = 0）。滚动区自己忽略了安全区，从它的几何里读不到这个数。
+    @MainActor static func windowTopInset() -> CGFloat {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
+        return (scene?.keyWindow ?? scene?.windows.first)?.safeAreaInsets.top ?? 0
+    }
+}
+
+/// ⓪ 判同意卡放不放得下要用的两个量（量的地方：滚动区 `KeeperHomeFrameProbe`、卡 `KeeperConsentFitAnchor`）。
+/// 全 App 一份：同意卡只有会话流里这一页的最后一轮会摆没答的，卡是哪一张按 id 认（不是 `pendingConsentID` 的那张就当没量到）。
+/// 题 544 A 起它是 `@Observable`：钉着的两颗钮（`KeeperConsentDockView`）读卡的位置和滚动区的位置，滚一下就重算。
+@MainActor @Observable
+final class KeeperConsentFitProbe {
+    static let shared = KeeperConsentFitProbe()
+    /// 滚动区的高（它忽略了上下安全区，所以 = 它拿到的整个高）；还没量到 = nil。
+    var containerHeight: CGFloat?
+    /// 滚动区上沿在屏幕上的位置（全局坐标；手机上 = 0，折叠屏那一格不是 0）；还没量到 = nil。
+    var containerMinY: CGFloat?
+    /// 每张同意卡自己的高，按卡的 id 分开存（屏幕上有两张时——旧的答过了、新的没答——各写各的，互不覆盖；戊 3，2026-12-16）。
+    private(set) var cardHeights: [UUID: CGFloat] = [:]
+    /// 同上，每张卡现在在屏幕上的位置（全局坐标，上沿 / 下沿）；滚动时每一帧都更新。
+    private(set) var cardEdgesByID: [UUID: (minY: CGFloat, maxY: CGFloat)] = [:]
+
+    /// 量到一张卡（`KeeperConsentFitAnchor` 每一帧调）：高只在变了的时候写，位置变了才写（别的卡的数一个不动）。
+    func record(cardID: UUID, frame: CGRect) {
+        if cardHeights[cardID] != frame.height { cardHeights[cardID] = frame.height }
+        if let old = cardEdgesByID[cardID], old.minY == frame.minY, old.maxY == frame.maxY { return }
+        cardEdgesByID[cardID] = (frame.minY, frame.maxY)
+    }
+
+    /// 这一张卡的高（没量到 = nil）。
+    func height(of cardID: UUID) -> CGFloat? { cardHeights[cardID] }
+    /// 这一张卡的上下沿（没量到 = nil）。
+    func edges(of cardID: UUID) -> (minY: CGFloat, maxY: CGFloat)? { cardEdgesByID[cardID] }
+
+    /// 单测用：清掉量到的全部（滚动区的高和位置也清）。
+    func reset() {
+        containerHeight = nil
+        containerMinY = nil
+        cardHeights = [:]
+        cardEdgesByID = [:]
+    }
+    private init() {}
+}
+
+/// 量会话流滚动区的高和它在屏幕上的位置，给 `KeeperConsentFitProbe`。只读几何、不改版面。
+struct KeeperHomeFrameProbe: ViewModifier {
+    func body(content: Content) -> some View {
+        content.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            KeeperConsentFitProbe.shared.containerHeight = frame.height
+            KeeperConsentFitProbe.shared.containerMinY = frame.minY
+        }
     }
 }
 

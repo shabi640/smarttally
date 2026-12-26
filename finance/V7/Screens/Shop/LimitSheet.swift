@@ -51,9 +51,7 @@ struct LimitSheet: View {
 
     var body: some View {
         STBottomSheet(title: info?.title ?? "", sub: info?.sub) {
-            STAmountBox(currency: L("\(ShopMoney.symbol(currency).trimmingCharacters(in: .whitespaces)) \(currency) / 月",
-                                    "\(ShopMoney.symbol(currency).trimmingCharacters(in: .whitespaces)) \(currency) / month"),
-                        amount: none ? nil : LimitDraft.display(draft))
+            STAmountBox(currency: LimitBoxLabel.text(currency), amount: none ? nil : LimitDraft.display(draft))
             STFilters(items: chipItems, selected: selectedSet) { tap($0) }
             if let error {
                 STNote(error, color: ST.Color.orange)
@@ -181,8 +179,8 @@ struct LimitSheet: View {
             let shown = name.trimmingCharacters(in: .whitespacesAndNewlines)
             info = Info(title: shown.isEmpty ? L("新店 · 每月额度", "New shop · monthly limit")
                                              : L("\(ShopCopy.pu(shown)) · 每月额度", "\(shown) shop · monthly limit"),
-                        sub: L("可选 · 定了招牌上多一行「剩多少」，不定也一样记",
-                               "Optional · adds a \"left\" line to the sign; logging is the same either way"),
+                        sub: L("可选 · 定了招牌上多一行「剩多少」",
+                               "Optional · adds a \"left\" line to the sign"),
                         current: current,
                         chips: LimitChips.amounts(current: current, fallback: 60),
                         allowsNone: purpose.allowsNone(hasCurrent: current != nil))

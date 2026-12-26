@@ -448,6 +448,16 @@ struct OnboardingScreensTests {
         #expect(en.sub == "This phone has 1 receipt now. Importing replaces them with the backup's 527 receipts and 10 shops. This can't be undone.")
     }
 
+    /// 题 200（同 183-A）：「换掉」确认那一句的三个数带千分位，英文单复数；引导 G7 和设置 › 从备份恢复共用这一句。
+    @Test func importReplaceGroupsItsNumbers() {
+        let zh = OnboardingCopy.importReplace(phoneReceipts: 1060, backupReceipts: 1315, backupShops: 1200, lang: "zh-Hans")
+        #expect(zh.sub == "手机上现在有 1,060 张小票；导入后换成备份里的 1,315 张小票、1,200 家店。换了就回不去。")
+        let en = OnboardingCopy.importReplace(phoneReceipts: 1060, backupReceipts: 1315, backupShops: 1200, lang: "en")
+        #expect(en.sub == "This phone has 1,060 receipts now. Importing replaces them with the backup's 1,315 receipts and 1,200 shops. This can't be undone.")
+        let one = OnboardingCopy.importReplace(phoneReceipts: 1, backupReceipts: 1, backupShops: 1, lang: "en")
+        #expect(one.sub == "This phone has 1 receipt now. Importing replaces them with the backup's 1 receipt and 1 shop. This can't be undone.")
+    }
+
     @Test func restoringABackupFinishesTheGuide() throws {
         let source = try OnboardingWorld()
         try source.payCoffee(4.6)
@@ -473,19 +483,19 @@ struct OnboardingScreensTests {
         #expect(OnboardingStep.allCases.map { OnboardingCopy.guideTitle($0, lang: "en") }
                 == ["Open your street", "First receipt", "Closing up", "Power on?"])
         #expect(OnboardingCopy.startSteps(lang: "zh-Hans").map { $0.sub }
-                == ["点招牌，或者跟掌柜说一句「星巴克 32」· +1 章", "22:00 提醒 · 没花钱也收摊 · +1 封",
-                    "说一句「这个月电力 1200」· 不说就只看花了多少"])
+                == ["点招牌，或者跟掌柜说一句「咖啡 32」· +1 章", "22:00 提醒 · 没花钱也收摊 · +1 封",
+                    "说一句「这个月电力 1200」"])
         #expect(OnboardingCopy.startSteps(lang: "en").map { $0.title }
                 == ["Log = pay in a shop", "Close up at night = day close", "Power on when you want to plan"])
-        #expect(OnboardingCopy.startSteps(lang: "en")[0].sub == "Tap a sign, or tell the Keeper \"Starbucks 32\" · +1 stamp")
+        #expect(OnboardingCopy.startSteps(lang: "en")[0].sub == "Tap a sign, or tell the Keeper \"Coffee 32\" · +1 stamp")
         #expect(OnboardingCopy.startTitle(lang: "zh-Hans").text == "你的钱\n是一条街")
         #expect(OnboardingCopy.startTitle(lang: "en").bold == ["street"])
         #expect(OnboardingCopy.sayBubbleShop(lang: "en").text
-                == "Tap a sign to enter the shop and type the amount yourself. Home and Subs can wait.")
+                == "Tap a sign to enter the shop and type the amount yourself.")
         #expect(OnboardingCopy.sayBubbleKeeper(lang: "zh-Hans").text
-                == "或者在这儿跟掌柜说一句「星巴克 4.6」——店和时间它填，你看一眼就付。")
-        #expect(OnboardingCopy.sayExample(lang: "zh-Hans") == "星巴克 4.6")
-        #expect(OnboardingCopy.sayExample(lang: "en") == "Starbucks 4.6")
+                == "或者在这儿跟掌柜说一句「咖啡 4.6」——店和时间它填，你看一眼就付。")
+        #expect(OnboardingCopy.sayExample(lang: "zh-Hans") == "咖啡 4.6")
+        #expect(OnboardingCopy.sayExample(lang: "en") == "Coffee 4.6")
         let bubble = OnboardingCopy.closeBubble(lang: "en")
         #expect(bubble.bold == ["22:00", "Close up", "Close up even if you spent nothing"])
         #expect(STRich.runs(bubble.text, bold: bubble.bold).filter(\.bold).map(\.text) == bubble.bold)

@@ -9,7 +9,7 @@
 //    S3 起再多 `splitTotal` / `splitPeople` 两个键，同理；恢复时这两格照 `OwedShareFacts.normalized` 归一，坏值折 nil）；
 //    另外四张（章 / 月结单 / 告示 / 回执）契约没给快照，这里补四个同样口径的行类型（字段 = 模型全部存储字段，含 id），
 //    嵌在 `ExportEngine` 里免得和别人撞名。
-//  · 再带一小段设置（主币种、结账日、SINCE、引导完成时刻、五个开关）：换机恢复后「SINCE 08.01」「11.20 期」才对得上。
+//  · 再带一小段设置（主币种、结账日、SINCE、引导完成时刻、四个开关）：换机恢复后「SINCE 08.01」「11.20 期」才对得上。
 //  · 日期编码 `.deferredToDate`（参考时刻起的秒数，Double 原样往返）：ISO 8601 只到秒 / 毫秒，往返会把记账时刻削掉一截。
 //
 
@@ -62,6 +62,10 @@ extension ExportEngine {
     }
 
     /// 随备份走的设置（全部可选：缺了就不动本机那一格）。
+    /// 1.1 拿掉了音效开关（`soundOn`）：这一格不再写、也不再读。1.0 导出的备份 `settings` 里带着的 `"soundOn"` 键
+    /// 解码时被放过（`JSONDecoder` 不拒不认识的键，`decodeBackup` 没有别的严格检查），其余设置照常恢复；
+    /// 1.1 导出的备份里没有这一格，1.0 读它时 `soundOn` 是可选的、缺了就是 nil（不改它自己那一格）——
+    /// 格式号 `format` / `version` 没动。
     struct BackupSettings: Codable, Equatable {
         var homeCurrency: String?
         var billingDay: Int?
@@ -69,7 +73,6 @@ extension ExportEngine {
         var onboardingCompletedAt: Date?
         var closeReminderOn: Bool?
         var boardWeeklyRefreshOn: Bool?
-        var soundOn: Bool?
         var locationOnReceipts: Bool?
         var lateEntryStamps: Bool?
 
@@ -81,7 +84,6 @@ extension ExportEngine {
                            onboardingCompletedAt: StreetSettings.onboardingCompletedAt,
                            closeReminderOn: StreetSettings.closeReminderOn,
                            boardWeeklyRefreshOn: StreetSettings.boardWeeklyRefreshOn,
-                           soundOn: StreetSettings.soundOn,
                            locationOnReceipts: StreetSettings.locationOnReceipts,
                            lateEntryStamps: StreetSettings.lateEntryStamps)
         }
@@ -107,7 +109,6 @@ extension ExportEngine {
             }
             toggle(closeReminderOn, StreetSettings.closeReminderOn, StreetSettings.Key.closeReminderOn) { StreetSettings.closeReminderOn = $0 }
             toggle(boardWeeklyRefreshOn, StreetSettings.boardWeeklyRefreshOn, StreetSettings.Key.boardWeeklyRefreshOn) { StreetSettings.boardWeeklyRefreshOn = $0 }
-            toggle(soundOn, StreetSettings.soundOn, StreetSettings.Key.soundOn) { StreetSettings.soundOn = $0 }
             toggle(locationOnReceipts, StreetSettings.locationOnReceipts, StreetSettings.Key.locationOnReceipts) { StreetSettings.locationOnReceipts = $0 }
             toggle(lateEntryStamps, StreetSettings.lateEntryStamps, StreetSettings.Key.lateEntryStamps) { StreetSettings.lateEntryStamps = $0 }
             return changed

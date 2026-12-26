@@ -7,38 +7,38 @@
 105-sub-apple	苹果的系统弹层（取消订阅）：样子以系统为准，App 不仿画
 122-promo-apple	苹果的系统弹层（兑换优惠码）：样子以系统为准，App 不仿画
 124-promo-apple-sub	苹果的系统弹层（已经在订的人兑换优惠码）：样子以系统为准，App 不仿画
-# iPhone Duo 的 19 屏（147–165）：2026-11-13 用户叫停 Duo 适配（docs/v7/duo/PLAN.md），App 里还没有这些屏；而且它们本来就不在 iPhone 17 Pro 上拍
-# （Duo 的屏以后用 scripts/v7/duo/ 的脚本在 Duo 模拟器上拍，另出对照）。恢复 Duo 那一批时再决定这 19 行怎么处置。
-147-duo-out-street	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-148-duo-out-keeper	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-149-duo-out-shop-in	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-150-duo-out-receipt	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-151-duo-out-sheet	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-152-duo-out-entry	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-153-duo-out-paywall	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-154-duo-in-street	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-155-duo-in-draft	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-156-duo-in-paid	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-157-duo-in-shop-in	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-158-duo-in-receipt	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-159-duo-in-ledger	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-160-duo-in-go	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-161-duo-in-sheet	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-162-duo-in-fold	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-163-duo-in-split	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-164-duo-in-paywall	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-165-duo-inp-street	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-# 第四轮补稿（设计分支 bebca614，2026-11-13 同步进 9e7dab59）：167–174 是手机上的新屏，做好一屏删一行；175–184 是 Duo 的补稿，Duo 适配暂停中。
-175-duo-in-ob-1	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-176-duo-in-ob-2	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-177-duo-in-ob-3	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-178-duo-in-ob-4	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-179-duo-in-keyboard	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-180-duo-in-log	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-181-duo-in-typing	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-182-duo-out-after-close	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-183-duo-out-back	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
-184-duo-inp-sheet	iPhone Duo 适配暂停、还没做（2026-11-13 用户叫停）；这一屏也不在 iPhone 上拍
+# iPhone Duo 的屏（147–184、226–236，共 41 屏）：Duo 的屏在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh，D7a），不进 iPhone 的全量。
+# shoot-all.sh 不给屏号时另有一道 `-duo-` 过滤、不靠这张表；这些行一直留着，是为了让 compare / matrix 不把它们算进 iPhone 的合计（matrix 单列一节「iPhone Duo 的屏」）。
+147-duo-out-street	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+148-duo-out-keeper	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+149-duo-out-shop-in	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+150-duo-out-receipt	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+151-duo-out-sheet	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+152-duo-out-entry	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+153-duo-out-paywall	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+154-duo-in-street	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+155-duo-in-draft	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+156-duo-in-paid	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+157-duo-in-shop-in	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+158-duo-in-receipt	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+159-duo-in-ledger	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+160-duo-in-go	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+161-duo-in-sheet	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+162-duo-in-fold	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+163-duo-in-split	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+164-duo-in-paywall	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+165-duo-inp-street	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+# 第四轮补稿（设计分支 bebca614，2026-11-13 同步进 9e7dab59）：167–174 是手机上的新屏，做好一屏删一行；175–184 是 Duo 的补稿，同上（在 Duo 那台上拍，这 10 行一直留着）。
+175-duo-in-ob-1	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+176-duo-in-ob-2	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+177-duo-in-ob-3	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+178-duo-in-ob-4	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+179-duo-in-keyboard	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+180-duo-in-log	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+181-duo-in-typing	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+182-duo-out-after-close	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+183-duo-out-back	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+184-duo-inp-sheet	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
 # 第五轮补稿（设计分支 91cb3038，2026-11-15 13:27；同步进集成分支见本行所在提交）：185–189 是手机上的新屏，做好一屏删一行。
 # 190 / 191 是设计画的对照板（190 并排比两种栏名、191 把招牌和小组件的几种样子摆在一块板上；稿图自己写着「不是真的页面」），选定的样子落在 174 / 70 / 街区上，这两行一直留着。
 190-chat-iou-cols	设计的对照板（两种栏名并排），不是 App 的页面；选定的叫法落在 174 那一类答案卡上
@@ -58,3 +58,23 @@
 210-bill-resume-dup	第八轮新稿、还没注册稿图屏（改一条 · 停着的固定进账「再开」撞上）；做好删这一行
 211-day-dup	第八轮新稿、还没注册稿图屏（改日期 · 改到的那一天撞上）；做好删这一行
 212-consent-answered	设计的对照板（同意卡答过之后，只画卡底），不是 App 的页面；落在 88 那张同意卡上
+# 1.1 设计第 21–29 件（设计 design-9，2026-11-27 交、2026-12-05 并进仓库）：第 21 件「从备份恢复」213–220 已做（稿图屏在 MockupScreensRestore.swift，行已删）；224、225 是第 22 件内地那一路的新屏，做好一屏删一行。
+# 221 是设计画的对照板（七种原因摆在一块板上，稿图自己写着「（对照）」），不是 App 的页面，落在 220 上，这一行一直留着。222 / 223（账本没打开时钉在掌柜条上面的去处条）做好了，但只有带 `-v7ForceDegraded 1` 才是稿图的样子，所以这两行也留着。
+# 226–236（含 230b）是 iPhone Duo 的屏（第 23–29 件；233 / 234 是 222 / 223 在 Duo 上的样子），夹具在 MockupScreensDuo.swift，在 Duo 那台上拍，也不在 iPhone 上拍。
+221-restore-failed-states	设计的对照板（没导进来的七种原因摆在一块板上），不是 App 的页面；落在 220 上
+222-ledger-down-keeper	做好了；要带 `-v7ForceDegraded 1` 才是这个样子，整趟实拍（shoot-all.sh）不带它；页面地图用配方 pm-d18-ledger-down-keeper 拍
+223-ledger-down-street	做好了；要带 `-v7ForceDegraded 1` 才是这个样子，整趟实拍（shoot-all.sh）不带它；页面地图用配方 pm-d18-ledger-down-street 拍
+224-cn-bar-said	1.1 新稿、还没做（第 22 件内地那一路 · 别的频道根页掌柜条上那句话下面的「内容由 AI 生成」）；做好删这一行
+225-cn-shop-said	1.1 新稿、还没做（第 22 件内地那一路 · 从聊天进的进店付款页，气泡下面的「内容由 AI 生成」）；做好删这一行
+226-duo-in-ob-3-slip	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+227-duo-in-ob-4-power	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+228-duo-in-ob-1-currency	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+229-duo-in-ob-1-replace	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+230-duo-out-ob-2	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+230b-duo-out-ob-2-end	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+231-duo-in-ob-2-ask	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+232-duo-inp-ob-2-ask	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+233-duo-out-ledger-down	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+234-duo-in-ledger-down	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+235-duo-in-ob-1-failed	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量
+236-duo-split-ob-2	iPhone Duo 的屏，在 Duo 那台上拍（scripts/v7/duo/duo-shoot-all.sh）；不进 iPhone 的全量

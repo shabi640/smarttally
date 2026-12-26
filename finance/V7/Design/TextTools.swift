@@ -39,8 +39,14 @@ enum STRich {
     static func text(_ runs: [Run], boldFont: SwiftUI.Font? = nil, boldColor: SwiftUI.Color? = nil,
                      underline: SwiftUI.Color? = nil) -> Text {
         var a = AttributedString()
+        // 币种码和数不拆开（宽四）：整句一起换（码在前一段、数在亮的一段里也要接上），再按每段原来的字数切回去；读屏标签仍是原句
+        let glued = Array(runs.map(\.text).joined().stGlued)
+        var at = 0
         for r in runs {
-            var piece = AttributedString(r.text)
+            let n = r.text.count
+            let lo = min(at, glued.count), hi = min(at + n, glued.count)
+            var piece = AttributedString(String(glued[lo..<hi]))
+            at += n
             if r.bold {
                 if let boldFont { piece.font = boldFont }
                 if let boldColor { piece.foregroundColor = boldColor }
@@ -54,7 +60,7 @@ enum STRich {
 
     /// 会折行的纯文字：同上，只是没有 bold 段。
     static func plain(_ s: String) -> Text {
-        var a = AttributedString(s)
+        var a = AttributedString(s.stGlued)
         a += greedyTail
         return Text(a).accessibilityLabel(s)
     }
@@ -66,7 +72,7 @@ enum STRich {
     /// 量的同数）、可用 270（`.li` 的 1fr 列，同 Chrome）；Chrome 关掉这一条（`text-spacing-trim: space-all`）也折成两行（K2 实测）。
     /// ⚠️ `.allowsTightening(true)` 不管用：不加 lineLimit 照样折行，加 `.lineLimit(1)` 压不够、截成「「过保的…」（macOS 预览台实拍）。
     static func plain(_ s: String, trimEnd t: STType) -> Text {
-        var a = AttributedString(s)
+        var a = AttributedString(s.stGlued)
         if let last = a.characters.indices.last, closingPunctuation.contains(a.characters[last]) {
             a[last..<a.characters.index(after: last)].tracking = t.trackingPoints - 0.5 * t.size
         }
@@ -102,9 +108,36 @@ enum STMeasure {
         return CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)) + CGFloat(str.count) * t.trackingPoints
     }
 
+    /// 一行字的墨迹（字形外沿，`.useGlyphPathBounds`）离排版盒子左 / 右沿多远（盒子宽 = `width`）。
+    /// 「4」「2」「7」左边几乎没有侧边距、「万」右边的侧边距大：盒子居中时墨迹偏一边，会贴到邻近的边框（小组件店牌，题 603）。
+    /// 回 (left, right)：left = 第一个字形的墨迹左沿到盒子左沿；right = 最后一个字形的墨迹右沿到盒子右沿。
+    static func inkInsets(_ s: String, _ t: STType) -> (left: CGFloat, right: CGFloat) {
+        let str = t.uppercase ? s.uppercased() : s
+        guard !str.isEmpty else { return (0, 0) }
+        let attr = NSAttributedString(string: str, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): t.ctFont])
+        let line = CTLineCreateWithAttributedString(attr)
+        let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        return (ink.minX, width(s, t) - ink.maxX)
+    }
+
     /// min-content：最长的一段不可断开的字。
     static func minContent(_ s: String, _ t: STType) -> CGFloat {
-        segments(s).reduce(0) { max($0, width($1, t)) }
+        glueCodes(segments(s)).reduce(0) { max($0, width($1, t)) }
+    }
+
+    /// 画出来的字里「VND」和后面的数之间是不换行空格（`String.stGlued`），所以它们是不可断开的同一段：「VND」「11,132,000」并成「VND 11,132,000」（宽四）。
+    /// 不并的话 min-content 少报一个码的宽，flex 行把这一段收到比「VND 11,132,000」还窄，系统只好在码和数之间断。
+    static func glueCodes(_ segs: [String]) -> [String] {
+        var out: [String] = []
+        var i = 0
+        while i < segs.count {
+            if i + 1 < segs.count, segs[i].isSignedCurrencyCode, let f = segs[i + 1].first(where: { !"−-+(~≈".contains($0) }), f.isNumber {
+                out.append(segs[i] + " " + segs[i + 1]); i += 2
+            } else {
+                out.append(segs[i]); i += 1
+            }
+        }
+        return out
     }
 
     /// 按断行机会切段（近似 UAX #14 / Chrome）：空格处能断；汉字前后能断；

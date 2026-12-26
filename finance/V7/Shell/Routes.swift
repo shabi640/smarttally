@@ -43,6 +43,7 @@ enum STRoute: Hashable {
     case widgetsGallery(page: Int)                      // 69 / 70
     case about                                          // 72
     case shortcutsGuide(ShortcutsGuideFocus)            // 设置 › 快捷指令（截图记账 / 刷卡记账两段引导；稿图没有这一页，页面见 `Screens/Settings/ShortcutsGuide/`）
+    case restoreBackup                                  // 设置 › 账本 › 从备份恢复（POST-1.0 4.1 的过渡版，等设计出图再换；稿图没有这一页，页面见 `Screens/Settings/RestoreBackupPage.swift`）
     case street(currency: String)                       // 25 另一条街（只换 StreetEngine 的币种）
     case help(id: String)                               // 89 帮助页（AI 接口批唯一的新页面；id = help.json 里一节的 id）
     case paywall(PaywallSource)                         // 99 / 102 / 111 订阅页（第三轮 S2a；整页，没有竖栏和掌柜条；来路见 `PaywallSource`）
@@ -90,6 +91,7 @@ enum STRoute: Hashable {
         case .widgetsGallery(let page): return ["69 · widgets", "70 · widgets-2", "71 · lockscreen"][max(0, min(2, page))]   // 0 / 1 / 2 = 69 / 70 / 71
         case .about: return "72 · about"
         case .shortcutsGuide(let focus): return "SG · shortcutsGuide \(focus.rawValue)"
+        case .restoreBackup: return "RB · restoreBackup"
         case .street(let currency): return "25 · street \(currency)"
         case .help(let id): return "89 · help \(id)"
         case .paywall(let source): return "99/111 · paywall \(source.rawValue)"

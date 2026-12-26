@@ -29,6 +29,7 @@ export interface RequestLogFields {
   cost_usd?: number;
   est?: boolean; // 没拿到最终用量就结束（中止 / 超时 / 流中途出错）：按上限补记的用量（keeper/meter.ts）
   geo?: string; // 上游回包 usage.inference_geo 报的运行地点，过 sanitizeGeo 之后的值（回包没报就没有这一格）
+  upstream?: 'anthropic' | 'qwen'; // 这次请求走哪家上游（换票端点 = 新发的票绑的上游；掌柜端点 = 票上的 / 开发旁路配置的）
 }
 
 export interface EventLogFields {

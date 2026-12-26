@@ -270,7 +270,50 @@ extension View {
     }
 }
 
+// MARK: - 币种代码和数不拆开（宽四）
+
+extension String {
+    /// 显示层：三字母币种代码（「VND」「CHF」）和它后面的数之间的那个普通空格换成不换行空格（U+00A0），系统自己折行时不会把「VND」留在上一行、
+    /// 数字掉到下一行（「电力剩 VND / 11,132,000」）。没有三字码的句子（英镑 / 日元 / 韩元带符号的）原样返回、一个字不变。
+    /// ⚠️ 只给**画在屏上的那一个 Text** 用；`STMoney` 吐出来的字串、读屏标签、导出、发给模型的字串一律不碰（调用方把读屏标签设回原句）。
+    var stGlued: String {
+        guard contains(" ") else { return self }
+        let chars = Array(self)
+        guard chars.count >= 5 else { return self }
+        var out = chars
+        var changed = false
+        var i = 0
+        while i + 4 < chars.count {
+            // 三个大写 ASCII 字母，前面不是字母（整个词就是三字码），后面一个普通空格
+            if chars[i].isASCII, chars[i].isUppercase, chars[i + 1].isASCII, chars[i + 1].isUppercase, chars[i + 2].isASCII, chars[i + 2].isUppercase,
+               chars[i + 3] == " ", i == 0 || !chars[i - 1].isLetter,
+               Self.glueCodes.contains(String(chars[i...(i + 2)])) {
+                var j = i + 4
+                while j < chars.count, "−-+(~≈".contains(chars[j]) { j += 1 }
+                if j < chars.count, chars[j].isNumber {
+                    out[i + 3] = "\u{00A0}"
+                    changed = true
+                }
+                i += 4
+            } else {
+                i += 1
+            }
+        }
+        return changed ? String(out) : self
+    }
+
+    /// 「VND」「+VND」「−VND」：头上可以有正负号 / 括号，去掉之后正好是一个真币种码。
+    var isSignedCurrencyCode: Bool {
+        let core = drop(while: { "−-+(~≈".contains($0) })
+        return core.count == 3 && Self.glueCodes.contains(String(core))
+    }
+
+    /// 真币种码（同 `STFold.currencyCodes`；放在这里是因为小组件 target 编不到 `STFold`）。
+    static let glueCodes = Set(Locale.commonISOCurrencyCodes)
+}
+
 /// `Text(...)` + 字样 的简写。
+/// 句子里有「三字码 + 空格 + 数」（`VND 1,464,000`）时，画出来的字里那个空格换成不换行空格（`stGlued`），读屏仍念原句。
 struct STText: View {
     let text: String
     let type: STType
@@ -279,10 +322,19 @@ struct STText: View {
         self.text = text; self.type = type; self.color = color
     }
     var body: some View {
-        if let color {
-            Text(verbatim: text).stType(type).foregroundStyle(color)
+        let shown = text.stGlued
+        if shown != text {
+            colored(Text(verbatim: shown)).accessibilityLabel(Text(verbatim: text))
         } else {
-            Text(verbatim: text).stType(type)
+            colored(Text(verbatim: text))
+        }
+    }
+
+    @ViewBuilder private func colored(_ t: Text) -> some View {
+        if let color {
+            t.stType(type).foregroundStyle(color)
+        } else {
+            t.stType(type)
         }
     }
 }

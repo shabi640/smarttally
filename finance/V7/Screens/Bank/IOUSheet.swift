@@ -43,8 +43,7 @@ struct IOUSheet: View {
 struct BankGoneSheet: View {
     var close: () -> Void
     var body: some View {
-        STBottomSheet(title: L("这张欠条不在了", "This IOU is gone"),
-                      sub: L("可能刚被删了，或者撤销了", "It may have just been deleted or undone")) {
+        STBottomSheet(title: L("这张欠条不在了", "This IOU is gone")) {
             EmptyView()
         } buttons: {
             STButton(L("好", "OK"), style: .lime, small: true, expand: true, action: close)
@@ -274,7 +273,7 @@ enum BankErrors {
         case IOUEngine.Refusal.alreadySettled, ExpenseClaimLedger.Refusal.alreadySettled:
             return L("这张已经结清了", "Already settled", lang)
         case IOUEngine.Refusal.notFound, VaultEngine.Refusal.noSuchGoal:
-            return L("找不到了，可能刚被删了", "Not found; it may have just been deleted", lang)
+            return L("找不到了", "Not found", lang)
         case VaultEngine.Refusal.insufficientFunds:
             if let limit { return L("最多取 \(BankMoney.compact(limit, c))", "\(BankMoney.compact(limit, c)) at most", lang) }
             return L("金库里没这么多", "Not that much in the vault", lang)

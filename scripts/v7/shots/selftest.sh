@@ -5,6 +5,7 @@
 # 用法：bash scripts/v7/shots/selftest.sh        （约 1 分多钟：本机连跑实测 60–84 秒，机器忙时偏长；exit 0 = 全过）
 # 覆盖：拍成 / 截到了但 App 已不在（exit 3，图进 rejected/）/ 起不来（exit 5）/ 卡死被看门狗杀（--hang-limit 4）/
 #       失败记 failed.txt / 假锁放掉 / 再跑一遍跳过已有、failed.txt 不重复 / compare + matrix 不报错；
+#       末尾（D7a）：不给 id 的 --dry-run 里没有 -duo- 屏、合计屏数对得上；matrix 单列「iPhone Duo 的屏」一节。
 #       锁名函数（sim.env 的 v7_sim_lock / v7_sim_pick；共享机编号用假的 V7_SIM_SHARED_UDID）/ 找不到共享机或同名多台时的提示与五个调用方的 exit 2 / 两台机器各排各的队 / 看门狗认得出按机器算的锁 /
 #       别的锁的排队票与锁外的 shot.sh 进程不拖慢这边的让一让、本锁自己的活票照样让 /
 #       两台机器的图不许混进一个目录（--force 例外）/ 等锁超时重排保住位置（shoot-all 带 V7_SHOT_QUEUE_SINCE、真 shot.sh 的票名与超时那句话；
@@ -113,6 +114,31 @@ mcode=$?
 want=$(grep -o "S.push(\['[^']*'" "$REPO/design/v7-street/mockups/screens.html" | grep -vc -- "-ia'")
 check "matrix.py 跑通、矩阵行数 = 稿图屏数（${want}）" '[ $mcode -eq 0 ] && [ "$(grep -c "^| [0-9]* | \`" "$T/matrix.md")" -eq "$want" ]'
 check "matrix 列出拍失败" 'grep -q "crash" "$T/matrix.md"'
+# —— D7a 追加：iPhone Duo 的屏（id 带 -duo-）不在这台拍、matrix 单列一节 ——
+# 不给 id 的 --dry-run（真的 screens.html，不碰模拟器 / .app）：没有 -duo-；合计行的屏数 = 稿图屏数（去 -ia）− -duo- 屏数 − not-built.tsv 里非 Duo 且在稿图里的屏数（现算，不写死）
+html_ids=$(grep -o "S.push(\['[^']*'" "$REPO/design/v7-street/mockups/screens.html" | sed "s/^S.push(\['//; s/'\$//" | grep -v -- '-ia$')
+n_html=$(echo "$html_ids" | grep -c .)
+n_duo=$(echo "$html_ids" | grep -c -- '-duo-')
+nb_in=0
+for id in $(awk -F'\t' '!/^#/ && $1 != "" && $1 !~ /-duo-/ { print $1 }' "$HERE/not-built.tsv"); do
+  if echo "$html_ids" | grep -qx -- "$id"; then nb_in=$((nb_in+1)); fi
+done
+want_dry=$((n_html - n_duo - nb_in))
+bash "$HERE/shoot-all.sh" --dry-run "$T/dry-all" > "$T/dry-all.log" 2>&1
+dry_total=$(sed -n 's/^shoot-all: \([0-9]*\) 屏 × .*/\1/p' "$T/dry-all.log")
+dry_notbuilt=$(sed -n 's/^shoot-all: 不做的屏 \([0-9]*\) 个不拍.*/\1/p' "$T/dry-all.log")
+dry_duo=$(sed -n 's/^shoot-all: iPhone Duo 的屏 \([0-9]*\) 个不在这台拍.*/\1/p' "$T/dry-all.log")
+echo "不给 id 的 --dry-run（稿图 $n_html 屏 · Duo $n_duo · 不做且非 Duo ${nb_in}）："
+check "dry-run 列出来的组合里没有 -duo-" '[ "$(grep "^待拍 " "$T/dry-all.log" | grep -c -- "-duo-")" -eq 0 ] && [ "$(grep -c "^待拍 " "$T/dry-all.log")" -gt 0 ]'
+check "dry-run 合计的屏数 = 稿图屏数 − Duo − 不做（${want_dry}）" '[ "$dry_total" = "$want_dry" ]'
+check "dry-run 印了「Duo 的屏 $n_duo 个不在这台拍」、「不做的屏」只数非 Duo（${nb_in}）" '[ "$dry_duo" = "$n_duo" ] && [ "$dry_notbuilt" = "$nb_in" ]'
+bash "$HERE/shoot-all.sh" --dry-run "$T/dry-named" 147-duo-out-street > "$T/dry-named.log" 2>&1
+check "点名拍 -duo- 的屏：照列 4 个组合，并提醒「iPhone 上拍出来的不算数」" '[ "$(grep -c "^待拍 147-duo-out-street-" "$T/dry-named.log")" -eq 4 ] && grep -q "iPhone 上拍出来的不算数" "$T/dry-named.log"'
+# 矩阵：有 Duo 那一节、行数 = 稿图里 -duo- 的屏数；主矩阵里没有 -duo-
+duo_rows=$(awk '/^## iPhone Duo 的屏/ { on = 1; next } /^## / { on = 0 } on && /^\| [0-9]+ \| `/ { n++ } END { print n + 0 }' "$T/matrix.md")
+main_duo=$(awk '/^## 矩阵/ { on = 1; next } /^## / { on = 0 } on && /-duo-/ { n++ } END { print n + 0 }' "$T/matrix.md")
+check "matrix 有「iPhone Duo 的屏」一节、行数 = 稿图里 -duo- 的屏数（${n_duo}）" '[ "$(grep -c "^## iPhone Duo 的屏" "$T/matrix.md")" -eq 1 ] && [ "$duo_rows" = "$n_duo" ]'
+check "matrix 主矩阵里没有 -duo-" '[ "$main_duo" = "0" ]'
 
 # ---------- a. 锁名函数 ----------
 echo "a. 锁名与选机（sim.env）："
@@ -330,6 +356,6 @@ check "整个自测一次 xcrun 都没调过（假 xcrun 没记任何一笔）" 
 echo "selftest: 过 $pass · 挂 $failn · 用时 $(( $(date +%s) - T_START )) 秒"
 if [ $failn -gt 0 ]; then
   echo "--- run1.log"; cat "$T/run1.log"; echo "--- compare.log"; cat "$T/compare.log"
-  for f in b-a b-b b3 c c2 d2 d3 d5 e1 e2-a e2-b e2-c u1 u2 u3 u4; do echo "--- $f.log"; cat "$T/$f.log" 2>/dev/null; done
+  for f in b-a b-b b3 c c2 d2 d3 d5 e1 e2-a e2-b e2-c u1 u2 u3 u4 dry-all dry-named; do echo "--- $f.log"; cat "$T/$f.log" 2>/dev/null; done
 fi
 [ $failn -eq 0 ]

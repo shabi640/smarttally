@@ -10,6 +10,54 @@ export interface RouteConfig {
   maxTokens: number;
 }
 
+/** 掌柜请求转给哪一家上游：`anthropic`（默认，所有地区）或 `qwen`（阿里云百炼的通义千问，只给订阅店面在内地的用户，见 CN_STOREFRONTS）。 */
+export type Upstream = 'anthropic' | 'qwen';
+
+/** 千问的思考开关：`enabled` / `disabled`（Anthropic 兼容接口的 `thinking.type`；千问没有 `adaptive`）。 */
+export type QwenThinking = 'enabled' | 'disabled';
+
+/**
+ * 内地店面 + 通义千问这一路（默认整个关着：QWEN_ENABLED=false 时千问的代码一行不进、不建千问客户端，Anthropic 那一路与没有这一路逐字节相同）。
+ * 设计稿：2026-11-24 的 cn-qwen DESIGN.md B1 / B2；接口事实在它的 A 段（出处 URL 都在那里）。
+ * `buildQwenParams` 只吃这一个子对象和请求（探针脚本不用整套配置就能用）。
+ */
+export interface QwenConfig {
+  /** 总开关 `QWEN_ENABLED`（默认 false）。关着 ⇒ 换票不读店面、不比店面、票里不带 `up`、一律走 Anthropic。 */
+  enabled: boolean;
+  /** 哪些 App Store 店面（ISO 3166-1 三字母大写码）走千问：`CN_STOREFRONTS`，默认 `CHN`。只在 enabled 时看。 */
+  cnStorefronts: string[];
+  /** 阿里云百炼的 API Key（`QWEN_API_KEY`）。enabled 时必填。 */
+  apiKey: string;
+  /**
+   * 千问的 Anthropic 兼容接口地址（SDK 自己接 `/v1/messages`）。默认北京（华北2）的旧域名；生产推荐换成业务空间专属域名
+   * `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/apps/anthropic`。出处：https://help.aliyun.com/model-studio/base-url 与
+   * https://help.aliyun.com/zh/model-studio/anthropic-api-messages（2026-11-24 读）。
+   */
+  baseUrl: string;
+  model: string;
+  /** 抽取路线 / 工具路线要不要思考（千问没有 adaptive）。 */
+  extractThinking: QwenThinking;
+  toolsThinking: QwenThinking;
+  /** 工具路线开着思考时的预算（`thinking.budget_tokens`）；undefined = 不发 `budget_tokens`（兼容页写着它「即将废弃」，对非 qwen4 模型 max_tokens 也不限制思考长度）。 */
+  toolsThinkingBudget: number | undefined;
+  extractMaxTokens: number;
+  toolsMaxTokens: number;
+  /** 千问没有计数接口：同会话上一轮的真实规模 ≥ 它 ⇒ 422 context_too_large（只封成本，千问上下文 100 万）。 */
+  maxPromptTokens: number;
+  /** 请求体字节 ≥ 它 ⇒ 422（中文 1 字 3 字节，按字节卡 95,000 会把对话砍到三分之一长，所以默认是 3 × 95,000）。 */
+  maxPromptBytes: number;
+  /** 一美元兑多少人民币（`CNY_PER_USD`，部署时填）。没填 = undefined（只在总开关关着时可能）。 */
+  cnyPerUsd: number | undefined;
+  /** 千问的美元价目（人民币价 ÷ 汇率；没有长上下文档；地点倍数 1）。没有汇率 = undefined：用到它的地方一律拒绝（relay_misconfigured），不会按 0 价记账。 */
+  prices: Prices | undefined;
+  /**
+   * 内地这一路（票上是千问的订阅）的花费上限，人民币元：每天 / 每一期。**数待所有者定**。不填 = 与 `SUBSCRIPTION_DAILY_BUDGET_USD` / `SUBSCRIPTION_PERIOD_BUDGET_USD` 相同
+   * （即现行值）；填了就必须有 `CNY_PER_USD`，比较时换成微美元：round(元 ÷ 汇率 × 1e6)。
+   */
+  cnSubscriptionDailyBudgetCny: number | undefined;
+  cnSubscriptionPeriodBudgetCny: number | undefined;
+}
+
 /** 模型的运行地点（顶层参数 `inference_geo`）：`us` = 只在美国的基础设施上运行，`global` = 不限（不写时用工作区的默认）。 */
 export type InferenceGeo = 'us' | 'global';
 
@@ -57,6 +105,9 @@ export interface Config {
   devBypassToken: string | undefined; // 生效的旁路令牌（生产配置下一律 undefined）
   devBypassRejectedInProduction: boolean; // 生产配置下设了 DEV_BYPASS_TOKEN：不生效，startupProblems 让服务拒绝启动
   devBypassLegacySwitchSet: boolean; // 还留着已经取消的 DEV_BYPASS_ALLOW_IN_PRODUCTION
+  /** 开发旁路的请求走哪家上游（`DEV_BYPASS_UPSTREAM`，没设 = undefined = anthropic）。生产配置下一律 undefined。 */
+  devBypassUpstream: Upstream | undefined;
+  devBypassUpstreamRejectedInProduction: boolean; // 生产配置下设了 DEV_BYPASS_UPSTREAM（任何非空值）：不生效，startupProblems 让服务拒绝启动
   devBypassDailyRequests: number;
   devBypassDailyTokens: number;
 
@@ -123,6 +174,9 @@ export interface Config {
   sessionExchangesPerMinutePerSubscription: number;
 
   prices: Prices;
+
+  /** 内地店面 + 通义千问（默认关）。 */
+  qwen: QwenConfig;
 }
 
 export class ConfigError extends Error {
@@ -133,6 +187,8 @@ export class ConfigError extends Error {
 
 const EFFORTS: readonly Effort[] = ['low', 'medium', 'high', 'xhigh', 'max'];
 const INFERENCE_GEOS: readonly InferenceGeo[] = ['us', 'global'];
+/** App Store 店面码的形状：ISO 3166-1 三字母、大写（苹果交易体的 `storefront`；内地是 CHN，凭已有知识，没在苹果页上看到）。 */
+export const STOREFRONT_SHAPE = /^[A-Z]{3}$/;
 
 /** 订阅商品编号（RULINGS F8-33，不可变；要和 App Store Connect 里建的一字不差）。 */
 export const DEFAULT_PRODUCT_ID = 'mingzhouli.paylog.personal.finance.monthly';
@@ -233,6 +289,129 @@ export function loadConfig(env: Env = process.env): Config {
   const devBypassRejectedInProduction = Boolean(devBypassRaw) && production;
   const devBypassLegacySwitchSet = str('DEV_BYPASS_ALLOW_IN_PRODUCTION') !== '' && bool('DEV_BYPASS_ALLOW_IN_PRODUCTION', false);
 
+  // ---- 内地店面 + 通义千问（默认关）----
+  const qwenEnabled = bool('QWEN_ENABLED', false);
+  const cnStorefronts: string[] = [];
+  for (const part of str('CN_STOREFRONTS', 'CHN').split(',')) {
+    const p = part.trim();
+    if (!STOREFRONT_SHAPE.test(p)) {
+      problems.push(`CN_STOREFRONTS 的每一项必须是 3 个大写字母的店面码，用逗号隔开（现在有 "${p}"）`);
+    } else if (!cnStorefronts.includes(p)) {
+      cnStorefronts.push(p);
+    }
+  }
+  // 千问本身：总开关开着时 key 与汇率必填（任何配置下，不只生产）——没 key 什么都发不出去，没汇率封不了花费的顶。
+  const qwenApiKey = str('QWEN_API_KEY');
+  if (qwenEnabled && !qwenApiKey) problems.push('QWEN_ENABLED=true 时必须设置 QWEN_API_KEY（阿里云百炼的 API Key）');
+  // ⛔ ANTHROPIC_CUSTOM_HEADERS：Anthropic 的 SDK 构造客户端时无条件读 process.env.ANTHROPIC_CUSTOM_HEADERS，把里面的头并进 defaultHeaders，
+  // **每个客户端都带**（出处：node_modules/@anthropic-ai/sdk 1.8.0 的 client.js 构造函数，2026-11-24 读）——千问的客户端也是同一个 SDK，
+  // 所以它设了就会把这些头发给阿里云百炼。开着千问时不许设（读 process.env 与传进来的 env 两处，都算）。
+  // 顺带（同一处）：构造时给了非 null 的 apiKey（createQwenClient 给的是 QWEN_API_KEY），SDK 就**不读** ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN、也不走默认凭据链；
+  // 不给（undefined）会读环境里的 ANTHROPIC_API_KEY 与 ANTHROPIC_AUTH_TOKEN；给 `apiKey: null` 不读 ANTHROPIC_API_KEY，但照样读 ANTHROPIC_AUTH_TOKEN，两样都没有就走默认凭据链（config / profile）
+  // ——服务器上的 Anthropic 凭据都可能被发给百炼，所以千问的客户端永远要传非 null 的 apiKey。
+  const customHeaders = str('ANTHROPIC_CUSTOM_HEADERS') || (globalThis.process?.env?.ANTHROPIC_CUSTOM_HEADERS ?? '').trim();
+  if (qwenEnabled && customHeaders) {
+    problems.push(
+      'QWEN_ENABLED=true 时不能设置环境变量 ANTHROPIC_CUSTOM_HEADERS：Anthropic 的 SDK 构造客户端时会无条件读它、把里面的头并进每个请求，千问的客户端也会把这些头发给阿里云百炼。把它去掉再启动',
+    );
+  }
+  const qwenBaseUrl = str('QWEN_BASE_URL', 'https://dashscope.aliyuncs.com/apps/anthropic');
+  try {
+    const u = new URL(qwenBaseUrl);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') problems.push(`QWEN_BASE_URL 必须是 http / https 开头的地址（现在是 "${qwenBaseUrl}"）`);
+  } catch {
+    problems.push(`QWEN_BASE_URL 必须是合法的 http / https 地址（现在是 "${qwenBaseUrl}"）`);
+  }
+  const thinking = (name: string, def: QwenThinking): QwenThinking => {
+    const raw = str(name, def);
+    if (raw !== 'enabled' && raw !== 'disabled') {
+      problems.push(`${name} 只能是 enabled / disabled（现在是 "${raw}"）`);
+      return def;
+    }
+    return raw;
+  };
+  /** 可留空的数：留空 = undefined。 */
+  const optNum = (name: string, min: number, max = Number.MAX_SAFE_INTEGER, integer = false): number | undefined => {
+    const raw = str(name);
+    if (!raw) return undefined;
+    const n = Number(raw.replaceAll('_', ''));
+    if (!Number.isFinite(n) || n < min || n > max || (integer && !Number.isInteger(n))) {
+      problems.push(`${name} 若要设置，必须是 ${min}–${max} 之间的${integer ? '整' : ''}数（现在是 "${raw}"）`);
+      return undefined;
+    }
+    return n;
+  };
+  // 汇率：一美元兑多少人民币，必须 > 0（没填 = undefined）。
+  let cnyPerUsd: number | undefined;
+  const cnyPerUsdRaw = str('CNY_PER_USD');
+  if (cnyPerUsdRaw) {
+    const n = Number(cnyPerUsdRaw);
+    if (Number.isFinite(n) && n > 0) cnyPerUsd = n;
+    else problems.push(`CNY_PER_USD 必须是大于 0 的数（现在是 "${cnyPerUsdRaw}"）`);
+  }
+  if (qwenEnabled && !cnyPerUsdRaw) {
+    problems.push('QWEN_ENABLED=true 时必须设置 CNY_PER_USD（一美元兑多少人民币，要大于 0；没有汇率就封不了花费的顶）');
+  }
+  const cnDailyBudgetCny = optNum('CN_SUBSCRIPTION_DAILY_BUDGET_CNY', 0);
+  const cnPeriodBudgetCny = optNum('CN_SUBSCRIPTION_PERIOD_BUDGET_CNY', 0);
+  if ((cnDailyBudgetCny !== undefined || cnPeriodBudgetCny !== undefined) && !cnyPerUsdRaw) {
+    problems.push('设了 CN_SUBSCRIPTION_DAILY_BUDGET_CNY / CN_SUBSCRIPTION_PERIOD_BUDGET_CNY 就必须同时设置 CNY_PER_USD（人民币上限要换成美元账才能比）');
+  }
+  // 单价：官方人民币价（北京，元 / 百万 token，原价；https://help.aliyun.com/zh/model-studio/qwen3-8-flash，2026-11-24 读）：
+  // 输入 0.8、输出 2.7、缓存命中 0.1、显式缓存创建 1.25。价格变了就改 .env。换成美元 = 人民币价 ÷ 汇率。
+  const qwenCny = {
+    input: num('QWEN_PRICE_INPUT_PER_MTOK_CNY', 0.8),
+    cacheWrite: num('QWEN_PRICE_CACHE_WRITE_PER_MTOK_CNY', 1.25),
+    cacheRead: num('QWEN_PRICE_CACHE_READ_PER_MTOK_CNY', 0.1),
+    output: num('QWEN_PRICE_OUTPUT_PER_MTOK_CNY', 2.7),
+  };
+  const qwenUsd = (rate: number) => ({
+    input: qwenCny.input / rate,
+    cacheWrite: qwenCny.cacheWrite / rate,
+    cacheRead: qwenCny.cacheRead / rate,
+    output: qwenCny.output / rate,
+  });
+  const qwen: QwenConfig = {
+    enabled: qwenEnabled,
+    cnStorefronts,
+    apiKey: qwenApiKey,
+    baseUrl: qwenBaseUrl,
+    model: str('QWEN_MODEL', 'qwen3.8-flash'),
+    extractThinking: thinking('QWEN_EXTRACT_THINKING', 'disabled'),
+    toolsThinking: thinking('QWEN_TOOLS_THINKING', 'enabled'),
+    // 最大思维链 262,144（qwen3.8-flash 官方页，https://help.aliyun.com/zh/model-studio/qwen3-8-flash，2026-11-24 读）；最大输出 131,072（同页）。
+    toolsThinkingBudget: optNum('QWEN_TOOLS_THINKING_BUDGET', 1, 262_144, true),
+    extractMaxTokens: int('QWEN_EXTRACT_MAX_TOKENS', 8_000, 1, 131_072),
+    toolsMaxTokens: int('QWEN_TOOLS_MAX_TOKENS', 12_000, 1, 131_072),
+    maxPromptTokens: int('QWEN_MAX_PROMPT_TOKENS', 95_000, 1_000, 1_000_000),
+    maxPromptBytes: int('QWEN_MAX_PROMPT_BYTES', 285_000, 1_000, 100_000_000),
+    cnyPerUsd,
+    prices:
+      cnyPerUsd === undefined
+        ? undefined
+        : {
+            normal: qwenUsd(cnyPerUsd),
+            long: qwenUsd(cnyPerUsd), // 没有长上下文档
+            longContextThreshold: Number.MAX_SAFE_INTEGER,
+            inferenceGeoMultiplier: 1,
+          },
+    cnSubscriptionDailyBudgetCny: cnDailyBudgetCny,
+    cnSubscriptionPeriodBudgetCny: cnPeriodBudgetCny,
+  };
+
+  // 开发旁路走哪家上游：只认 anthropic / qwen；qwen 要总开关开着（任何配置下，不只生产）；生产配置下设了（任何非空值）= 拒绝启动（见 startupProblems）。
+  const devBypassUpstreamRaw = str('DEV_BYPASS_UPSTREAM');
+  let devBypassUpstreamValue: Upstream | undefined;
+  if (devBypassUpstreamRaw) {
+    if (devBypassUpstreamRaw === 'anthropic' || devBypassUpstreamRaw === 'qwen') {
+      devBypassUpstreamValue = devBypassUpstreamRaw;
+      if (devBypassUpstreamValue === 'qwen' && !qwenEnabled) problems.push('DEV_BYPASS_UPSTREAM=qwen 需要同时设置 QWEN_ENABLED=true');
+    } else {
+      problems.push(`DEV_BYPASS_UPSTREAM 只能是 anthropic / qwen（现在是 "${devBypassUpstreamRaw}"）`);
+    }
+  }
+  const devBypassUpstreamRejectedInProduction = Boolean(devBypassUpstreamRaw) && production;
+
   // 计数是估算值，留 5,000 余量，保证实际计费的提示长度不过 100,000（RULINGS A6 + 总控裁定 9）。
   const maxPromptTokens = int('MAX_PROMPT_TOKENS', 95_000, 1_000, 1_000_000);
   // 压缩线默认 74,000（RULINGS H3-83，原来 80,000）= 硬闸 95,000 − 单步新增上限 20,000（RULINGS A6）− 1,000 留给用户那句话与上下文头：
@@ -282,6 +461,8 @@ export function loadConfig(env: Env = process.env): Config {
     devBypassToken: devBypassRaw && !devBypassRejectedInProduction ? devBypassRaw : undefined,
     devBypassRejectedInProduction,
     devBypassLegacySwitchSet,
+    devBypassUpstream: production ? undefined : devBypassUpstreamValue,
+    devBypassUpstreamRejectedInProduction,
     devBypassDailyRequests: int('DEV_BYPASS_DAILY_REQUESTS', 50, 1),
     devBypassDailyTokens: int('DEV_BYPASS_DAILY_TOKENS', 500_000, 1),
 
@@ -368,6 +549,8 @@ export function loadConfig(env: Env = process.env): Config {
       longContextThreshold: int('PRICE_LONG_CONTEXT_THRESHOLD', 100_000, 1),
       inferenceGeoMultiplier: inferenceGeo === 'us' ? US_INFERENCE_PRICE_MULTIPLIER : 1,
     },
+
+    qwen,
   };
 
   if (problems.length) throw new ConfigError(problems);
@@ -391,6 +574,11 @@ export function startupProblems(cfg: Config): string[] {
     problems.push(
       '生产配置（NODE_ENV=production，或 APP_ATTEST_ENV 含 production）下不允许设置 DEV_BYPASS_TOKEN：把这一行从 .env 删掉再启动。' +
         '要用开发旁路，另起一台只收开发设备的服务（NODE_ENV=development 且 APP_ATTEST_ENV=development）',
+    );
+  }
+  if (cfg.devBypassUpstreamRejectedInProduction) {
+    problems.push(
+      '生产配置（NODE_ENV=production，或 APP_ATTEST_ENV 含 production）下不允许设置 DEV_BYPASS_UPSTREAM（它只给开发旁路选上游，生产里没有旁路）：把这一行从 .env 删掉再启动',
     );
   }
   if (cfg.devBypassLegacySwitchSet) {

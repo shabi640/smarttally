@@ -43,7 +43,7 @@ struct AIW10OtherCurrencyNamesTests {
         let lucas = try lucasOwesMe(w)
         guard let a = answer(await w.say("谁还欠我钱")) else { return }
         #expect(a.big == "£286.00")
-        #expect(a.text == "4 张欠条：小李 £200.00 · 公司 £38.00 · 阿明 £24.00 · 小周 £24.00。本月收回 £24.00。另有 Lucas €40.00，不和英镑相加。")
+        #expect(a.text == "4 张欠条：小李 £200.00 · 公司 £38.00 · 阿明 £24.00 · 小周 £24.00。本月收回 £24.00。另有 Lucas €40.00。")
         #expect(a.receiptIDs.contains(lucas), "卡上的行里没有 Lucas 那张：\(a.receiptIDs)")
         #expect(Set(a.receiptIDs) == Set([IDs.iouMing, IDs.iouZhou, IDs.iouLi, IDs.claimUber, lucas]))
     }
@@ -54,7 +54,7 @@ struct AIW10OtherCurrencyNamesTests {
         for say in ["Who owes me money?", "Who still owes me money?"] {
             guard let a = answer(await w.say(say)) else { return }
             #expect(a.big == "£286.00")
-            #expect(a.text.hasSuffix("Got back £24.00 this month. Plus Lucas €40.00, kept apart from pounds."), "\(say) → \(a.text)")
+            #expect(a.text.hasSuffix("Got back £24.00 this month. Plus Lucas €40.00."), "\(say) → \(a.text)")
             #expect(a.receiptIDs.contains(lucas))
         }
     }
@@ -69,7 +69,7 @@ struct AIW10OtherCurrencyNamesTests {
                              date: MockupFixture.date(2026, 11, 23, 12, 0), context: w.context, now: MockupFixture.now)
         guard let a = answer(await w.say("谁还欠我钱")) else { return }
         #expect(a.big == "£286.00")
-        #expect(a.text.hasSuffix("本月收回 £24.00。另有 Marie €65.00 · Lucas €40.00 · 阿明 ¥5,000，不和英镑相加。"), "\(a.text)")
+        #expect(a.text.hasSuffix("本月收回 £24.00。另有 Marie €65.00 · Lucas €40.00 · 阿明 ¥5,000。"), "\(a.text)")
     }
 
     // MARK: - 我欠别人
@@ -81,14 +81,14 @@ struct AIW10OtherCurrencyNamesTests {
         let lucas = try #require(record.entityIDs.first)
         guard let a = answer(await w.say("我欠谁")) else { return }
         #expect(a.big == "£300.00")
-        #expect(a.text == "1 张欠条：小王 £300.00。本月还了 £200.00。另有 Lucas €15.00，不和英镑相加。")
+        #expect(a.text == "1 张欠条：小王 £300.00。本月还了 £200.00。另有 Lucas €15.00。")
         #expect(a.receiptIDs.contains(lucas))
 
         let en = try KeeperWorld(lang: "en")
         try IOUEngine.addIOU(.iOwe, who: "Lucas", amount: 15, currency: "EUR",
                              date: MockupFixture.date(2026, 11, 21, 12, 0), context: en.context, now: MockupFixture.now)
         guard let b = answer(await en.say("Who do I owe?")) else { return }
-        #expect(b.text == "1 IOU: Wang £300.00. Repaid £200.00 this month. Plus Lucas €15.00, kept apart from pounds.")
+        #expect(b.text == "1 IOU: Wang £300.00. Repaid £200.00 this month. Plus Lucas €15.00.")
     }
 
     // MARK: - 等打款的报销（问「哪几张」）
@@ -103,7 +103,7 @@ struct AIW10OtherCurrencyNamesTests {
         let money = KeeperMoney.exact(yen.amount, "JPY")
         guard let a = answer(await w.say("还有多少没报")) else { return }
         #expect(a.big == "£38.00")
-        #expect(a.text == "1 张等公司打款：Uber £38.00，11.19 垫的。另有\(KeeperBankCopy.n(yen.merchant, "zh-Hans")) \(money)，不和英镑相加。"
+        #expect(a.text == "1 张等公司打款：Uber £38.00，11.19 垫的。另有\(KeeperBankCopy.n(yen.merchant, "zh-Hans")) \(money)。"
                     .replacingOccurrences(of: "  ", with: " "), "\(a.text)")
         #expect(a.receiptIDs.contains(yen.id))
     }
@@ -116,7 +116,7 @@ struct AIW10OtherCurrencyNamesTests {
         try IOUEngine.addIOU(.owedToMe, who: "阿明", amount: 5000, currency: "JPY",
                              date: MockupFixture.date(2026, 11, 23, 12, 0), context: w.context, now: MockupFixture.now)
         guard let a = answer(await w.say("阿明还欠我多少")) else { return }
-        #expect(a.text == "阿明欠你 1 张欠条（AA），11.22 记的。另有 ¥5,000，不和英镑相加。")
+        #expect(a.text == "阿明欠你 1 张欠条（AA），11.22 记的。另有 ¥5,000。")
     }
 
     // MARK: - 卡上的行

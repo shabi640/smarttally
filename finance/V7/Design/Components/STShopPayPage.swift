@@ -53,7 +53,7 @@ struct STShopPayPage<Fields: View>: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             STDock {
                 if let go {
-                    STButton(go, icon: goIcon, style: .lime, expand: true, action: onGo)
+                    STButton(go, icon: goIcon, style: .lime, expand: true, fitting: [], action: onGo)
                 } else {
                     STButton(en ? "Enter an amount first" : "先输入金额", style: .dim, expand: true)
                 }

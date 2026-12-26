@@ -34,8 +34,7 @@ struct SubWarnNote: View {
                 .stType(.mono(9, lh: 1.4, em: en ? 0.1 : 0.18))
                 .foregroundStyle(ST.Color.hex(0x666666))
                 .padding(.bottom, 4)
-            STRich.text(STRich.runs(text, bold: bold), boldFont: STType.sans(.black, 12, lh: 1.55).font)
-                .stType(.sans(.medium, 12, lh: 1.55))
+            STPaperNoteWideText(text: text, bold: bold)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(ST.Color.black)
@@ -118,9 +117,7 @@ struct SubReceiptLine: View {
                     .stType(.sans(.bold, 14, lh: 1.3))
                     .foregroundStyle(main)
                 if let sub {
-                    Text(verbatim: sub)
-                        .stType(.mono(10, lh: 1.4))
-                        .foregroundStyle(grey)
+                    SubReceiptLineSub(text: sub)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -138,17 +135,42 @@ struct SubReceiptLine: View {
     }
 }
 
+/// `SubReceiptLine` 的小字（`.rc .row small`：mono 10 / 1.4，#666）。402 及更宽：原来那一个 `Text`（一个像素不变）。
+/// 窄屏（小屏第二轮 W8 件 4，设计 DA §3 W1；W5 没修到的 148-16-104英-208）：一行放不下只在「 · 」后折，
+/// 「Auto-renews · cancel by 11.30: no charge」不再折成「…cancel by 11.30:」/「no charge」，读屏标签 = 原句（`STFoldText`）。
+/// 没有「 · 」的整句仍交给原视图自己折（`naturalWrap`，同 `STListRow` 的写法）。
+struct SubReceiptLineSub: View {
+    let text: String
+
+    static let style = STType.mono(10, lh: 1.4)
+
+    var body: some View {
+        let grey = ST.Color.hex(0x666666)
+        STFoldText(text, style: Self.style, naturalWrap: !text.contains(" · "), wideJudged: true, original: Text(verbatim: text).stType(Self.style))
+            .foregroundStyle(grey)
+    }
+}
+
 // MARK: - 底部：一行小字 + 一颗大钮
 
 /// `.dcap`：钮上面那一行小字，钱数加粗、换成 --ink、居中。订阅页（S2a）与设置 › 订阅（S2b）共用这一份（S4 合线）。
 struct SubDockCaption: View {
     let text: String
     var bold: [String] = []
+    /// 字号与字距（em）：默认就是手机上的 10 / .04；只有订阅页在 Duo 外屏的英文传 9.5 / 0（kit.css 第 1300 行 `.duo.out .dock .dcap`）。
+    var size: CGFloat = 10
+    var tracking: CGFloat = 0.04
 
+    /// 一行放不下（SE 上「1st month free · today £0.00 · from 1 Dec £2.99 / month」末行只剩「month」）只在「 · 」后折：
+    /// 「1st month free · today £0.00 ·」/「from 1 Dec £2.99 / month」；402 及更宽 `wideJudged`，放得下 / 系统折得合规的还是原来那个 `Text`（一个像素不挪）；
+    /// 加粗段（钱数）用 `STFoldRich` 带着；居中跟外面的 `multilineTextAlignment(.center)`；读屏标签 = 原句。
     var body: some View {
-        STRich.text(STRich.runs(text, bold: bold),
-                    boldFont: STType.mono(10, bold: true, lh: 1.5, em: 0.04).font, boldColor: ST.Color.ink)
-            .stType(.mono(10, lh: 1.5, em: 0.04))
+        let style = STType.mono(size, lh: 1.5, em: tracking)
+        let boldStyle = STType.mono(size, bold: true, lh: 1.5, em: tracking)
+        STFoldText(text, style: style,
+                   rich: bold.isEmpty ? nil : STFoldRich(text, bold: bold, color: ST.Color.ink, font: boldStyle.font, boldStyle: boldStyle),
+                   wideJudged: true,
+                   original: STRich.text(STRich.runs(text, bold: bold), boldFont: boldStyle.font, boldColor: ST.Color.ink).stType(style))
             .foregroundStyle(ST.Color.ink2)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, alignment: .center)
@@ -160,15 +182,16 @@ struct SubDock: View {
     let dock: SubscriptionManageModel.Dock
     var action: () -> Void
 
+    /// 左右、离底读这一格的度量表（手机 16 / 16 / 30；SE 离底 16）。
+    @Environment(\.stPane) private var pane
+
     var body: some View {
         // 版式 = `STDock`（左右 16、离底 30）；多铺一层页底色：这一页比一屏长的时候（扣款记录多了几行），滚到下面的字不从小字底下透出来。
         VStack(spacing: 8) {
             SubDockCaption(text: dock.caption, bold: dock.captionBold)
-            STButton(dock.title, style: .lime, expand: true, action: action)
+            STButton(dock.title, style: .lime, expand: true, fitting: [], action: action)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 30)
+        .padding(EdgeInsets(top: 12, leading: pane.pageLeading, bottom: pane.dockBottom, trailing: pane.pageTrailing))
         .frame(maxWidth: .infinity)
         .background(ST.Color.page)
     }

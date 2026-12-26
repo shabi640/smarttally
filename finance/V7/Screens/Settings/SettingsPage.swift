@@ -13,7 +13,7 @@
 //  · 「掌柜联网」（F1，稿图没有这一行）：账本一节、掌柜的规则上面；开关只在真的联网（同意了 且 订阅着）时显示成开，
 //    拨了之后做什么见 `SettingsConsentToggle.handleFlip`（第三轮 F9-61）。
 //  · 最上面一节「订阅」（第三轮 S2b，稿图 16 第一行）与「掌柜联网」那一行在没订阅时的小字：`Screens/Subscription/SubscriptionSettingsViews.swift`。
-//  · 五个开关改完都 `settingsChanged(key:)`；打开「22:00 收摊提醒」时顺手要通知权限（N 回报：全仓没人要）。
+//  · 四个开关改完都 `settingsChanged(key:)`；打开「22:00 收摊提醒」时顺手要通知权限（N 回报：全仓没人要）。
 //
 
 import SwiftUI
@@ -24,6 +24,8 @@ struct SettingsPage: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Environment(\.stEnglish) private var en
+    /// 往下翻条离底读 `dockBottom`（手机 30、SE 16）。
+    @Environment(\.stPane) private var pane
 
     @State private var summary = SettingsSummary()
     @State private var toggles = SettingsToggle.snapshot()
@@ -53,14 +55,23 @@ struct SettingsPage: View {
 
     private var lang: String { en ? "en" : "zh-Hans" }
 
+    /// 返回钮上的字（iPhone Duo · D5b）。一格 = 原来写死的「掌柜」，一个字不动：设置的正门是掌柜页右上的齿轮（掌柜栈），
+    /// 手机上这一页的返回字一直是它（`ItemsPage` 的「账本设置」是从别的频道的栈里压进来的另一条路，那里原来就写「掌柜」，这里照旧、不改）。
+    /// 两格 = 掌柜层退空之后露出右格的 `mainChannel`，字写那一格的名字（契约 §3.2 末条；返回搬到条上只有图标，内屏竖着上格没有条时字看得见）。
+    static func backLabel(router: AppRouter, lang: String) -> String {
+        if router.arrangement == .single { return L("掌柜", "Keeper", lang) }
+        return router.backLabelChannel.title(english: !lang.hasPrefix("zh"))
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             VStack(spacing: 0) {
-                STBackHeader(back: L("掌柜", "Keeper", lang), title: L("账本设置", "Settings", lang), onBack: { router.pop() })
-                    .padding(.horizontal, ST.M.pageLeading)
+                STBackHeader(back: Self.backLabel(router: router, lang: lang), title: L("账本设置", "Settings", lang), onBack: { router.pop() })
+                    // 左 16 / 右 16（手机）；Duo 的子页右边是 12（kit.css 1170 / 1171，读 `\.stPane`）。手机上 `pageLeading` / `pageTrailing` 都是 16 = 原来的 `.horizontal` 16。
+                    .stPagePadding(full: true)
                 ScrollView(.vertical) {
                     content
-                        .padding(.horizontal, ST.M.pageLeading)
+                        .stPagePadding(full: true)
                         .padding(.bottom, 50)
                 }
                 .scrollIndicators(.hidden)
@@ -88,12 +99,15 @@ struct SettingsPage: View {
                     withAnimation(.easeOut(duration: 0.3)) { scrollToLedger() }
                 }
                 .padding(.horizontal, ST.M.pageLeading)
-                .padding(.bottom, 30)
+                .padding(.bottom, pane.dockBottom)
                 .transition(.opacity)
             }
             STSheetHost(isPresented: $showCurrency) {   // D2 合流后设计层宿主自己让键盘，U7SheetHost 删了
                 HomeCurrencySheet { showCurrency = false; refresh() }
             }
+            // Duo 上宿主要铺到条那一列（暗幕连条一起压暗），面板由 `STSheetHost` 自己让开条宽一次（契约 §4）；外面那一句只忽略了竖向，
+            // 横向的真安全区（竖条那一边 84，D4 实测）会先把框让掉一份、面板再让一份（D5-NOTES ⑥-5，写法同 `NewShopPage`）。手机竖屏横向安全区是 0，这一句不起作用。
+            .ignoresSafeArea(.container, edges: .horizontal)
         }
         .ignoresSafeArea(.container, edges: .vertical)
         .background(ST.Color.page.ignoresSafeArea())
@@ -147,7 +161,6 @@ struct SettingsPage: View {
                 STListRow(label: L("周一换告示", "New board every Monday", lang), toggle: toggleBinding(.boardWeekly))
                 STListRow(label: L("街上的东西", "Street items", lang), small: summary.itemsSmall,
                           value: L("目录", "Catalog", lang), onTap: { router.push(.items) })
-                STListRow(label: L("音效 · 打小票的声音", "Sound · receipt printer", lang), toggle: toggleBinding(.sound))
             }
 
             // 电力和额度 POWER · 可选
@@ -197,6 +210,7 @@ struct SettingsPage: View {
                           value: summary.historyValue, onTap: { router.push(.history) })
                 STListRow(label: L("导出 / 备份", "Export / backup", lang), value: "CSV · JSON",
                           onTap: { router.present(.exportBackup) })
+                STListRow(label: RestoreBackupCopy.title(lang), onTap: { router.push(.restoreBackup) })   // POST-1.0 4.1 过渡版：页面与逻辑都在 `RestoreBackupPage` / `RestoreBackupModel`
                 STListRow(label: L("新手引导 · 再看一遍", "Guide · watch again", lang),
                           small: L("开街 · 记第一笔 · 收摊 · 要不要通电", "Open street · first receipt · close up · power?", lang),
                           value: summary.guideValue, onTap: { router.startOnboarding(at: .start, returningTo: router.channel) })   // F10-75：走完 / 跳过回设置

@@ -44,6 +44,18 @@ struct AboutInfo: Equatable {
         return parts?.url ?? privacyURL
     }
 
+    /// 隐私政策网页「发到中国内地的数据」那一节的两个锚点（下一版 · 中国内地：内地那张同意卡上「隐私政策」那一行点了开这一节）。
+    /// 写法同上面美国那两个：同一张网页不能有两个同名 id，所以中文那一节另有一个 `-zh` 的。网页由所有者自己上线，名字两边要一起改。
+    static let cnTransferAnchor = "cn-transfer"
+    static let cnTransferAnchorZH = "cn-transfer-zh"
+
+    /// 隐私政策网页内地那一节的网址：写法同 `privacyUSTransferURL`（主机和路径只在 `privacyURL` 那一处写）。
+    static func privacyCNTransferURL(lang: String) -> URL {
+        var parts = URLComponents(url: privacyURL, resolvingAgainstBaseURL: false)
+        parts?.fragment = lang.hasPrefix("zh") ? cnTransferAnchorZH : cnTransferAnchor
+        return parts?.url ?? privacyURL
+    }
+
     /// 小字里印的域名（不带 https:// 与末尾的 /）。
     static var privacyDisplay: String { display(privacyURL) }
     static var termsDisplay: String { display(termsURL) }
@@ -98,14 +110,55 @@ enum AboutPrivacyCopy {
         L("账都在你手机里", "Your books stay on your phone", lang)
     }
 
-    /// 掌柜那句（纸白气泡）与加粗的两截。
+    /// 掌柜那句（纸白气泡）与加粗的两截。显示用的那一区（`KeeperRegion.current`）。
     static func keeperLine(lang: String) -> (text: String, bold: [String]) {
+        keeperLine(lang: lang, region: KeeperRegion.current)
+    }
+
+    /// 按区写（下一版 · 中国内地）。`.us` = 原来那一句，一字不变（下面 `usKeeperLine`）；`.cn` 见 `cnKeeperLine`。
+    /// `filingClause`：接在模型名后面的备案那一小句；nil = 取 `CNMainlandFiling.modelClause(lang)`（值现在是空串 ⇒ 不显示）；单测传 "" 或带测试号的一句。
+    static func keeperLine(lang: String, region: KeeperRegion, filingClause: String? = nil) -> (text: String, bold: [String]) {
+        switch region {
+        case .us: return usKeeperLine(lang: lang)
+        case .cn: return cnKeeperLine(lang: lang, filingClause: filingClause ?? CNMainlandFiling.modelClause(lang))
+        }
+    }
+
+    /// 内地那一句（所有者 2026-11-24：内地掌柜联网改走阿里云的通义千问；关于页照旧点名）。加粗的两截 `off` / `on` 照旧。
+    /// 模型名出处：https://help.aliyun.com/zh/model-studio/qwen3-8-flash（「Qwen3.8-Flash 是通义千问多模态大模型」；调用名 qwen3.8-flash）。
+    /// 没联网那半句说「不用 AI」：内地店面不调手机上的 Apple 模型（`KeeperRegion.onDeviceModelAllowed`）。
+    /// 备案那一小句（`filingClause`）放在模型名后面：中文「，备案名称「…」，备案号 …」、英文「, registered as …, filing No. …」，两样没填 = 空串 = 这一截不出现。
+    private static func cnKeeperLine(lang: String, filingClause clause: String) -> (text: String, bold: [String]) {
+        let off = L("掌柜没联网", "Keeper offline", lang)
+        let on = L("掌柜联网了", "Keeper online", lang)
+        let text = L("账都在你手机里，备份你自己导；删了 App 账就没了，所以先导出。\(off)：不用 AI，不上传任何一张小票。\(on)：你说的话和它查到的账经我们在英国的服务器，发到中国内地给掌柜 AI 去读，掌柜 AI 用的是阿里云的通义千问 Qwen3.8-Flash 模型\(clause)；整本账、备份、小票照片不发。",
+                     "Your books stay on your phone and backups are yours to export; deleting the app deletes them, so export first. \(off): no AI is used and no receipt is uploaded. \(on): what you say and the records it looks up go via our server in the UK to Keeper AI in mainland China, which runs on Alibaba Cloud's Tongyi Qianwen model Qwen3.8-Flash\(clause); the full ledger, backups and receipt photos never do.",
+                     lang)
+        return (text, [off, on])
+    }
+
+    /// 美国那一句 = 下一版之前的原句（一字没动，只是挪进了这个函数）。
+    private static func usKeeperLine(lang: String) -> (text: String, bold: [String]) {
         let off = L("掌柜没联网", "Keeper offline", lang)
         let on = L("掌柜联网了", "Keeper online", lang)
         let text = L("账都在你手机里，备份你自己导；删了 App 账就没了，所以先导出。\(off)：用手机自带的，不上传任何一张小票。\(on)：你说的话和它查到的账发给掌柜 AI 去读，掌柜 AI 用的是美国 Anthropic 公司的 Claude；整本账、备份、小票照片不发。",
                      "Your books stay on your phone and backups are yours to export; deleting the app deletes them, so export first. \(off): it uses the phone's built-in model and uploads no receipt. \(on): what you say and the records it looks up go to Keeper AI, which runs on Claude by Anthropic in the US; the full ledger, backups and receipt photos never do.",
                      lang)
         return (text, [off, on])
+    }
+}
+
+// MARK: - 内地的 App 备案号（下一版 · 中国内地）
+
+/// 关于页底下的「App 备案号」那一行（工信部信管〔2023〕105 号第（八）条：App 主办者在 App 显著位置标明备案编号，并在备案编号下方链接备案系统网址）。
+/// 纯函数：这一区不是 cn、或号码去空白后为空 ⇒ nil（整行不出现）；否则 行名「App 备案号」/ "App filing No."、值 = 号码、小字 = 备案系统的域名
+/// （点这一行开 `CNMainlandFiling.filingSystemURL`，由 `AboutPage` 接）。号码现在是空串（所有者还没拿到），所以今天任何一区都不出现。
+enum AboutCNFiling {
+    static func icpRow(lang: String, region: KeeperRegion = KeeperRegion.current,
+                       number: String = CNMainlandFiling.appFilingNumber) -> (label: String, value: String, small: String)? {
+        let shown = number.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard region == .cn, !shown.isEmpty else { return nil }
+        return (L("App 备案号", "App filing No.", lang), shown, CNMainlandFiling.filingSystemDisplay)
     }
 }
 

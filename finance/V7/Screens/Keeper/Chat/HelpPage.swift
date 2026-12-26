@@ -24,7 +24,7 @@ enum HelpPageSource {
 
     static func section(_ id: String, index: AssistantHelpIndex? = nil) -> AssistantHelpSection? {
         if V7LaunchOptions.isMockupFixture, let s = mockupSections[id] { return s }
-        return (index ?? .bundled).section(id)
+        return (index ?? .current).section(id)
     }
 }
 
@@ -95,7 +95,7 @@ struct HelpPageModel {
 
     /// 没有这一节（帮助里查不到这个 id）。
     static func missing(_ lang: String) -> String {
-        L("这一节说明还没有。", "This note isn't here yet.", lang)
+        L("没有这一节。", "No such section.", lang)
     }
 }
 
@@ -162,14 +162,14 @@ struct HelpPage: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.stEnglish) private var en
 
-    /// dock 盖着的那一截：dock 54 高、离屏幕底 30、上面留 12；页面底部已经让过 home 条（34）。同 65 鞋盒页。
-    private static let dockReserve: CGFloat = 54 + 30 + 12 - 34
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     var body: some View {
         let lang = en ? "en" : "zh-Hans"
         let model = HelpPageSource.section(id).map { HelpPageModel.make($0, lang: lang, lookup: { HelpPageSource.section($0) }) }
         STPage(full: true) {
-            STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.channel, lang: lang),
+            STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.backLabelChannel, lang: lang),
                          title: L("说明", "Help", lang), onBack: { router.pop() })
             if let model {
                 HelpPageBody(lead: model.lead, title: model.title, paras: model.paras, related: model.related,
@@ -178,13 +178,14 @@ struct HelpPage: View {
                 STNote(HelpPageModel.missing(lang))
             }
             if model?.go != nil {
-                Color.clear.frame(height: Self.dockReserve)
+                STDockTail()
             }
         }
+        .stScrollsDown($scrollsDown)
         .overlay(alignment: .bottom) {
             if let go = model?.go {
-                STDock {
-                    STButton(L("带我去 · \(go.title)", "Take me · \(go.title)", lang), icon: "send", style: .lime, expand: true) {
+                STDock(fades: scrollsDown) {
+                    STButton(L("带我去 · \(go.title)", "Take me · \(go.title)", lang), icon: "send", style: .lime, expand: true, fitting: []) {
                         go.go(router)
                     }
                 }
@@ -211,8 +212,7 @@ struct HelpPageBody: View {
             .foregroundStyle(ST.Color.ink2)
             .frame(maxWidth: .infinity, alignment: .leading)
             .stDefaultMargin(top: 6)
-        STRich.plain(title)
-            .stType(.sans(.black, 26, lh: 1.2))
+        HelpPageTitle(title: title)
             .foregroundStyle(ST.Color.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
             .stDefaultMargin(top: 14)
@@ -230,9 +230,41 @@ struct HelpPageBody: View {
     }
 }
 
+/// 说明页大标题（900 26px / 1.2）：窄屏上带连字符的词不在连字符处断（W3，D1 Q13：连字符不算断点、不用任何不换行字符，
+/// 89 英「late-night」在 393 上被拆成「late-」/「night」），整句末行不留孤字（W2，`STFoldText`：折得合规还是原来那个 `Text`；读屏标签 = 原句）。
+/// 402 及更宽（`wideJudged: true`，卯）：一行放得下 / 系统折得合规 / 判不准的一个像素不挪，只有系统折出孤字的才接管（窄屏照旧不看这一项）。
+struct HelpPageTitle: View {
+    let title: String
+
+    private static let style = STType.sans(.black, 26, lh: 1.2)
+
+    var body: some View {
+        STFoldText(title, style: Self.style, avoidOrphan: true, wideJudged: true, original: STRich.plain(title).stType(Self.style))
+    }
+}
+
 /// 一段纸白的话（`.help .para`）。padding 10 12 是 border-box，加上 3 的边。
 struct HelpParaView: View {
     let para: HelpPageModel.Para
+
+    private static let bodyStyle = STType.sans(.medium, 13, lh: 1.6)
+
+    /// 段里的正文：末行不留孤字（W2，`STFoldText`：折得合规还是原来那个 `STRich.plain`，读屏标签 = 原句）——SE 中文「…算新的一 / 天。」末行只剩「天。」。
+    /// 402 / 393 系统折得合规的一个像素不挪（`hyphen: .whenSplit`：段里有「on-device」「month-start」这类带连字符的词，系统没在连字符处断就不接管，英文段不会因为有连字符被重排）。
+    /// 一段超过 `foldBlockLimit` 块（一个汉字 / 一个词一块）的不走折行件、用原来的 `Text`：折行件每块要量一次宽，整节最长的两节（`keeper.cloud_consent` / `settings.subscription`，中文各 830 多字）
+    /// 在模拟器上首次布局比原来多 ≈ 60 毫秒（中位数；英文 ≈ 42），超过了 40 毫秒的线。长段本来就很少落到末行只剩一个字。
+    static let foldBlockLimit = 120
+
+    static func bodyText(_ body: String) -> some View {
+        let original = STRich.plain(body).stType(bodyStyle)
+        return Group {
+            if STFold.atoms(body).count > foldBlockLimit {
+                original
+            } else {
+                STFoldText(body, style: bodyStyle, avoidOrphan: true, hyphen: .whenSplit, wideJudged: true, original: original)
+            }
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -242,8 +274,7 @@ struct HelpParaView: View {
                     .foregroundStyle(ST.Color.hex(0x666666))
                     .padding(.bottom, 3)
             }
-            STRich.plain(para.body)
-                .stType(.sans(.medium, 13, lh: 1.6))
+            Self.bodyText(para.body)
                 .foregroundStyle(ST.Color.black)
         }
         .padding(.vertical, 10 + 3)

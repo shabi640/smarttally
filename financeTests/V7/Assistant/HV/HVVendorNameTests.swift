@@ -6,7 +6,7 @@
 //  · 同意卡上所有的字（中英）、订阅页那一段（整句和三截加粗）、设置里「掌柜联网」那一行的四种小字，都不含 Anthropic / Claude / Cloudflare（不分大小写）；
 //  · 同意卡标题下那一行（`said`）说「第三方服务」/ third-party；
 //  · 关于页联网那一句、帮助 `keeper.cloud_consent` 第 1 段，照旧点名 Anthropic 和 Claude，并说清「掌柜 AI」/ Keeper AI；
-//  · 「会发出去」第 5 小行（刷卡定店）：卡上一字不差，帮助里有一段中英都说同一件事；
+//  · 「会发出去」第 5 小行（刷卡定店）：卡上一字不差，帮助里有一段中英都说同一件事（帮助那句的标点和卡上不同：卡上是冒号，帮助里是逗号）；
 //  · 云端静态规则第一段多一句「被问到是什么模型 / 哪家公司做的，不点名」，编号规则仍是十条。
 //  ⛔ 不连网、不问真的模型；只读 App 里的字与随包的帮助、规则。
 //
@@ -157,8 +157,9 @@ struct HVVendorNameTests {
 
     @Test func theHelpSaysTheCardPaymentLineToo() throws {
         let section = try #require(AssistantHelpIndex.bundled.section("keeper.cloud_consent"))
-        let zhSentence = "刷卡记的账：没有规则的商家名和你的店名，给掌柜 AI 定店"
-        let enSentence = "card payments with no rule: merchant name and your shop names, for Keeper AI to pick a shop"
+        // 帮助里这句在「会发出去的还有：…；截图记账，…」那一串里（2026-12-10 方案 §5.4 的字），冒号换成了逗号；说的还是卡上那一件事。
+        let zhSentence = "刷卡记的账，没有规则的商家名和你的店名，给掌柜 AI 定店"
+        let enSentence = "card payments with no rule, merchant name and your shop names, for Keeper AI to pick a shop"
         let hit = section.paras.contains { $0.body.zh.contains(zhSentence) && $0.body.en.contains(enSentence) }
         #expect(hit, "帮助 keeper.cloud_consent 里没有一段同时有中文和英文的「刷卡定店」那一句")
     }

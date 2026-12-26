@@ -46,8 +46,8 @@ p: short
 z: 手动进店付款的币种固定是主币种，页面上没有选币种的地方。外币的账请跟掌柜说一句并带上币种或符号（比如「午饭 €12」；「C$」算加元，「CHF」算瑞郎），或者用快捷指令记账。
 e: Paying in a shop always uses your main currency; there is nowhere on that page to pick another one. To log a foreign-currency receipt, tell the Keeper and include the currency or its sign (for example "lunch €12"; C$ counts as Canadian dollars and CHF as Swiss francs), or use a Shortcut.
 p: follows
-z: 本期有了第二种币种的小票，街区顶上会出现币种的胶囊，点它进另一条街；不同币种各算各的，永远不相加。光写 ¥ 时，主币种是人民币或日元就按主币种；不然看句子里的地名，判断不了就问你。光写 $ 记美元。跟掌柜说的金额后面是「元」、没说币种的，按人民币记（主币种本身就是元的，按主币种）；是「块」「块钱」的，按主币种记。
-e: Once this period has receipts in a second currency, a currency pill shows at the top of the Street, and tapping it opens that currency's own street; currencies are never added together. A bare ¥ follows your main currency when that is yuan or yen; otherwise the Keeper goes by any place named in the sentence and asks you if it can't tell. A bare $ is taken as US dollars. An amount you tell the Keeper that ends in yuan (元) with no currency named is logged in Chinese yuan (or your main currency if that is a yuan); one ending in kuai (块) is logged in your main currency.
+z: 本期有了第二种币种的小票，街区顶上会出现币种的胶囊，点它进另一条街；不同币种各算各的。光写 ¥ 时，主币种是人民币或日元就按主币种；不然看句子里的地名，判断不了就问你。光写 $ 记美元。跟掌柜说的金额后面是「元」、没说币种的，按人民币记（主币种本身就是元的，按主币种）；是「块」「块钱」的，按主币种记。
+e: Once this period has receipts in a second currency, a currency pill shows at the top of the Street, and tapping it opens that currency's own street. A bare ¥ follows your main currency when that is yuan or yen; otherwise the Keeper goes by any place named in the sentence and asks you if it can't tell. A bare $ is taken as US dollars. An amount you tell the Keeper that ends in yuan (元) with no currency named is logged in Chinese yuan (or your main currency if that is a yuan); one ending in kuai (块) is logged in your main currency.
 p: change
 z: 小票记下以后不能改币种；记错了币种就删掉重记。还在草稿卡上时，点「算了」，再说一遍带上币种的话（「火锅 200 英镑」）。
 e: A receipt's currency can't be changed once it's logged; if it's wrong, delete it and log it again. While it's still a draft, tap Cancel and say it with the currency named ("hotpot 200 pounds").
@@ -59,8 +59,8 @@ t: 补记：记以前的账 || Late entries: logging something from earlier
 kz: 补记; 补记是什么; 记昨天的账; 补记的账; 补记也盖章; 以前的账怎么记; 忘了记账; 补一笔; 记早些天的账; 补记标记
 ke: late entry; log an old receipt; backdate; yesterday's receipt; late stamp; forgot to log; what does late mean
 p: short
-z: 把小票的日期设成比今天早，就是补记；小票上会标「补记」。补记的账照样入账，照样盖章，也不会扣什么。
-e: Set a receipt's date earlier than today and it becomes a late entry, marked LATE on the receipt. It is recorded all the same, still earns its stamp, and costs you nothing.
+z: 把小票的日期设成比今天早，就是补记；小票上会标「补记」。补记的账照样入账，照样盖章。
+e: Set a receipt's date earlier than today and it becomes a late entry, marked LATE on the receipt. It is recorded all the same and still earns its stamp.
 p: why
 z: 补记的判断是：记账那天比小票上的日期晚。按手机的日历日比，同一天里补早上的账不算补记；过了 0 点再记昨晚的账就算。补记的小票也算告示上的题，按小票上的日子算在那一周。
 e: An entry counts as late when the day you logged it is later than the date on the receipt. It's compared by calendar day, so logging this morning's purchase this evening isn't late, but logging last night's after midnight is. Late entries count towards Board tasks too, in the week of the receipt's date.

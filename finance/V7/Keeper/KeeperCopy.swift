@@ -58,7 +58,7 @@ enum KeeperCopy {
     // MARK: 固定的几句
 
     static func emptyPrompt(_ lang: String) -> String {
-        L("说一句试试，比如「星巴克 32」。", "Say something, like \"Starbucks 32\".", lang)
+        L("说一句试试，比如「咖啡 32」。", "Say something, like \"Coffee 32\".", lang)
     }
 
     /// UI-SPEC §8「出错」。
@@ -75,9 +75,16 @@ enum KeeperCopy {
         L("这个我管不了。记一笔、问账、改账都行。", "Not one for me. I can log, look up and fix receipts.", lang)
     }
 
+    /// 题 529 A（所有者 2026-12-18「都按推荐」，原文一个字不改）：没联网时「别人替你付」的句子（「小王帮我垫了 24」）答这一句，不再说「这句要联网才答得了」。
+    static func paidByOther(_ lang: String) -> String {
+        L("别人替你付的，在钱庄 · 借还记一张欠条，选「AA 一顿饭」，谁付的选「别人付的」。",
+          "Log what someone paid for you in Bank · IOUs: start a New IOU, pick Split a meal, then set Paid by to someone else.",
+          lang)
+    }
+
     static func teach(_ lang: String) -> String {
-        L("说「星巴克 32」就记一笔；问「这个月咖啡多少」我算给你看；我改过的都在回执里，能撤销。",
-          "Say \"Starbucks 32\" to log one; ask \"how much coffee this month\" and I'll add it up. Everything I change is in History and can be undone.",
+        L("说「咖啡 32」就记一笔；问「这个月咖啡多少」我算给你看；我改过的都在回执里，能撤销。",
+          "Say \"Coffee 32\" to log one; ask \"how much coffee this month\" and I'll add it up. Everything I change is in History and can be undone.",
           lang)
     }
 
@@ -99,6 +106,7 @@ enum KeeperCopy {
         case .rules:        return L("规则在设置 · 掌柜的规则里改。", "Edit rules under Settings · Keeper's rules.", lang)
         case .bills:        return L("固定账单在设置 · 固定账单里加和改。", "Add or change fixed bills under Settings · Fixed bills.", lang)
         case .export:       return L("导出在设置 · 导出 / 备份；报税的小票在账本 · 鞋盒。", "Export is under Settings · Export / backup; tax receipts are in Ledger · Shoebox.", lang)
+        case .restore:      return L("恢复备份在设置 · 从备份恢复。", "Restore a backup in Settings · Restore from backup.", lang)
         case .history:      return L("我改过的都在回执里，每条都能撤销。", "Everything I changed is in History; each one can be undone.", lang)
         case .settings:     return L("设置在掌柜页右上角的齿轮里。", "Settings are behind the gear on the Keeper page.", lang)
         }
@@ -123,7 +131,7 @@ enum KeeperCopy {
     }
 
     static func unwired(_ lang: String) -> String {
-        L("这件事掌柜还没接上，先在设置里改。", "The Keeper can't do that one yet; use Settings for now.", lang)
+        L("这件事在设置里改。", "Change that one in Settings.", lang)
     }
 
     static func noPower(_ lang: String) -> String {
@@ -341,15 +349,19 @@ enum KeeperCopy {
     }
 
     /// 贴纸 / 外币 / 补记日子这些附带说明（接在草稿那一句后面）。
-    static func draftExtras(stickers: Set<Sticker>, warrantyUntil: Date?, foreign: String?, home: String,
-                            day: Date?, now: Date, _ lang: String) -> String {
+    /// `lateEntryStamps`：设置里「补记也盖章」开没开（调用点显式传 `StreetSettings.lateEntryStamps`）；
+    /// 关着时 `StampEngine.isEligible` 不给补记发章，补记日子那一句就只说「记在哪一天」、不再说盖章。
+    static func draftExtras(stickers: Set<Sticker>, warrantyUntil: Date?, foreign: String?,
+                            day: Date?, now: Date, lateEntryStamps: Bool, _ lang: String) -> String {
         var parts: [String] = []
         if let foreign {
-            parts.append(L("记在\(currencyStreet(foreign, lang))，不和\(currencyName(home, lang))相加。",
-                           "Goes on the \(foreign) street, never added to \(home).", lang))
+            parts.append(L("记在\(currencyStreet(foreign, lang))。", "Goes on the \(CurrencyCatalog.shortNameEn(foreign)) street.", lang))
         }
         if let day, !StreetClock.calendar.isDate(day, inSameDayAs: now) {
-            parts.append(L("记在\(relativeDay(day, now: now, lang))，补记也盖章。", "Dated \(relativeDay(day, now: now, lang)); late entries still get a stamp.", lang))
+            let dated = relativeDay(day, now: now, lang)
+            parts.append(lateEntryStamps
+                         ? L("记在\(dated)，补记也盖章。", "Dated \(dated); late entries still get a stamp.", lang)
+                         : L("记在\(dated)。", "Dated \(dated).", lang))
         }
         if stickers.contains(.tax) { parts.append(L("贴了「税」，进鞋盒。", "Tax sticker on: it goes in the Shoebox.", lang)) }
         if stickers.contains(.warranty) {
@@ -366,19 +378,9 @@ enum KeeperCopy {
         return parts.joined(separator: zh(lang) ? "" : " ")
     }
 
-    static func currencyName(_ code: String, _ lang: String) -> String {
-        switch code.uppercased() {
-        case "GBP": return L("英镑", "GBP", lang)
-        case "JPY": return L("日元", "JPY", lang)
-        case "EUR": return L("欧元", "EUR", lang)
-        case "USD": return L("美元", "USD", lang)
-        case "CNY": return L("人民币", "CNY", lang)
-        default: return code.uppercased()
-        }
-    }
-
+    /// 1.1 · 342：街名读设置那一套（`CurrencyCatalog`）：中「日元街」「港币街」；英文照 `draftExtras`（「the yen street」）。
     static func currencyStreet(_ code: String, _ lang: String) -> String {
-        zh(lang) ? currencyName(code, lang) + "街" : "\(code.uppercased()) street"
+        zh(lang) ? CurrencyCatalog.streetZh(code) : "\(CurrencyCatalog.shortNameEn(code)) street"
     }
 
     // MARK: 15 问答块
@@ -611,8 +613,8 @@ enum KeeperCopy {
 
     /// 批量改那一支的拒绝（1.0 `LedgerEditRefusal`）。
     static func editRefusal(_ lang: String) -> String {
-        L("这一批我没看懂。说具体一点，比如「上个月所有 Tesco 改成日用」。",
-          "Didn't catch which ones. Be specific, like \"all Tesco last month to Grocery\".", lang)
+        L("这一批我没看懂。说具体一点，比如「上个月所有超市改成日用」。",
+          "Didn't catch which ones. Be specific, like \"all supermarkets last month to Grocery\".", lang)
     }
 
     // MARK: 确认小票

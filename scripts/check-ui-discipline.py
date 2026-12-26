@@ -75,7 +75,7 @@
     本文件要求的那些解释性注释，逐字包含 `.caption` / `.system(size:)`。
   · **字符串字面量不算**：`L("…", "…")` 里出现这些词的概率不高，但 `identifier`
     与文案里出现 `.plain` 之类并非不可能。
-  · 范围 = 四个 target 目录（`finance/` `PayLogWidget/` `PayLogNotificationContent/`），
+  · 范围 = `finance/` `PayLogWidget/`（`PayLogNotificationContent/` 2026-11-09 `da2aba6a` 删了），
     ⛔ 不含 `financeTests/` / `financeUITests/`：测试里写 `.system(size:)` 造夹具是合法的。
     ⚠️ 「枚举口径必须含四个 target 目录」是 CLAUDE.md 上那条碑（改名批第一遍漏了整个
     `PayLogWidget/`）—— 这里连 `financeTests` 一起写出来，是为了说明它**是被想过之后
@@ -95,12 +95,19 @@ import importlib.util
 import sys
 from pathlib import Path
 
-# 扫哪些目录。⚠️ 四个 target 目录里的三个 —— `financeTests/` 刻意不在其列（见文件头）。
-ROOTS = ["finance", "PayLogWidget", "PayLogNotificationContent"]
+# 扫哪些目录。⚠️ `financeTests/` 刻意不在其列（见文件头）。
+ROOTS = ["finance", "PayLogWidget"]
+
+# v7（`finance/V7/`）照稿图做，宪章让位（仓库 CLAUDE.md 顶上那段）：②③⑥ 不查它。
+# ④⑤⑦⑧ 和错误文案那一条照旧查全部。
+V7_DIR = "finance/V7/"
+V7_EXEMPT_RULES = ("system-size", "monospacedDigit", "bare-animation")
 
 # 字阶自己住在哪。第 3 条（等宽数字）与第 6 条（动画曲线）在这个文件里数的是**定义**
 # 不是调用点，所以它们豁免；其余五条照数（`DesignSystem.swift` 自己也守规矩）。
 SCALE_FILE = "finance/DesignSystem.swift"
+# ③ 另外豁免的字阶文件：快捷指令确认卡的样式文件，里面的 `.monospacedDigit()` 是它自己的字阶定义。
+MONO_SCALE_FILES = (SCALE_FILE, "finance/SnippetStyle.swift")
 
 # 就地豁免标记（第 3、5 两条的出口，见文件头）。tag 决定它豁免哪一条：
 #   · `glass-toolbar` → ⑤（toolbar 里那颗系统自己配黑字的玻璃钮）
@@ -144,12 +151,9 @@ BASELINE = {"plain-button": 61}
 GLASS_EFFECT = re.compile(r"\.glassEffect\s*\(")
 
 # ⑧ 的白名单：(文件, 所在顶层类型) → 处数。⛔ 只在改了 CLAUDE.md 宪章③那句具名例外之后才动它（见文件头第 8 条）。
-GLASS_EFFECT_ALLOWED = {
-    # App 锁遮罩的锁图标（玻璃圆）。GR-5（2026-10-13）起住在抽出来的那一列里。
-    ("finance/Services/AppLock.swift", "AppLockOverlayColumn"): 1,
-    # 纯视觉隐私遮罩的品牌字（玻璃胶囊）。
-    ("finance/Services/AppLock.swift", "AppLockCoverOverlay"): 1,
-}
+# 现在是空的：原来登记的两处（`AppLock.swift` 的锁图标、隐私遮罩品牌字）随 App 锁在 2026-11-09 `4fbf3dc3` 一起删了，
+# v7 没有 App 锁。以后有新落点，照上面那句先改宪章③再登记。
+GLASS_EFFECT_ALLOWED = {}
 
 # 顶层声明（第 0 列起笔）。⑧ 拿它判一处 `.glassEffect(` 落在哪个类型里 ——
 # 嵌套类型都是缩进的，归到外层那个顶层类型名下（白名单的粒度本来就只到顶层类型）。
@@ -310,8 +314,12 @@ def scan(root):
             glass_sites += glass_sites_in(rel, lines)
             for idx, (lineno, code, raw) in enumerate(lines):
                 for name, pattern in RULES.items():
-                    if name in ("monospacedDigit", "bare-animation") and rel == SCALE_FILE:
-                        continue          # 字阶 / 动效 token 自己是定义点，不是调用点
+                    if name == "monospacedDigit" and rel in MONO_SCALE_FILES:
+                        continue          # 字阶自己是定义点，不是调用点
+                    if name == "bare-animation" and rel == SCALE_FILE:
+                        continue          # 动效 token 自己是定义点，不是调用点
+                    if rel.startswith(V7_DIR) and name in V7_EXEMPT_RULES:
+                        continue          # v7 照稿图做，②③⑥ 不查
                     found = list(pattern.finditer(code))
                     if not found:
                         continue

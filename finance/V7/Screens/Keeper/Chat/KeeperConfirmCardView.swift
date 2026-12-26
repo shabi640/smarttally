@@ -36,7 +36,7 @@ struct KeeperConfirmCardView: View {
             }
         }
         .animation(KeeperCardMotion.collapse(reduceMotion: reduceMotion), value: model.state)
-        .onChange(of: model.state) { old, new in KeeperCardMotion.feedback(from: old, to: new, sound: false) }
+        .onChange(of: model.state) { old, new in KeeperCardMotion.feedback(from: old, to: new) }
         .stDefaultMargin(top: pending ? 8 : 7)
     }
 }
@@ -96,6 +96,12 @@ struct KeeperConfirmCardPaper: View {
 }
 
 /// 标题一行 + 你的原话一行灰字。
+///
+/// 小屏这一轮（505，所有宽都接，`wideJudged: true`：一行放得下 / 系统折得合规 / 判不准 = 原来的 `STRich.plain`，一个像素不挪）：
+///  · 标题（91 英「Undo · Amount: Starbucks £32.00 → £23.00」）：「→ 后面那一块」当一整块（W3，`arrowBlock`），箭头不留在行尾、金额不单独掉到下一行；
+///    句子里的「 · 」当普通符号（`splitOnDots: false`，标题不是一行用「 · 」连起来的小字，不按 W1 整段接管）；
+///  · 灰字那一行（`said`；D13 英「What you say goes to the US, for Keeper AI (a third-party service) to」/「read」，折叠屏外屏那一格宽一些才看得到）：末行不留孤词（`avoidOrphan`；`hyphen: .whenSplit`：「third-party」这种带连字符的词，系统没在连字符处断就不接管），
+///    手机三种宽上末行本来就不是孤词的，一个像素不动。
 struct KeeperConfirmCardTitle: View {
     let title: String
     let said: String?
@@ -104,15 +110,24 @@ struct KeeperConfirmCardTitle: View {
 
     @Environment(\.stEnglish) private var en
 
+    /// 标题里「→ 后面那一块」：从「→ 」起到下一个空格或串尾（例「→ £23.00」）；没有「 → 」返回空。W3：箭头跟后面那一块走。
+    static func arrowBlocks(_ title: String) -> [String] {
+        guard let r = title.range(of: " → ") else { return [] }
+        let rest = title[r.upperBound...]
+        let word = rest.prefix { !$0.isWhitespace }
+        return word.isEmpty ? [] : ["→ " + word]
+    }
+
     var body: some View {
-        STRich.plain(title)
-            .stType(.sans(.black, en ? 14 : 15, lh: 1.3))
+        let titleStyle = STType.sans(.black, en ? 14 : 15, lh: 1.3)
+        STFoldText(title, style: titleStyle, blocks: Self.arrowBlocks(title), hyphen: .whenSplit, splitOnDots: false,
+                   wideJudged: true, original: STRich.plain(title).stType(titleStyle))
             .foregroundStyle(ST.Color.black)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
         if let said {
-            STRich.plain(said)
-                .stType(saidType)
+            STFoldText(said, style: saidType, avoidOrphan: true, hyphen: .whenSplit, splitOnDots: false,
+                       wideJudged: true, original: STRich.plain(said).stType(saidType))
                 .foregroundStyle(ST.Color.hex(0x666666))
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -137,9 +152,21 @@ struct KeeperConfirmCardLines: View {
 struct KeeperConfirmCardWarn: View {
     let text: String
 
+    @Environment(\.stNarrow) private var narrow
+
+    private static let style = STType.sans(.medium, 11, lh: 1.45)
+
+    /// 402 及更宽（辰补）：末行不留孤字（77 中「…一次撤销能全部搬回 / 去。」）；`wideJudged`：放得下 / 折得合规 / 判不准 = 原来那个 `Text`。窄屏一个字不动。
+    @ViewBuilder private var line: some View {
+        if narrow {
+            STRich.plain(text).stType(Self.style)
+        } else {
+            STFoldText(text, style: Self.style, avoidOrphan: true, wideJudged: true, original: STRich.plain(text).stType(Self.style))
+        }
+    }
+
     var body: some View {
-        STRich.plain(text)
-            .stType(.sans(.medium, 11, lh: 1.45))
+        line
             .foregroundStyle(ST.Color.black)
             // 要几行给几行（英文 92 的提示原来被截成两行带「…」）
             .fixedSize(horizontal: false, vertical: true)

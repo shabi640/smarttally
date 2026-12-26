@@ -8,7 +8,9 @@
 //    「恢复」没找到（`restore=notfound`）→ 出 NOT FOUND 那张纸条；
 //  · 街上的纸条「看订阅」→ 设置 › 订阅（首月免费中那一档）；
 //  · 到期纸条（新稿 110）：叉掉就没了；
-//  · 没订过（新稿 134）：「开始订阅」直接开苹果的确认订阅弹层（假实现回「订上了」）→ 订阅小票；
+//  · 没订过（新稿 134）：「开始订阅」直接开苹果的确认订阅弹层（假实现回「订上了」）→ 订阅小票（点过联网同意的人；启动带 `-v7Consent granted`）；
+//    下一版 · 订阅前先出同意卡（POST-1.0 1.8）：没点过联网同意的人（夹具启动就是这样）点「开始订阅」/「兑换」先出同意卡，点了「好，可以」订阅页出来、替他按那颗钮 →
+//    订阅小票；点「先不用」什么都不订；
 //  · 112 的去处条 → 设置 › 订阅，返回回到掌柜。
 //  启动同 scripts/v7/shot.sh：`-v7Fixture mockup -v7Screen <id> -v7Lang zh -v7Theme dark -v7Now 2026-11-24T09:41:00`。
 //
@@ -95,7 +97,7 @@ final class S2BSubscriptionUITests: XCTestCase {
 
     @MainActor
     func testNeverSubscribedStartsThePurchaseDirectly() throws {
-        launch(screen: "134-sub-none")
+        launch(screen: "134-sub-none", extra: ["-v7Consent", "granted"])     // 点过联网同意的人：照旧直接订
         XCTAssertTrue(wait("HOW · 首月怎么算"), "没订过那一档应写清首月怎么算")
         let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "开始订阅 · £2.99 / 月")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
@@ -113,6 +115,65 @@ final class S2BSubscriptionUITests: XCTestCase {
         XCTAssertTrue(wait("取消订阅"), "点了应回到设置 › 订阅那一页（订上之后那一档有「取消订阅」那一行）")
         XCTAssertFalse(any("订阅小票").exists, "订阅小票应收起")
         shot("S2B-10-回设置订阅")
+    }
+
+    // MARK: - 134 没点过联网同意：先出同意卡，点了「好，可以」才订（下一版 · POST-1.0 1.8）
+
+    @MainActor
+    func testNeverSubscribedAsksConsentBeforeSubscribing() throws {
+        launch(screen: "134-sub-none")                                       // 夹具启动 = 没问过联网
+        XCTAssertTrue(wait("HOW · 首月怎么算"))
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "开始订阅 · £2.99 / 月")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        shot("S2B-11-没订过没同意")
+        start.tap()
+        // 不开付款：回掌柜频道根页摆同意卡（134 收起）；点「好，可以」之前什么都没订。
+        let accept = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "好，可以")).firstMatch
+        XCTAssertTrue(accept.waitForExistence(timeout: 10), "没点过联网同意：点「开始订阅」应先出同意卡")
+        XCTAssertFalse(any("订阅小票").exists, "点「好，可以」之前什么都没订")
+        XCTAssertTrue(waitGone("HOW · 首月怎么算"), "134 应已收起、回到掌柜")
+        shot("S2B-12-先出同意卡")
+        tapRevealing(accept)
+        // 同意了、没订：订阅页（来路 = 同意卡）出来、替他按「开始订阅」→ 假实现订上了 → 订阅小票；从掌柜订上的，右钮写「回掌柜」。
+        XCTAssertTrue(wait("订阅小票", 15), "同意之后应替他订上、打订阅小票")
+        let back = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "回掌柜")).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "从掌柜订上的，右钮写「回掌柜」")
+        shot("S2B-13-同意之后订上")
+        back.tap()
+        XCTAssertTrue(waitGone("订阅小票"), "订阅小票应收起")
+    }
+
+    /// 134 没点过联网同意：「兑换」（优惠码）也先出同意卡；点了「好，可以」订阅页出来、替他兑（假实现回「兑成了」）→ 订阅小票。
+    @MainActor
+    func testNeverSubscribedRedeemAsksConsentFirstToo() throws {
+        launch(screen: "134-sub-none", extra: ["-v7SubScript", "redeem=redeemed"])
+        XCTAssertTrue(wait("HOW · 首月怎么算"))
+        let redeem = app.buttons["兑换"]
+        XCTAssertTrue(redeem.waitForExistence(timeout: 5), "没订过那一档的「优惠码 · 恢复购买」那一行有「兑换」")
+        tapRevealing(redeem)
+        let accept = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "好，可以")).firstMatch
+        XCTAssertTrue(accept.waitForExistence(timeout: 10), "没点过联网同意：点「兑换」应先出同意卡")
+        XCTAssertFalse(any("订阅小票").exists, "同意之前没兑")
+        shot("S2B-14-兑换先出同意卡")
+        tapRevealing(accept)
+        XCTAssertTrue(wait("订阅小票", 15), "同意之后订阅页替他兑、兑成了就打订阅小票")
+        shot("S2B-15-兑成了")
+    }
+
+    /// 134 点了「开始订阅」被送到同意卡，点「先不用」：什么都不订、不出订阅页。
+    @MainActor
+    func testNeverSubscribedDecliningTheConsentCardSubscribesNothing() throws {
+        launch(screen: "134-sub-none")
+        XCTAssertTrue(wait("HOW · 首月怎么算"))
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "开始订阅 · £2.99 / 月")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        let decline = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "先不用")).firstMatch
+        XCTAssertTrue(decline.waitForExistence(timeout: 10), "先出同意卡")
+        tapRevealing(decline)
+        XCTAssertFalse(any("订阅小票").waitForExistence(timeout: 3), "点了「先不用」：什么都没订")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "开始订阅")).firstMatch.exists, "「先不用」不出订阅页")
+        shot("S2B-16-先不用")
     }
 
     // MARK: - 112 的去处条 → 订阅 → 回掌柜
@@ -138,10 +199,25 @@ final class S2BSubscriptionUITests: XCTestCase {
         app.launchArguments = ["-v7Fixture", "mockup", "-v7Screen", screen, "-v7Lang", "zh", "-v7Theme", "dark",
                                "-v7Now", "2026-11-24T09:41:00"] + extra
         app.launch()
+        app.waitForWindowToFillScreen()   // 等系统启动放大动画落完再往下走（UITestSettle.swift）
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App 30 秒没到前台")
         // prepare 在壳出现之后才跑（要换库的 108 更慢）：等 3 秒再找字。
         _ = XCTWaiter.wait(for: [XCTestExpectation(description: "等这一屏摆好")], timeout: 3)
         XCTAssertEqual(app.state, .runningForeground, "App 起来之后不在前台了（闪退？）")
+    }
+
+    /// 同意卡摆在会话流里，钮可能在掌柜条后面 / 兑换那一行在底下的钮后面：点不到就往上滑几下（XCUITest 不会替 SwiftUI 的 ScrollView 自动滚），再点。
+    @MainActor
+    private func tapRevealing(_ element: XCUIElement) {
+        XCTAssertTrue(element.waitForExistence(timeout: 10), "要点的东西没出现：\(element)")
+        var tries = 0
+        while !element.isHittable && tries < 6 {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -250)))
+            _ = XCTWaiter.wait(for: [XCTestExpectation(description: "等滚动落地")], timeout: 0.6)
+            tries += 1
+        }
+        element.tap()
     }
 
     /// 标签里含这段字的任何元素（字、钮、行都算）。

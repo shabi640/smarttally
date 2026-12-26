@@ -54,8 +54,8 @@ t: 「本月已花」和锁屏小组件 || The "Spent this month" and lock scree
 kz: 本月已花小组件; 锁屏小组件; 锁屏今天; 锁屏章; 本月已花显示什么; 小组件比上月同期; 锁屏圆形; 锁屏一行; 老小组件还能用吗
 ke: Spent this month widget; lock screen widget; lock screen today; lock screen stamps; what does spent this month show; widget vs last month; lock circle; lock inline; do old widgets still work
 p: short
-z: 「本月已花」有主屏小号和中号，以及锁屏的圆形、长条和一行，沿用旧版的同一个小组件，老用户放着的不会失效。它显示本期已花、比上期同期多少、电力剩或多出多少，点开进账本，不显示百分比。
-e: Spent this month comes in small and medium on the home screen and circular, rectangular and inline on the lock screen; it's the same widget as before, so ones you already placed keep working. It shows this period's spending, the comparison with the same stretch of the previous period, and power left or over; it opens the Ledger and shows no percentage.
+z: 「本月已花」有主屏小号和中号，以及锁屏的圆形、长条和一行。它显示本期已花、比上期同期多少、电力剩或多出多少，点开进账本，不显示百分比。
+e: Spent this month comes in small and medium on the home screen and circular, rectangular and inline on the lock screen. It shows this period's spending, the comparison with the same stretch of the previous period, and power left or over; it opens the Ledger and shows no percentage.
 p: follows
 z: 本期已花是本期起点到今天的主币种普通小票（含退款和账单小票，不含钱庄的行）。锁屏「今天」的一行写金额、张数和收摊状态：收摊之前写「还没收摊」，今天一张都没记写「还没开张」，过了 0 点按新的一天重新算；它的圆形里的灯点表示今天有小票，和主屏上灯点表示「已收摊」的意思不一样。「章 · 今天」的圆形写今天盖了几个章，点开进告示。
 e: Spent this period is your main-currency ordinary receipts from the period's start to today (refunds and bill receipts included, Bank rows left out). The lock screen Today line shows amount, count and closing state: "not closed" until you close up, "not open yet" when nothing is logged today, starting over after midnight; the dot in its circle means there are receipts today, which is different from the home screen dot meaning closed. The Stamps today circle shows how many stamps you earned today and opens the Board.

@@ -59,6 +59,15 @@ struct KeeperDayBlock: View {
     @Environment(\.stEnglish) private var en
     @Environment(\.colorScheme) private var scheme
 
+    static let shrunkBigSizes: [CGFloat] = stride(from: 32, through: 16, by: -2).map { (v: Int) -> CGFloat in CGFloat(v) }
+
+    private func bigText(_ size: CGFloat) -> some View {
+        Text(verbatim: KeeperDayCardCopy.big(data))
+            .stType(.display(size, lh: 1.1))
+            .lineLimit(1)
+            .fixedSize()
+    }
+
     var body: some View {
         let light = scheme == .light
         HStack(alignment: .top, spacing: 12) {
@@ -70,12 +79,12 @@ struct KeeperDayBlock: View {
                     .stType(.mono(10, lh: 1, em: 0.2))
                     .foregroundStyle(light ? ST.Color.limeText : ST.Color.lime)
                     .lineLimit(1)
-                Text(verbatim: KeeperDayCardCopy.big(data))
-                    .stType(.display(34, lh: 1.1))
-                    .lineLimit(1)
-                    .fixedSize()
-                Text(verbatim: KeeperDayCardCopy.line(data, lang: lang))
-                    .stType(.sans(.medium, 12, lh: 1.45))
+                // 位数多放不下这一栏（宽二）：一档一档缩（每档 2，最小 16），不撑宽整张卡
+                ViewThatFits(in: .horizontal) {
+                    bigText(34)
+                    ForEach(Self.shrunkBigSizes, id: \.self) { (size: CGFloat) in bigText(size) }
+                }
+                KeeperDayLine(text: KeeperDayCardCopy.line(data, lang: lang))
                     .foregroundStyle(light ? ST.Color.hex(0x4F4E4A) : ST.Color.hex(0xE4E2DA))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -87,6 +96,19 @@ struct KeeperDayBlock: View {
         .background(light ? ST.Color.pureWhite : ST.Color.black)
         .stBorder(3, ST.Color.black)
         .stHardShadow(light ? ST.Color.black : ST.Color.lime, 4)
+    }
+}
+
+/// 黑卡右边最下面那行（`.s`：500 12/1.45「4 张 · 去了咖啡、日用、吃饭」）：一行放不下只在「 · 」后折（所有宽都接，`wideJudged: true`：402 及更宽系统折得合规 / 判不准留原视图）
+/// （W1：「·」留在上一行行尾、一段之内不断；没有「 · 」的整句末行不留孤字，`STFoldText`：折得合规还是原来那个 `Text`；读屏标签 = 原句）。
+struct KeeperDayLine: View {
+    let text: String
+
+    private static let style = STType.sans(.medium, 12, lh: 1.45)
+
+    var body: some View {
+        STFoldText(text, style: Self.style, avoidOrphan: !text.contains(" · "), naturalWrap: !text.contains(" · "),
+                   wideJudged: true, original: STRich.plain(text).stType(Self.style))
     }
 }
 
@@ -163,6 +185,9 @@ enum KeeperDayCardCopy {
 /// 街上那一条电力条（稿图 82 的第二轮：`get_budget(show: true)`）。画的时候现读 `PowerEngine.status`，与街区首页同一套拼法
 /// （`StreetHomeModel` 里电力条那一段：`StreetCopy.powerLeft` / `powerDays`、`StreetMoney`），不另画一套。
 /// 这个币种这一期没设电力 ⇒ 一行小字说没设。
+/// 设了电力的那一条是一颗按钮（所有者 2026-12-05 题 305 A）：点了开「本月电力」弹层（E2），和街区首页那条电力条同一个去处；
+/// 写法照街上「天上」「牌子」（`STStreetScroller`：`Button` + `contentShape` + `STPressStyle`，按下去 0.8 透明），读屏把整条当一颗按钮、念条上现成的字。
+/// 没设电力的那行小字不是按钮。
 struct KeeperPowerBlockView: View {
     let model: KeeperPowerBlockModel
 
@@ -171,7 +196,14 @@ struct KeeperPowerBlockView: View {
     var body: some View {
         let lang = AppLanguage.current
         if let p = KeeperPowerBlockData.make(currency: model.currency, context: context, lang: lang) {
-            STPowerBar(on: p.on, pace: p.pace, state: p.state, capL: p.capL, capR: p.capR)
+            Button {
+                if let target = KeeperPowerBlockData.tapTarget(p) { KeeperChatActions.shared.perform(target) }
+            } label: {
+                STPowerBar(on: p.on, pace: p.pace, state: p.state, capL: p.capL, capR: p.capR)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(STPressStyle())
+            .stDefaultMargin(top: 12)                // 同 `STPowerBar` 自己声明的默认外边距，在 Button 外面再声明一次，聊天里的间距照旧
         } else {
             STNote(L("这一期没设电力。", "No power set for this period.", lang))
         }
@@ -181,6 +213,13 @@ struct KeeperPowerBlockView: View {
 /// 电力条上的字（同 `StreetHomeModel.load` 里那一段；单测对街区首页的数）。
 @MainActor
 enum KeeperPowerBlockData {
+
+    /// 电力条点了去哪（题 305 A）：画得出电力条（`make` 给了数）→ 开「本月电力」弹层（`.power`，E2）；没设电力（nil）→ 没有去处。
+    /// 执行走 `KeeperChatActions.perform`（会话编排那一路由 `AssistantPresenter.follow` 开弹层）。
+    static func tapTarget(_ power: StreetHomeModel.Power?) -> KeeperLinkTarget? {
+        power == nil ? nil : .sheet(.power)
+    }
+
     static func make(currency: String, context: ModelContext, lang: String) -> StreetHomeModel.Power? {
         guard let s = PowerEngine.status(context: context) else { return nil }
         let home = StreetSettings.homeCurrency

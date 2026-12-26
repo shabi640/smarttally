@@ -175,7 +175,8 @@ struct TaxExportModel {
             label = L("· 自己选的日子", "· picked dates", lang)
             span = StickerFormat.dot(range.interval.lowerBound) + " → " + StickerFormat.dot(range.lastDay)
         }
-        let photos = rows.filter { ($0.photoFileName ?? "").isEmpty == false }.count
+        // 单子第三行的 N：数「照片文件真的在」的（`PhotoStore.exists`）；库里记着文件名、文件却不在了（换手机只靠 JSON 备份）的不算。只有「附小票照片」那一格用得上它，别的格式不去碰磁盘。
+        let photos = format == .pdfPhotos ? rows.filter { $0.photoFileName.map(PhotoStore.exists) ?? false }.count : 0
         let shopRows = StickerEngine.shopSubtotals(rows).count
         return TaxExportModel(
             title: StickerCopy.exportTitle(rangeLabel: label, lang: lang),

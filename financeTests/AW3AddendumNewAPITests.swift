@@ -18,10 +18,10 @@ import Foundation
 
 struct AW3MoneyInSiriLineTests {
 
-    static let moneyInLineZh = "看起来是钱进来了，这一笔没有记。如果是你付出去的，请说「我付了……」再记一次。"
-    static let moneyInLineEn = "This looks like money coming in, so nothing was logged. If you paid it, say \"I paid …\" and try again."   // L() 英文直引号（D2 ⑤-1）
-    static let askAmountZh = "请补充金额，例如「星巴克 32」。"
-    static let askAmountEn = "Add an amount, for example \"Starbucks 4.50\"."
+    static let moneyInLineZh = "看起来是钱进来了，这一笔没有记。进账、借来的钱在 App 的钱庄里记；是你付出去的，就说「我付了……」再记一次。"
+    static let moneyInLineEn = "This looks like money coming in, so nothing was logged. Log income or money you borrowed in the app's Bank; if you paid it, say \"I paid …\" and try again."   // L() 英文直引号（D2 ⑤-1）；文127（2026-12-15）换字
+    static let askAmountZh = "请补充金额，例如「咖啡 32」。"
+    static let askAmountEn = "Add an amount, for example \"Coffee 4.50\"."
 
     /// 两道网各六语：钱进来的线索（`moneyInNeedsClarification`，v29 文档里的病例句）与读不出方向的收入名词（`incomeDirectionNeedsClarification`）。
     @Test("进账那两道网收走金额：Siri 那一路走到「缺金额」那一格时说「像是钱进来、没记」，⛔ 不请补金额（六语两族）", arguments: [

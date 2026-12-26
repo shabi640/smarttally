@@ -15,6 +15,8 @@
 //    .states .sttap { margin: 5px 0 2px 18px; font: 400 10px/1.5 mono; letter-spacing: .04em; color: --ink-2 }
 //    .states .li[data-warn] .val { color: --orange; font-weight: 700 }   .states .sk { margin-top: 14px }
 //  144 的九行包在 `.compact` 里（列表行矮一档）；145 不是。
+//  返回钮上的「掌柜」（iPhone Duo · D6）：原来写死，改读 `router.backLabelChannel` 的频道名。一格时这两页永远在掌柜栈（稿图屏 prepare 是 `go(.keeper)` 再设 `path`；
+//  App 里没有入口）⇒ `backLabelChannel` = `channel` = 掌柜 ⇒ 手机上仍是「掌柜 / Keeper」，字一样；两格时写右格的频道名。
 //
 
 import SwiftUI
@@ -40,7 +42,7 @@ struct SubscriptionSettingsBoard: View {
     var body: some View {
         let lang = en ? "en" : "zh-Hans"
         STPage(full: true) {
-            STBackHeader(back: L("掌柜", "Keeper", lang), title: L("账本设置", "Settings", lang), onBack: { router.pop() })
+            STBackHeader(back: router.backLabelChannel.title(english: en), title: L("账本设置", "Settings", lang), onBack: { router.pop() })
             STSectionHeader(L("订阅", "Subscription", lang), right: L("这一行的九种样子", "nine states of this row", lang))
             ForEach(Array(Self.states.enumerated()), id: \.offset) { _, state in
                 let row = SubscriptionSettingsRow.make(snapshot: state.fixture.snapshot, lang: lang)
@@ -79,7 +81,7 @@ struct SubscriptionOnlineBoard: View {
         let priced = SubscriptionFixture.never.snapshot
         let only = L("只在真的联网时", "only when the Keeper is really online", lang)
         STPage(full: true) {
-            STBackHeader(back: L("掌柜", "Keeper", lang), title: L("账本设置", "Settings", lang), onBack: { router.pop() })
+            STBackHeader(back: router.backLabelChannel.title(english: en), title: L("账本设置", "Settings", lang), onBack: { router.pop() })
             STSectionHeader(L("掌柜联网", "Keeper online", lang), right: L("这一行的五种样子", "five states of this row", lang))
             ForEach(Array(Self.states.enumerated()), id: \.offset) { _, state in
                 SubscriptionBoardCaption(text: L(zh: state.zh, en: state.en, lang), compact: false)

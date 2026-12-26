@@ -8,6 +8,8 @@
 //  键盘通知，记下「键盘盖住屏幕底多高」（屏高 − 键盘顶边；同 U2 原来的 `KeyboardInset` 的算法 —— 现在搬到 U11 `OnboardingKeyboardInset.swift` —— U2 39 实拍验过）。
 //  宿主都贴着屏幕底（整层忽略底部安全区），所以盖住屏幕底多高 = 盖住弹层多高；`STSheetHost` 把它交给面板（`\.stKeyboardOverlap`）。
 //  全 App 一份（键盘只有一个）；第一次读 `shared` 时开始听。只编进主 App（小组件不用）。
+//  Duo（契约 §4「键盘」）：宿主不一定贴着屏幕底（竖着撑开之前宿主只在上格），所以另记键盘顶边 `top`（那块屏的坐标里的 y），
+//  `STSheetHost` 在 Duo 族下用「宿主自己的底边 − 键盘顶边」算；`height` 的意思与时机一字不变，手机只读 `height`。
 //
 
 import SwiftUI
@@ -19,6 +21,9 @@ final class STKeyboard {
 
     /// 键盘盖住屏幕底多高（pt）；0 = 没有键盘（含接了实体键盘、键盘在屏幕外）。
     private(set) var height: CGFloat = 0
+    /// 键盘顶边在那块屏的坐标里的 y（`keyboardFrameEnd.minY`）；没有键盘（含接了实体键盘、键盘高 0、收起）= nil。
+    /// 只有 Duo 读（`STSheetHost` 按宿主自己的底边算，契约 §4「键盘」）；手机只读 `height`。
+    private(set) var top: CGFloat? = nil
     /// 键盘「起完了」（`keyboardDidShow`，升起的动画走完）几次。要在键盘起来之后滚动的页面盯它：键盘还在往上升的那段动画里
     /// 发的滚动请求会被吞掉（UX1 掌柜会话流实测：同一拍、下一拍发的 `scrollTo` 偏移量都纹丝不动，晚 0.5 秒发的才滚得动）。
     private(set) var didShowCount = 0
@@ -33,12 +38,13 @@ final class STKeyboard {
             let duration = Self.duration(note)
             // 通知的 object 是键盘所在的那块屏（iOS 16 起）；拿不到就当键盘贴着屏幕底（maxY = 屏高）。
             let screenHeight = (note.object as? UIScreen)?.bounds.height ?? end.maxY
-            MainActor.assumeIsolated { self?.set(max(0, screenHeight - end.minY), duration: duration, why: "change \(end)") }
+            let height = max(0, screenHeight - end.minY)
+            MainActor.assumeIsolated { self?.set(height, top: height > 0 ? end.minY : nil, duration: duration, why: "change \(end)") }
         })
         tokens.append(center.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil,
                                          queue: .main) { [weak self] note in
             let duration = Self.duration(note)
-            MainActor.assumeIsolated { self?.set(0, duration: duration, why: "hide") }
+            MainActor.assumeIsolated { self?.set(0, top: nil, duration: duration, why: "hide") }
         })
         tokens.append(center.addObserver(forName: UIResponder.keyboardDidShowNotification, object: nil,
                                          queue: .main) { [weak self] _ in
@@ -51,12 +57,13 @@ final class STKeyboard {
     }
 
     /// 跟着键盘自己的动画时长走（通知里给的；收起时也一样），面板和键盘一起动。
-    private func set(_ value: CGFloat, duration: Double, why: String) {
+    /// 高和顶边在同一个 `withAnimation` 里一起设；两样都没变就直接返回（原来 `guard value != height` 的意思）。
+    private func set(_ value: CGFloat, top newTop: CGFloat?, duration: Double, why: String) {
         #if DEBUG
-        Self.debugLog("\(why) → height \(value)（was \(height)）")
+        Self.debugLog("\(why) → height \(value) top \(newTop.map { "\($0)" } ?? "nil")（was \(height)）")
         #endif
-        guard value != height else { return }
-        withAnimation(.easeOut(duration: max(0.01, duration))) { height = value }
+        guard value != height || newTop != top else { return }
+        withAnimation(.easeOut(duration: max(0.01, duration))) { height = value; top = newTop }
     }
 
     #if DEBUG

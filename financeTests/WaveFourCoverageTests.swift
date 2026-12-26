@@ -1278,6 +1278,31 @@ struct WaveFourRefusalCopyTests {
         }
     }
 
+    /// 1.1 文案补充小表文103–文107：没联网时掌柜改单笔的几句拒绝，指向这一版真有的去处（小票页的贴纸、钱庄的借还），
+    /// 不再说 1.0 的「详情页」「借出借入」「已结清」。
+    @Test("单笔拒绝话术用这一版的叫法：小票页 / 贴纸 / 钱庄 / 欠条")
+    func entryEditRefusalsUseTheCurrentNames() {
+        func zh(_ r: EntryEditRefusal) -> String { EntryRefusalCopy.entryEdit(r, lang: "zh-Hans") }
+        func en(_ r: EntryEditRefusal) -> String { EntryRefusalCopy.entryEdit(r, lang: "en") }
+        #expect(zh(.currencyChangeNotSupported) == "币种改不了；记错了币种，删掉再记一次。")
+        #expect(en(.currencyChangeNotSupported) == "The currency can't be changed; if it's wrong, delete the entry and log it again.")
+        #expect(zh(.amountOutOfRange).contains("小票页贴「退款」"))
+        #expect(en(.amountOutOfRange).contains("\"Refund\" sticker on its receipt page"))
+        #expect(zh(.notAnOpenClaim).contains("小票页贴「报销」"))
+        #expect(en(.notAnOpenClaim).contains("\"Claim\" sticker on its receipt page"))
+        #expect(zh(.noCounterparty).contains("钱庄的借还"))
+        #expect(!zh(.noCounterparty).contains("借出借入"))
+        #expect(zh(.alreadyFiled) == "这些欠条已经都结清了。")
+        #expect(en(.alreadyFiled) == "These IOUs are already settled.")
+        for refusal in EntryEditRefusal.allCases {
+            for text in [zh(refusal), en(refusal)] {
+                #expect(!text.contains("详情页"), "\(refusal.rawValue)：\(text)")
+                #expect(!text.contains("已结清"), "\(refusal.rawValue)：\(text)")
+                #expect(!text.lowercased().contains("entry details"), "\(refusal.rawValue)：\(text)")
+            }
+        }
+    }
+
     /// ⭐⭐ **⛔ 一句都不许与 `needsNarrowerScope` 那句共用。**
     ///
     /// ⚠️ 判据是「那一句的**核心半句**（『是哪家店或哪个分类』/『Name a shop or a
@@ -1313,7 +1338,7 @@ struct WaveFourRefusalCopyTests {
                 || text.contains("换") || text.contains("先") || text.contains("再")
                 || text.contains("打开")
         }
-        #expect(hasWayOut("请打开这笔账的详情页。"))
+        #expect(hasWayOut("请打开这笔账的小票页。"))
         #expect(!hasWayOut("我不确定。"))
         #expect(!hasWayOut("这里只能改金额。"))
         for refusal in EntryEditRefusal.allCases {

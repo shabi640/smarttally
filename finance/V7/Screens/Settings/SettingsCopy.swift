@@ -104,7 +104,7 @@ struct SettingsSummary: Equatable {
         s.itemsSmall = SettingsCopy.itemsSmall(slots: f.itemSlots, have: f.itemsHave, total: f.itemsTotal, lang: lang)
         s.powerSmall = SettingsCopy.powerSmall(amount: f.powerAmount, currency: f.powerCurrency, lang: lang)
         s.powerValue = SettingsCopy.powerValue(amount: f.powerAmount, currency: f.powerCurrency, lang: lang)
-        s.limitsSmall = SettingsCopy.limitsSmall(f.limits, openShops: f.openShopCount, lang: lang)
+        s.limitsSmall = SettingsCopy.limitsSmall(f.limits, lang: lang)
         s.limitsValue = "\(f.limits.count) / \(f.openShopCount)"
         s.limitTargetShopID = f.limits.first?.shopID
         s.billsSmall = SettingsCopy.billsSmall(f.bills, home: f.homeCurrency, lang: lang)
@@ -162,27 +162,26 @@ enum SettingsCopy {
 
     // MARK: 电力和额度
 
-    /// 「£1,200 · 不含房租和订阅 · 不设就只看花了多少」；没设 → 「没设 · …」
+    /// 「£1,200 · 不含房租和订阅」；没设 → 「没设 · …」
     static func powerSmall(amount: Double?, currency: String, lang: String) -> String {
         let head = amount.map { U7Money.whole($0, currency) } ?? L("没设", "Not set", lang)
-        return L("\(head) · 不含房租和订阅 · 不设就只看花了多少", "\(head) · excludes rent and subs · unset = just watch", lang)
+        return L("\(head) · 不含房租和订阅", "\(head) · excludes rent and subs", lang)
     }
 
     static func powerValue(amount: Double?, currency: String, lang: String) -> String {
         amount.map { U7Money.whole($0, currency) } ?? L("没设", "Off", lang)
     }
 
-    /// 「2 家定了 · 咖啡 £120 · 买买 £150 · 其他没定，一样记」（最多列三家，多的写「…」；全定了就不说「其他」）
-    static func limitsSmall(_ limits: [SettingsFacts.Limit], openShops: Int, lang: String) -> String {
+    /// 「2 家定了 · 咖啡 £120 · 买买 £150」（最多列三家，多的写「…」）
+    static func limitsSmall(_ limits: [SettingsFacts.Limit], lang: String) -> String {
         guard !limits.isEmpty else {
-            return L("还没定 · 进店页就能定，不定一样记", "None set · set one on a shop page; logged the same either way", lang)
+            return L("还没定 · 进店页就能定", "None set · set one on a shop page", lang)
         }
         var parts = limits.prefix(3).map { "\($0.name) \(U7Money.whole($0.amount, $0.currency))" }
         if limits.count > 3 { parts.append("…") }
         let list = parts.joined(separator: " · ")
-        let rest = limits.count < openShops
-        let zhText = "\(limits.count) 家定了 · \(list)" + (rest ? " · 其他没定，一样记" : "")
-        let enText = "\(limits.count) set · \(list)" + (rest ? " · others unset, logged the same" : "")
+        let zhText = "\(limits.count) 家定了 · \(list)"
+        let enText = "\(limits.count) set · \(list)"
         return L(zh: zhText, en: enText, lang)
     }
 
@@ -252,9 +251,9 @@ enum SettingsCopy {
         L("主币种 · \(CurrencyCatalog.streetZh(code))", "Main currency · \(CurrencyCatalog.symbolStreetEn(code))", lang)
     }
 
-    /// 「别的币种各自一条街，永远不相加 · 日元街 1 条」/ "… · 1 yen street"
+    /// 「别的币种各自一条街 · 日元街 1 条」/ "… · 1 yen street"
     static func currencySmall(others: [String], lang: String) -> String {
-        let head = L("别的币种各自一条街，永远不相加", "Each currency is its own street, never summed", lang)
+        let head = L("别的币种各自一条街", "Each currency is its own street", lang)
         guard !others.isEmpty else { return head }
         if others.count == 1 {
             let o = others[0]

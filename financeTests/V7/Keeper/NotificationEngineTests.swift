@@ -18,10 +18,10 @@ struct NotificationEngineTests {
 
     @Test func closeCopyMatchesScreen71() {
         #expect(NotificationEngine.closeTitle(count: 4, total: "£81.50", lang: "zh-Hans") == "该收摊了 · 今天 4 张 · £81.50")
-        #expect(NotificationEngine.closeBody(lang: "zh-Hans") == "打一张日结单，整条街亮，+1 封。没花钱也收摊，封一样多。")
+        #expect(NotificationEngine.closeBody(lang: "zh-Hans") == "打一张日结单，整条街亮，+1 封。没花钱也收摊。")
         #expect(NotificationEngine.closeTitle(count: 4, total: "£81.50", lang: "en") == "Time to close up · 4 receipts today · £81.50")
         #expect(NotificationEngine.closeTitle(count: 1, total: "£4.60", lang: "en") == "Time to close up · 1 receipt today · £4.60")
-        #expect(NotificationEngine.closeBody(lang: "en") == "Print a day close, the whole street lights up, +1 seal. Even on a no-spend day, same seal.")
+        #expect(NotificationEngine.closeBody(lang: "en") == "Print a day close, the whole street lights up, +1 seal. Close up even if you spent nothing.")
     }
 
     @Test func twoActionsInTheCloseCategory() {
@@ -29,8 +29,11 @@ struct NotificationEngineTests {
         #expect(category.identifier == "paylog.close")
         #expect(category.actions.map(\.identifier) == ["later", "closeDay"])
         #expect(category.actions.map(\.title) == ["一会儿", "☾ 收摊 · 打日结单"])
-        // 两个钮都是后台执行（options 为空：不开 App、不要求解锁）。
-        #expect(category.actions.allSatisfy { $0.options.isEmpty })
+        // 「一会儿」仍是后台执行（options 为空：不开 App、不要求解锁）；「收摊」要打开 App 摆日结单（`.foreground`：锁着屏系统先要解锁）。
+        let later = category.actions.first { $0.identifier == "later" }
+        let close = category.actions.first { $0.identifier == "closeDay" }
+        #expect(later?.options.isEmpty == true)
+        #expect(close?.options == [.foreground])
     }
 
     @Test func plansTonightWithNumbersAndNextDaysWithout() {
@@ -103,4 +106,41 @@ struct NotificationEngineTests {
             #expect(NotificationEngine.dueBillRequest(rent, now: MockupFixture.now) == nil)   // 自动的不问
         }
     }
+
+    /// `schedule22` 和 DEBUG 调试口子共用的内容（原来写在 `schedule22` 循环里的那几行，抽成 `closeContent(for:)`）：字段一个不少、和计划里的那一条一一对上。
+    @Test func closeContentCarriesEverythingThePlanSays() throws {
+        let plan = NotificationEngine.planClose(now: MockupFixture.now, todayCount: 4, todayTotal: "£81.50",
+                                                closedToday: false, reminderOn: true, lang: "zh-Hans")
+        let first = try #require(plan.first)
+        let content = NotificationEngine.closeContent(for: first)
+        #expect(content.title == "该收摊了 · 今天 4 张 · £81.50")
+        #expect(content.body == "打一张日结单，整条街亮，+1 封。没花钱也收摊。")
+        #expect(content.categoryIdentifier == NotificationEngine.closeCategory)
+        #expect(content.threadIdentifier == NotificationEngine.closeCategory)
+        #expect(content.sound == UNNotificationSound.default)
+        #expect(content.userInfo["dayKey"] as? String == "2026-11-24")
+        #expect(content.userInfo["url"] as? String == "paylog://street")
+    }
+
+    #if DEBUG
+    /// `-v7DebugCloseNoticeIn <秒>`（页面地图 H7 拍图用）：只在夹具模式下认、值要是正数；没给 / 乱写 = 没设；不到 1 秒取 1 秒。
+    @Test func debugCloseNoticeArgumentParsing() {
+        let flag = V7LaunchOptions.debugCloseNoticeArgument
+        #expect(flag == "-v7DebugCloseNoticeIn")
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, "10"]) == 10)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, " 7.5 "]) == 7.5)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, "0.2"]) == 1)
+        // 不是夹具模式 = 生产启动：不认。
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", flag, "10"]) == nil)
+        // 没给值 / 值不是正数 / 不是数。
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup"]) == nil)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag]) == nil)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, "0"]) == nil)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, "-3"]) == nil)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, "soon"]) == nil)
+        #expect(V7LaunchOptions.parseDebugCloseNotice(arguments: ["x", "-v7Fixture", "mockup", flag, "inf"]) == nil)
+        // 它不是 `Parsed` 的字段：别的参数的解析一个字不变。
+        #expect(V7LaunchOptions.parse(["x", "-v7Fixture", "mockup", flag, "10"]) == V7LaunchOptions.parse(["x", "-v7Fixture", "mockup"]))
+    }
+    #endif
 }

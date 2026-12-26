@@ -21,6 +21,8 @@ struct BillsPage: View {
     @Environment(\.modelContext) private var context
 
     @State private var tick = 0
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     init() {}
 
@@ -51,15 +53,16 @@ struct BillsPage: View {
                     STReceipt(rows: m.stopped, onTapRow: open)
                 }
                 STNote(BillCopy.footNote())
-                // .dock { bottom: 30px } + 钮 54：最后一行能滚到大钮上面（同 U2 进店页的做法）。
-                Color.clear.frame(height: 30 + 54 + 12)
+                // .dock { bottom: 30px（Duo 24，读 `stPane.dockBottom`）} + 钮 54：最后一行能滚到大钮上面（同 U2 进店页的做法）。
+                STDockTail()
             }
             // .dock 从屏幕底量（稿图坐标），不是从 home 条上面量。
-            STDock {
+            STDock(fades: scrollsDown) {
                 STButton(BillCopy.addOne(), icon: "plus", style: .lime, expand: true, action: addOne)
             }
             .ignoresSafeArea(.container, edges: .bottom)
         }
+        .stScrollsDown($scrollsDown)
         .background(ST.Color.page.ignoresSafeArea())
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave).receive(on: RunLoop.main)) { _ in
             tick &+= 1

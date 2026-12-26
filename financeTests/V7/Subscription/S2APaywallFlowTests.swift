@@ -5,6 +5,8 @@
 //  用契约里的假实现（`ScriptedSubscriptionService`）排演每一种结果；⛔ 不碰 StoreKit、不碰全局那一份订阅
 //  （每条用例自己建 `SubscriptionCenter`）。路由是真的 `AppRouter`，库是内存库。
 //  动到全局的只有引导那几条（`StreetSettings` 的两个日子、`StreetClock`），用完复原；套件挂 `.v7Serial`。
+//  下一版 · 订阅前先出同意卡（POST-1.0 1.8）：下面这些用例测的是订阅页上各种结果落到哪，用的是「已经点过联网同意」的人（`Rig.consented`，照旧直接买 / 兑码）；
+//  没点过同意的人（出卡、不付款）、自己关掉的人（先记回同意）归 `SubscribeConsentGateTests`。
 //
 
 import Testing
@@ -21,6 +23,9 @@ struct S2APaywallFlowTests {
     /// 一套假的世界：假订阅 + 自己的中心 + 订阅页的动作 + 收起时记一笔。
     @MainActor
     final class Rig {
+        /// 已经点过联网同意的人：闸放行，购买 / 兑码照旧直接办（不碰 App 里真的同意存储）。
+        static let consented = SubscribeConsentGate.Hooks(consent: { .granted }, switchedOff: { false }, recordConsent: {})
+
         let fake: ScriptedSubscriptionService
         let center: SubscriptionCenter
         let controller: PaywallController
@@ -31,6 +36,7 @@ struct S2APaywallFlowTests {
             fake.clock = { S2APaywallFlowTests.nov1 }
             center = SubscriptionCenter(service: fake)
             controller = PaywallController(center: center, source: source)
+            controller.consentGate = Self.consented
             controller.onClose = { [unowned self] in self.exits.append($0) }
         }
     }

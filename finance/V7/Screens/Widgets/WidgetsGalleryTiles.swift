@@ -16,6 +16,12 @@ enum WGGallery {
     static let gridGap: CGFloat = 22
     /// 两列的总宽 = 中号的宽 338（158 + 22 + 158）
     static let gridWidth: CGFloat = WG.medium.width
+    /// 放大显示的 320 上内容区的宽（320 − 16 × 2）：整组缩到这么宽（题 619 A · 岔路 3）。
+    static let tightColumn: CGFloat = 288
+    /// 锁屏那一排自己的宽（64 + 12 + 64 + 12 + 170）。
+    static let lockRowWidth: CGFloat = WG.circle.width * 2 + WG.rect.width + lockGap * 2
+    /// 缩到几倍（放得下 = 1，只缩不放大）。
+    static func shrink(natural: CGFloat) -> CGFloat { min(1, tightColumn / natural) }
     /// `.lockscr .lws { gap: 12px }`
     static let lockGap: CGFloat = 12
     /// `.lw.rect { border-radius: 16px }`
@@ -114,6 +120,22 @@ struct WidgetsLockRow: View {
             Link(destination: StreetWidgetLinks.ledger) {
                 WGLockFrame(size: WG.rect, circle: false) { LockRectView(snap: snap) }
             }
+        }
+    }
+}
+
+// MARK: - 放大显示的 320：整组缩小
+
+/// 样张是写死宽度的「小组件的照片」，320 上整组等比缩小（主屏 288 / 338、锁屏 288 / 322）；占位按缩后的大小报，
+/// 圆角、间距、里面的字跟着缩。小组件本身的视图一个字不动。
+struct WGGalleryShrink<Content: View>: View {
+    let natural: CGFloat
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        let scale = WGGallery.shrink(natural: natural)
+        STScaledBox(scale: scale) {
+            content.scaleEffect(scale, anchor: .topLeading)
         }
     }
 }

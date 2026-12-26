@@ -26,14 +26,13 @@ struct ShopPage: View {
     @State private var model: ShopPageModel?
     @State private var loaded = false
     @State private var expanded = false
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     init(shopID: UUID) { self.shopID = shopID }
 
     /// 小票折起来时露几张（稿图 12 / 13 都是 4 张）。
     static let collapsedCount = 4
-    /// 页底给 dock 让出的高：dock 离屏幕底 30 + 钮高 54 − 系统底部安全区 34 + 和小票之间 12（稿图 12：锯齿底离 dock 顶约 12）。
-    static let dockReserve: CGFloat = 62
-
     var body: some View {
         let token = ShopChangeToken(shops: shops, history: history)
         ZStack(alignment: .bottom) {
@@ -44,16 +43,17 @@ struct ShopPage: View {
                              onBack: { router.pop() }, onTool: { router.push(.shops) })
                 if let m = model {
                     content(m)
-                    Color.clear.frame(height: Self.dockReserve)
+                    STDockTail()
                 } else if loaded {
                     STNote(L("找不到这家店了。", "This shop can't be found."))
                 }
             }
             if let m = model {
-                STDock { dockButton(m) }
+                STDock(fades: scrollsDown) { dockButton(m) }
                     .ignoresSafeArea(.container, edges: .bottom)
             }
         }
+        .stScrollsDown($scrollsDown)
         .task(id: token) {
             model = ShopPageModel.load(shopID: shopID, context: context)
             loaded = true
@@ -163,8 +163,8 @@ struct ShopPage: View {
                              toggle: isOn, onTap: open)
         }
         return STListRow(label: L("给这家店定个额度", "Set a limit for this shop"),
-                         small: L("可选 · 定了招牌上多一行「剩多少」，不定也一样记",
-                                  "Optional · adds a \"left\" line to the sign; logging is the same either way"),
+                         small: L("可选 · 定了招牌上多一行「剩多少」",
+                                  "Optional · adds a \"left\" line to the sign"),
                          toggle: isOn, onTap: open)
     }
 
@@ -209,7 +209,7 @@ struct ShopPage: View {
 
     @ViewBuilder private func dockButton(_ m: ShopPageModel) -> some View {
         if m.isClosed {
-            STButton(L("再开 · \(ShopCopy.pu(m.name))", "Reopen · \(m.name)"), icon: "store", style: .lime, expand: true) {
+            STButton(L("再开 · \(ShopCopy.pu(m.name))", "Reopen · \(m.name)"), icon: "store", style: .lime, expand: true, fitting: []) {
                 guard let shop = ShopsEngine.shop(id: shopID, context: context) else { return }
                 _ = try? ShopsEngine.reopen(shop, context: context)
             }

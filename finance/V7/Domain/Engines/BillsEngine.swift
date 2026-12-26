@@ -509,11 +509,20 @@ enum BillsEngine {
         var undo: [UndoOp] = []
         var payday = IncomeEngine.PaydayResult()
         let receipt: Transaction
+        // 规则「用过 N 次」：这张账单没给店名、店是商家规则定的 ⇒ 打成功之后那条规则用过一次（见下面 commit 之后）。
+        var placedBy: CategoryRule?
         do {
-            let category = income
-                ? (bill.categoryName.flatMap { IncomeSource(rawValue: $0)?.rawValue } ?? IncomeSource.otherIncome.rawValue)
-                : manager.bankShopName(bill.categoryName, merchant: bill.merchant)
+            let category: String
+            if income {
+                category = bill.categoryName.flatMap { IncomeSource(rawValue: $0)?.rawValue } ?? IncomeSource.otherIncome.rawValue
+            } else {
+                let placed = manager.bankShop(bill.categoryName, merchant: bill.merchant)
+                category = placed.name
+                placedBy = placed.rule
+            }
             let kind: LedgerEntryKind? = income ? .income : LedgerEntryKind(rawValue: bill.entryKind ?? "")
+            // 只有店里的小票（普通 / 报销）才算规则管到的；别的档位（充值、存入等）商家那一格不是店里的商家。
+            if kind != nil, kind != .reimbursable { placedBy = nil }
             receipt = try manager.insertBankRow(.init(amount: signed, currency: bill.currency, merchant: bill.merchant,
                                                       date: date, category: category, entryKind: kind,
                                                       source: bill.countsInPower ? BankKit.billPowerSource
@@ -557,8 +566,11 @@ enum BillsEngine {
                    en: "\(shop.en) · fixed bill · ask me · dated today")
         }
         do {
-            return try BankKit.commit(kind: income ? .addIncome : .postBill, actor: actor, title: title, detail: detail,
-                                      written: inserted, undo: undo, entityIDs: [bill.id], context: context)
+            let record = try BankKit.commit(kind: income ? .addIncome : .postBill, actor: actor, title: title, detail: detail,
+                                            written: inserted, undo: undo, entityIDs: [bill.id], context: context)
+            // 打成功了才算（⛔ 别挪到 commit 前面：回执记失败会把小票删掉，那时不该留下一次计数）。撤销不减（见 `bumpRuleHit`）。
+            if let placedBy { manager.countRuleUse(placedBy) }
+            return record
         } catch {
             payday.restore()
             before.apply(to: bill)

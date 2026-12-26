@@ -3,7 +3,8 @@
 //  finance · v7 引擎 E5（掌柜的规则）
 //
 //  规则（`CategoryRule`）的写入口与查询。契约 §0：写库只走 `TransactionManager`（扩它，不绕它）——
-//  `TransactionManager.swift` 本体一个字不动，v7 要的写法都在这个 extension 里。
+//  `TransactionManager.swift` 本体基本不动，v7 要的写法都在这个 extension 里（1.1 的两处例外：`suggestCategory` 关店那句、
+//  `save` 里新小票落库时给规则记「用过一次」的那几行，判据在下面的 `ruleThatPlaced`）。
 //
 //  ⚠️ 写方法**只改对象、不 save**（同 E2 `TransactionManager+Shops`）：调用方（`RulesEngine`）改完再 `HistoryEngine.record`，
 //  record 那一次 save 把改动和回执一起落库，失败整趟 rollback（契约 §1.5 的姿势）。
@@ -103,9 +104,42 @@ extension TransactionManager {
         context.delete(rule)
     }
 
-    /// 用过一次（57 屏「用过 41 次」）。
+    /// 用过一次（57 屏「用过 41 次」）。只改对象、不 save。
+    /// ⚠️ 只在「真落库」的写入口里调（`TransactionManager.save` 的新小票那一刻；`ReceiptWriter.pay` / `BillsEngine.postPeriod`
+    /// 写成功之后走 `countRuleUse`），⛔ 预填 / 预览 / 猜店（`RulesEngine.guess`、`applyingCategoryRule`、`KeeperEngine.makeDraft`）不许调：
+    /// 那些函数一笔账里会调好几次，调几次数几次。撤销不减（`HistoryEngine+UndoCheck` 文件头：不写回执、撤销不比）。
     func bumpRuleHit(_ rule: CategoryRule) {
         rule.hitCount += 1
+    }
+
+    /// 一张刚落库（或正要落库）的店里小票，它的店是不是「规则替你定的」：商家名非空、此刻命中一条指向开着的店的规则
+    /// （`openShopRule`：三级匹配），而且小票最后存下的店 `shop` 就是这条规则指向的那家（折叠键相等，或两边解析到同一家店）
+    /// ⇒ 返回那条规则（该算它用过一次）；否则 nil。纯读。
+    /// · 用户确认前把店改成别家 ⇒ 店对不上 ⇒ nil。
+    /// · 规则存的是哨兵「Uncategorized」（历史数据）按没有规则；指向关着的店的规则 `openShopRule` 已经当没命中。
+    func ruleThatPlaced(merchant: String, in shop: String) -> CategoryRule? {
+        let clean = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty, Self.isMeaningfulCategory(shop),
+              let rule = openShopRule(for: clean), Self.isMeaningfulCategory(rule.category) else { return nil }
+        if Self.categoryFoldKey(rule.category) == Self.categoryFoldKey(shop) { return rule }
+        if let a = ShopNaming.resolve(rule.category, context: context), let b = ShopNaming.resolve(shop, context: context),
+           a.id == b.id {
+            return rule
+        }
+        return nil
+    }
+
+    /// 小票已经落库之后补算一次：+1 并 save；存不下去就 rollback、什么都不说（账已经写成了，丢一次计数不值得吓用户）。
+    /// 给「小票的写入不是 `TransactionManager.save`」的两处用（`ReceiptWriter.pay`、`BillsEngine.postPeriod`）：
+    /// 它们的写入走 `HistoryEngine.record`，回执失败会删掉小票，所以计数必须等写成功之后再算（⛔ 别夹在 insert 和 commit 中间）。
+    func countRuleUse(_ rule: CategoryRule) {
+        guard (try? ensureRulesWritable()) != nil, !rule.isDeleted else { return }
+        bumpRuleHit(rule)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+        }
     }
 
     /// 把这些小票搬进 `target` 店，返回按原来的店分组的 id（撤销用：`.recategorize(target → 原店)`），组按店名排。

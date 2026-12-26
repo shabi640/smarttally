@@ -30,9 +30,9 @@ struct BulletinEngineTests {
         #expect(BulletinEngine.templates.filter { $0.role == .rotating }.map(\.key) == ["noteReceipts", "logDays"])
         // 板底那一段：09 屏源码原句（中）/ 词典（英，# = 6）
         #expect(BulletinEngine.boardNote(lang: "zh-Hans")
-                == "告示只关于记账，和你自己定的电力。奖品就两种：这个月的装饰亮一段（周题），和目录里的东西（章、封、满月攒到数）。街上只有 6 个位置，东西换着挂，不会越堆越多。不想做的撕掉就行，不扣章。")
+                == "告示只关于记账，和你自己定的电力。奖品两种：这个月的装饰亮一段（周题），和目录里的东西（章、封、满月攒到数）。街上 6 个位置，东西换着挂。不想做的撕掉就行。")
         #expect(BulletinEngine.boardNote(lang: "en").hasPrefix("The board is only about logging, plus the power you set yourself."))
-        #expect(BulletinEngine.boardNote(lang: "en").hasSuffix("Tear off any task you don't want, no stamps lost."))
+        #expect(BulletinEngine.boardNote(lang: "en").hasSuffix("Tear off any task you don't want."))
         let copy = BulletinEngine.placelessCopy(3)
         #expect(copy.titleZh == "补上没写店名的 3 张")
         #expect(copy.titleEn == "Add the place to 3 receipts")

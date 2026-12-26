@@ -138,7 +138,12 @@ enum MockupScreensSUBB {
         MockupScreen(id: id) { router, context in
             SubscriptionCenter.shared.scripted?.show(fixture)
             try? MockupFixture.seedPowerPlan(context: context)
-            if consent { AssistantConsentStore.set(.granted, now: MockupFixture.now) } else { AssistantConsentStore.reset() }
+            if consent {
+                AssistantConsentStore.set(.granted, now: MockupFixture.now)
+                AssistantConsentStore.setCardRev(AssistantConsentStore.latestCardRev)   // 代表在 1.1 里点过新卡的人（下一版 · 截图记账）
+            } else {
+                AssistantConsentStore.reset()
+            }
             SettingsPage.pendingScrollToLedger = ledger
             router.go(.keeper); router.popToRoot()
             router.push(.settings)

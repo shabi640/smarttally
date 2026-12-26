@@ -114,9 +114,12 @@ enum BankCopy {
     static func back(_ lang: String = AppLanguage.current) -> String { L("街区", "Street", lang) }
     /// 返回钮上的字 = 按了真的会回到的地方（同 28 屏 `BillCopy.backLabel`，FX-F · Q3）：掌柜带来办欠条 / 报销 / 金库时，钱庄页压在掌柜频道的根上，
     /// 返回回到聊天 ⇒「掌柜」；从街区进来的照旧「街区」。退场那一拍栈里已经没有这一页：栈空了就是从根上退的。
-    static func backLabel(path: [STRoute], channel: STChannel, lang: String = AppLanguage.current) -> String {
+    /// `revealed`（iPhone Duo · D5b）：掌柜栈退空之后露出来的频道 —— 页面传 `router.backLabelChannel`。一格时它在掌柜频道里就是 `.keeper`，
+    /// 和原来写死的 `.keeper` 同一个值；两格时掌柜层退空露出右格的 `mainChannel`，字写那一格的名字（契约 §3.2 末条）。不给（旧调用、单测）= `.keeper`。
+    static func backLabel(path: [STRoute], channel: STChannel, revealed: STChannel? = nil,
+                          lang: String = AppLanguage.current) -> String {
         guard channel == .keeper else { return back(lang) }
-        let keeper = STChannel.keeper.title(english: !lang.hasPrefix("zh"))
+        let keeper = (revealed ?? .keeper).title(english: !lang.hasPrefix("zh"))
         let index = path.lastIndex { if case .bank = $0 { return true } else { return false } }
         if let index { return index == 0 ? keeper : back(lang) }
         return path.isEmpty ? keeper : back(lang)
@@ -565,7 +568,7 @@ enum BankCopy {
         var plan: Double?
     }
 
-    /// 「工资到了。这个月电力建议 £1,540：工资 3,200 − 固定账单 1,278 − 存 300 − 留点余地。你设了 £1,200。退款还是算店里的绿色 +，不算进账。」
+    /// 「工资到了。这个月电力建议 £1,540：工资 3,200 − 固定账单 1,278 − 存 300 − 留点余地。你设了 £1,200。」
     /// 返回整句 + 要加粗的那段（建议的电力）。
     static func suggestionLine(_ s: SuggestionFacts, lang: String = AppLanguage.current) -> (text: String, bold: [String]) {
         let c = s.currency
@@ -582,9 +585,8 @@ enum BankCopy {
                 text += L("你设了 \(set)。", " You set \(set).", lang)
             }
         } else {
-            text += L("只是建议，不设也一样记。", " Just a suggestion; logging works the same without it.", lang)
+            text += L("不设也一样记。", " Logging works the same without it.", lang)
         }
-        text += L("退款还是算店里的绿色 +，不算进账。", " Refunds stay as a green + in the shop, not income.", lang)
         return (text, [amount])
     }
 

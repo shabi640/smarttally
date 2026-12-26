@@ -1,5 +1,5 @@
 @ settings.overview | settings | settings | settings
-refs: settings-page, setting-sound, setting-board-weekly, settings.cut_1_0_settings, settings.reset_all
+refs: settings-page, setting-board-weekly, settings.cut_1_0_settings, settings.reset_all
 related: nav.channels, day_close.reminder, currency.home_currency, export.backup
 t: 设置在哪，里面有什么 || Where Settings are and what's in them
 kz: 设置在哪; 账本设置; 设置里有什么; 怎么打开设置; 设置页; 有哪些设置; 在哪改设置; 设置选项
@@ -8,8 +8,8 @@ p: short
 z: 设置在掌柜页右上角的齿轮里，页面名叫「账本设置」。最上面是「订阅」，下面分三节：营业、电力和额度、账本，往下翻就能看到全部。
 e: Settings are behind the gear at the top right of the Keeper page, and the page is called Settings. Subscription is at the top, then three sections, Hours, Power and limits, and Ledger; scroll down to see everything.
 p: follows
-z: 营业有：22:00 收摊提醒、周一换告示、街上的东西、音效。电力和额度有：本月电力、按店定额度、固定账单。账本有：结账日、店、主币种、小票带位置、补记也盖章、钱庄、掌柜的规则、回执、导出 / 备份、新手引导、主屏小组件、关于。每一行的小字和右边的值都是现算的，比如固定账单几条、规则几条、结账日是几号。开关改了马上生效；打开「22:00 收摊提醒」时会顺便要通知权限。
-e: Hours: 22:00 closing reminder, New board every Monday, Street items, Sound. Power and limits: Monthly power, Limits by shop, Fixed bills. Ledger: Month starts on, Shops, Main currency, Location on receipts, Late entries get stamps, Bank, Keeper's rules, History, Export / backup, Guide, Home screen widgets, About. The small text and the value on each row are worked out live, such as how many fixed bills or rules there are and which day your month starts. Switches take effect immediately, and turning on the 22:00 closing reminder also asks for notification permission.
+z: 营业有：22:00 收摊提醒、周一换告示、街上的东西。电力和额度有：本月电力、按店定额度、固定账单。账本有：结账日、店、主币种、小票带位置、补记也盖章、钱庄、掌柜的规则、回执、导出 / 备份、从备份恢复、新手引导、主屏小组件、关于。每一行的小字和右边的值都是现算的，比如固定账单几条、规则几条、结账日是几号。开关改了马上生效；打开「22:00 收摊提醒」时会顺便要通知权限。
+e: Hours: 22:00 closing reminder, New board every Monday, Street items. Power and limits: Monthly power, Limits by shop, Fixed bills. Ledger: Month starts on, Shops, Main currency, Location on receipts, Late entries get stamps, Bank, Keeper's rules, History, Export / backup, Restore from backup, Guide, Home screen widgets, About. The small text and the value on each row are worked out live, such as how many fixed bills or rules there are and which day your month starts. Switches take effect immediately, and turning on the 22:00 closing reminder also asks for notification permission.
 p: why
 z: 旧版里的 App 锁、金额模糊、≈ 符号开关、行密度、小组件柱子粒度这些设置这一版都没有了。
 e: The older version's settings for an app lock, amount blur, the ≈ sign switch, row density and widget bar size are not in this version.
@@ -26,34 +26,37 @@ ke: subscription; my subscription; subscribed until when; renew; auto-renew; how
 p: short
 z: 订阅只管一件事：让掌柜联网。不订也行，记账、收摊、账本照常，掌柜用手机自带的。订、取消、看价格都在「设置 › 订阅」那一页。
 e: The subscription covers one thing: putting the Keeper online. Without it, logging, closing up and the ledger work as usual and the Keeper stays on-device. Subscribing, cancelling and the price are all on the Settings › Subscription page.
+z@cn: 订阅只管一件事：让掌柜联网。不订也行，记账、收摊、账本照常，掌柜先歇着（App Store 账户在中国内地时 App 不用手机自带的 AI）。订、取消、看价格都在「设置 › 订阅」那一页。
+e@cn: The subscription covers one thing: putting the Keeper online. Without it, logging, closing up and the ledger work as usual and the Keeper takes a break (with an App Store account in mainland China the app doesn't use the phone's own AI). Subscribing, cancelling and the price are all on the Settings › Subscription page.
 p: change
 z: 怎么订、多少钱：打开设置（掌柜页右上角的齿轮），最上面一节「订阅」里点「Smart Tally 月付」，进到「设置 › 订阅」。这一页最上面的大数就是每月的价钱（用着优惠码时是优惠价），按 App Store 给的写，取不到就是「—」。没订过的话，页底的钮「开始订阅」上也写着每月多少，点它就订，付款走 Apple。第一次订有一个月免费（只有一次），满一个月才第一次扣。
 e: To subscribe, and what it costs: open Settings (the gear at the top right of the Keeper page); in the Subscription section at the top, tap "Smart Tally Monthly" to open Settings › Subscription. The big number at the top of that page is the monthly price (the offer price while a promo code applies), as the App Store gives it, or "—" if it can't be fetched. If you've never subscribed, the "Subscribe" button at the bottom shows the monthly price too; tap it to subscribe, and payment goes through Apple. The first month is free the first time only, and the first charge comes after that month.
 p: change
-z: 怎么取消：在「设置 › 订阅」里点「取消订阅」，打开的是 Apple 的订阅管理弹层，在那里取消；也可以在 iPhone 的「设置 › Apple 账户 › 订阅」里取消。取消之后掌柜照样联网到这一期结束（首月免费里取消的，照样免费联网到免费期结束），之后不再扣钱，掌柜改用手机自带的；记账、收摊、账本照常。想接着订，到期前在同一页点页底的「继续订」。
-e: To cancel: on Settings › Subscription, tap "Cancel subscription". It opens Apple's subscription sheet, where you cancel; you can also cancel in the iPhone's Settings › Apple Account › Subscriptions. After you cancel, the Keeper stays online until the end of the current period (cancel during the free month and it stays online free until that month ends), nothing more is charged, and then the Keeper works on-device; logging, closing up and the ledger carry on. To keep it, tap "Keep subscription" at the bottom of the same page before the period ends.
+z: 怎么取消：在「设置 › 订阅」里点「取消订阅」，打开的是 Apple 的订阅管理弹层，在那里取消；也可以在 iPhone 的「设置 › Apple 账户 › 订阅」里取消。取消之后掌柜照样联网到这一期结束（首月免费里取消的，照样免费联网到免费期结束），之后不再扣钱，掌柜改用手机自带的。想接着订，到期前在同一页点页底的「继续订」。
+e: To cancel: on Settings › Subscription, tap "Cancel subscription". It opens Apple's subscription sheet, where you cancel; you can also cancel in the iPhone's Settings › Apple Account › Subscriptions. After you cancel, the Keeper stays online until the end of the current period (cancel during the free month and it stays online free until that month ends), nothing more is charged, and then the Keeper works on-device. To keep it, tap "Keep subscription" at the bottom of the same page before the period ends.
+z@cn: 怎么取消：在「设置 › 订阅」里点「取消订阅」，打开的是 Apple 的订阅管理弹层，在那里取消；也可以在 iPhone 的「设置 › Apple 账户 › 订阅」里取消。取消之后掌柜照样联网到这一期结束（首月免费里取消的，照样免费联网到免费期结束），之后不再扣钱，掌柜先歇着。想接着订，到期前在同一页点页底的「继续订」。
+e@cn: To cancel: on Settings › Subscription, tap "Cancel subscription". It opens Apple's subscription sheet, where you cancel; you can also cancel in the iPhone's Settings › Apple Account › Subscriptions. After you cancel, the Keeper stays online until the end of the current period (cancel during the free month and it stays online free until that month ends), nothing more is charged, and then the Keeper takes a break. To keep it, tap "Keep subscription" at the bottom of the same page before the period ends.
 p: change
 z: 优惠码和恢复购买：同一页有一行「优惠码 · 恢复购买」，有码点「兑换」，换了手机或重装点「恢复」。码是在 Apple 的弹层里输的。
 e: Promo codes and restoring: the same page has a row "Promo code · Restore". Tap "Redeem" if you have a code, or "Restore" after changing phones or reinstalling. The code is entered on Apple's sheet.
 p: follows
-z: 月费没扣成：Apple 会先留一段宽限期，这段时间掌柜照样联网；在「设置 › 订阅」页底点「去更新付款方式」，打开的是 Apple 的订阅管理弹层，付款方式在 Apple 账户的「付款与配送」里换，换好了 Apple 会自动补扣。宽限期过了还没扣成，掌柜联网先停、改用手机自带的；付款方式更新好、补扣成了就接着联网。不想续了也可以点「取消订阅」，Apple 就不再重试。记账、收摊、账本一直照常。
-e: If a monthly charge fails: Apple allows a grace period first, and the Keeper stays online through it. On Settings › Subscription, tap "Update payment method" at the bottom; it opens Apple's subscription sheet; the payment method is changed under Apple Account › Payment & Shipping, and Apple then charges again. If the grace period ends without a charge, the Keeper goes on-device; once the payment method is updated and the charge goes through, it comes back online. To stop instead, tap "Cancel subscription" and Apple stops retrying. Logging, closing up and the ledger carry on throughout.
+z: 月费没扣成：Apple 会先留一段宽限期，这段时间掌柜照样联网；在「设置 › 订阅」页底点「去更新付款方式」，打开的是 Apple 的订阅管理弹层，付款方式在 Apple 账户的「付款与配送」里换，换好了 Apple 会自动补扣。宽限期过了还没扣成，掌柜联网先停、改用手机自带的；付款方式更新好、补扣成了就接着联网。不想续了也可以点「取消订阅」，Apple 就不再重试。
+e: If a monthly charge fails: Apple allows a grace period first, and the Keeper stays online through it. On Settings › Subscription, tap "Update payment method" at the bottom; it opens Apple's subscription sheet; the payment method is changed under Apple Account › Payment & Shipping, and Apple then charges again. If the grace period ends without a charge, the Keeper goes on-device; once the payment method is updated and the charge goes through, it comes back online. To stop instead, tap "Cancel subscription" and Apple stops retrying.
+z@cn: 月费没扣成：Apple 会先留一段宽限期，这段时间掌柜照样联网；在「设置 › 订阅」页底点「去更新付款方式」，打开的是 Apple 的订阅管理弹层，付款方式在 Apple 账户的「付款与配送」里换，换好了 Apple 会自动补扣。宽限期过了还没扣成，掌柜联网先停、先歇着；付款方式更新好、补扣成了就接着联网。不想续了也可以点「取消订阅」，Apple 就不再重试。
+e@cn: If a monthly charge fails: Apple allows a grace period first, and the Keeper stays online through it. On Settings › Subscription, tap "Update payment method" at the bottom; it opens Apple's subscription sheet; the payment method is changed under Apple Account › Payment & Shipping, and Apple then charges again. If the grace period ends without a charge, the Keeper takes a break; once the payment method is updated and the charge goes through, it comes back online. To stop instead, tap "Cancel subscription" and Apple stops retrying.
 p: why
 z: 掌柜能告诉你订没订、到哪天，也能告诉你去哪一页办；订、取消、输优惠码它都替你办不了，这几步只能你自己在 Apple 那一层按。这里说的是这个 App 自己的订阅；视频会员、音乐会员这类你自己每月付的订阅是「固定账单」，加、改、停在固定账单那里办。订着的时候，这个 App 的月费会记成订阅铺里的一张小票，同一页的「把月费记进订阅铺」能关。
 e: The Keeper can tell you whether you're subscribed and until when, and where to go; it can't subscribe, cancel or enter a code for you. Those steps are yours to tap on Apple's side. This is about the app's own subscription; your other monthly subscriptions, such as a video or music membership, are fixed bills: add, change or stop them under fixed bills. While you're subscribed, the app's own fee is logged as a receipt in the Subs shop; turn that off with "Log the fee in the Subs shop" on the same page.
 
 @ settings.sound_haptics | settings | settings | settings
-refs: feedback_sound.print_sound, feedback_sound.haptics, settings.sound
+refs: feedback_sound.haptics
 related: settings.overview
-t: 音效和触感 || Sound and haptics
-kz: 打小票的声音; 音效; 关掉音效; 静音; 震动; 触感; 打印声; 打小票声音怎么关; 收摊响声
-ke: receipt printing sound; sound effects; turn off sound; silent; vibration; haptics; printer sound; how to turn off the receipt sound; closing up sound
+t: 触感 || Haptics
+kz: 震动; 触感
+ke: vibration; haptics
 kz: 轻震; 为什么会震; 排店震动; 震一下
 ke: light tap; why does it vibrate; vibration when reordering shops
 p: short
-z: 打小票、前台收摊时会播一声 0.6 秒的打印声，设置里的「音效 · 打小票的声音」可以关，默认开。声音遵守手机的静音键。
-e: Printing a receipt and closing up in the app plays a 0.6-second printer sound; turn it off with Sound · receipt printer in Settings, on by default. The sound follows your phone's silent switch.
-p: follows
 z: 触感没有单独的开关：打小票时硬震一下，收摊时重震两下，给店排序时轻点一下。
 e: Haptics have no separate switch: a firm tap when a receipt prints, two heavy ones when you close up, and a light tap when you reorder shops.
 

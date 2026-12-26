@@ -279,7 +279,7 @@ struct AIS3PagesTests {
         #expect(m.total.0 == "LOGGED · 钱还没出去")                                      // 不印 PAID
         #expect(m.total.1 == "£24.00")                                                  // 两行不相加
         #expect(m.meta.map { "\($0.0)|\($0.1)" } == ["吃饭铺本月 +£24 · 电力扣这个|钱庄 · 我欠别人 +£24"])
-        #expect(m.extra.map { "\($0.0)|\($0.1)" } == ["两行是同一笔 £24，不相加|还小李时不再算花掉"])
+        #expect(m.extra.map { "\($0.0)|\($0.1)" } == ["两行是同一笔 £24|还小李时不再算花掉"])
         #expect(m.owedDebtID == p.debtIDs.first)
         #expect(m.gain == "+2 章")                                                      // 记了一张 + 写了一句；欠条不另给章
 
@@ -288,7 +288,7 @@ struct AIS3PagesTests {
         #expect(en.rows.map(\.tag) == ["My share", "Bank"])
         #expect(en.total.0 == "LOGGED · NOT PAID")
         #expect(en.meta.map { "\($0.0)|\($0.1)" } == ["Food +£24 · off power|Bank · I owe +£24"])
-        #expect(en.extra.map { "\($0.0)|\($0.1)" } == ["Same £24 twice: don't add|Repaying 小李 isn't spending"])
+        #expect(en.extra.map { "\($0.0)|\($0.1)" } == ["One £24, shown twice|Repaying 小李 isn't spending"])
 
         // 没写一共：不印「一共 £96，」那半句。
         let s = try logged(w, shareOnly: true)

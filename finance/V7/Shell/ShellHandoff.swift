@@ -12,6 +12,8 @@
 //  判定用 1.0 的纯函数 `DraftHandoffRouter.routeToSurface`：弹层 / 覆盖层开着、或正在进店页上记一笔 = 闸门忙（`.wait`，原样留着下次再取）；
 //  App 锁在 v7 已砍（locked 恒 false）。一趟只处理一件（优先级：草稿 → 手记 → 改一笔），其余的等下一次触发。
 //  触发点（financeApp）：回到前台、`onOpenURL`、`DraftHandoffRouter.shared` 的三个举旗变化、弹层 / 覆盖层收起。
+//  另有两件「按一下就收摊」的交接：小组件的「收摊」钮（App Group 槽，`drainWidgetClose`）、22:00 收摊通知上的「☾ 收摊 · 打日结单」钮
+//  （进程内的 `NotificationCloseSignal`，`drainNotificationClose`）；两件都不看闸门、都等启动那一趟跑完再收，收完摆日结单（04）。
 //
 
 import Foundation
@@ -131,6 +133,21 @@ enum ShellHandoff {
     static func drainWidgetClose(router: AppRouter, defaults: UserDefaults? = nil, now: Date = Date()) -> Bool {
         guard WidgetCloseHandoff.take(now: now, defaults: defaults ?? WidgetCloseHandoff.sharedDefaults) else { return false }
         router.closeTodayFromWidget()
+        return true
+    }
+
+    /// 22:00 收摊通知上的「☾ 收摊 · 打日结单」钮（钮带 `.foreground`，`NotificationEngine.handle` → `NotificationCloseSignal`）：
+    /// 照 `drainWidgetClose` 的形状 —— 启动那一趟（`installAll` + 维护）没跑完（`startupDone == false`）**不取**，信号留着，
+    /// 冷启动时启动那一趟末尾的 drain 会取到；跑完了就取走（取过一次就清空），收掉弹层 / 覆盖层 → 回街区 A1 → 收那条通知所属的那一天
+    /// → 摆那一天的日结单（`AppRouter.closeDayFromNotification`）。返回取没取到。
+    /// ⚠️ 不看闸门（同小组件；弹层开着就先收掉）；新手引导进行中也照收（同小组件，引导没有挡它）。
+    /// `startupDone` 由调用方传 `StreetMaintenance.hasCompletedFirstRun`（做成参数是为了单测能钉这道闸）。
+    @discardableResult
+    static func drainNotificationClose(router: AppRouter, startupDone: Bool, signal: NotificationCloseSignal? = nil) -> Bool {
+        guard startupDone else { return false }
+        let signal = signal ?? .shared
+        guard let dayKey = signal.take() else { return false }
+        router.closeDayFromNotification(dayKey: dayKey)
         return true
     }
 

@@ -79,17 +79,17 @@ struct AIS5PhraseGateTests {
     @Test func theNinetyScreenEnglishExampleIsTheArrowOne() {
         // 90 屏「改」那一排的英文例句就是这一句（KeeperFormat 的例句表归 S4，这里只读）。
         let fix = KeeperFormat.exampleRows(lang: "en").first { $0.label == "Fix" }?.items ?? []
-        #expect(fix.contains("This month's Tesco → Grocery"))
-        #expect(fix.filter { KeeperIOUPhrases.needsTools($0) } == ["This month's Tesco → Grocery"])
+        #expect(fix.contains("This month's supermarkets → Grocery"))
+        #expect(fix.filter { KeeperIOUPhrases.needsTools($0) } == ["This month's supermarkets → Grocery"])
         // 中文那一排的同一句不放手（没联网照旧「按你说的一张都没对上」，联网走抽取 → 升级）。
         let zh = KeeperFormat.exampleRows(lang: "zh-Hans").first { $0.label == "改" }?.items ?? []
-        #expect(zh.contains("这个月 Tesco 都改成日用"))
+        #expect(zh.contains("这个月超市都改成日用"))
         #expect(zh.allSatisfy { KeeperIOUPhrases.needsTools($0) == false })
     }
 
     // MARK: ② 会话编排
 
-    nonisolated static let englishLines: [String] = ["This month's Tesco → Grocery", "Move this month's Tesco to Grocery"]
+    nonisolated static let englishLines: [String] = ["This month's Tesco → Grocery", "This month's supermarkets → Grocery", "Move this month's Tesco to Grocery"]
 
     @Test(arguments: englishLines)
     func offlineSaysItNeedsTheKeeperOnline(_ said: String) async throws {
@@ -208,6 +208,43 @@ struct AIS5PhraseGateTests {
         #expect(await zh.say("我欠小李 24").draftCard?.draft.entry == .borrowed)
         #expect(KeeperFormat.exampleRows(lang: "en").flatMap(\.items).contains("I owe Li 24"))
         #expect(KeeperFormat.exampleRows(lang: "en").flatMap(\.items).contains("1 am receipt: which day"))
+    }
+
+    // MARK: ④ 题 529 A：没联网时「别人替你付」答「在钱庄 · 借还记一张欠条…」
+
+    /// 所有者 2026-12-18「都按推荐」批的两句，一个字、一个标点都不许改。
+    @Test func paidByOtherLinesAreTheApprovedWords() {
+        #expect(KeeperCopy.paidByOther("zh-Hans") == "别人替你付的，在钱庄 · 借还记一张欠条，选「AA 一顿饭」，谁付的选「别人付的」。")
+        #expect(KeeperCopy.paidByOther("en") == "Log what someone paid for you in Bank · IOUs: start a New IOU, pick Split a meal, then set Paid by to someone else.")
+    }
+
+    @Test(arguments: [("zh-Hans", "小王帮我垫了 24"), ("zh-Hans", "小王给我垫了 24，我们 AA"), ("en", "Sam covered 12 for me"),
+                      ("en", "Tom paid £20 for me"), ("zh-Hans", "朋友替我墊付了 50")])
+    func offlinePaidByOtherSaysWhereToLogIt(_ lang: String, _ said: String) async throws {
+        let off = try F5World(lang: lang, consent: .declined, deviceReady: true, steps: [])
+        let before = off.digest
+        let turn = await off.say(said)
+        #expect(turn.say?.text == KeeperCopy.paidByOther(lang), "\(said)")
+        #expect(turn.needsCloudBlock == nil, "不再摆「让掌柜联网」：\(said)")
+        #expect(turn.draftCard == nil, "\(said)")
+        #expect(turn.confirmCard == nil, "\(said)")
+        #expect(off.transport.requests.isEmpty)
+        #expect(off.digest == before, "库不动：\(said)")
+    }
+
+    /// 联网时一个字不动：「小王帮我垫了 24」照旧整句交工具循环。
+    @Test func onlinePaidByOtherStillGoesToTheToolLoop() async throws {
+        let on = try F5World(consent: .granted, steps: [ScriptedAssistantTransport.text("好。")])
+        let turn = await on.say("小王帮我垫了 24")
+        #expect(on.transport.requests.map(\.route) == [.tools])
+        #expect(turn.say?.text == "好。")
+    }
+
+    /// 我替别人垫的、「我先垫了」这些不是「别人替你付」：照旧。
+    @Test func paidByMeIsNotPaidByOther() {
+        for said in ["我帮小王垫了 50", "替小王垫付了 120", "AA，小李付的，我欠他 24", "我在星巴克付了 32，AA", "I paid, split 4 ways", "Starbucks 32"] {
+            #expect(KeeperIOUPhrases.paidByOther(said) == false, "\(said)")
+        }
     }
 
     // MARK: ③ 中文那句、问账句照旧

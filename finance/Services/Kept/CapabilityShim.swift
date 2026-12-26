@@ -681,8 +681,8 @@ enum CapabilityError: Error, Equatable {
                      "This step needs you to verify in the app.", lang)
         case .moduleUnavailable(let raw):
             let name = raw
-            return L("「\(name)」现在还开不了。",
-                     "\u{201C}\(name)\u{201D} can’t be turned on yet.", lang)
+            return L("「\(name)」开不了。",
+                     "\u{201C}\(name)\u{201D} can’t be turned on.", lang)
         case .nothingDue:
             return L("这会儿没有到期待确认的周期账。",
                      "No recurring bills are due right now.", lang)
@@ -707,7 +707,7 @@ enum CapabilityError: Error, Equatable {
                      "Money put in the savings jar doesn’t go on a card — say it again without the card name.",
                      lang)
         case .notInV7:
-            return L("这件事掌柜现在还办不了。", "The Keeper can’t do that yet.", lang)
+            return L("这件事掌柜办不了。", "The Keeper doesn’t do that.", lang)
         case .exportFailed:
             return L("没能写出这个文件，请再试一次。",
                      "Couldn’t write the file — please try again.", lang)

@@ -25,6 +25,8 @@
 //    .future { background: #F1EFE8; background-image: radial-gradient(#B9B6AD .7px, transparent .9px); background-size: 3px 3px; opacity: .6 }
 //    .today { background: #FFFFFF; border-color: --black }   .today .a { color: --black }   .today .s { color: --lime-text }
 //  英文：.day .s { font-size: 6px; letter-spacing: .04em }
+//  题 619 A（只在 `\.stTight`，放大显示的 320）：格子只有约 35 × 38，10 × 10 的封压住金额最后一位 ⇒ 封收成 8 × 8、离右下各 4；
+//  封了的格子金额一律照位数多时那样抬高（`STDayAmountFit.sealLift`），不分这个月有没有长数字（补修二：63 屏不抬的格子还压着一角）。
 //  ⚠️ m1：kit.css 写的是 `.day .d.m1`，可 63 屏的 DOM 是 `<span class="d"><span class="m1">12·1</span></span>`，选择器没命中，
 //     稿图上「12·1」是普通灰字。✅ 总控 11-09 拍板按 kit.css 本意画（--lime-text 加粗）：`STDayCell.m1Highlight = true`。
 //
@@ -60,12 +62,21 @@ struct STDayCell: View {
     /// 金额（已格式化，「£52」「—」）；nil = 不写
     var amount: String?
     var state: Set<STDayState>
+    /// 金额的字号（13 = 原样；位数多时 `STWall` 按 `STDayAmountFit` 算出来的）。
+    var amountSize: CGFloat = STDayAmountFit.fullSize
+    /// 金额去了币种符号时，读屏念的完整原句（nil = 就念显示的字）。
+    var amountLabel: String?
+    /// 位数多、金额缩过 / 去了符号（日历排在后两档）：封了的格子把金额往上抬一点，右下角的封不压到数字最后几位。
+    var amountLifted = false
 
     @Environment(\.stEnglish) private var en
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.stTight) private var tight
 
-    init(d: String, amount: String? = nil, state: Set<STDayState> = []) {
-        self.d = d; self.amount = amount; self.state = state
+    init(d: String, amount: String? = nil, state: Set<STDayState> = [], amountSize: CGFloat = STDayAmountFit.fullSize, amountLabel: String? = nil,
+         amountLifted: Bool = false) {
+        self.d = d; self.amount = amount; self.state = state; self.amountSize = amountSize; self.amountLabel = amountLabel
+        self.amountLifted = amountLifted
     }
     init(d: Int, amount: String? = nil, state: Set<STDayState> = []) {
         self.init(d: String(d), amount: amount, state: state)
@@ -78,11 +89,13 @@ struct STDayCell: View {
         VStack(spacing: 2) {
             if let amount {
                 Text(verbatim: amount)
-                    .stType(.display(13, lh: 1, em: 0.01))
+                    .stType(.display(amountSize, lh: 1, em: 0.01))
                     .foregroundStyle(amountColor(light))
                     .lineLimit(1)
                     .fixedSize()
                     .padding(.top, 6)
+                    .padding(.bottom, (amountLifted || tight) && has(.sealed) ? STDayAmountFit.sealLift : 0)
+                    .accessibilityLabel(amountLabel.map { Text(verbatim: $0) } ?? Text(verbatim: amount))
             }
             if let s = statusText {
                 Text(verbatim: s)
@@ -113,11 +126,11 @@ struct STDayCell: View {
         }
         .overlay(alignment: .bottomTrailing) {
             if has(.sealed) {
-                Rectangle().fill(ST.Color.lime)
-                    .frame(width: 10, height: 10)
-                    .stBorder(2, ST.Color.black)
-                    .rotationEffect(.degrees(-8))
-                    .offset(x: -6, y: -6)
+                if tight {
+                    seal(side: Self.tightSeal.side, inset: Self.tightSeal.inset)
+                } else {
+                    seal(side: 10, inset: 6)
+                }
             }
         }
         .overlay(alignment: .topTrailing) {
@@ -137,6 +150,17 @@ struct STDayCell: View {
         }
         .aspectRatio(1 / 1.08, contentMode: .fit)
         .opacity(has(.future) ? (light ? 0.6 : 0.32) : 1)
+    }
+
+    /// 320 上的封：边长、离右下的距离（题 619 A）。
+    static let tightSeal: (side: CGFloat, inset: CGFloat) = (8, 4)
+
+    private func seal(side: CGFloat, inset: CGFloat) -> some View {
+        Rectangle().fill(ST.Color.lime)
+            .frame(width: side, height: side)
+            .stBorder(2, ST.Color.black)
+            .rotationEffect(.degrees(-8))
+            .offset(x: -inset, y: -inset)
     }
 
     // MARK: 状态 → 字与颜色

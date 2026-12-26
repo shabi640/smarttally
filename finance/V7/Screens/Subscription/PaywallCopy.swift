@@ -139,6 +139,12 @@ enum PaywallCopy {
                  "Renews every month until you cancel (Settings › Apple Account › Subscriptions). ", lang) + tail
     }
 
+    /// `renewNote` 里界面上的名字（按先后；窄屏折行时一整块不拆，设计 D/answers.md 2.5）。块要连着句里挨着的收尾标点写：
+    /// 中文是「「设置」「Apple 账户」「订阅」」，前后的引号属于第一块和最后一块的头尾（折行件按字符范围认块）。字一个没改。
+    static func renewNoteBlocks(_ lang: String) -> [String] {
+        lang.hasPrefix("zh") ? ["「设置", "Apple 账户", "订阅」"] : ["Apple Account"]
+    }
+
     static func haveCode(_ lang: String) -> String { L("有优惠码？", "Have a code?", lang) }
     static func terms(_ lang: String) -> String { L("使用条款", "Terms of use", lang) }
     static func privacy(_ lang: String) -> String { L("隐私政策", "Privacy policy", lang) }
@@ -203,8 +209,8 @@ enum PaywallCopy {
             let small = L("OFFLINE · 连不上 App Store", "OFFLINE · CAN'T REACH THE APP STORE", lang)
             switch step {
             case .catalog:
-                return (small, L("价钱要从 Apple 那儿取，取到之前不写数。",
-                                 "The price comes from Apple; no number is shown until it arrives.", lang), [])
+                return (small, L("连上网就能看到价钱。",
+                                 "Reconnect to see the price.", lang), [])
             case .purchase:
                 return (small, L("这次没订成，也没扣钱。连上网再试一次。", "Not subscribed and nothing charged. Reconnect and try again.", lang), [])
             case .restore:

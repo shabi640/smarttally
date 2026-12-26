@@ -52,6 +52,7 @@ echo "$$ $(basename "$PWD")" > "$LOCK/owner"; rm -f "$TICKET"; trap 'rm -rf "$LO
 # 每条 simctl 都限时（本机没有 timeout，用 perl alarm）：11-09 07:14 simctl launch 挂死过，挂着锁所有组一起停（Q 实测）
 t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 t 120 xcrun simctl bootstatus "$UDID" -b >/dev/null 2>&1
+bash scripts/v7/sim-hwkbd.sh "$UDID" off >/dev/null   # bootstatus -b 会顺手开机，开了就挂虚拟硬件键盘（不关就没有屏幕键盘）；已编好时 ~0.1 秒；坏了警告走 stderr、exit 0。成功那行不印（shoot-all 逐张调这里）
 t 20 xcrun simctl ui "$UDID" appearance "$THEME" >/dev/null 2>&1
 t 20 xcrun simctl terminate "$UDID" "$BUNDLE" >/dev/null 2>&1
 t 90 xcrun simctl install "$UDID" "$APP" || exit 4

@@ -20,6 +20,8 @@ struct WidgetsGalleryPage: View {
     @State private var page: Int
     @State private var snapshot: StreetWidgetSnapshot?
     @Environment(\.modelContext) private var context
+    /// 放大显示的 320（题 619 A · 岔路 3）。
+    @Environment(\.stTight) private var tight
 
     init(page: Int, onBack: @escaping () -> Void = {}) {
         _page = State(initialValue: Self.normalized(page))
@@ -34,20 +36,24 @@ struct WidgetsGalleryPage: View {
     var body: some View {
         STPage(full: true) {
             STBackHeader(back: L("设置", "Settings"), title: title, onBack: onBack)
-            tiles
+            fittedTiles
                 .frame(maxWidth: .infinity)
                 .stMargin(top: 14)
-            if page != 2 {
-                // 简报：小字「怎么加到主屏是系统的事」
-                STNote(L("怎么加到主屏是系统的事", "Adding them to your Home Screen is up to iOS"), center: true)
-                    .stMargin(top: WGGallery.gridGap, bottom: 24)
-            }
         }
         .onAppear { snapshot = StreetWidgetSnapshotWriter.snapshot(context: context) }
     }
 
     private var title: String {
         page == 2 ? L("锁屏 · 22:00", "Lock screen") : L("主屏小组件", "Widgets")
+    }
+
+    /// 320 上整组缩小；别的一律原来那一组。
+    @ViewBuilder private var fittedTiles: some View {
+        if tight {
+            WGGalleryShrink(natural: page == 2 ? WGGallery.lockRowWidth : WGGallery.gridWidth) { tiles }
+        } else {
+            tiles
+        }
     }
 
     @ViewBuilder private var tiles: some View {

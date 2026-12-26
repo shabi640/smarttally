@@ -26,7 +26,7 @@ enum MockupScreenRegistry {
     static func all() -> [MockupScreen] {
         let groups: [[MockupScreen]] = [
             MockupScreensU1.screens,        // 01 02 03 04 05 25 26 49（U1 街区）
-            MockupScreensU2.screens,        // 06 07 08 14 18 19 39 40 47 58 60 64（U2 进店与小票）
+            MockupScreensU2.screens,        // 06 07 08 14 18 19 39 40 47 58 60 64 237（U2 进店与小票）
             MockupScreensU3.screens,        // 09 22（U3 告示与东西）
             MockupScreensU4.screens,        // 10 11 31 51 63（U4 账本）
             MockupScreensU5.screens,        // 12 13 24 29 30 32 33 34 36 41（U5 店）
@@ -38,7 +38,9 @@ enum MockupScreenRegistry {
             MockupScreensU11.screens,       // 53 54 55 56（U11 新手引导）
             MockupScreensW.screens,         // 69 70 71（W 小组件画廊）
             MockupScreensAI.screens,        // 73–92 + 自检（AI 接口批：各单元各自一份，聚合在 Screens/Keeper/Chat/MockupScreensAI.swift）
+            MockupScreensDuo.screens,       // 147–165 175–184 226–236（41 屏，iPhone Duo · D7a；只在 Duo 那台上拍）
             MockupScreensSG.screens,        // 206 207（设置 › 快捷指令，第八轮）
+            MockupScreensRestore.screens,   // 213 214 215 215b 216 217 217b 218 219 220 222 223（设置 › 从备份恢复，设计第 21 件；222 / 223 要带 -v7ForceDegraded 1）
         ]
         return groups.flatMap { $0 }
     }
@@ -82,6 +84,7 @@ enum MockupScreenRegistry {
             return false
         }
         screen.prepare(router, context)
+        try? MockupLongSum.scaleAll(context, afterPrepare: true, dayCloses: false)   // 调试口子（长数）：prepare 新写进库的行
         return true
     }
 }

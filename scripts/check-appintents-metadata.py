@@ -108,19 +108,6 @@ CONTRACT = {
         # 改签名会让他配好的那条当场变「需要修复」。
         "parameter_count": 1,
     },
-    # 2026-08-18 轮 R-G 新增，三个值是从编译产物 --dump 核对过的**真值**。
-    "ToggleModuleIntent": {
-        # 整值 4 = 仅 ProvidesDialog。⛔ 32(ShowsSnippetIntent) 位不该长出来（本动作产品选择只返回对话）。
-        "output_flags": 4,
-        "opens_intent": False,
-        # 翻一个可见性开关不该把 App 顶到用户脸上。
-        "open_app_when_run": False,
-        # module + state —— 两个 AppEnum 参数。⚠️ 用户会把这个动作拖进自己的快捷指令
-        # （「工作 Focus 打开时开某个模块」），改签名会让那条当场变「需要修复」。
-        # ⭐ `ModuleAppValue` 刻意列出**全部 L1 模块**而不是只列已就绪的，
-        #   正是为了让 R-H/R-I 把模块做完时**这份签名一个字都不用动**。
-        "parameter_count": 2,
-    },
 }
 
 OPENS_INTENT_BIT = 1

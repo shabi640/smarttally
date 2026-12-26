@@ -4,10 +4,13 @@
 # 拍完默认接着出对照报告和屏幕矩阵。
 #
 # 用法：bash scripts/v7/shots/shoot-all.sh [选项] <out-dir> [id 或编号 …] [-- 额外启动参数 …]
-#   不给 id = design/v7-street/mockups/screens.html 里全部 `S.push(['<id>'`，去掉 `-ia` 宽板，再去掉 not-built.tsv 里的
+#   不给 id = design/v7-street/mockups/screens.html 里全部 `S.push(['<id>'`，去掉 `-ia` 宽板，先去掉 id 里带 `-duo-` 的
+#   （iPhone Duo 的屏，在 Duo 那台上拍：scripts/v7/duo/duo-shoot-all.sh；这一道不靠 not-built.tsv），再去掉 not-built.tsv 里的
 #   （稿图里有、App 里不做的屏：苹果的系统弹层等，原因写在那份表里；点名要拍的 id 不受这份表管）。
+#   点名的 id 是 `-duo-` 的：照拍（只在「不给 id」时过滤），但会印一句提醒 —— iPhone 上拍出来的 Duo 屏不算数。
 #   id 写全名（10-ledger）或只写编号（10 / 16b：匹配「编号-」开头的那一个）；稿图里没有的 id（如 10-ledger-day）原样拍、报告里只放实拍。
 #   `--` 后面的参数原样追加给每一张的 App 启动（shot.sh 的「额外启动参数」，例如 -v7OpenURL paylog://bank/ious）。
+#   位数多的钱：`-- -STLongSum KRW|VND|JPY|GBPP`（调试工具，见 finance/V7/Fixture/MockupLongSum.swift 开头：整套夹具的钱按币种放大，看数字会不会被切 / 版面会不会撑宽；只在 DEBUG 构建里认）。
 # 选项：
 #   --force               已有的图也重拍（默认跳过已有的 = 断点续跑；中断后原命令再跑一遍即可）
 #   --langs zh,en         只拍这些语言（默认 zh,en）
@@ -91,12 +94,15 @@ add_id() {  # 去重、保持顺序
   for x in ${IDS[@]+"${IDS[@]}"}; do [ "$x" = "$1" ] && return 0; done
   IDS+=("$1")
 }
-N_SKIPPED_NOT_BUILT=0
+N_SKIPPED_NOT_BUILT=0; N_SKIPPED_DUO=0
 if [ ${#WANT[@]} -eq 0 ]; then
   for id in $ALL_IDS; do
+    # iPhone Duo 的屏（id 带 -duo-）先去掉，不靠 not-built.tsv（那张表里的 Duo 行只是让 compare / matrix 不把它们算进 iPhone 的合计）
+    case "$id" in *-duo-*) N_SKIPPED_DUO=$((N_SKIPPED_DUO+1)); continue ;; esac
     if is_not_built "$id"; then N_SKIPPED_NOT_BUILT=$((N_SKIPPED_NOT_BUILT+1)); continue; fi
     add_id "$id"
   done
+  [ $N_SKIPPED_DUO -gt 0 ] && echo "shoot-all: iPhone Duo 的屏 $N_SKIPPED_DUO 个不在这台拍（在 Duo 那台上拍：scripts/v7/duo/duo-shoot-all.sh）"
   [ $N_SKIPPED_NOT_BUILT -gt 0 ] && echo "shoot-all: 不做的屏 $N_SKIPPED_NOT_BUILT 个不拍（scripts/v7/shots/not-built.tsv）"
 else
   for w in "${WANT[@]}"; do
@@ -114,6 +120,10 @@ else
       add_id "$w"
     fi
   done
+  # 点名了 Duo 的屏：照拍（契约只说「不给屏号时」过滤），但 iPhone 上拍出来的不算数
+  DUO_NAMED=""
+  for id in ${IDS[@]+"${IDS[@]}"}; do case "$id" in *-duo-*) DUO_NAMED="$DUO_NAMED $id" ;; esac; done
+  [ -n "$DUO_NAMED" ] && echo "shoot-all: ⚠️ 点名的屏里有 iPhone Duo 的屏（$DUO_NAMED ）：这是 Duo 的屏，iPhone 上拍出来的不算数（Duo 的屏在 Duo 那台上拍：scripts/v7/duo/duo-shoot-all.sh）"
 fi
 LANG_LIST=$(echo "$LANGS" | tr ',' ' '); THEME_LIST=$(echo "$THEMES" | tr ',' ' ')
 for l in $LANG_LIST; do case "$l" in zh|en) ;; *) echo "shoot-all: 语言只认 zh / en：$l"; exit 2 ;; esac; done
@@ -296,6 +306,7 @@ sim_reboot() {
   t 90 xcrun simctl shutdown "$UDID" >/dev/null 2>&1
   t 90 xcrun simctl boot "$UDID" >/dev/null 2>&1
   t 240 xcrun simctl bootstatus "$UDID" -b >/dev/null 2>&1; rc=$?
+  bash "$REPO/scripts/v7/sim-hwkbd.sh" "$UDID" off   # 开机后关掉虚拟硬件键盘（不关就没有屏幕键盘）；坏了只打一行警告、exit 0，不影响 rc
   if [ $STATUSBAR -eq 1 ]; then pin_statusbar; fi
   rm -rf "$SIMLOCK"
   return $rc

@@ -166,17 +166,17 @@ struct RulesEngineTests {
 
     // MARK: - 猜
 
-    @Test func guessUsesRulesFirstAndCountsHits() throws {
+    /// `guess` 只看不算：规则命中也不改 `hitCount`（「用过 N 次」只在记账落库的写入口里数，见 `RuleHitCountTests`）。
+    @Test func guessUsesRulesFirstAndNeverCounts() throws {
         let w = try E5World()
         defer { w.tearDown() }
         let starbucks = try w.rule("星巴克")
         #expect(RulesEngine.guess(merchant: "星巴克", context: w.ctx)?.name == "Coffee")
-        #expect(starbucks.hitCount == 42)                                // 41 → 42
+        #expect(starbucks.hitCount == 41)                                // 夹具里的 41 不动
         let tesco = try w.rule("Tesco")
         #expect(RulesEngine.guess(merchant: "TESCO STORES 3421", context: w.ctx)?.name == "Grocery")   // 1.0 的模糊匹配
-        #expect(tesco.hitCount == 24)
-        #expect(RulesEngine.guess(merchant: "Tesco", countHit: false, context: w.ctx)?.name == "Grocery")
-        #expect(tesco.hitCount == 24)                                    // 只看不算
+        #expect(RulesEngine.guess(merchant: "Tesco", context: w.ctx)?.name == "Grocery")
+        #expect(tesco.hitCount == 23)                                    // 只看不算
     }
 
     @Test func guessFallsBackToNameAndThenNil() throws {

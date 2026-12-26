@@ -189,7 +189,9 @@ final class KeeperEngine: KeeperEngineProtocol {
          lang: (() -> String)? = nil) {
         self.model = model ?? LiveKeeperModel()
         self.actions = actions ?? KeeperEngine.sharedActions
-        self.readiness = readiness ?? { AIReadiness.current.isReady }
+        // 下一版 · 中国内地：内地店面不调手机上的 Apple 模型（`KeeperRegion.onDeviceModelAllowed`），所以默认的就绪判据走 `OnDeviceModelGate`
+        //（非内地 = 原来的 `AIReadiness.current.isReady`）。要调模型的几跳都经 `modelIfReady()`，没就绪 ⇒ `.unavailable`。
+        self.readiness = readiness ?? { OnDeviceModelGate.ready }
         self.clock = clock ?? { StreetClock.now() }
         self.langProvider = lang ?? { AppLanguage.current }
     }
@@ -824,6 +826,14 @@ final class KeeperEngine: KeeperEngineProtocol {
         let lang = w.lang
         if KeeperRules.mentionsLanguageSwitch(text) { return escalate(.cutFeature, .say(KeeperCopy.languageSwitch(lang))) }
 
+        // 题 450 A：没联网时「还原备份」「把备份还原一下」「怎么恢复备份」这类说法也回恢复页那一句（`KeeperCopy.elsewhere(.restore)`，文110）。
+        // 联网时放手（工具循环自己答）。判据在 `KeeperRules.asksToRestoreBackup`，认词不改 1.0 的 `AssistantRouter`。
+        if !cloud, KeeperRules.asksToRestoreBackup(text) { return escalate(.elsewhere, .say(KeeperCopy.elsewhere(.restore, lang))) }
+
+        // 题 D13 · 文137：没联网时英文「Delete the coffee one」同中文「把咖啡那笔删了」进同一个入口（当作改 / 删，由 1.0 的单笔规则答：对上一笔 ⇒ 删那一笔的确认小票，对不上 / 对上很多 ⇒ 一句说清为什么）。
+        // 原来 1.0 的路由把这句判成设置类、答「Settings are behind the gear…」，答非所问。联网时放手（整句交工具循环）。判据在 `KeeperRules.deletesNamedEntry`，认词不改 1.0 的 `AssistantRouter`。
+        if !cloud, KeeperRules.deletesNamedEntry(text) { return try await editReply(text, w) }
+
         // F5（规格 §9 第 5 步）：撤销、收摊 —— 规则认，两个大脑都有；摆确认小票，按「好」才写。
         if KeeperRules.undoCommand(text) { return undoProposal(utterance: text, w) }
         if let back = KeeperRules.closeDayCommand(text) {
@@ -1082,6 +1092,9 @@ final class KeeperEngine: KeeperEngineProtocol {
 
     private func logReply(_ text: String, _ w: World) async throws -> KeeperOutcome {
         let lang = w.lang
+        // 1.1 · RULINGS 203（2026-12-16 补）：没联网时「别人替你付」的句子（「小王给我垫了 24」「Tom paid £20 for me」）不出草稿 —— 1.0 的「垫」= 报销，会记成别人欠我、方向反了；
+        // 走「读不出就说要联网」那条现成的（`outOfScope`）。联网时一个字不动（交给工具循环）。
+        if !cloud, SiriSentenceJudge.isPaidForYou(text) { return escalate(.outOfScope, .say(KeeperCopy.outOfScope(lang))) }
         let aaSaid = KeeperRules.mentionsAA(text)
         var parseText = aaSaid ? KeeperRules.strippingPeopleCount(text) : text
         // 第四轮 W1b（没联网那条路；联网时这句交给模型那一跳的原话一个字不动）：1.0 读不准的几种，交给它之前先在 v7 这一层处理掉
@@ -1113,7 +1126,11 @@ final class KeeperEngine: KeeperEngineProtocol {
             // ⑤ 「预算内买了双鞋 300」里的「预算内 / 超预算」是闲话（1.0 见了预算会把金额收起来）。
             parseText = KeeperRules.budgetRemarkStripped(KeeperRules.strippingAgainPrefix(KeeperRules.spelledOutDaysNormalized(parseText)))
         }
-        let lsd = try await modelIfReady().sentence(parseText, manager: w.manager, homeCurrency: w.home)
+        // 1.1 · 「替 / 帮 X 垫付了 120」：没联网时读出了替谁垫 ⇒ 交给 1.0 之前把「垫付」当「垫」看（`SiriSentenceJudge.readingText`，Siri 同一个函数；联网时不动）。
+        let lsdRead = try await modelIfReady().sentence(cloud ? parseText : SiriSentenceJudge.readingText(parseText), manager: w.manager, homeCurrency: w.home)
+        // 1.1 · 「帮 / 替 X 垫（付）」（RULINGS 第 202–204 条）：没联网时读出了 X ⇒ 档位改成借出、商户 = X，下面走现成的借出草稿（`lsd.kind == .loan` 那一支）——
+        // 和 Siri 那条路同一个函数（`SiriSentenceJudge`）、同一个规矩；公司 / 老板 / 报销这类词一律不读，照旧报销。联网时不动（联网记账靠工具循环，借出联网时本来就不接）。
+        let lsd = cloud ? lsdRead : SiriSentenceJudge.readingFrontedFor(lsdRead, utterance: text)
         // ⑥ 钱往外走（`KeeperRules.moneyGoesOut`）：没联网时 ⛔ 不记成进账；1.0 因为分不清方向收起来的金额，照句子里那一个数补上。
         // 第四轮 W13 跟进④：联网时这条补金额的路只有抽取明说 purchase / split_even、句里恰好一个像钱的数才开
         //（`KeeperCloudDraftRules.shapeOpensAmountFill`；没有 shape / 别的类照旧关着 ⇒ 升级）。
@@ -1214,20 +1231,29 @@ final class KeeperEngine: KeeperEngineProtocol {
 
         // 店：用户点名的店 > 规则 > 模型猜的分类。
         var shop: TransactionCategory?
+        // 下一版 · POST-1.0 7.9（题 105）：**猜出来的**几步（规则 / 云端抽取给的分类 / `lsd.category` 回落 / 历史回落）解析出的店是关着的 ⇒ 当没猜到、接着往下找；
+        // 全落空 = 没有店（卡上照旧让他挑）。不然草稿会停在关着的店上：卡上那一格是空的（`KeeperChatDraftPay.shop(for:)` 把关着的店当 nil）、
+        // 按「记」又被拒（`AssistantPreviewDraftPay.check` 抛 shopClosed）。用户点名的几步（`explicitShop` / `categoryWasUserSelected` / `mentionedShop`）不动。
+        // 历史回落读的是这家商家**最近一张**小票的店（`KeeperFacts.historyShop`，别处也在用，⛔ 不改它）：规则指向的店关了，那张小票多半就在那家店里，所以这里也要判。
+        func guessedShop(_ name: String) -> TransactionCategory? {
+            guard let found = ShopNaming.resolve(name, context: w.context), !found.isClosed else { return nil }
+            return found
+        }
         // 第四轮 W13 跟进②：联网时句里只是出现了店名（「taxi home」的 home）、没明说记到哪家店 ⇒ 抽取给的分类先说了算（规则仍在它前面）；
         // 明说了的照旧用户说了算。没联网照旧。
         // 「明说」的判法与工具路线（`propose_receipt` 的 `shop`）共用 `KeeperCloudDraftRules.explicitShop`。
         let explicitShop = cloud ? KeeperCloudDraftRules.explicitShop(text, shops: w.shops) : nil
         let cloudShop = cloud && explicitShop == nil
-            ? model.cloudExtraction(text)?.log["category"].flatMap { ShopNaming.resolve($0, context: w.context) } : nil
+            ? model.cloudExtraction(text)?.log["category"].flatMap { guessedShop($0) } : nil
         if let explicitShop { shop = KeeperFacts.shop(named: explicitShop, context: w.context) }
         if shop == nil, cloudShop == nil, lsd.categoryWasUserSelected, let c = lsd.category { shop = ShopNaming.resolve(c, context: w.context) }
         if shop == nil, cloudShop == nil, let named = KeeperRules.mentionedShop(text, shops: w.shops) { shop = KeeperFacts.shop(named: named, context: w.context) }
-        if shop == nil, let merchant, let rule = w.manager.matchingRule(for: merchant) { shop = ShopNaming.resolve(rule.category, context: w.context) }
+        // 规则指向一家已经关掉的店 ⇒ 当这条规则没命中（`openShopRule`，其余几步的「关着的店当没猜到」见上面 `guessedShop`）。
+        if shop == nil, let merchant, let rule = w.manager.openShopRule(for: merchant) { shop = guessedShop(rule.category) }
         if shop == nil, let cloudShop { shop = cloudShop }
-        if shop == nil, let c = lsd.category { shop = ShopNaming.resolve(c, context: w.context) }
+        if shop == nil, let c = lsd.category { shop = guessedShop(c) }
         if shop == nil, let merchant, let last = KeeperFacts.historyShop(merchant: merchant, context: w.context) {
-            shop = ShopNaming.resolve(last, context: w.context)
+            shop = guessedShop(last)
         }
 
         var stickers = KeeperRules.stickers(in: text)
@@ -1330,7 +1356,8 @@ final class KeeperEngine: KeeperEngineProtocol {
         }
         let foreign = code != w.home.uppercased() ? code : nil
         let extras = KeeperCopy.draftExtras(stickers: draft.stickers.subtracting([.aa]), warrantyUntil: draft.warrantyUntil,
-                                            foreign: foreign, home: w.home, day: draft.date, now: w.now, lang)
+                                            foreign: foreign, day: draft.date, now: w.now,
+                                            lateEntryStamps: StreetSettings.lateEntryStamps, lang)
         guard !extras.isEmpty else { return base }
         return base + (lang.hasPrefix("zh") ? "" : " ") + extras
     }
@@ -1590,14 +1617,13 @@ final class KeeperEngine: KeeperEngineProtocol {
                                            delta: delta, billingDay: billingDay, limit: query.merchant == nil ? limit : nil,
                                            left: left, code: code, lang)
             let others = totals.filter { $0.currency.uppercased() != code }
-            // 别的币种（第五轮 R5A · UI-SPEC §3.24 第 1–5 条，对所有答案卡都一样）：那一句说主币种的名字「不和英镑相加」（不说代号 GBP）；
-            // 卡上大数下面单起一行（稿图 187 的写法「另有 €40 · 1 张 · 不和英镑相加」）、行接在主币种后面（`cardOthers` / `answerIDs`）。
+            // 别的币种（第五轮 R5A · UI-SPEC §3.24 第 1–5 条，对所有答案卡都一样）：那一句末尾另起一句「另有 ¥1,840。」；
+            // 卡上大数下面单起一行（稿图 187 的写法「另有 €40 · 1 张」）、行接在主币种后面（`cardOthers` / `answerIDs`）。文59 / 文60：两处都不再说不和主币种相加。
             var cardOthers: KeeperAnswerOthers?
             var answerIDs = receiptIDs
             if !others.isEmpty {
                 let list = others.map { t in KeeperMoney.exact(t.total, t.currency) }.joined(separator: " · ")
-                let apart = KeeperAnswerCurrencyCopy.keptApart(code, lang)
-                let clause = L("另有 \(list)，\(apart)。", " Plus \(list), \(apart).", lang)
+                let clause = L("另有 \(list)。", " Plus \(list).", lang)
                 text += clause
                 say += clause
                 let foreign = spendRows.filter { $0.currencyCode.uppercased() != code }
@@ -1851,8 +1877,7 @@ final class KeeperEngine: KeeperEngineProtocol {
             return escalate(.cutFeature, .say(KeeperCopy.cutFeature(lang)))
         }
         // 候选全都在同一处办（「每月房租 800」的几条全是固定账单）⇒ 不用等模型挑，直接指路。
-        if let first = options.first, let place = KeeperRules.elsewhere(forCapability: first),
-           options.allSatisfy({ KeeperRules.elsewhere(forCapability: $0) == place }) {
+        if let place = KeeperRules.elsewhere(forCandidates: options, text: text) {
             return escalate(.elsewhere, .say(KeeperCopy.elsewhere(place, lang)))
         }
         let key: String?

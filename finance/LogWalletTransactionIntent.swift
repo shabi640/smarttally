@@ -220,7 +220,8 @@ struct LogWalletTransactionIntent: AppIntent {
                 draft: draft,
                 rule: .none,               // ⛔ 自动化路径绝不写规则表（毒化前科）
                 isAutoRecord: true,
-                categoryIsExplicit: false)
+                categoryIsExplicit: false,
+                source: ReceiptSource.shortcut)
         } catch {
             walletLogger.error("🍎 save failed (\(String(describing: type(of: error)), privacy: .public))")
             throw error

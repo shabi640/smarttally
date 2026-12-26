@@ -7,7 +7,7 @@
 //    （第四轮 W2，审查清单 B10-1：原来照样带着，模型会当成固定进账的合计）。
 //    ⛔ 不算年化（`RecurringAnnualized` v7 没有调用方，规格「不许做的」）：被问「一年要多少」只有每月合计，模型不许自己乘 12。
 //  · get_shops：店的管理（29）—— `ShopsEngine.openShops` / `closedShops` + `StreetEngine.shops(currency:)` 的本期金额与次数、店的额度（`monthlyLimit`）。
-//  · get_rules：规则页（57）—— `RulesEngine.groups`（页面的顺序）/ `search`。⛔ 不返回「用过 N 次」（`hitCount` 在生产里恒为 0，规格清单 `num.rule_hit_count`）。
+//  · get_rules：规则页（57）—— `RulesEngine.groups`（页面的顺序）/ `search`。⛔ 不返回「用过 N 次」（`hitCount` 是记账时规则替你定了店的累计数，只在规则页上看；规格清单 `num.rule_hit_count` 要求这个接口不出它）。
 //
 
 import Foundation

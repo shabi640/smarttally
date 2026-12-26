@@ -69,6 +69,10 @@ OVERRIDES = {
     # 第四轮 W8（审查清单 B3「比去年同期」「和上上个月比」）：规格只有 none / previous；加 year_ago 与 range（第二段见 EXTRA_PARAMS）。
     "get_spending.compare": {"type": "string", "enum": ["none", "previous", "year_ago", "range"]},
     "propose_setting.value": {"type": ["integer", "string", "boolean"]},
+    # 1.1（所有者 2026-12-05「直接不要声音了」）：设置里的音效开关没了，key 的枚举去掉 sound。规格（interfaces.json）⛔ 不改，所以在这里订正，
+    # 记在 docs/v7/ai/AI-CONTRACTS.md §2.2 的订正表。relay/ 不动：转发服务要继续兼容审核中的 1.0（它还会发带 sound 的定义），relay 不看工具内容。
+    "propose_setting.key": {"type": "string", "enum": ["billing_day", "home_currency", "close_reminder", "location_on_receipts",
+                                                       "late_entry_stamps", "board_weekly"]},
     "propose_budget.amount": {"type": ["number", "null"]},
     # `find_receipts.fields` 不再订正：用户 11-11 晚裁定地点名（place）、付款卡名（card）交给联网的掌柜（RULINGS F2-7），
     # 取值表照规格原样（time|note|tags|kind|card|place|source|created），与 App 侧 `AssistantRow.Field` 一致。

@@ -134,11 +134,11 @@ struct W18FollowUpTests {
 
     @Test func withdrawnLineCountsTheCards() {
         #expect(KeeperConversationCopy.withdrawn(hasPendingCard: true, "en")
-                == "Online access is off, so I stopped here and sent nothing more. The card above still works.")
+                == "Online access is off, so I stopped here and sent nothing more. The card below still works.")
         #expect(KeeperConversationCopy.withdrawn(pendingCards: 1, "en")
-                == "Online access is off, so I stopped here and sent nothing more. The card above still works.")
+                == "Online access is off, so I stopped here and sent nothing more. The card below still works.")
         #expect(KeeperConversationCopy.withdrawn(pendingCards: 2, "en")
-                == "Online access is off, so I stopped here and sent nothing more. The cards above still work.")
+                == "Online access is off, so I stopped here and sent nothing more. The cards below still work.")
         #expect(KeeperConversationCopy.withdrawn(pendingCards: 2, "zh-Hans")
                 == KeeperConversationCopy.withdrawn(hasPendingCard: true, "zh-Hans"), "中文不用改")
         #expect(KeeperConversationCopy.withdrawn(pendingCards: 0, "en") == KeeperConversationCopy.withdrawn(hasPendingCard: false, "en"))

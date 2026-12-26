@@ -44,7 +44,7 @@ enum StreetMoney {
     /// 带符号的整数差「+£86」「−£40」「£0」（比上月同期）。
     static func signedWhole(_ value: Double, _ code: String) -> String { STMoney.signed(value, code) }
 
-    /// 「≈ 只是参考」的折算（25 屏「≈ £310」「≈ £2.6」「≈ £20」）：≥ 100 取整，否则一位小数、去掉「.0」。
+    /// 「≈」的折算（25 屏「≈ £310」「≈ £2.6」「≈ £20」）：≥ 100 取整，否则一位小数、去掉「.0」。
     static func approx(_ value: Double, _ code: String) -> String { STMoney.approx(value, code) }
 
     /// 千分位：1,318（章、张数）。

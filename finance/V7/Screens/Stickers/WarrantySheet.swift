@@ -11,19 +11,20 @@
 //  · BOUGHT / UNTIL〔改〕/「自己填」：就地展开系统日历（同 40 屏「更早 · 选个日期」），展开时暂时收起芯片和开关那两行（不然面板比屏幕高）；
 //    芯片 = 买的日子 + N 年（`StickerEngine.until`），改买的日子时亮着的芯片跟着挪。
 //  · SERIAL：点了就地输入（系统键盘，U2 的 `ReceiptTextField`），可不填。
-//  · PHOTO：有照片〔看〕→ 全屏看（换一张 / 不要了）；没有〔拍〕（相机，模拟器没有就不摆）〔选〕（`PhotosPicker`）。
+//  · PHOTO：用共用的 `PhotoAttachRow`（`Screens/Photos/PhotoAttach.swift`，A6 小票页也用它）：有照片〔看〕→ 全屏看（换一张 / 不要了）；
+//    没有〔拍〕（相机，模拟器没有就不摆）〔选〕（`PhotosPicker`）。
 //    选好就存进 `PhotoStore`（Documents/Photos），按「保存」才写进这一件；取消 / 没用上的这一趟新存的照片删掉，原来那张不删（撤销要用）。
 //  · 底下：「坏了修过 · 记一笔」→ 收弹层 + push 06 进店（原来那家店、备注「洗衣机维修」，金额自己填）；
 //    「过保了 · 收起来」→ `archiveWarranty`；「删除」（简报要的橙色删除，稿图没画 ⇒ 接在 foot 末尾）→ 按钮行换成「算了 / 删掉」再确认一次 → `deleteWarranty`；
 //    过保收着的那件：foot 换成「放回保修柜」（保到的日子还没过才给）· 删除。
 //  · 新登记一件（67 右上 ＋ / dock）：多 NAME、PRICE 两格，按钮「登记」→ `addWarranty`；没有 foot。
 //  每一下写入都是可撤销的回执（E6）。
+//  题 400（所有者选 A，设计 D2 第 8 条）：按钮行进 `STBottomSheet` 的 `buttons:`、foot 进 `footParts:`，一起钉在弹层底；键盘起来时落在键盘顶上，
+//  中间放不下时只有中段能滑。没键盘时（402 放得下）一个像素不变。
 //
 
 import SwiftUI
 import SwiftData
-import PhotosUI
-import UIKit
 
 struct WarrantySheet: View {
     let target: WarrantyLocalSheet
@@ -100,10 +101,12 @@ private struct WarrantySheetBody: View {
     var body: some View {
         let lang = AppLanguage.current
         let now = StreetClock.now()
-        STBottomSheet(title: title(lang), sub: sub(lang, now: now)) {
+        STBottomSheet(title: title(lang), sub: sub(lang, now: now),
+                      footParts: snap != nil && !confirmDelete ? footParts(lang, now: now) : []) {
             StickerFailLine(text: failed ?? (draft.datesValid ? nil : StickerCopy.badDates(lang)))
             WarrantyFields(draft: $draft, picking: $picking, staged: $staged, isNew: item == nil, lang: lang, now: now,
-                           source: linked?.line, onOpenSource: openSource)
+                           source: linked?.line, onOpenSource: openSource,
+                           onPhotoSaveFailed: { failed = StickerCopy.paperJam() })
             if let picking {
                 WarrantyDatePicker(draft: $draft, field: picking, lang: lang, now: now)
             } else {
@@ -117,10 +120,9 @@ private struct WarrantySheetBody: View {
             if confirmDelete {
                 STNote(StickerCopy.deleteWarning(linked: snap?.transactionID != nil, lang: lang), center: true, color: ST.Color.orange)
             }
-            STButtonRow { buttons(lang) }
-            if snap != nil && !confirmDelete {
-                STSheetFoot(parts: footParts(lang, now: now))
-            }
+        } buttons: {
+            // 钮行和底下那行小字钉在弹层底（题 400 A，同 32 改名 / 16b 导出）：键盘起来时落在键盘顶上
+            buttons(lang)
         }
     }
 
@@ -291,6 +293,8 @@ private struct WarrantyFields: View {
     /// 来源小票那一行（贴「保」来的才有）：「No.0133 · Apple £89.00」。
     var source: String? = nil
     var onOpenSource: () -> Void = {}
+    /// 照片存不进去（题 464 B）：弹层上方那条失败线放现成的「出票口卡纸了，再来一次」。
+    var onPhotoSaveFailed: () -> Void = {}
 
     var body: some View {
         STFields(tight: true) {
@@ -305,7 +309,10 @@ private struct WarrantyFields: View {
             if isNew {
                 WarrantyPriceField(text: $draft.price, lang: lang)
             }
-            WarrantyPhotoRow(fileName: $draft.photoFileName, staged: $staged, lang: lang)
+            PhotoAttachRow(fileName: draft.photoFileName, valueText: StickerCopy.photoValue(lang), lang: lang,
+                           onReplace: { name in staged.append(name); draft.photoFileName = name },
+                           onRemove: { draft.photoFileName = nil },
+                           onSaveFailed: onPhotoSaveFailed)
             if let source {
                 Button(action: onOpenSource) {
                     STField(k: "RECEIPT", v: source, tight: true) { STTag(StickerCopy.view(lang), style: .ghost) }
@@ -342,74 +349,6 @@ private struct WarrantyPriceField: View {
         }
         .keyboardType(.numbersAndPunctuation)
         .submitLabel(.done)
-    }
-}
-
-/// PHOTO 一行：有照片〔看〕；没有〔拍〕〔选〕。
-private struct WarrantyPhotoRow: View {
-    @Binding var fileName: String?
-    @Binding var staged: [String]
-    let lang: String
-
-    @State private var pickerItem: PhotosPickerItem?
-    @State private var showCamera = false
-    @State private var showViewer = false
-
-    var body: some View {
-        let has = fileName.map(PhotoStore.exists) ?? false
-        Group {
-            if has {
-                Button { showViewer = true } label: {
-                    STField(k: "PHOTO", v: StickerCopy.photoValue(lang), tight: true) {
-                        STTag(StickerCopy.view(lang), style: .ghost)
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(STPressStyle())
-                .stTouchTarget()
-            } else {
-                STField(k: "PHOTO", v: nil, placeholder: StickerCopy.photoPlaceholder(lang), tight: true) {
-                    HStack(spacing: 4) {
-                        if WarrantyCameraPicker.isAvailable {
-                            Button { showCamera = true } label: { STTag(StickerCopy.snap(lang), style: .ghost) }
-                                .buttonStyle(STPressStyle())
-                                .stTouchTarget()
-                        }
-                        PhotosPicker(selection: $pickerItem, matching: .images) {
-                            STTag(StickerCopy.pick(lang), style: .ghost)
-                        }
-                        .buttonStyle(STPressStyle())
-                        .stTouchTarget()
-                    }
-                }
-            }
-        }
-        .onChange(of: pickerItem) { _, item in load(item) }
-        .fullScreenCover(isPresented: $showCamera) {
-            WarrantyCameraPicker { image in if let image { store(image) } }
-                .ignoresSafeArea()
-        }
-        .fullScreenCover(isPresented: $showViewer) {
-            WarrantyPhotoViewer(fileName: fileName ?? "", lang: lang,
-                                onRemove: { fileName = nil },
-                                onReplace: { store($0) })
-        }
-    }
-
-    private func load(_ item: PhotosPickerItem?) {
-        guard let item else { return }
-        Task { @MainActor in
-            if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-                store(image)
-            }
-            pickerItem = nil
-        }
-    }
-
-    private func store(_ image: UIImage) {
-        guard let name = try? PhotoStore.save(image) else { return }
-        staged.append(name)
-        fileName = name
     }
 }
 
@@ -461,92 +400,6 @@ private struct WarrantyYearsChips: View {
                 picking = .until
             } else if let n = Int(item.id.dropFirst()) {
                 draft.setYears(n)
-            }
-        }
-    }
-}
-
-
-// MARK: - 相机 / 看照片
-
-/// 拍一张（`UIImagePickerController` 的相机；模拟器没有相机就不摆这颗）。
-struct WarrantyCameraPicker: UIViewControllerRepresentable {
-    static var isAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
-
-    var onDone: (UIImage?) -> Void
-    @Environment(\.dismiss) private var dismiss
-
-    func makeUIViewController(context: Context) -> UIImagePickerController {
-        let vc = UIImagePickerController()
-        vc.sourceType = .camera
-        vc.delegate = context.coordinator
-        return vc
-    }
-
-    func updateUIViewController(_ vc: UIImagePickerController, context: Context) {}
-
-    func makeCoordinator() -> Coordinator { Coordinator(self) }
-
-    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let parent: WarrantyCameraPicker
-        init(_ parent: WarrantyCameraPicker) { self.parent = parent }
-
-        func imagePickerController(_ picker: UIImagePickerController,
-                                   didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            parent.onDone(info[.originalImage] as? UIImage)
-            parent.dismiss()
-        }
-
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-            parent.onDone(nil)
-            parent.dismiss()
-        }
-    }
-}
-
-/// 全屏看发票照片：换一张（`PhotosPicker`）/ 不要了 / 好。
-private struct WarrantyPhotoViewer: View {
-    let fileName: String
-    let lang: String
-    var onRemove: () -> Void
-    var onReplace: (UIImage) -> Void
-
-    @Environment(\.dismiss) private var dismiss
-    @State private var pickerItem: PhotosPickerItem?
-
-    var body: some View {
-        VStack(spacing: 16) {
-            if let image = PhotoStore.load(fileName) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                Spacer()
-            }
-            HStack(spacing: 10) {
-                PhotosPicker(selection: $pickerItem, matching: .images) {
-                    STButton(L("换一张", "Replace", lang), style: .paper, small: true, expand: true).label
-                }
-                .buttonStyle(STPressStyle())
-                STButton(L("不要了", "Remove", lang), style: .danger, small: true, expand: true) {
-                    onRemove()
-                    dismiss()
-                }
-                STButton(StickerCopy.done(lang), style: .lime, small: true, expand: true) { dismiss() }
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 16)
-        }
-        .background(ST.Color.black.ignoresSafeArea())
-        .onChange(of: pickerItem) { _, item in
-            guard let item else { return }
-            Task { @MainActor in
-                if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-                    onReplace(image)
-                }
-                pickerItem = nil
-                dismiss()
             }
         }
     }

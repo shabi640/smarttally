@@ -59,7 +59,7 @@ struct KeeperAnswerCardView: View {
 }
 
 /// `.ans.cmp`：答案卡的黑块。钱两个方向都有时（`split`，第四轮 W12 · 稿图 174 `.ans.cmp.two`）大数那一行换成几栏、口径小字换成那一栏的小字。
-/// 别的币种（第五轮 R5A · 稿图 187）：大数下面单起一行 `.s2`「另有 €40 · 1 张 · 不和英镑相加」（`also`；分栏的卡写在栏下，这里给 nil），
+/// 别的币种（第五轮 R5A · 稿图 187）：大数下面单起一行 `.s2`「另有 €40 · 1 张」（`also`；分栏的卡写在栏下，这里给 nil），
 /// 口径小字（有的话）接在它下面。
 struct KeeperAnswerBlock: View {
     let k: String
@@ -95,6 +95,8 @@ struct KeeperAnswerBlock: View {
 }
 
 /// `.v`：大数 + 旁边那一句，首行基线对齐。大数英文 34（kit.css `html[lang="en"] .ans.cmp .v > b { font-size: 34px }`）。
+/// 位数多时（宽二）照黑块同一条判法（`STTodayBigFit`）：右边剩下的宽（行宽 − 大数 − 10）放得下旁边那句里最宽的一小段 = 原来那一行（一个像素不变，旁边那句照旧在右边折行）；
+/// 放不下 = 旁边那句整个挪到大数下面（靠左，间距 6，折行还是 `STFoldText` 那一套）；大数自己比一行还宽才一档一档缩。
 struct KeeperAnswerBigLine: View {
     let big: String?
     let text: KeeperSay
@@ -102,25 +104,73 @@ struct KeeperAnswerBigLine: View {
 
     @Environment(\.stEnglish) private var en
 
+    private var fullSize: CGFloat { en ? 34 : 38 }
+    private var shrunkSizes: [CGFloat] { stride(from: Int(fullSize) - 2, through: 16, by: -2).map { (v: Int) -> CGFloat in CGFloat(v) } }
+
+    private func bigText(_ big: String, _ size: CGFloat) -> some View {
+        Text(verbatim: big)
+            .stType(.display(size, lh: 1, em: 0.01))
+            .foregroundStyle(light ? ST.Color.black : ST.Color.lime)
+            .lineLimit(1)
+            .fixedSize()
+    }
+
+    private var side: some View {
+        KeeperAnswerSideText(text: text, boldColor: light ? ST.Color.black : ST.Color.white)
+            .foregroundStyle(light ? ST.Color.hex(0x4F4E4A) : ST.Color.hex(0xE4E2DA))
+    }
+
+    private func below(_ big: String, _ size: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: STTodayBigFit.stackGap) {
+            bigText(big, size)
+            side.frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            if let big {
-                Text(verbatim: big)
-                    .stType(.display(en ? 34 : 38, lh: 1, em: 0.01))
-                    .foregroundStyle(light ? ST.Color.black : ST.Color.lime)
-                    .lineLimit(1)
-                    .fixedSize()
+        if let big {
+            let minSide: CGFloat? = STTodayBigFit.minSegmentWidth(side: text.text, style: .sans(.medium, 12, lh: 1.45))
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    bigText(big, fullSize)
+                    side.frame(minWidth: minSide, idealWidth: minSide, maxWidth: .infinity, alignment: .leading)
+                }
+                below(big, fullSize)
+                ForEach(shrunkSizes, id: \.self) { (size: CGFloat) in
+                    below(big, size)
+                }
             }
-            STRich.text(STRich.runs(text.text, bold: text.bold), boldFont: STType.sans(.black, 12, lh: 1.45).font,
-                        boldColor: light ? ST.Color.black : ST.Color.white)
-                .stType(.sans(.medium, 12, lh: 1.45))
-                .foregroundStyle(light ? ST.Color.hex(0x4F4E4A) : ST.Color.hex(0xE4E2DA))
-                .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                side.frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 }
 
-/// `.s2`：黑块底下那行小字（口径 /「两个方向各算各的」/ 别的币种「另有 €40 · 1 张 · 不和英镑相加」）。
+/// 大数旁边那一句（500 12 / 1.45，加粗段 900）：原来的 `STRich.text`；一行放不下时（所有宽都接，`wideJudged: true`：402 及更宽系统折得合规 / 判不准留原视图）（大数占去一半宽，这一句只剩 127–145 点）只在「 · 」后折（W1：「·」留在上一行行尾、
+/// 一段之内不断；一段自己比一行宽才在段里折，W2 / W3 照守），排成「39 receipts ·」/「newest first」，不再「…newest」/「first」（compact-switch I A11，设计 DA §3 第一类）。
+/// `STFoldText` + `STFoldRich`：带「 · 」的串窄屏上一行放不下就按规矩排；一块一块摆时每块带着自己那段的字重 / 颜色；读屏标签 = 原句。
+/// `hyphen: .whenSplit`：没有「 · 」的整句里有带连字符的词时，系统折得合规就留原视图。
+struct KeeperAnswerSideText: View {
+    let text: KeeperSay
+    let boldColor: Color
+
+    private var style: STType { .sans(.medium, 12, lh: 1.45) }
+    private var boldStyle: STType { .sans(.black, 12, lh: 1.45) }
+
+    private func original() -> some View {
+        STRich.text(STRich.runs(text.text, bold: text.bold), boldFont: boldStyle.font, boldColor: boldColor).stType(style)
+    }
+
+    var body: some View {
+        STFoldText(text.text, style: style, hyphen: .whenSplit,
+                   rich: text.bold.isEmpty ? nil : STFoldRich(text.text, bold: text.bold, color: boldColor, font: boldStyle.font, boldStyle: boldStyle),
+                   wideJudged: true, original: original())
+    }
+}
+
+/// `.s2`：黑块底下那行小字（口径 /「两个方向各算各的」/ 别的币种「另有 €40 · 1 张」）。
 struct KeeperAnswerSmallNote: View {
     let text: String
     let light: Bool

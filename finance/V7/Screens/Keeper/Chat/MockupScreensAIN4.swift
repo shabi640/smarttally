@@ -110,7 +110,7 @@ enum MockupScreensAIN4 {
 
         // ③ 改额度，在回执页（52）上撤：灰卡「14:42 改的 · 14:50 在回执页撤了」，底下不添「已撤」。
         let said3 = L("咖啡额度改成 150", "Set coffee limit to 150", lang)
-        guard let limit = try? ShopsEngine.setLimit(coffee, amount: 150, actor: .keeper, context: context) else { return }
+        guard let limit = try? ShopsEngine.setLimit(coffee, amount: MockupLongSum.ls(150), actor: .keeper, context: context) else { return }
         done(limit, 14, 42)
         // 规则那条路收成的回执卡：章「已改」、标题 = 那条回执的标题（`KeeperChatMapper.proposal`）；小字撤了之后换成灰卡那两段，这里不另给。
         let limitRow = KeeperStubCopy.done(stamp: KeeperChatCopy.stampEdited(lang), title: L(zh: limit.titleZh, en: limit.titleEn, lang),

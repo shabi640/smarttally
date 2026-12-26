@@ -10,14 +10,14 @@
 //  · AA：三段 —— 一共 / 我的那份（记进店 · 电力扣这个）/ 欠条 ×N〔钱庄〕（绿色 +）；底下「吃饭铺本月 +£24 │ 钱庄 · 别人欠我 +£72」
 //    「谁还了去钱庄点一下 │ 催一下：分享一张欠条图」。
 //  · 别人付的 AA（113，UI-SPEC §3.20）：两段 —— 我的那份〔我的那份〕/ 欠条 ×1〔钱庄〕〔我欠〕；底下「LOGGED · 钱还没出去 £24.00」
-//    （不印 PAID，两行不相加）；两行小字；点欠条那一行进那张欠条（96），点第一行进这张小票（119）。字在 `OwedShareReceiptFace`。
+//    （不印 PAID，底下那行印我的那份）；两行小字；点欠条那一行进那张欠条（96），点第一行进这张小票（119）。字在 `OwedShareReceiptFace`。
 //    这张的「撤销」撤完回到刚才那张进店页（稿图 §3.13：113「撤销」→ 97；08 / 19 照旧只收起）。
 //  · 钱庄的行（进账 / 借还）：一行 + RECEIVED / PAID（钱进来的绿色 +）。
 //  「+N 章」= 这张小票上现在还算数的章（stamp + noteStamp）；写了一句当场 +1（UI-SPEC §8「写了一句」）。
 //  ⚠️ 稿图 08 印的是「+1 章」+「写一句再 +1 章」，而那张小票自己就带着备注「下午和同事」（夹具 seedAfterKeeperEntry 也发了两枚章）——
 //     稿图自相矛盾，这里照数据印「+2 章」、不印「写一句再 +1 章」（写进 U2-NOTES ③）。
-//  · 打印音 + 一下震动（E7 `PrintSound` / `Haptics`，音效开关关着不响）；当天第二张起 1.2 秒自动收起（UI-SPEC 08「状态」），
-//    碰过它（点了写一句）就不收；稿图模式（夹具）不自动收、不出声。
+//  · 一下震动（E7 `Haptics`；1.1 起没有声音）；当天第二张起 1.2 秒自动收起（UI-SPEC 08「状态」），
+//    碰过它（点了写一句）就不收；稿图模式（夹具）不自动收、不震。
 //  · 「撤销」= 把这次付款退回去（`ReceiptWriter.undoPayment`：付款那条回执 + 顺手学的规则）；「好」= 收起。
 //
 
@@ -142,11 +142,10 @@ struct PrintedReceiptOverlay: View {
         }
     }
 
-    /// 出票：音 + 震动；当天第二张起 1.2 秒自动收起（刚付的才算；夹具 / 稿图模式不出声不收）。
+    /// 出票：震动；当天第二张起 1.2 秒自动收起（刚付的才算；夹具 / 稿图模式不震不收）。
     private func arrive(tx: Transaction) async {
         let fresh = ReceiptWriter.lastPayment?.receiptID == receiptID && !SharedModelContainer.shared.isMockupFixture
         guard fresh else { return }
-        PrintSound.play()
         Haptics.stamp()
         let today = StreetEngine.todayReceipts(currency: tx.currencyCode, context: context)
         guard today.count >= 2 else { return }

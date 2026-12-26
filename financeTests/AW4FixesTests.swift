@@ -167,8 +167,8 @@ struct AW4DoorACountTests {
 
     /// 卡停在屏幕上的时候，那几笔在别处全收进了已结清（借出借入页按了门 B「算了」—— 余额不变，卡上那道余额闸拦不住）。
     /// 修前：还款那一行照写、它自己成了「这一批」的那 1 笔；修后它生来就结清、不进这一批 ⇒ 照写就是一行没有撤销凭据的还款，
-    /// 所以一个字都不写、说「这些账已经都收进已结清了」（与预览那一侧的 `.alreadyFiled` 同一句）。
-    @Test("卡停在屏幕上时那几笔在别处全归档了 ⇒ 门 A 一个字都不写，说的是「已经都收进已结清」")
+    /// 所以一个字都不写、说「这些欠条已经都结清了」（与预览那一侧的 `.alreadyFiled` 同一句）。
+    @Test("卡停在屏幕上时那几笔在别处全归档了 ⇒ 门 A 一个字都不写，说的是「这些欠条已经都结清了」")
     func staleCardWithNothingLeftToFileWritesNothing() throws {
         let (defaults, suite) = makeDefaults()
         defer { dropDefaults(suite) }

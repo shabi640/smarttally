@@ -33,6 +33,8 @@ struct TaxboxPage: View {
     @State private var lastNoteTarget: UUID?
     /// 库存了一次 +1，页面重画（数都是现读的）。
     @State private var version = 0
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
 
     init() {}
 
@@ -43,7 +45,7 @@ struct TaxboxPage: View {
         let m = TaxboxModel.load(year: year ?? StickerEngine.currentTaxYear(now: now), onlyClaimed: onlyClaimed,
                                  onlyOnline: onlyOnline, expanded: expanded, context: context, now: now, lang: lang)
         STPage(full: true) {
-            STBackHeader(back: router.channel.title(english: en), title: StickerCopy.taxboxTitle(lang), tool: "export",
+            STBackHeader(back: router.backLabelChannel.title(english: en), title: StickerCopy.taxboxTitle(lang), tool: "export",
                          onBack: { router.pop() }, onTool: { router.present(.taxExport(taxYear: m.year)) })
             STBlackBlock(k: m.key, big: m.big, bigPlaceholder: m.bigPlaceholder, side: m.side,
                          capL: STStripPart(m.capL), capR: STStripPart(m.capR)) {
@@ -55,17 +57,18 @@ struct TaxboxPage: View {
                           onNote: { noteTarget = $0 },
                           onToggle: { expanded.toggle() })
             STNote(StickerCopy.taxboxNote(lang))
-            // 底部 dock 盖着的那一截：dock 54 高、离屏幕底 30、上面留 12；页面底部已经让过 home 条（34）。
-            Color.clear.frame(height: 54 + 30 + 12 - 34)
+            // 底部 dock 盖着的那一截：dock 54 高、离屏幕底 30（Duo 24，读 `stPane.dockBottom`）、上面留 12；页面底部已经让过 home 条（34）。
+            STDockTail()
         }
         .overlay(alignment: .bottom) {
-            STDock {
+            STDock(fades: scrollsDown) {
                 STButton(StickerCopy.exportDock(lang), icon: "export", style: .lime, expand: true) {
                     router.present(.taxExport(taxYear: m.year))
                 }
             }
             .ignoresSafeArea(.container, edges: .bottom)
         }
+        .stScrollsDown($scrollsDown)
         .overlay { noteSheetLayer }
         .onChange(of: noteTarget) { _, id in if let id { lastNoteTarget = id } }
         .onStickerDataChange { version &+= 1 }
@@ -171,7 +174,7 @@ private struct TaxNoteSheetBody: View {
             STFields {
                 // 一出来就弹系统键盘；夹具实拍不弹（共享模拟器上第一次弹键盘会盖一层系统引导，U2 撞过）。
                 ReceiptTextField(k: "REASON", text: $text, placeholder: StickerCopy.taxNotePlaceholder(lang),
-                                 ghost: StickerCopy.taxNoteGhost(lang),
+                                 ghost: StickerCopy.taxNoteGhost(lang), stacksGhost: true,
                                  autoFocus: !SharedModelContainer.shared.isMockupFixture, onCommit: save)
             }
             STFilters(items: [.label(StickerCopy.taxNoteOften(lang))] + often.map { STFilterItem.chip($0) }) { item in

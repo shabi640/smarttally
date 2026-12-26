@@ -75,7 +75,8 @@ struct BillPage: View {
         let _ = tick
         let form = currentForm()
         STPage(full: true) {
-            STBackHeader(back: BillCopy.backLabel(path: router.path, channel: router.channel, billID: billID),
+            STBackHeader(back: BillCopy.backLabel(path: router.path, channel: router.channel, billID: billID,
+                                                  revealed: router.backLabelChannel),
                          title: form?.title ?? BillCopy.pageTitle(), onBack: { router.pop() })
             if incomeMode {
                 incomeContent()

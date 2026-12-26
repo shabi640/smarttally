@@ -27,7 +27,7 @@ enum KeeperIOUOweCard {
 
     /// 那张卡。没有欠谁的 ⇒ nil（调用方照旧用钱庄的那张「你不欠谁的钱」）。
     /// 别的币种（第五轮 R5A · 稿图 187，UI-SPEC §3.24 第 1–4 条「对所有答案卡都一样」）：大数和张数只算主币种；别的币种的欠条
-    /// 大数下面单起一行「另有 €15 · 1 张 · 不和英镑相加」、行排在主币种后面（改之前这张卡只列主币种的，别的币种在卡上哪儿都看不见）。
+    /// 大数下面单起一行「另有 €15 · 1 张」、行排在主币种后面（改之前这张卡只列主币种的，别的币种在卡上哪儿都看不见）。
     static func card(context: ModelContext, now: Date, lang: String, home: String) -> KeeperAnswerCardModel? {
         let book = open(context: context, home: home)
         guard !book.rows.isEmpty else { return nil }
@@ -69,8 +69,8 @@ enum KeeperIOUOweCard {
 
     /// 掌柜那一句（稿图 94「你欠着 2 张，一共 £324：小王 £300，小李 £24。」；掌柜引擎那条路和稿图屏用，带工具那条路是模型自己说）。
     /// 名字按钱数从多到少（同一个人几张合起来）。
-    /// 别的币种（第五轮 R5A · UI-SPEC §3.24 第 5 条；卡上现在列着它们）：句末按人点名、说主币种的名字 ——
-    /// 「另有 Lucas €15.00，不和英镑相加。」（同 `KeeperBankAnswers.totals` 那一句的写法 `othersByNameClause`）。
+    /// 别的币种（第五轮 R5A · UI-SPEC §3.24 第 5 条；卡上现在列着它们）：句末按人点名 ——
+    /// 「另有 Lucas €15.00。」（同 `KeeperBankAnswers.totals` 那一句的写法 `othersByNameClause`；文60 起不再说不和主币种相加）。
     static func say(context: ModelContext, lang: String, home: String) -> String? {
         let book = open(context: context, home: home)
         guard !book.rows.isEmpty else { return nil }
@@ -79,7 +79,7 @@ enum KeeperIOUOweCard {
         let people = KeeperBankAnswers.byPerson(book.rows, code: code, lang)
         let list = people.map { "\($0.name) \(STMoney.compact($0.total, code))" }
         let n = book.rows.count
-        let others = KeeperBankCopy.othersByNameClause(KeeperBankAnswers.otherNames(book.others, lang), code: code, lang)
+        let others = KeeperBankCopy.othersByNameClause(KeeperBankAnswers.otherNames(book.others, lang), lang)
         return L("你欠着 \(n) 张，一共 \(total)：\(list.joined(separator: "，"))。",
                  "You owe on \(n == 1 ? "1 IOU" : "\(n) IOUs"), \(total) in total: \(list.joined(separator: ", ")).", lang) + others
     }

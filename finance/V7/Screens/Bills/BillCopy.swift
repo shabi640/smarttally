@@ -217,7 +217,10 @@ enum BillCopy {
     /// 别的入口（设置 → 固定账单 → 这一条，稿图 27 → 28）照旧「固定账单」。退场那一拍栈里已经没有这一页：栈空了就是从根上退的。
     /// 进账档撞上了已有的一条、点那一行进去改它（`.bill(那一条)` 压在 `.bill(newID)` 上）：返回回到的是「加一条」（草稿还在），
     /// 这条判断在下面按频道的判断之前。退场那一拍栈里已经没有这一页：栈顶就是加一条的页，也写「加一条」。
-    static func backLabel(path: [STRoute], channel: STChannel, billID: UUID, lang: String = AppLanguage.current) -> String {
+    /// `revealed`（iPhone Duo · D5b）：掌柜栈退空之后露出来的频道 —— 页面传 `router.backLabelChannel`。一格时它在掌柜频道里就是 `.keeper`，
+    /// 和原来写死的 `.keeper` 同一个值；两格时掌柜层退空露出右格的 `mainChannel`，字写那一格的名字（契约 §3.2 末条）。不给（旧调用、单测）= `.keeper`。
+    static func backLabel(path: [STRoute], channel: STChannel, billID: UUID, revealed: STChannel? = nil,
+                          lang: String = AppLanguage.current) -> String {
         if billID != BillPage.newID {
             if let index = path.lastIndex(of: .bill(billID)) {
                 if index > 0, path[index - 1] == .bill(BillPage.newID) { return addOne(lang) }
@@ -225,7 +228,7 @@ enum BillCopy {
                 return addOne(lang)
             }
         }
-        let keeper = STChannel.keeper.title(english: !lang.hasPrefix("zh"))
+        let keeper = (revealed ?? .keeper).title(english: !lang.hasPrefix("zh"))
         guard channel == .keeper else { return backToBills(lang) }
         if let index = path.lastIndex(of: .bill(billID)) { return index == 0 ? keeper : backToBills(lang) }
         return path.isEmpty ? keeper : backToBills(lang)

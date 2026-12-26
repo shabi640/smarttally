@@ -1,0 +1,5 @@
+{"src":"1113/shots/probe-in-land-kb.jsonl","seq":1,"t":0.642,"scene":"84368D76","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[],"occ":[],"hinge":null}
+{"src":"1113/shots/probe-in-land-kb.jsonl","seq":2,"t":0.874,"scene":"84368D76","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[[455.5,0,40,669,false]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":null}
+{"src":"1113/shots/probe-in-land-kb.jsonl","seq":3,"t":0.919,"scene":"84368D76","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[[455.5,0,40,669,false]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":"fullyOpen"}
+{"src":"1113/shots/probe-in-land-kb.jsonl","seq":4,"t":1.847,"scene":"84368D76","size":[951,669],"safe":[0,0,264,84],"bar":"trailing","div":[[455.5,0,40,669,false]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":"fullyOpen"}
+{"src":"1113/shots/probe-in-land-kb.jsonl","seq":5,"t":2.362,"scene":"84368D76","size":[951,669],"safe":[0,0,264,84],"bar":"trailing","div":[[455.5,0,40,669,false]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":"fullyOpen"}

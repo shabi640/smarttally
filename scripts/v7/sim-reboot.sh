@@ -29,4 +29,6 @@ t 90 xcrun simctl shutdown "$V7_SIM_UDID" >/dev/null 2>&1; echo "sim-reboot: shu
 t 90 xcrun simctl boot "$V7_SIM_UDID" >/dev/null 2>&1; echo "sim-reboot: boot rc=$?"
 t 240 xcrun simctl bootstatus "$V7_SIM_UDID" -b >/dev/null 2>&1; rc=$?
 echo "sim-reboot: bootstatus rc=$rc $(date '+%H:%M:%S')"
+# 开机后关掉 CoreSimulator 挂上的虚拟硬件键盘（不关就没有屏幕键盘；原因见 sim-hwkbd.sh）。它坏了只打一行警告、exit 0，不改这个脚本的退出码（仍是 bootstatus 的）
+bash scripts/v7/sim-hwkbd.sh "$V7_SIM_UDID" off
 exit $rc

@@ -49,7 +49,7 @@ struct KeeperDraftCardView: View {
             }
         }
         .animation(KeeperCardMotion.collapse(reduceMotion: reduceMotion), value: model.state)
-        .onChange(of: model.state) { old, new in KeeperCardMotion.feedback(from: old, to: new, sound: true) }
+        .onChange(of: model.state) { old, new in KeeperCardMotion.feedback(from: old, to: new) }
         .stDefaultMargin(top: pending ? 8 : 7)
     }
 }
@@ -121,7 +121,8 @@ struct KeeperDraftCardPaper: View {
 /// 草稿卡的页眉（`.rc .h` + `.rc.draft .h`，kit.css 193 / 832 / 889）：flex、两头对齐、中间没有 gap；mono 11 粗、字距 .12em（英文 .06）、
 /// 大写、#666，没有底下那条虚线。第四轮 W12 跟进：原来借确认小票的 `KeeperPaperHead`（HStack spacing 8 在 Spacer 两边各算一次、右边整句
 /// fixedSize），英文进账那句「INCOME · NOT SPENDING · NOT POWER」（几种草稿里最长）一来，左边只剩约 34pt，把「DRAFT」挤成「DRA…」。
-/// 现在：「DRAFT」任何时候不截断；两头中间至少 8pt；放不下时由右边那串让 —— 先把它的字距收到 0，再不行截它的尾。
+/// 现在：「DRAFT」任何时候不截断；两头中间至少 8pt；放不下时由右边那串让 —— 先把它的字距收到 0，再不行换成上下两行（都靠左：第一行「DRAFT」，
+/// 第二行右边那串，字距 0、只在「 · 」处折，一行放得下就一行；不再截尾，SE / 393 英文进账那句不会被截成「NOT POW…」）。
 /// 放得下的时候（中文、开销 / 还款的草稿、402pt 宽的英文进账）和原来逐像素同一个位置：左边贴左、右边贴右。
 struct KeeperDraftCardHead: View {
     let left: String
@@ -131,32 +132,41 @@ struct KeeperDraftCardHead: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            KeeperDraftCardHeadLine(left: left, right: right, rightTracking: nil, truncateRight: false)
-            KeeperDraftCardHeadLine(left: left, right: right, rightTracking: 0, truncateRight: false)
-            KeeperDraftCardHeadLine(left: left, right: right, rightTracking: 0, truncateRight: true)
+            KeeperDraftCardHeadLine(left: left, right: right, rightTracking: nil)
+            KeeperDraftCardHeadLine(left: left, right: right, rightTracking: 0)
+            stacked
         }
         .stType(.mono(11, bold: true, lh: 1.6, em: en ? 0.06 : 0.12, upper: true))
         .foregroundStyle(ST.Color.hex(0x666666))
     }
 }
 
-/// 页眉的一种排法：左边整句、至少 8pt、右边（可收字距 / 可截尾）。
+/// 页眉的第三种排法：上下两行、都靠左。
+extension KeeperDraftCardHead {
+    /// 右边那串的字样（字距 0，和第二种排法同一个宽；折行件要显式字样）。
+    static let stackedRightType = STType.mono(11, bold: true, lh: 1.6, em: 0, upper: true)
+
+    @ViewBuilder var stacked: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: left).lineLimit(1).fixedSize()
+            STFoldText(right, style: Self.stackedRightType, original: Text(verbatim: right).tracking(0).fixedSize())
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+/// 页眉的一种排法：左边整句、至少 8pt、右边（可收字距）。
 struct KeeperDraftCardHeadLine: View {
     let left: String
     let right: String
     /// nil = 跟外面（`.stType` 的字距）；0 = 收紧。
     let rightTracking: CGFloat?
-    let truncateRight: Bool
 
     var body: some View {
         HStack(spacing: 0) {
             Text(verbatim: left).lineLimit(1).fixedSize()
             Spacer(minLength: 8)
-            if truncateRight {
-                rightText.lineLimit(1).truncationMode(.tail).layoutPriority(1)
-            } else {
-                rightText.lineLimit(1).fixedSize()
-            }
+            rightText.lineLimit(1).fixedSize()
         }
     }
 
@@ -174,13 +184,54 @@ struct KeeperDraftCardTop: View {
     var cap: String? = nil
     var currency: KeeperDraftCardFace.CurrencyTag? = nil
 
-    var body: some View {
+    /// 大号金额的字号：38（原来的）；店招 + 8 + 金额一行放不下（位数多，宽一）就一档一档缩（每档 2，最小 16），不撑宽整张卡、不切数字。
+    static let fullSize: CGFloat = 38
+    /// 38 号那一档判「放得下」时多给的宽（点）：金额那段字的理想宽比看得见的字多出一截（左右字边距），英镑 SE 上差 1.5 点（85 英文：理想宽 267.5、一栏 266），
+    /// 原来的排法就是让它溢出栏、看不见（离卡边还有 13 点）；`ViewThatFits` 严格比大小会把它判成放不下、白缩一号。这一档的排法本身不动（和原来逐像素同一个位置）。
+    static let fullSizeSlack: CGFloat = 4
+    static let shrunkSizes: [CGFloat] = stride(from: 36, through: 16, by: -2).map { (v: Int) -> CGFloat in CGFloat(v) }
+
+    /// 放不下时往下试的几档：能折的先折（原字号）、再每档缩（折着缩）；不能折的就只缩（和原来一样）。
+    struct Step: Hashable { var size: CGFloat; var fold: Bool }
+    static func steps(canFold: Bool) -> [Step] {
+        (canFold ? [Step(size: fullSize, fold: true)] : []) + shrunkSizes.map { Step(size: $0, fold: canFold) }
+    }
+
+    private func line(_ size: CGFloat, fold: Bool) -> some View {
         HStack(alignment: .center, spacing: 8) {
             KeeperDraftCardSign(name: name, icon: icon)
             Spacer(minLength: 0)
-            KeeperDraftCardAmount(amount: amount, cap: cap, currency: currency)
+            KeeperDraftCardAmount(amount: amount, cap: cap, currency: currency, size: size, foldCap: fold)
         }
         .padding(.vertical, 6)
+    }
+
+    /// 金额底下那行小字有「 · 」才能折成两行（宽二：位数多时「my share · total VND 3,360,000」一行比金额还宽，先折再缩）。
+    private var canFold: Bool { cap?.contains(" · ") == true }
+
+    /// 最后的退路（宽三）：店招 + 金额一行连最小一档（16 号）都放不下（金额底下的币种那一行「GBP British pound」比金额宽，SE 上店招「Which shop?」加上它就超一栏：
+    /// 越南盾 / 韩元套的 85 英文，草稿是英镑、主币种不是，卡比聊天栏宽出 15 点）= 店招在上、金额块在下靠右，字号回到 38 起、一档档缩。
+    private func stacked(_ size: CGFloat, fold: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            KeeperDraftCardSign(name: name, icon: icon)
+            KeeperDraftCardAmount(amount: amount, cap: cap, currency: currency, size: size, foldCap: fold)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        .padding(.vertical, 6)
+    }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            KeeperDraftCardIdealSlack(slack: Self.fullSizeSlack).callAsFunction { line(Self.fullSize, fold: false) }
+            ForEach(Self.steps(canFold: canFold), id: \.self) { (step: Step) in
+                line(step.size, fold: step.fold)
+            }
+            stacked(Self.fullSize, fold: false)
+            // 两个 ForEach 用不同种类的 id（Step / 序号）：同一个 `ViewThatFits` 里 id 撞了会在 SizeFittingState.applyChildren 里崩（实拍 85 英 SE 越南盾）
+            ForEach(Array(Self.steps(canFold: canFold).enumerated()), id: \.offset) { (i: Int, step: Step) in
+                stacked(step.size, fold: step.fold)
+            }
+        }
     }
 }
 
@@ -189,23 +240,37 @@ struct KeeperDraftCardAmount: View {
     let amount: String
     let cap: String?
     var currency: KeeperDraftCardFace.CurrencyTag? = nil
+    /// 大号金额的字号（原来 38；位数多放不下时 `KeeperDraftCardTop` 一档一档往下试）。
+    var size: CGFloat = KeeperDraftCardTop.fullSize
+    /// 小字在「 · 」后折成两行、靠右（「·」留在上一行行尾）；读屏仍念原句。
+    var foldCap: Bool = false
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 0) {
             Text(verbatim: amount)
-                .stType(.display(38, lh: 1))
+                .stType(.display(size, lh: 1))
                 .foregroundStyle(ST.Color.black)
                 .fixedSize()
             if let currency {
                 KeeperDraftCardCurrency(tag: currency)
             }
             if let cap {
-                Text(verbatim: cap)
-                    .stType(.mono(9, lh: 1.2, em: 0.08))
-                    .foregroundStyle(ST.Color.hex(0x666666))
-                    .lineLimit(1)
-                    .fixedSize()
-                    .padding(.top, currency == nil ? 2 : 4)       // `.cur + small { margin-top: 4px }`
+                if foldCap {
+                    Text(verbatim: cap.replacingOccurrences(of: " · ", with: " ·\n"))
+                        .stType(.mono(9, lh: 1.2, em: 0.08))
+                        .foregroundStyle(ST.Color.hex(0x666666))
+                        .multilineTextAlignment(.trailing)
+                        .fixedSize()
+                        .accessibilityLabel(Text(verbatim: cap))
+                        .padding(.top, currency == nil ? 2 : 4)
+                } else {
+                    Text(verbatim: cap)
+                        .stType(.mono(9, lh: 1.2, em: 0.08))
+                        .foregroundStyle(ST.Color.hex(0x666666))
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.top, currency == nil ? 2 : 4)       // `.cur + small { margin-top: 4px }`
+                }
             }
         }
     }
@@ -308,7 +373,8 @@ struct KeeperDraftCardCandidates: View {
     let items: [KeeperDraftCardFace.Candidate]
 
     var body: some View {
-        HStack(spacing: 8) {
+        // `.picks { display: flex; flex-wrap: wrap; gap: 8px }`：一行放不下就换到下一行（行间也是 8）。
+        STWrap(spacing: 8, lineSpacing: 8) {
             ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                 Button {
                     model.draft.shopID = item.id
@@ -325,8 +391,25 @@ struct KeeperDraftCardCandidates: View {
                 .stTouchTarget()
                 .accessibilityAddTraits(item.selected ? .isSelected : [])
             }
-            Spacer(minLength: 0)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 6)
+    }
+}
+
+
+/// 只在「问理想宽」时（`ViewThatFits` 判这一档放不放得下）把宽少报 `slack`；真摆的时候和里面的视图一模一样（大小、位置都不变）。
+struct KeeperDraftCardIdealSlack: Layout {
+    var slack: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let sub = subviews.first else { return .zero }
+        let s = sub.sizeThatFits(proposal)
+        guard let w = proposal.width, w.isFinite else { return CGSize(width: max(0, s.width - slack), height: s.height) }
+        return s
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
     }
 }

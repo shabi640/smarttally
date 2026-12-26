@@ -23,6 +23,7 @@
 import SwiftUI
 
 struct STIOUCard: View {
+    static let whatStyle = STType.mono(10, lh: 1.5)
     /// 谁欠谁。
     enum Direction: Hashable, Sendable {
         /// 「X 欠 我」（稿图 37）
@@ -65,9 +66,7 @@ struct STIOUCard: View {
                 .stType(.sans(.medium, 13, lh: 1.4))
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
-            Text(verbatim: what)
-                .stType(.mono(10, lh: 1.5))
-                .foregroundStyle(gray)
+            whatLine(gray)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
             HStack(spacing: 0) {
@@ -88,6 +87,19 @@ struct STIOUCard: View {
         .overlay(alignment: .leading) { Rectangle().fill(ST.Color.black).frame(width: owe ? 8 : 0) }
         .stHardShadow(owe ? ST.Color.black : ST.Color.lime, 5)
         .stDefaultMargin(top: 12)
+    }
+
+    /// 小字（「借的 £500 · 还了 £200 · 还剩 £300」）。带「三字码 + 数」（`VND 17,500,000`）的才走折行件，免得在币种码和数中间断
+    /// （「… · VND」/「10,500,000 left」，宽三，96 英 402 越南盾）；英镑 / 日元 / 韩元没有三字码，一律还是原来那个 `Text`，一个像素不变。
+    @ViewBuilder private func whatLine(_ gray: Color) -> some View {
+        if STFold.atoms(what).contains(where: \.gluesNumber) {
+            STFoldText(what, style: Self.whatStyle, wideJudged: true, original: Text(verbatim: what).stType(Self.whatStyle))
+                .foregroundStyle(gray)
+        } else {
+            Text(verbatim: what)
+                .stType(Self.whatStyle)
+                .foregroundStyle(gray)
+        }
     }
 
     /// `<b>who</b> 欠 <b>我</b>`（反过来 `<b>我</b> 欠 <b>who</b>`）：两头 900，中间 500（AttributedString，不走本地化查表）。

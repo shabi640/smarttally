@@ -103,7 +103,7 @@ extension StreetHomeModel {
 
     /// - Parameters:
     ///   - currency: 看哪条街；nil = 主币种（街区根页）。
-    ///   - rate: 「1 这个币种 = 多少主币种」（只有别的街用，「≈ 只是参考」）；nil = 没有汇率，不写 ≈。
+    ///   - rate: 「1 这个币种 = 多少主币种」（只有别的街用，「≈」）；nil = 没有汇率，不写 ≈。
     static func load(currency requested: String?, context: ModelContext,
                      lang: String = AppLanguage.current, rate: Double? = nil) -> StreetHomeModel {
         let home = StreetMoney.normalized(StreetSettings.homeCurrency)
@@ -135,7 +135,8 @@ extension StreetHomeModel {
 
         // 胶囊（≥ 2 条街才有）。别的币种的街只在「这一期里有小票」时摆上来（出门那几周）：25 屏（10.07 在东京）有胶囊、
         // 01 屏（11.24，日元街的小票都在 10 月）没有 —— 两张稿图同一份数据，只有这样都对得上；过了期的老街从设置「主币种」
-        // 那行进（16b → 25，U7）。在别的街上至少有主街 + 这条。
+        // → 主币种弹层 E5 里的「去日元街」→ A29 进（16b → E5 → 25，U7；1.1 起，所有者 2026-12-05 题 302 B，`HomeCurrencyStreets`）。
+        // 在别的街上至少有主街 + 这条。
         let period = PeriodEngine.range(containing: now)
         var codes = StreetEngine.currencies(context: context).filter { code in
             code == home || code == cur
@@ -145,7 +146,8 @@ extension StreetHomeModel {
         let streets: [STStreetItem] = codes.count < 2 ? [] : codes.map { code in
             let since = code == home ? nil
                 : StreetEngine.streetTotals(currency: code, context: context).since.map { StreetDates.md($0) }
-            return STStreetItem(StreetCopy.streetChip(code: code, isHome: code == home, since: since, lang: lang), id: code)
+            let forms = StreetCopy.streetChipForms(code: code, isHome: code == home, since: since, lang: lang)
+            return STStreetItem(forms[0], id: code, alt: Array(forms.dropFirst()))
         }
 
         // 今天块
@@ -155,9 +157,8 @@ extension StreetHomeModel {
         let capL: STStripPart
         var capR: STStripPart?
         if isFirstDay {
-            let caps = StreetCopy.firstDayCaps(lang: lang)
-            capL = STStripPart(caps.0)
-            capR = STStripPart(caps.1)
+            capL = STStripPart(StreetCopy.firstDayCap(lang: lang))
+            capR = nil
         } else if isHome {
             let month = StreetEngine.month(currency: cur, context: context)
             capL = STStripPart(StreetCopy.monthLine(total: StreetMoney.whole(month.total, cur),
@@ -389,7 +390,7 @@ extension StreetHomeModel {
 
         return STShopFrontModel(id: tile.id.uuidString, icon: shop.iconName,
                                 name: ShopNaming.displayName(shop, lang: lang),
-                                amount: amount, times: times.text(lang: lang), state: state,
+                                amount: amount, times: times.text(lang: lang), timesShort: times.shortText(lang: lang), state: state,
                                 flag: flag, flagStyle: flagStyle, neon: neon,
                                 left: tile.left.map { StreetCopy.shopLeft(StreetMoney.whole(max(0, $0), cur), lang: lang) })
     }

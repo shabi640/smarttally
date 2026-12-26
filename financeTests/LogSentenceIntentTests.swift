@@ -61,6 +61,34 @@ struct LogSentenceSummaryTests {
         }
     }
 
+    /// 1.1 文案补充小表文98 / 文99：确认框上 AA、报税那两行用这一版的叫法（贴纸），不再用 1.0 的「共享」「报税时要用」。
+    @Test("说了 AA / 报税 → 摘要上印的是「贴「AA」」「贴「税」」")
+    func stickerLinesUseTheCurrentNames() {
+        var told = draft()
+        told.shared = true
+        told.taxRelevant = true
+        let zh = LogSentenceIntent.summaryText(told, lang: "zh-Hans", now: now, calendar: londonCalendar)
+        #expect(zh.contains("👥 贴「AA」"), "\(zh)")
+        #expect(zh.contains("🧾 贴「税」"), "\(zh)")
+        let en = LogSentenceIntent.summaryText(told, lang: "en", now: now, calendar: londonCalendar)
+        #expect(en.contains("👥 Split sticker"), "\(en)")
+        #expect(en.contains("🧾 Tax sticker"), "\(en)")
+        // 没说就一个字都不印（宪章①）。
+        let quiet = LogSentenceIntent.summaryText(draft(), lang: "zh-Hans", now: now, calendar: londonCalendar)
+        #expect(!quiet.contains("👥") && !quiet.contains("🧾"), "\(quiet)")
+    }
+
+    /// 文92：句子是在查账、改账时，快捷指令只指一条路——App 里的掌柜。
+    @Test("查账改账的话 → 指到 App 里的掌柜")
+    func assistantOnlyPointsAtTheKeeper() {
+        let zh = LogSentenceIntent.assistantOnlyText("zh-Hans")
+        #expect(zh.contains("掌柜"), "\(zh)")
+        #expect(!zh.contains("记账助手"), "\(zh)")
+        let en = LogSentenceIntent.assistantOnlyText("en")
+        #expect(en.contains("Keeper"), "\(en)")
+        #expect(!en.lowercased().contains("assistant"), "\(en)")
+    }
+
     /// ⭐ ② 没说日期就必须写出来。
     @Test("没说日期 → 摘要上写着「你没说日期」")
     func unsaidDateIsDisclosed() {
@@ -109,9 +137,9 @@ struct LogSentenceRefusalTests {
 
     /// ⭐ 每一档都得**点名那件做不到的事**，⛔ 不是一句含糊的「我帮不上」。
     ///
-    /// 2026-09-28 UI 简化第三轮：话术缩成「限制事实 + 下一步」（与助手页 `logRefusalText` 逐字同一份）
-    /// 之后，原来那条「字数 > 20，太短多半是含糊的拒绝」的下限不再成立 ——「不支持记录收入。」只有 8 个字（`count`，含句号；10-13 去「暂」前 9 个），
-    /// 却把事情说全了。⇒ 改成逐档核对**点名的那个词**：短不是毛病，没点名才是。
+    /// 2026-09-28 UI 简化第三轮：话术缩成「限制事实 + 下一步」之后，原来那条「字数 > 20，太短多半是含糊的拒绝」的下限不再成立。
+    /// ⇒ 改成逐档核对**点名的那个词**：短不是毛病，没点名才是。（1.1 文案补充小表文93–文97 把这五句换成指向这一版真有的去处，
+    ///    点名的词不变，这条没动。）
     /// ⚠️ `switch` 刻意穷举：以后加一档拒绝，这里编不过，逼着人写下新那一档点名的是什么。
     /// ⭐ 同一轮顺带钉住规格 v2 那条「⛔ 不拟人」：一句拒绝里不许出现第一人称
     ///   （被删掉的正是「我不敢挑一个记」「我只记花出去的钱」这一族）。
@@ -140,25 +168,27 @@ struct LogSentenceRefusalTests {
         }
     }
 
-    /// ⭐ 退款那一档必须指到表单上那颗开关（本仓「方向不许猜」的落地形态）。
-    /// 2026-09-28 UI 简化第三轮：话术改成「请在记账表单中选择「退款」。」—— 指路靠的是那颗开关
-    /// **自己的名字**（「退款」，`DestinationLabel.refundToggle` 在普通去向下印的就是它）
-    /// 加上**它在哪儿**（记账表单）。两样缺一样都不算指到了。
-    @Test("退款那一档指路到表单的退款开关")
-    func refundPointsAtTheSwitch() {
+    /// ⭐ 退款那一档必须指到退款真正的去处（本仓「方向不许猜」的落地形态）。
+    /// 1.1：退款是小票页上的一张贴纸（贴上金额翻成绿色 +），话术指路靠的是那张贴纸
+    /// **自己的名字**（「退款」）加上**它在哪儿**（小票页）。两样缺一样都不算指到了。
+    @Test("退款那一档指路到小票页的「退款」贴纸")
+    func refundPointsAtTheSticker() {
         let zh = LogSentenceIntent.refusalText(.refund, lang: "zh-Hans")
         #expect(zh.contains("「退款」"), "\(zh)")
-        #expect(zh.contains("记账表单"), "\(zh)")
+        #expect(zh.contains("小票页"), "\(zh)")
         let en = LogSentenceIntent.refusalText(.refund, lang: "en")
         #expect(en.contains("\"Refund\""), "\(en)")   // L() 英文直引号
-        #expect(en.lowercased().contains("entry form"), "\(en)")
+        #expect(en.lowercased().contains("receipt page"), "\(en)")
     }
 
-    /// ⭐ 周期账那一档指路到周期账页（那是这件事真正该做的地方）。
-    @Test("周期账那一档指路到周期账页")
-    func recurringPointsAtTheRecurringPage() {
-        #expect(LogSentenceIntent.refusalText(.recurringEntry, lang: "zh-Hans").contains("周期账"))
-        #expect(LogSentenceIntent.refusalText(.recurringEntry, lang: "en")
-            .lowercased().contains("recurring"))
+    /// ⭐ 重复的账那一档指路到设置里的固定账单（那是这件事真正该做的地方；这一版只有每月一种）。
+    @Test("重复的账那一档指路到「设置 · 固定账单」")
+    func recurringPointsAtFixedBills() {
+        let zh = LogSentenceIntent.refusalText(.recurringEntry, lang: "zh-Hans")
+        #expect(zh.contains("固定账单"), "\(zh)")
+        #expect(zh.contains("只按月"), "\(zh)")
+        let en = LogSentenceIntent.refusalText(.recurringEntry, lang: "en")
+        #expect(en.lowercased().contains("fixed bills"), "\(en)")
+        #expect(en.lowercased().contains("monthly only"), "\(en)")
     }
 }

@@ -15,6 +15,8 @@
 //  .li .acts { display: flex; gap: 4px }（一排小标签：改名 / 合并 / 关店、换店 / 删、再开）⇒ `acts:`
 //  .li .grip { color: var(--ink-3); font: 700 14px/1 var(--font-mono); letter-spacing: -3px }（「⋮⋮」，第三列 = 右边；画法见 STListGrip）⇒ `grip:`
 //  .li.off .lab { color: var(--ink-3) }（关掉的店；small 自己有颜色，不变）⇒ `off:`
+//  .list.locked .li：行名、小字、右边的值全换成 --ink-3，箭头不画（第三列的位置还留着，值不挪），点了没反应（调用方不给 onTap）⇒ `locked:`
+//  （设置 › 从备份恢复 · 重建成功之后那一趟，设计 217b）
 //  .li .val.warn { color: var(--orange) }（保修柜快到期）⇒ `warn:`
 //  .li.cmp { padding: 8px 12px }  .li.cmp .lab { font-size: 14px }（规则页）⇒ `cmp:`
 //  .li.lift { background: var(--lime); color: var(--black); border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black);
@@ -38,6 +40,9 @@
 //  小字句末的全角收尾标点照 Chrome 的 text-spacing-trim 让出后半格（K2，`STRich.plain(_:trimEnd:)`）：68 开关那行小字
 //  「…过了就收进「过保的」」一行排开 273.672、`.lab` 列 270（Chrome 1208 量的同两个数），Chrome 挤掉「」」后半格放进一行，
 //  原来这里折成「「过保 / 的」」两行。
+//  下一版 · 小屏（设计 DA §3 W1 / 点名表 144 / 145，D1 Q8，所有者已点头；窄屏 = 窗口宽 < 402 才生效，402 及更宽原来那一个 `STRich.plain` 一个像素不变，
+//  含 144 英在 402 上本来就有的折法）：小字一行放不下只在「 · 」后折（「·」留在上一行行尾、一段之内不断：「保到 2027.01.14」「£2.99」不被拆开 / 单独掉下去），
+//  放得下 = 原来的 `Text`（`STFoldText`）；带「 · 」的串一行放不下一律按规矩排，没有「 · 」的整句系统自己折出来的样子合规也还是它；只守 W1（不开 W2 的孤字判），读屏标签 = 原句。
 //
 
 import SwiftUI
@@ -63,9 +68,14 @@ struct STListRow<Trailing: View>: View {
     var toggle: Binding<Bool>?
     var acts: [STListAct] = []
     var off: Bool = false
+    /// `.list.locked`：整行灰（行名 / 小字 / 值都是 ink-3）、箭头不画。默认 false。
+    var locked: Bool = false
     var lift: Bool = false
     var cmp: Bool = false
     var grip: Bool = false
+    /// 320（放大显示）上第二列（小钮 / 尾部）挪到行名和小字下面、靠左（题 619 A · T4）；只有 29 店的管理、36 拖着排按整张单子判了给 true
+    ///（`STListActsFit`），别处恒 false。
+    var stacks: Bool = false
     var onTap: (() -> Void)?
     /// 第二列整个换成调用方的东西（尾部自定义）
     private let trailing: Trailing?
@@ -77,24 +87,12 @@ struct STListRow<Trailing: View>: View {
 
     /// 尾部自定义：第二列放调用方给的东西（第三列：grip 或空）。
     init(label: String, small: String? = nil, off: Bool = false, lift: Bool = false, cmp: Bool = false, grip: Bool = false,
-         onTap: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing) {
+         stacks: Bool = false, onTap: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing) {
         self.label = label; self.small = small; self.off = off; self.lift = lift; self.cmp = cmp; self.grip = grip
-        self.onTap = onTap; self.trailing = trailing()
+        self.stacks = stacks; self.onTap = onTap; self.trailing = trailing()
     }
 
     var body: some View {
-        let core = HStack(spacing: 10) {
-            labelBlock
-                .frame(maxWidth: .infinity, alignment: .leading)
-                // 开关行（点整行 = 切开关）：标题和小字已经交给开关当标签 / 提示（D3），字本身不再单独当一个「按钮」念一遍
-                //（原来 VoiceOver 先念「小票带位置，按钮」、再念一个没名字的「开关，0」）。点整行切开关照旧。
-                .accessibilityHidden(rowTogglesSwitch)
-            column2
-            column3
-        }
-        .padding(.vertical, padV)
-        .padding(.horizontal, padH)
-
         tappable(core)
             .padding(lift ? 3 : 0)
             .background(lift ? ST.Color.lime : Color.clear)
@@ -112,17 +110,58 @@ struct STListRow<Trailing: View>: View {
 
     // MARK: 三列
 
+    @ViewBuilder private var core: some View {
+        if stacks {
+            stackedColumns
+        } else {
+            columns
+        }
+    }
+
+    private var columns: some View {
+        HStack(spacing: 10) {
+            labelBlock
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // 开关行（点整行 = 切开关）：标题和小字已经交给开关当标签 / 提示（D3），字本身不再单独当一个「按钮」念一遍
+                //（原来 VoiceOver 先念「小票带位置，按钮」、再念一个没名字的「开关，0」）。点整行切开关照旧。
+                .accessibilityHidden(rowTogglesSwitch)
+            column2
+            column3
+        }
+        .padding(.vertical, padV)
+        .padding(.horizontal, padH)
+    }
+
+    /// 320：第二列在行名和小字下面（隔 8）、靠左，小钮之间隔 6；拖手留在右边、上下居中。
+    private var stackedColumns: some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
+                labelBlock
+                if let trailing {
+                    trailing
+                } else {
+                    HStack(spacing: 6) {
+                        // 这里不在行的中线上，不要 `actDrop` 那一下偏移
+                        ForEach(acts.indices, id: \.self) { i in actTag(acts[i], drop: 0) }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            column3
+        }
+        .padding(.vertical, padV)
+        .padding(.horizontal, padH)
+    }
+
     private var labelBlock: some View {
         VStack(alignment: .leading, spacing: 0) {
             STRich.plain(label)
                 .stType(.sans(.bold, (en || cmp) ? 14 : 15, lh: 1.3))
-                .foregroundStyle(lift ? ST.Color.black : (off ? ST.Color.ink3 : ST.Color.ink))
+                .foregroundStyle(lift ? ST.Color.black : ((off || locked) ? ST.Color.ink3 : ST.Color.ink))
                 .fixedSize(horizontal: false, vertical: true)
             if let small {
-                let smallType = STType.mono(9, lh: 1.6, em: en ? 0.02 : 0.12)
-                STRich.plain(small, trimEnd: smallType)
-                    .stType(smallType)
-                    .foregroundStyle(lift ? ST.Color.hex(0x3A4A00) : ST.Color.ink2)
+                STListRowSmall(text: small, type: STType.mono(9, lh: 1.6, em: en ? 0.02 : 0.12))
+                    .foregroundStyle(lift ? ST.Color.hex(0x3A4A00) : (locked ? ST.Color.ink3 : ST.Color.ink2))
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -133,14 +172,14 @@ struct STListRow<Trailing: View>: View {
             trailing
         } else if !acts.isEmpty {
             HStack(spacing: 4) {
-                ForEach(acts.indices, id: \.self) { i in actTag(acts[i]) }
+                ForEach(acts.indices, id: \.self) { i in actTag(acts[i], drop: Self.actDrop) }
             }
         } else if let toggle {
             STSwitch(isOn: toggle, label: label, hint: small)
         } else if let value {
             Text(verbatim: value)
                 .stType(.mono(11, lh: 1, em: en ? 0.02 : 0.06))
-                .foregroundStyle(warn ? ST.Color.orange : ST.Color.ink2)
+                .foregroundStyle(locked ? ST.Color.ink3 : (warn ? ST.Color.orange : ST.Color.ink2))
                 .fixedSize()
         } else {
             Color.clear.frame(width: 0, height: 0)
@@ -153,6 +192,8 @@ struct STListRow<Trailing: View>: View {
                 .foregroundStyle(lift ? ST.Color.black : ST.Color.ink3)
         } else if trailing != nil || !acts.isEmpty || toggle != nil {
             Color.clear.frame(width: 0, height: 0)
+        } else if locked {
+            Color.clear.frame(width: 16, height: 16)          // 箭头不画，位置还在（值不往右挪）
         } else {
             STIcon("chevR", size: 16)
                 .foregroundStyle(ST.Color.ink3)
@@ -161,7 +202,7 @@ struct STListRow<Trailing: View>: View {
 
     /// `.acts` 里的小标签 = kit.css `.tg`（mono 700 10px/1、.14em、大写、padding 4px 7px 3px），
     /// 自己画是因为拖起来那一行要白底黑字（.li.lift .tg.ghost），STTag 没有这个入口。
-    private func actTag(_ a: STListAct) -> some View {
+    private func actTag(_ a: STListAct, drop: CGFloat) -> some View {
         let fg: Color
         let bg: Color
         switch a.style {
@@ -186,7 +227,7 @@ struct STListRow<Trailing: View>: View {
         }
         .buttonStyle(STPressStyle())
         .stTouchTarget()
-        .offset(y: Self.actDrop)
+        .offset(y: drop)
     }
 
     /// 稿里点得动的小标签都包在 `<span data-go>` 里：标签是 inline-block、vertical-align: middle，落在这个 span 的行盒里
@@ -223,11 +264,37 @@ struct STListRow<Trailing: View>: View {
 extension STListRow where Trailing == EmptyView {
     /// 值行（value + chevR）、开关行（toggle）、管理行（acts + grip）。
     init(label: String, small: String? = nil, value: String? = nil, warn: Bool = false, toggle: Binding<Bool>? = nil,
-         acts: [STListAct] = [], off: Bool = false, lift: Bool = false, cmp: Bool = false, grip: Bool = false,
-         onTap: (() -> Void)? = nil) {
+         acts: [STListAct] = [], off: Bool = false, locked: Bool = false, lift: Bool = false, cmp: Bool = false, grip: Bool = false,
+         stacks: Bool = false, onTap: (() -> Void)? = nil) {
         self.label = label; self.small = small; self.value = value; self.warn = warn; self.toggle = toggle
-        self.acts = acts; self.off = off; self.lift = lift; self.cmp = cmp; self.grip = grip
-        self.onTap = onTap; self.trailing = nil
+        self.acts = acts; self.off = off; self.locked = locked; self.lift = lift; self.cmp = cmp; self.grip = grip
+        self.stacks = stacks; self.onTap = onTap; self.trailing = nil
+    }
+}
+
+/// 320 上一张带小钮的单子要不要整张改排法（题 619 A · T4，纯函数，单测钉）：有一家的名字里最长的那个词在原来那一列里一行放不下。
+enum STListActsFit {
+    /// 原来排法里名字那一列有多宽：单子内宽 − 左右内边距 14 × 2 − 小钮那一排（每颗字宽 + 14，相邻 4）− 拖手 − 两道列距 10。
+    static func labelColumn(list: CGFloat, actTitleWidths: [CGFloat], grip: CGFloat) -> CGFloat {
+        let acts = actTitleWidths.reduce(0) { $0 + $1 + 14 } + 4 * CGFloat(max(0, actTitleWidths.count - 1))
+        return list - 28 - acts - grip - 20
+    }
+
+    static func stacks(names: [String], column: CGFloat, width: (String) -> CGFloat) -> Bool {
+        STItemTileFit.words(names).contains { width($0) > column }
+    }
+}
+
+/// 行名下面那行小字（`.lab small`）：放得下 / 系统折得合规 = 原来的 `STRich.plain(small, trimEnd:).stType(…)`；带「 · 」的串一行放不下 = 只在「 · 」后折（W1，`STFoldText`）；不带「 · 」的整句末行不留孤字（W2，402 也守，题 591）。
+struct STListRowSmall: View {
+    var text: String
+    var type: STType
+
+    var body: some View {
+        // 带「 · 」的串（窄屏）一行放不下一律按规矩排（不留系统自己折的：它在「保 / 到」这种恰好排满一行的临界处会判不准）；没有「 · 」的整句留系统的折法。
+        // W2（末行不留孤字）402 也守（题 591 A：和 505 一致，同一句话在每台手机上折法一样）；原来只在窄屏守（508）。
+        STFoldText(text, style: type, avoidOrphan: !text.contains(" · "), naturalWrap: !text.contains(" · "),
+                   wideJudged: true, original: STRich.plain(text, trimEnd: type).stType(type))
     }
 }
 

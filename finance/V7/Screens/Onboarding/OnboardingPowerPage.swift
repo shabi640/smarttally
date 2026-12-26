@@ -23,27 +23,74 @@ import SwiftData
 struct OnboardingPowerPage: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
+    @Environment(\.stPane) private var pane
 
     @State private var model: OnboardingPowerModel?
 
     var body: some View {
+        pageBody
+            .onAppear { reload() }
+            .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave).receive(on: RunLoop.main)) { _ in reload() }
+            .onChange(of: router.sheet) { _, _ in reload() }
+    }
+
+    /// 撑满两格（Duo 内屏横着，`stPane.kind == .span`）走稿图 178 的两半排法，别的是原来的整页。状态（`model`）在这个结构体身上两支共用；
+    /// 开合换样子时丢的只有整页 ScrollView 的滚动位置（这一步内容短，可以接受）。
+    @ViewBuilder private var pageBody: some View {
         // 第三轮 S2a（F8-34、稿图 56）：没订阅的人钮是「下一步 · 掌柜联网」，走到头 / 跳过都去订阅页（99）；订着的人照旧「开始记 · 进街区」。
         // S4（F9-54）：只有第一次打开才去订阅页（`OnboardingProgress.endsAtPaywall`）。
         // S4 收尾（F10-75，UI-SPEC 56「重看引导时 … 这颗钮写『看完了』，回设置」）：设置里「再看一遍」开的那一趟写「看完了」、走完回设置
         // （回哪儿由 `AppRouter.finishOnboarding` 认 `onboardingReturnChannel`）；掌柜 / 帮助页里开的照旧「开始记 · 进街区」。
         let label = OnboardingProgress.powerButton(router: router)
-        OnboardingObPage {
-            OnboardingPowerContent(model: model,
-                                   onSkip: { OnboardingProgress.leaveGuide(router: router, context: context) },
-                                   onPower: { router.present(.power) })
+        if pane.kind == .span {
+            spanPage(label: label)
+        } else {
+            OnboardingObPage {
+                OnboardingPowerContent(model: model,
+                                       onSkip: { OnboardingProgress.leaveGuide(router: router, context: context) },
+                                       onPower: { router.present(.power) })
+            } dock: {
+                STButton(label, icon: "check", style: .lime, expand: true) {
+                    OnboardingProgress.leaveGuide(router: router, context: context)
+                }
+            }
+        }
+    }
+
+    /// 稿图 178：左半 = 顶条 + 大标题 + 导语 + 小字（掌柜永远不替你定…）；右半 = 两张选择卡 + 预览小标题 + 电力条 + 小字，底下钉大钮（同 56 那颗）。
+    @ViewBuilder
+    private func spanPage(label: String) -> some View {
+        let title = OnboardingCopy.powerTitle()
+        let watch = OnboardingCopy.watchChoice()
+        let power = OnboardingCopy.powerChoice()
+        let set = model?.powerSet ?? false
+        OnboardingSpanScaffold(bottom: .dock) {
+            STGuideBar(step: OnboardingStep.power.rawValue, total: OnboardingStep.allCases.count,
+                       title: OnboardingCopy.guideTitle(.power),
+                       onSkip: { OnboardingProgress.leaveGuide(router: router, context: context) })
+            STObTitle(title.text, bold: title.bold)
+                .stMargin(top: OnboardingSpanMetrics.titleTop)
+            STObLead(OnboardingCopy.powerLead())
+            STNote(OnboardingCopy.powerNote())
+                .stMargin(top: OnboardingSpanMetrics.noteTop)
+        } right: {
+            // 同 `OnboardingPowerContent`：「先看看」没设 = 已经选中，点了什么都不变；设了 = 开电力弹层
+            STChoiceCard(title: watch.title, sub: watch.sub, on: !set) { if set { router.present(.power) } }
+                .stMargin(top: OnboardingSpanMetrics.rightFirstTop)
+            STChoiceCard(title: power.title, sub: power.sub, on: set, action: { router.present(.power) })
+            STObKicker(OnboardingCopy.previewKicker())
+            if let model {
+                STPowerBar(on: model.on, pace: model.pace, state: model.state, capL: model.capL, capR: model.capR, obPreview: true)
+                    .contentShape(Rectangle())
+                    .onTapGesture { router.present(.power) }
+                    .stMargin(top: 18)
+            }
+            STNote(OnboardingCopy.moneyNote())
         } dock: {
             STButton(label, icon: "check", style: .lime, expand: true) {
                 OnboardingProgress.leaveGuide(router: router, context: context)
             }
         }
-        .onAppear { reload() }
-        .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave).receive(on: RunLoop.main)) { _ in reload() }
-        .onChange(of: router.sheet) { _, _ in reload() }
     }
 
     private func reload() {

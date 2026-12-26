@@ -244,11 +244,11 @@ struct KeeperBankQueryTests {
                              date: MockupFixture.date(2026, 11, 23, 12, 0), context: w.context, now: MockupFixture.now)
         guard let a = answer(await w.say("阿明还欠我多少")) else { return }
         #expect(a.big == "£24.00")
-        #expect(a.text == "阿明欠你 1 张欠条（AA），11.22 记的。另有 ¥5,000，不和英镑相加。")
+        #expect(a.text == "阿明欠你 1 张欠条（AA），11.22 记的。另有 ¥5,000。")
         guard let b = answer(await w.say("谁还欠我钱")) else { return }
         #expect(b.big == "£286.00")
         // W10 跟进：问「谁」时别的币种也点名（人名 + 那个币种的数），照旧不相加；点名问一个人（上面那句）照旧只给合计。
-        #expect(b.text.hasSuffix("另有阿明 ¥5,000，不和英镑相加。"))
+        #expect(b.text.hasSuffix("另有阿明 ¥5,000。"))
     }
 
     // MARK: - 报销

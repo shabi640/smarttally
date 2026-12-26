@@ -820,6 +820,9 @@ struct OwedSplitSheet: View {
     let onConfirm: (OwedSplitResult) -> String?
 
     @State private var failed: String?
+    @Environment(\.stPane) private var pane
+    /// 放大显示的 320 × 568（题 619 A · 第 17 处 · A4 / A14）：键盘钉着、中段很矮，对不上时的说明条提到金额框正下面，不然掉到键盘后面。
+    @Environment(\.stTightShort) private var tightShort
 
     init(model: OwedSplitSheetModel, onCancel: @escaping () -> Void, onConfirm: @escaping (OwedSplitResult) -> String?) {
         _state = State(initialValue: OwedSplitSheetState(model: model))
@@ -831,13 +834,21 @@ struct OwedSplitSheet: View {
         let lang = AppLanguage.current
         let m = state.model
         let confirm = m.confirm(lang)
+        // SE（手机那一格）上键盘放进钉在钮上面的槽里（题 608 A）；别的屏宽 / 折叠屏键盘照旧是中段的最后一块，视图树和原来一样。
+        let slot = STNumPadFit.slotsPadInSheet(hasPad: true, pane: pane)
         STBottomSheet(title: m.title(lang), sub: m.sub(lang)) {
             if let failed { STNote(failed, color: ST.Color.orange) }
-            OwedSplitAmount(state: state, lang: lang)
+            if tightShort {
+                OwedSplitAmountNoteFirst(state: state, lang: lang)
+            } else {
+                OwedSplitAmount(state: state, lang: lang)
+            }
             OwedSplitChips(state: state, lang: lang)
-            if let note = m.warnNote(lang) { OwedWarnNote(small: note.small, text: note.text, bold: note.bold) }
+            if !tightShort, let note = m.warnNote(lang) { OwedWarnNote(small: note.small, text: note.text, bold: note.bold) }
             STReceipt(lines: m.slip(lang))
-            STNumPad { state.press($0); failed = nil }
+            if !slot { STNumPad { state.press($0); failed = nil } }
+        } pad: {
+            if slot { STNumPad { state.press($0); failed = nil } }
         } buttons: {
             STButton(m.cancelTitle(lang), style: .paper, small: true, expand: true, action: onCancel)
             STButton(confirm.title, icon: confirm.enabled ? "check" : nil, style: confirm.enabled ? .lime : .dim, small: true, expand: true) {
@@ -889,6 +900,29 @@ private struct OwedSplitAmount: View {
     }
 }
 
+/// 同 `OwedSplitAmount`，只是说明条（对不上才有）排在金额框正下面、那行小字之前（放大显示的 320 × 568）。
+private struct OwedSplitAmountNoteFirst: View {
+    @Bindable var state: OwedSplitSheetState
+    let lang: String
+
+    var body: some View {
+        let m = state.model
+        let note = m.warnNote(lang)
+        STFlow {
+            if m.split == .custom {
+                OwedTwoAmountBoxes(totalLabel: m.boxLabel(editingMine: false, lang: lang), total: state.totalInput.display,
+                                   mineLabel: m.mineBoxLabel(lang), mine: state.mineInput.display,
+                                   editingMine: state.editingMine) { state.focus(mine: $0) }
+                if let note { OwedWarnNote(small: note.small, text: note.text, bold: note.bold) }
+                STNote(m.twoBoxHint(lang)).stMargin(top: 8)
+            } else {
+                STAmountBox(currency: m.boxLabel(editingMine: false, lang: lang), amount: state.totalInput.display)
+                if let note { OwedWarnNote(small: note.small, text: note.text, bold: note.bold) }
+            }
+        }
+    }
+}
+
 /// kit.css `.amt2.two`（新稿 126–128、140）：大数框一分为二，左「一共」右「我的那份」，亮着的那个 = 键盘正在填的。
 ///   .amt2.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; box-shadow: none }（上边距同 .amt2：12）
 ///   .box { background: --white; color: --black; border: 3px solid --black; padding: 8px 12px 6px; flex-direction: column; gap: 8px; min-width: 0 }
@@ -921,6 +955,8 @@ private struct OwedAmountHalf: View {
     let amount: String?
     let on: Bool
     let tap: () -> Void
+    /// 弹层中段放不下、正在能滑时才有（`STSheetRevealEnd`）：点亮着的这个 = 把中段滚到底让键盘全露；没亮的照旧换焦点（下一版小屏 N2）。
+    @Environment(\.stSheetRevealEnd) private var revealEnd
 
     var body: some View {
         let ph = (amount ?? "").isEmpty
@@ -957,9 +993,19 @@ private struct OwedAmountHalf: View {
         .stBorder(3, ST.Color.black)
         .modifier(OwedLitBoxShadow(on: on))
         .contentShape(Rectangle())
-        .onTapGesture(perform: tap)
+        .onTapGesture(perform: handleTap)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+    }
+
+    /// 亮着 + 能滚到底 ⇒ 滚（`STSheetAmountTap.outcome`）；其余照旧 `tap()`（换焦点）。放得下时 `revealEnd` 是 nil，一直是照旧。
+    private func handleTap() {
+        let outcome = STSheetAmountTap.outcome(lit: on, canReveal: revealEnd != nil)
+        if outcome == .reveal, let revealEnd {
+            revealEnd()
+        } else {
+            tap()
+        }
     }
 }
 
@@ -989,8 +1035,7 @@ struct OwedWarnNote: View {
                 .stType(.mono(9, lh: 1.4, em: en ? 0.1 : 0.18))
                 .foregroundStyle(ST.Color.hex(0x666666))
                 .padding(.bottom, 4)
-            STRich.text(STRich.runs(text, bold: bold), boldFont: STType.sans(.black, 12, lh: 1.55).font)
-                .stType(.sans(.medium, 12, lh: 1.55))
+            STPaperNoteWideText(text: text, bold: bold)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(ST.Color.black)

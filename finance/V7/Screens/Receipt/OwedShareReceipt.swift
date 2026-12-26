@@ -7,7 +7,7 @@
 //  | 第一段 | Nando's · 一共 £96 | Nando's〔我的那份〕· £24 · 小字「吃饭 · 和同事 · 一共 £96，小李付的」 |
 //  | 第二段 | 我的那份 £24 | 欠条 ×1〔钱庄〕〔我欠〕· 我欠小李 · 还没还 · £24 |
 //  | 底下那行 | PAID £96.00 | LOGGED · 钱还没出去 £24.00 |
-//  这一下记了两样（店里一张、钱庄一张欠条），小票照实印这两样；两行是同一笔钱的两面，底下那行印我的那份，不相加；
+//  这一下记了两样（店里一张、钱庄一张欠条），小票照实印这两样；两行是同一笔钱的两面，底下那行只印我的那份（不印两份加起来的）；
 //  钱还没从我这儿出去，不印 PAID；没写一共就不印「一共 £96，」那半句；没有的东西不印（没有「别人欠我 +£0」）。
 //  字全在这里拼（纯读），`PrintedReceiptOverlay`（113）与 `ReceiptPage`（119）各取要的那几样。
 //
@@ -25,7 +25,7 @@ struct OwedShareReceiptFace {
     let rows: [STReceiptRowModel]
     /// 底下那行：「LOGGED · 钱还没出去」£24.00（欠条还过钱之后只印 LOGGED）。
     let total: (String, String)
-    /// 113 底下两行小字：「吃饭铺本月 +£24 · 电力扣这个 │ 钱庄 · 我欠别人 +£24」「两行是同一笔 £24，不相加 │ 还小李时不再算花掉」。
+    /// 113 底下两行小字：「吃饭铺本月 +£24 · 电力扣这个 │ 钱庄 · 我欠别人 +£24」「两行是同一笔 £24 │ 还小李时不再算花掉」。
     let printedMeta: [(String, String)]
     /// 119 页脚左边：「GBP · 线下 · AA 4 人」（没写一共：「GBP · 线下 · AA」）。
     let pageMetaLeft: String
@@ -75,7 +75,7 @@ struct OwedShareReceiptFace {
         let left = inPower ? L("\(shopLabel)本月 +\(mine) · 电力扣这个", "\(shopName) +\(mine) · off power", lang)
                            : L("\(shopLabel)本月 +\(mine)", "\(shopName) +\(mine)", lang)
         printedMeta = [(left, L("钱庄 · 我欠别人 +\(owed)", "Bank · I owe +\(owed)", lang)),
-                       (L("两行是同一笔 \(mine)，不相加", "Same \(mine) twice: don't add", lang),
+                       (L("两行是同一笔 \(mine)", "One \(mine), shown twice", lang),
                         L("还\(payer)时不再算花掉", "Repaying \(payer) isn't spending", lang))]
 
         var parts = [cur]

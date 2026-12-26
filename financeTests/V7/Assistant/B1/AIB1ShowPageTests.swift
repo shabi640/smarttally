@@ -276,6 +276,18 @@ struct AIB1ShowPageTests {
         AssistantPrefill.reset()
     }
 
+    /// 聊天里的电力条（D16）点了 = `perform(.sheet(.power))` 经 `follow` 开 E2；别的弹层开着时 `follow` 不开（题 305 A）。
+    @Test func followPowerSheetOpensThePowerSheetUnlessAnotherSheetIsOpen() throws {
+        let w = try B1World()
+        #expect(w.presenter.follow(.sheet(.power)))
+        #expect(w.router.sheet == .power)
+
+        let s = try B1World()
+        s.router.present(.period)
+        #expect(s.presenter.follow(.sheet(.power)) == false)
+        #expect(s.router.sheet == .period)
+    }
+
     @Test func followRespectsBusyAndIgnoresSayTargets() throws {
         let w = try B1World()
         #expect(w.presenter.follow(.say("9 月的呢")) == false)

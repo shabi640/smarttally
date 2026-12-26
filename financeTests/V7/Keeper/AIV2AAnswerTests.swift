@@ -218,8 +218,8 @@ struct AIV2AAnswerTests {
         let w = try afterEntry()
         _ = await w.say("这个月咖啡多少")
         let a = try #require(await w.say("上个月呢").answer)
-        // FIXTURE §2：10 月咖啡 £96.00 · 19 张（星巴克 15）；10 月东京那周还有日元的咖啡，另起一句、⛔ 不和英镑相加
-        #expect(a.say == "上个月咖啡 £96.00，19 次。另有 ¥1,840，不和英镑相加。")
+        // FIXTURE §2：10 月咖啡 £96.00 · 19 张（星巴克 15）；10 月东京那周还有日元的咖啡，另起一句（⛔ 不和英镑相加，只是不说出口）
+        #expect(a.say == "上个月咖啡 £96.00，19 次。另有 ¥1,840。")
         #expect(a.big == "£96.00")
         #expect(a.count == 19)
         #expect(a.top == KeeperAnswerTop(name: "星巴克", count: 15))
@@ -230,7 +230,7 @@ struct AIV2AAnswerTests {
         let en = try afterEntry(lang: "en")
         _ = await en.say("how much coffee this month")
         let b = try #require(await en.say("and last month?").answer)
-        #expect(b.say == "Coffee last month was £96.00, 19 visits. Plus ¥1,840, kept apart from pounds.")
+        #expect(b.say == "Coffee last month was £96.00, 19 visits. Plus ¥1,840.")
     }
 
     @Test func merchantAnswerHasNoTopNoShopLinkNoLimit() async throws {
@@ -265,17 +265,17 @@ struct AIV2AAnswerTests {
         #expect(enSay == "Spending this month is £2,129.79, 51 receipts, £118 more than this time last month.")
         // 别的时段：今年 / 今天
         let year = try #require(await w.say("今年咖啡多少").answer)
-        #expect(year.say == "今年咖啡 £625.04，105 次。另有 ¥1,840，不和英镑相加。")
+        #expect(year.say == "今年咖啡 £625.04，105 次。另有 ¥1,840。")
         let today = try #require(await w.say("今天花了多少").answer)
         #expect(today.say == "今天一共 £81.50，4 张。")                  // UI-SPEC §4：记了星巴克 32 之后今天 £81.50 · 4 张
         let enYear = try #require(await en.say("how much coffee this year").answer)
-        #expect(enYear.say == "Coffee this year is £625.04, 105 visits. Plus ¥1,840, kept apart from pounds.")
+        #expect(enYear.say == "Coffee this year is £625.04, 105 visits. Plus ¥1,840.")
         let enToday = try #require(await en.say("how much did I spend today").answer)
         #expect(enToday.say == "Spending today is £81.50, 4 receipts.")
         let lastMonth = try #require(await w.say("上个月花了多少").answer)
-        #expect(lastMonth.say == "上个月一共 £2,140.00，84 张。另有 ¥58,900，不和英镑相加。")   // = 10 月月结单 £2,140 · 84 张（AIB3：手写的 86 是稿图数据）+ 东京那周
+        #expect(lastMonth.say == "上个月一共 £2,140.00，84 张。另有 ¥58,900。")   // = 10 月月结单 £2,140 · 84 张（AIB3：手写的 86 是稿图数据）+ 东京那周
         let enLastMonth = try #require(await en.say("how much did I spend last month").answer)
-        #expect(enLastMonth.say == "Spending last month was £2,140.00, 84 receipts. Plus ¥58,900, kept apart from pounds.")
+        #expect(enLastMonth.say == "Spending last month was £2,140.00, 84 receipts. Plus ¥58,900.")
     }
 }
 

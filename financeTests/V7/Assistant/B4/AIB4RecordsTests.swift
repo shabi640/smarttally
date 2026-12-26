@@ -135,7 +135,7 @@ struct AIB4RecordsTests {
         #expect(value["home_cur"]?.stringValue == "GBP")
         #expect(value["billing_day"]?.intValue == StreetSettings.billingDay)
         #expect(value["close_reminder"]?.boolValue == StreetSettings.closeReminderOn)
-        #expect(value["sound"]?.boolValue == StreetSettings.soundOn)
+        #expect(value["sound"] == nil)                       // 1.1 拿掉了音效开关：不再报这一格
         #expect(value["location_on_receipts"]?.boolValue == StreetSettings.locationOnReceipts)
         #expect(value["late_entry_stamps"]?.boolValue == StreetSettings.lateEntryStamps)
         #expect(value["board_weekly"]?.boolValue == StreetSettings.boardWeeklyRefreshOn)
@@ -150,18 +150,17 @@ struct AIB4RecordsTests {
     func settingsFollowTheToggles() async throws {
         let w = try B4World()
         defer {
-            StreetSettings.closeReminderOn = true; StreetSettings.soundOn = true; StreetSettings.locationOnReceipts = true
+            StreetSettings.closeReminderOn = true; StreetSettings.locationOnReceipts = true
             StreetSettings.lateEntryStamps = true; StreetSettings.boardWeeklyRefreshOn = true
             w.tearDown()
         }
         StreetSettings.closeReminderOn = false
-        StreetSettings.soundOn = false
         StreetSettings.locationOnReceipts = false
         StreetSettings.lateEntryStamps = false
         StreetSettings.boardWeeklyRefreshOn = false
         StreetSettings.billingDay = 20
         let off = try #require(await w.call(.getSettings, [:]).b4Value)
-        for key in ["close_reminder", "sound", "location_on_receipts", "late_entry_stamps", "board_weekly"] {
+        for key in ["close_reminder", "location_on_receipts", "late_entry_stamps", "board_weekly"] {
             #expect(off[key]?.boolValue == false, "\(key)")
         }
         #expect(off["billing_day"]?.intValue == 20)
@@ -175,7 +174,7 @@ struct AIB4RecordsTests {
     func settingsOnlyTheV7KeysAndTheConsent() async throws {
         let w = try B4World()
         defer { w.tearDown() }
-        let allowed: Set<String> = ["home_cur", "billing_day", "close_reminder", "sound", "location_on_receipts", "late_entry_stamps",
+        let allowed: Set<String> = ["home_cur", "billing_day", "close_reminder", "location_on_receipts", "late_entry_stamps",
                                     "board_weekly", "language", "since", "keeper_online"]
         let value = try #require(await w.call(.getSettings, [:]).b4Value)
         #expect(value.keys.isSubset(of: allowed), "\(value.keys.subtracting(allowed))")

@@ -9,6 +9,15 @@
 
 import Foundation
 
+/// 金额框左边那串：「£ GBP / 月」。符号就是三字母代码的币种（越南盾 VND）只印一次：「VND / 月」；有专门符号的币种照旧「符号 + 空格 + 代码」。
+enum LimitBoxLabel {
+    static func text(_ currency: String, lang: String = AppLanguage.current) -> String {
+        let symbol = ShopMoney.symbol(currency).trimmingCharacters(in: .whitespaces)
+        let head = symbol == currency ? currency : "\(symbol) \(currency)"
+        return L("\(head) / 月", "\(head) / month", lang)
+    }
+}
+
 /// 41 这一层是给谁用的。
 enum LimitSheetPurpose: Hashable {
     /// 12 / 13 店页的额度行（`STSheet.limit(shopID:)`）：确认 → `ShopsEngine.setLimit`（可撤销），关弹层。

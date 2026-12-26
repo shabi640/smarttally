@@ -9,6 +9,10 @@
 //  · 兑码：兑成了（现在订着）→ 收起、摆 123；苹果的弹层关了 → 什么都不说；弹层没开成 → OFFLINE 纸条。
 //  「等批准中」只在这一页当次记着（契约 §4.6 第 4 条：苹果没有查询接口）；批下来快照自己会变，页面看见订着了就照「订上了」收起。
 //  怎么收起由页面注入（`onClose`）：真的那个是 `PaywallRouting.close`，单测注入记账的假的。
+//  下一版 · 订阅前先出同意卡（POST-1.0 1.8，RULINGS H5-150；判据与出卡见 `SubscribeConsentGate`）：「开始订阅」「有优惠码？」动手之前先过同意的闸 ——
+//  没点过同意（没答过 / 答过「先不用」）⇒ 不开苹果的弹层，调 `onClose(.askedConsent(动作))`（页面收起、回掌柜摆同意卡）；点过同意、自己在设置里关掉的 ⇒ 先把同意记回去再办；
+//  已同意 / 订着的 ⇒ 照旧。闸读同意的口子是 `consentGate`（默认读 App 里真的存储 = 没接上也不会漏过去；页面出现时接上记回同意要用的库，单测整个换成假的）。
+//  「恢复购买」不收钱、不过闸。同意卡点了「好，可以」之后订阅页再出来，`start(_:)` 替他按刚才那颗钮（`PaywallAutoStart`）。
 //
 
 import Foundation
@@ -28,6 +32,8 @@ final class PaywallController {
     private(set) var closed = false
 
     @ObservationIgnored var onClose: (PaywallExit) -> Void = { _ in }
+    /// 点收钱的钮之前读 / 写联网同意的口子（POST-1.0 1.8；默认 = App 里真的那一份）。
+    @ObservationIgnored var consentGate = SubscribeConsentGate.Hooks()
 
     init(center: SubscriptionCenter, source: PaywallSource, notice: PaywallNotice? = nil) {
         self.center = center
@@ -46,6 +52,7 @@ final class PaywallController {
     func purchase() async {
         guard begin() else { return }
         defer { busy = false }
+        guard clearedForStore(.purchase) else { return }
         switch await center.service.purchase() {
         case .subscribed:
             notice = nil
@@ -80,6 +87,7 @@ final class PaywallController {
     func redeem() async {
         guard begin() else { return }
         defer { busy = false }
+        guard clearedForStore(.redeem) else { return }
         switch await center.service.redeemOfferCode() {
         case .redeemed:
             notice = nil
@@ -88,6 +96,14 @@ final class PaywallController {
             break
         case .unavailable:
             notice = .offline(.redeem)
+        }
+    }
+
+    /// 同意卡点了「好，可以」之后订阅页再出来：替他按刚才那颗钮（同点了它；这时已同意，闸放行 → 苹果的弹层，没订成的纸条照旧落在这一页上）。
+    func start(_ action: StoreAction) async {
+        switch action {
+        case .purchase: await purchase()
+        case .redeem: await redeem()
         }
     }
 
@@ -116,6 +132,13 @@ final class PaywallController {
         guard !busy, !closed else { return false }
         busy = true
         return true
+    }
+
+    /// 收钱的钮动手之前先过同意的闸（`SubscribeConsentGate`）：true = 往下办；false = 没点过同意，这一页已经收起、同意卡去摆了（什么都没开、什么都没买）。
+    private func clearedForStore(_ action: StoreAction) -> Bool {
+        if SubscribeConsentGate.clearToProceed(entitled: center.snapshot.cloudEntitled, hooks: consentGate) { return true }
+        close(.askedConsent(action))
+        return false
     }
 
     private func close(_ exit: PaywallExit) {

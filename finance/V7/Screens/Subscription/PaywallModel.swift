@@ -115,6 +115,8 @@ struct PaywallPageModel: Equatable {
     /// 小标签那一排下面、自动续说明上面的一段（R7B，2026-11-17）：联网时话和账发给谁、先问、有用量上限。三种写法、有没有纸条都一样（同一页）。
     var fact: Caption
     var note: String
+    /// 自动续说明里界面上的名字（窄屏折行时一整块不拆；字本身是 `note` 的，一个没改）。
+    var noteBlocks: [String] = []
     var haveCode: String
     var terms: String
     var privacy: String
@@ -205,7 +207,7 @@ struct PaywallPageModel: Equatable {
             kind: kind, lead: lead, title: title, restore: PaywallCopy.restore(lang), block: block, how: how,
             includedKicker: PaywallCopy.includedKicker(lang), chips: PaywallCopy.includedChips(lang),
             fact: Caption(PaywallCopy.fact(lang)),
-            note: PaywallCopy.renewNote(price: price, lang),
+            note: PaywallCopy.renewNote(price: price, lang), noteBlocks: PaywallCopy.renewNoteBlocks(lang),
             haveCode: PaywallCopy.haveCode(lang), terms: PaywallCopy.terms(lang), privacy: PaywallCopy.privacy(lang),
             exit: PaywallCopy.notNow(source, lang),
             caption: caption, noticeKind: notice,

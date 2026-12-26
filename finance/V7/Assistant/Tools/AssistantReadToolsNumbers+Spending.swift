@@ -548,7 +548,7 @@ struct AssistantToolGetSpending: AssistantTool {
             ids = [t.id]
         }
         // 别的币种（第五轮 R5A · 稿图 187，UI-SPEC §3.24「对所有答案卡都一样」）：大数和张数只算主币种（`codeRows`）；
-        // 别的币种不再接在那一句 / 口径小字后面，在大数下面单起一行「另有 ¥58,900 · 23 张 · 不和英镑相加」（稿图数据集问 10 月：日元街 ¥58,900 · 23 张，`MockupBuilder.buildYen`；`others`，画的时候拼），
+        // 别的币种不再接在那一句 / 口径小字后面，在大数下面单起一行「另有 ¥58,900 · 23 张」（稿图数据集问 10 月：日元街 ¥58,900 · 23 张，`MockupBuilder.buildYen`；`others`，画的时候拼），
         // 下面的行在主币种后面接上别的币种的（截前 20 行之前先排好，主币种的先占位）。
         var others: KeeperAnswerOthers?
         if options.metric != .last {

@@ -174,10 +174,10 @@ struct BoardScreensTests {
 
         // RULES 纸条
         let rulesZh = ItemsScreenModel.rules(lang: "zh-Hans")
-        #expect(rulesZh.text.hasPrefix("位置就这 6 个，不会越堆越多。天上每个月一件应季的"))
+        #expect(rulesZh.text.hasPrefix("天上每个月一件应季的"))
         #expect(rulesZh.bold == "天上")
         let rulesEn = ItemsScreenModel.rules(lang: "en")
-        #expect(rulesEn.text.hasPrefix("Just 6 spots, so nothing piles up. The sky item changes monthly"))
+        #expect(rulesEn.text.hasPrefix("The sky item changes monthly"))
         #expect(rulesEn.bold == "sky item")
         #expect(rulesEn.text.contains("Anything you've earned can go back up any time."))
     }

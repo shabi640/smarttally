@@ -9,7 +9,7 @@
 //      钱庄 进账 £3,404.20 · 欠我 £286（4 张，两个方向合计 5 张）· 我欠 £300 · 金库 £2,150 · 日本机票 £800 / 1,200 · 下次工资 12.20；
 //      「记一笔」两家 = 本月次数最多的出行 15 次 · 吃饭 12 次（E7-NOTES ③-10）。
 //    · `screen71`：同一天「记了星巴克 32 之后」（`seedAfterKeeperEntry`）：今天 4 张 £81.50 · 5 章；本月 £2,129.79 · +£118；
-//      电力剩 £286.20 · 每天 £47.70；咖啡 £73.80 · 10 次 · 额度剩 £46.20；小票最近三张 Tesco · TfL · 星巴克 14:03。
+//      电力剩 £286.20 · 每天 £47.70；咖啡 £73.80 · 10 次 · 额度剩 £46.20；小票最近三张 楼下超市 · 地铁 · 街角咖啡 14:03（2026-12-16 起 App 里的店名换成普通词，稿图 71 里还是 Tesco · TfL · 星巴克，RULINGS 第 225 条）。
 //  UUID 是写死的（小组件 target 里没有 MockupFixture.IDs）；只给预览和单测用，⛔ 别拿它们去查库。
 //
 
@@ -54,13 +54,13 @@ enum StreetWidgetSample {
 
     private static func receipts(after keeper: Bool, english en: Bool) -> [Receipt] {
         let all = [
-            Receipt(id: uuid(11), time: at(8, 12), merchant: en ? "Starbucks" : "星巴克", shop: "Coffee", shopZh: "咖啡", shopEn: "Coffee",
+            Receipt(id: uuid(11), time: at(8, 12), merchant: en ? "Corner Café" : "街角咖啡", shop: "Coffee", shopZh: "咖啡", shopEn: "Coffee",
                     note: en ? "morning latte" : "早上的拿铁", amount: 4.60, currency: "GBP"),
-            Receipt(id: uuid(12), time: at(12, 40), merchant: "Tesco", shop: "Grocery", shopZh: "日用", shopEn: "Grocery",
+            Receipt(id: uuid(12), time: at(12, 40), merchant: en ? "Corner Shop" : "楼下超市", shop: "Grocery", shopZh: "日用", shopEn: "Grocery",
                     note: en ? "milk and fruit" : "牛奶和水果", amount: 38.20, currency: "GBP"),
-            Receipt(id: uuid(13), time: at(13, 30), merchant: "TfL", shop: "Travel", shopZh: "出行", shopEn: "Travel",
+            Receipt(id: uuid(13), time: at(13, 30), merchant: en ? "Metro" : "地铁", shop: "Travel", shopZh: "出行", shopEn: "Travel",
                     note: en ? "tube" : "地铁", amount: 6.70, currency: "GBP"),
-            Receipt(id: uuid(14), time: at(14, 3), merchant: en ? "Starbucks" : "星巴克", shop: "Coffee", shopZh: "咖啡", shopEn: "Coffee",
+            Receipt(id: uuid(14), time: at(14, 3), merchant: en ? "Corner Café" : "街角咖啡", shop: "Coffee", shopZh: "咖啡", shopEn: "Coffee",
                     note: en ? "afternoon with colleagues" : "下午和同事", amount: 32.00, currency: "GBP"),
         ]
         return keeper ? Array(all.suffix(3)) : Array(all.prefix(3))

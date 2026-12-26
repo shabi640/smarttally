@@ -83,7 +83,6 @@ enum KeeperHeadlessSeed {
         StreetSettings.homeCurrency = MockupFixture.currency
         StreetSettings.closeReminderOn = true
         StreetSettings.boardWeeklyRefreshOn = true
-        StreetSettings.soundOn = true
         StreetSettings.locationOnReceipts = true
         StreetSettings.lateEntryStamps = true
         let opened = now.addingTimeInterval(-600)
@@ -179,7 +178,7 @@ enum KeeperHeadlessSeed {
             }
             if let v = json["close_reminder_on"]?.boolValue { StreetSettings.closeReminderOn = v }
             if let v = json["board_weekly_refresh_on"]?.boolValue { StreetSettings.boardWeeklyRefreshOn = v }
-            if let v = json["sound_on"]?.boolValue { StreetSettings.soundOn = v }
+            // `sound_on`：1.1 拿掉了音效开关；旧种子里带着也放过（上面的 `allowed` 还认这个键），不做任何事。
             if let v = json["location_on_receipts"]?.boolValue { StreetSettings.locationOnReceipts = v }
             if let v = json["late_entry_stamps"]?.boolValue { StreetSettings.lateEntryStamps = v }
         }

@@ -175,7 +175,7 @@ struct W9cShopAndSplitTests {
         #expect(columns.map { $0["cur"]?.stringValue ?? "?" } == ["GBP", "GBP"])
         #expect(columns.map { $0["count"]?.intValue ?? -1 } == [1, 1])
         #expect(columns.map { $0["sub"]?.stringValue ?? "?" } == ["1 笔 · 我欠的", "1 笔 · 欠我的"])
-        #expect(answer["split_note"]?.stringValue == "两个方向各算各的，不相加也不相抵")
+        #expect(answer["split_note"]?.stringValue == "两个方向各算各的")
         #expect(answer["big"] == nil)
         let byDir = s0?["tool_calls"]?.arrayValue?.first?["result"]?["by_dir"]?["GBP"]
         #expect(byDir?["out"]?.doubleValue == 200)

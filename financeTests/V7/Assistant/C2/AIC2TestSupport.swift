@@ -3,7 +3,7 @@
 //  financeTests · v7 AI 接口批 · 单元 C2 的测试夹具
 //
 //  站在 C1 的 `AIC1World` 上（内存库 + 稿图数据集 + 自己那一套服务 + 可推的钟）；多一份「整本账 + 设置」的快照：
-//  C1 那份（小票整行、回执、章、保修件、规则、店、电力）+ 日结单 + 七项设置 + 联网同意。没按之前、按了「算了」、每一种拒绝之后都比它。
+//  C1 那份（小票整行、回执、章、保修件、规则、店、电力）+ 日结单 + 六项设置 + 联网同意。没按之前、按了「算了」、每一种拒绝之后都比它。
 //  设置是 App Group 里的全局值：改设置的用例用 `AIC2Settings.keep` 包起来，跑完放回原样。
 //
 
@@ -20,7 +20,7 @@ extension AIC1World {
         let closes = ((try? context.fetch(FetchDescriptor<DayClose>())) ?? []).map { "\($0.dayKey)|\($0.receiptCount)|\($0.isLate)" }.sorted()
         let settings = [
             "closeReminder=\(StreetSettings.closeReminderOn)", "board=\(StreetSettings.boardWeeklyRefreshOn)",
-            "sound=\(StreetSettings.soundOn)", "location=\(StreetSettings.locationOnReceipts)", "late=\(StreetSettings.lateEntryStamps)",
+            "location=\(StreetSettings.locationOnReceipts)", "late=\(StreetSettings.lateEntryStamps)",
             "billingDay=\(StreetSettings.billingDay)", "home=\(StreetSettings.homeCurrency)", "consent=\(AssistantConsentStore.current.rawValue)",
         ]
         let powerAll = ((try? context.fetch(FetchDescriptor<PowerPlan>())) ?? []).map {
@@ -50,7 +50,7 @@ extension AIC1World {
 @MainActor
 enum AIC2Settings {
     static func keep(_ body: () async throws -> Void) async rethrows {
-        let saved = (StreetSettings.closeReminderOn, StreetSettings.boardWeeklyRefreshOn, StreetSettings.soundOn,
+        let saved = (StreetSettings.closeReminderOn, StreetSettings.boardWeeklyRefreshOn,
                      StreetSettings.locationOnReceipts, StreetSettings.lateEntryStamps, StreetSettings.billingDay,
                      StreetSettings.homeCurrency, AssistantConsentStore.current)
         let notify = AssistantSettingSheets.requestNotifications
@@ -60,12 +60,11 @@ enum AIC2Settings {
         defer {
             StreetSettings.closeReminderOn = saved.0
             StreetSettings.boardWeeklyRefreshOn = saved.1
-            StreetSettings.soundOn = saved.2
-            StreetSettings.locationOnReceipts = saved.3
-            StreetSettings.lateEntryStamps = saved.4
-            StreetSettings.billingDay = saved.5
-            StreetSettings.homeCurrency = saved.6
-            if saved.7 == .undecided { AssistantConsentStore.reset() } else { AssistantConsentStore.set(saved.7, now: MockupFixture.now) }
+            StreetSettings.locationOnReceipts = saved.2
+            StreetSettings.lateEntryStamps = saved.3
+            StreetSettings.billingDay = saved.4
+            StreetSettings.homeCurrency = saved.5
+            if saved.6 == .undecided { AssistantConsentStore.reset() } else { AssistantConsentStore.set(saved.6, now: MockupFixture.now) }
             AssistantSettingSheets.requestNotifications = notify
             AssistantSettingSheets.reset()
             AssistantPrefill.reset()

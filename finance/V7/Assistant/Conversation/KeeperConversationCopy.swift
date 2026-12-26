@@ -241,9 +241,9 @@ enum KeeperConversationCopy {
         return base + stillWorks(pendingCards, lang)
     }
 
-    /// 「摆出来的卡照样能按。」英文照张数（W18 跟进：一张原句不动，两张以上 "The cards above still work."）。
+    /// 「摆出来的卡照样能按。」英文照张数（W18 跟进：一张原句不动，两张以上 "The cards below still work."）。
     static func stillWorks(_ cards: Int, _ lang: String) -> String {
-        L("摆出来的卡照样能按。", cards > 1 ? " The cards above still work." : " The card above still works.", lang)
+        L("摆出来的卡照样能按。", cards > 1 ? " The cards below still work." : " The card below still works.", lang)
     }
 
     /// 订阅在这一句办到一半时没了（到期 / 退款 / 过了宽限期；第三轮 S1，RULINGS F8-36）：同上面那句的落点，只是照实说停的是订阅

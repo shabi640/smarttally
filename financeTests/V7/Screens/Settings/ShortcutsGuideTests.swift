@@ -178,13 +178,14 @@ struct ShortcutsGuideTests {
             let lead = ShortcutsGuideCopy.walletLead(lang: lang)
             #expect(lead.contains("\(n)"))
         }
-        #expect(ShortcutsGuideCopy.walletLead(lang: "zh-Hans") == "下面 7 步都在「快捷指令」里做，做完回来就行")
+        #expect(ShortcutsGuideCopy.walletLead(lang: "zh-Hans") == "下面 7 步都在「快捷指令」里做")
         #expect(ShortcutsGuideCopy.walletLead(lang: "en") == "The 7 steps below are done in Shortcuts")
     }
 
     @Test func screenshotNoteAndWalletNotes() {
-        #expect(ShortcutsGuideCopy.scanNote(lang: "zh-Hans") == "截图不存，只在手机上读。")
-        #expect(ShortcutsGuideCopy.scanNote(lang: "en") == "The screenshot isn't kept and is read on your phone.")
+        // 下一版 · 截图记账交给掌柜 AI 读（方案 §5.0 ① 的定稿；原来是「截图不存，只在手机上读。」）
+        #expect(ShortcutsGuideCopy.scanNote(lang: "zh-Hans") == "截图不存，图不发。Apple 智能用不了、又开着掌柜联网时，认出的文字交给掌柜 AI 读。")
+        #expect(ShortcutsGuideCopy.scanNote(lang: "en") == "The screenshot isn't kept or sent. When Apple Intelligence isn't available and the Keeper is online, Keeper AI reads the recognised text.")
         #expect(ShortcutsGuideCopy.walletNotes(lang: "en")[1] == "Same merchant and amount within a minute: logged once.")
         #expect(ShortcutsGuideCopy.walletNotes(lang: "zh-Hans")[1] == "一分钟内同一家、同一金额只记一笔。")
     }

@@ -95,10 +95,9 @@ enum StreetCopy {
         L("收摊 \(closed) / \(elapsed) 天", "Closed \(closed) / \(elapsed) days", lang)
     }
 
-    /// 第一天今天块底下两句（05）。
-    static func firstDayCaps(lang: String = AppLanguage.current) -> (String, String) {
-        (L("不用设额度，不用设任何东西", "No limits to set, nothing to set up", lang),
-         L("想设以后去掌柜那儿", "Change your mind later with the Keeper", lang))
+    /// 第一天今天块底下一句（05；右边那句「想设以后去掌柜那儿」文案过一遍时删了，右下留空）。
+    static func firstDayCap(lang: String = AppLanguage.current) -> String {
+        L("不用设任何东西", "Nothing to set up", lang)
     }
 
     /// 另一条街（25）：「这条街 5 天 · ¥58,900 · 23 张」/「This street: 5 days · ¥58,900 · 23 receipts」。
@@ -107,9 +106,9 @@ enum StreetCopy {
           "This street: \(StreetDates.plural(days, "day")) · \(total) · \(StreetDates.plural(count, "receipt"))", lang)
     }
 
-    /// 「≈ £310 只是参考」/「≈ £310 for reference only」（25）。
+    /// 「≈ £310」（25；文案过一遍时去掉了后面的「只是参考」/ "for reference only"，所以直接是传进来的那一串）。
     static func approxLine(_ approx: String, lang: String = AppLanguage.current) -> String {
-        L("\(approx) 只是参考", "\(approx) for reference only", lang)
+        approx
     }
 
     // MARK: - 电力条
@@ -146,6 +145,12 @@ enum StreetCopy {
             case .fixedAskMe(let d): return L("\(d) 号 · 先问我", "\(StreetDates.ordinal(d)) · Ask me", lang)
             case .dueToday(let bill): return L("\(bill) · 今天到日子", "\(bill) · due today", lang)
             }
+        }
+
+        /// 比牌子宽时改写的后半句（只有「到日子」这一种有：「今天到日子」/「due today」）；别的写法没有。
+        func shortText(lang: String = AppLanguage.current) -> String? {
+            if case .dueToday = self { return L("今天到日子", "due today", lang) }
+            return nil
         }
     }
 
@@ -193,10 +198,12 @@ enum StreetCopy {
     }
 
     /// 另一条街的牌子（25）：「¥ 日元街 · SINCE 10.03 · 5 天」「23 张 · 5 封」「英镑街照常」。
+    /// 342：名字读设置那一套（`CurrencyCatalog`）；英文名字就是符号（都是三字母码）时只印一次：「ARS STREET · SINCE …」。
     static func plaqueForeign(symbol: String, name: CurrencyName, since: String, days: Int, receipts: Int, seals: Int,
                               homeSymbol: String, homeName: CurrencyName, lang: String = AppLanguage.current) -> [String] {
-        [L("\(symbol) \(name.zh)街 · SINCE \(since) · \(days) 天",
-           "\(symbol) \(name.en.uppercased()) STREET · SINCE \(since) · \(StreetDates.plural(days, "day"))", lang),
+        let enHead = symbol.caseInsensitiveCompare(name.en) == .orderedSame ? symbol : "\(symbol) \(name.en.uppercased())"
+        return [L("\(symbol) \(name.zh)街 · SINCE \(since) · \(days) 天",
+           "\(enHead) STREET · SINCE \(since) · \(StreetDates.plural(days, "day"))", lang),
          L("\(StreetMoney.grouped(receipts)) 张 · \(StreetMoney.grouped(seals)) 封",
            "\(StreetDates.plural(receipts, "receipt")) · \(StreetDates.plural(seals, "seal"))", lang),
          L("\(homeName.zh)街照常", "\(homeSymbol) street as usual", lang)]
@@ -209,31 +216,45 @@ enum StreetCopy {
         var en: String
     }
 
-    /// 币种的街名（「英镑街」/「Pound street」，词典 25）。表外的直接用代码。
+    /// 币种的街名（「英镑街」/「Pound street」，词典 25）。1.1 · 342：读设置那一套 `CurrencyCatalog`（中 `nameZh`；英 `shortNameEn` 首字母大写），
+    /// 全 App 同一条街同一个叫法；常用 8 种（英镑 / 日元 / 欧元 / 美元 / 人民币 / 港币 / 瑞郎 / 韩元，Pound / Yen / Euro / Dollar / Yuan / HK dollar / Franc / Won）一个字不变。
+    /// 没有短名的：中文退系统中文名，英文退三字母码。
     static func currencyName(_ code: String) -> CurrencyName {
-        switch StreetMoney.normalized(code) {
-        case "GBP": return CurrencyName(zh: "英镑", en: "Pound")
-        case "JPY": return CurrencyName(zh: "日元", en: "Yen")
-        case "EUR": return CurrencyName(zh: "欧元", en: "Euro")
-        case "USD": return CurrencyName(zh: "美元", en: "Dollar")
-        case "CNY": return CurrencyName(zh: "人民币", en: "Yuan")
-        case "HKD": return CurrencyName(zh: "港币", en: "HK dollar")
-        case "CHF": return CurrencyName(zh: "瑞郎", en: "Franc")
-        case "KRW": return CurrencyName(zh: "韩元", en: "Won")
-        default:
-            let c = StreetMoney.normalized(code)
-            return CurrencyName(zh: c, en: c)
-        }
+        let c = StreetMoney.normalized(code)
+        let en = CurrencyCatalog.shortNameEn(c)
+        return CurrencyName(zh: CurrencyCatalog.nameZh(c), en: en.prefix(1).uppercased() + en.dropFirst())
     }
 
     /// 胶囊：主街「£ 英镑街」/「£ Pound street」；别的街「¥ 日元街 · 10.03 起」/「¥ Yen · from 10.03」。
     static func streetChip(code: String, isHome: Bool, since: String?, lang: String = AppLanguage.current) -> String {
         let sym = StreetMoney.symbol(code).trimmingCharacters(in: .whitespaces)
         let name = currencyName(code)
+        // 英文名字就是符号（都是三字母码）时只印一次：「ARS street」「ARS · from 10.03」。
+        let en = sym.caseInsensitiveCompare(name.en) == .orderedSame ? sym : "\(sym) \(name.en)"
         if isHome || since == nil {
-            return L("\(sym) \(name.zh)街", "\(sym) \(name.en) street", lang)
+            return L("\(sym) \(name.zh)街", "\(en) street", lang)
         }
-        return L("\(sym) \(name.zh)街 · \(since ?? "") 起", "\(sym) \(name.en) · from \(since ?? "")", lang)
+        return L("\(sym) \(name.zh)街 · \(since ?? "") 起", "\(en) · from \(since ?? "")", lang)
+    }
+
+    /// 常用 8 种币种（英镑 / 日元 / 欧元 / 美元 / 人民币 / 港币 / 瑞郎 / 韩元）：胶囊只有一种写法，一个像素不变。
+    static let commonChipCodes: Set<String> = ["GBP", "JPY", "EUR", "USD", "CNY", "HKD", "CHF", "KRW"]
+
+    /// 胶囊的写法，从长到短（550）：① 现在的 `streetChip` ② 去掉「· 10.03 起」/「· from 10.03」③ 只写代码（「AUD街」/「A$ AUD」；
+    /// 符号就是代码时只写一次，同 `streetChip` 的「ARS street」那条）。别的街（带「起」）三种都有；主街 / 没有起始日的，② 就是 ① 自己，跳过。
+    /// 视图按顺序取第一种放得下的（`STStreetSwitcher`），仍放不下照旧从右边裁。常用 8 种只有 ①。
+    static func streetChipForms(code: String, isHome: Bool, since: String?, lang: String = AppLanguage.current) -> [String] {
+        let first = streetChip(code: code, isHome: isHome, since: since, lang: lang)
+        let norm = StreetMoney.normalized(code)
+        guard !commonChipCodes.contains(norm) else { return [first] }
+        let sym = StreetMoney.symbol(code).trimmingCharacters(in: .whitespaces)
+        let name = currencyName(code)
+        let en = sym.caseInsensitiveCompare(name.en) == .orderedSame ? sym : "\(sym) \(name.en)"
+        var forms = [first]
+        if !(isHome || since == nil) { forms.append(L("\(sym) \(name.zh)街", en, lang)) }
+        forms.append(L("\(norm)街", sym.caseInsensitiveCompare(norm) == .orderedSame ? norm : "\(sym) \(norm)", lang))
+        var seen = Set<String>()
+        return forms.filter { seen.insert($0).inserted }
     }
 
     // MARK: - 纸条
@@ -304,18 +325,18 @@ enum StreetCopy {
 
     /// 第一天（05）：掌柜那句与「怎么玩」四条。
     static func firstDayBubble(lang: String = AppLanguage.current) -> String {
-        L("这是你的街。点一块招牌进店，或者跟我说一句「星巴克 32」。记一张小票，那家店的灯就亮；晚上收摊，整条街都亮。",
-          "This is your street. Tap a sign to enter a shop, or just tell me \"Starbucks 32\". One receipt lights that shop; closing up at night lights the whole street.",
+        L("这是你的街。点一块招牌进店，或者跟我说一句「咖啡 32」。记一张小票，那家店的灯就亮；晚上收摊，整条街都亮。",
+          "This is your street. Tap a sign to enter a shop, or just tell me \"Coffee 32\". One receipt lights that shop; closing up at night lights the whole street.",
           lang)
     }
 
     static func firstDayHow(spots: Int = 6, lang: String = AppLanguage.current) -> (small: String, items: [String]) {
         (L("HOW · 怎么玩", "HOW IT WORKS", lang),
          [L("记一张小票 = 盖一个章；写一句再加一个", "One receipt = one stamp; a note adds one", lang),
-          L("晚上收摊 = 一个封。没花钱也收摊，一样一个封", "Close up at night = one seal, even on a no-spend day", lang),
+          L("晚上收摊 = 一个封，没花钱也收摊", "Close up at night = one seal, even on a no-spend day", lang),
           L("街上 \(spots) 个位置：每月一件装饰分四周点亮，章和封开目录里的东西",
             "\(spots) spots on the street; stamps and seals unlock the catalog", lang),
-          L("想规划？说「这个月电力 1200」就通电；纯看看不用管", "Want to plan? Say \"power 1200 this month\"", lang)])
+          L("想规划？说「这个月电力 1200」就通电", "Want to plan? Say \"power 1200 this month\"", lang)])
     }
 
     // MARK: - 今天的小票 / 昨天

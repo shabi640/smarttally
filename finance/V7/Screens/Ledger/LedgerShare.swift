@@ -27,18 +27,19 @@ enum LedgerShare {
         return renderer.uiImage
     }
 
-    /// 系统分享面板。
-    static func present(_ items: [Any]) {
+    /// 系统分享面板。`source` = 点它的那颗钮在全局坐标里的框（Duo 内屏 popover 指着它；nil = 照旧，见 `STShareSource`）。
+    static func present(_ items: [Any], source: CGRect? = nil) {
         guard !items.isEmpty, let top = topController() else { return }
         let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
         vc.popoverPresentationController?.sourceView = top.view
+        STShareSource.apply(source, to: vc, presenter: top)
         top.present(vc, animated: true)
     }
 
     /// 渲图 + 分享，一步。
-    static func share<Content: View>(_ content: Content, width: CGFloat, scheme: ColorScheme, english: Bool) {
+    static func share<Content: View>(_ content: Content, width: CGFloat, scheme: ColorScheme, english: Bool, source: CGRect? = nil) {
         guard let img = image(content, width: width, scheme: scheme, english: english) else { return }
-        present([img])
+        present([img], source: source)
     }
 
     private static func topController() -> UIViewController? {

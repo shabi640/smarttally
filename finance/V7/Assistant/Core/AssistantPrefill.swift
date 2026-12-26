@@ -13,12 +13,27 @@
 //
 
 import Foundation
+import Observation
+
+/// 「打开那天」的请求序号（iPhone Duo · D5b，D5-NOTES ⑥-1）：`AssistantPrefill.ledgerOpenDay` 每被放进一天（哪怕和上一次同一天）就 +1。
+/// 要被观察：两格时右格已经是账本根页，`go(.ledger)` 不改 `channel`，账本根页看不到「切进账本」这一下，只能看这个序号知道又来了一条新请求。
+/// 只有 `AssistantPrefill.ledgerOpenDay` 的 `didSet` 写它；取走（置 nil）不加。
+@MainActor @Observable
+final class LedgerOpenDayRequest {
+    private(set) var serial = 0
+    func bump() { serial &+= 1 }
+}
 
 @MainActor
 enum AssistantPrefill {
 
     /// 账本根页打开时展开哪一天（`show_day` 的「打开那天」）。B1 写 → `LedgerHome` 读。
-    static var ledgerOpenDay: String?
+    /// 放进一天（非 nil）就让 `ledgerOpenDayRequest` +1（两格时账本根页靠它知道又来了新请求）；取走（置 nil）与 `reset()` 不加。
+    static var ledgerOpenDay: String? {
+        didSet { if ledgerOpenDay != nil { ledgerOpenDayRequest.bump() } }
+    }
+    /// 「打开那天」的请求序号（只读它的 `serial`；谁写见 `LedgerOpenDayRequest`）。
+    static let ledgerOpenDayRequest = LedgerOpenDayRequest()
 
     /// 趋势页的占比开关（`show_trend` 的「打开趋势」）。B1 写 → `TrendPage` 读。
     static var trend: Trend?

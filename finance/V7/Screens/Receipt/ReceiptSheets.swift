@@ -95,7 +95,7 @@ private struct NoteSheetBody: View {
                 // （U2 原来在夹具模式关掉它，是怕共享模拟器第一次弹键盘盖一层「滑动输入」引导；那层只出现一次，32 改名的实拍已经把它消掉了 —— 总控 11-09）。
                 ReceiptTextField(k: "NOTE", text: $text, placeholder: L("写一句", "Add a note"),
                                  ghost: hasNoteStamp ? L("+1 章 · 已盖", "+1 stamp · done") : L("写一句多一个章", "+1 stamp for a note"),
-                                 autoFocus: true, onCommit: save)
+                                 stacksGhost: true, autoFocus: true, onCommit: save)
             }
             STFilters(items: [.label(L("常写", "Often"))]
                         + ReceiptRules.frequentNotes(context: context).map { STFilterItem.chip($0) }) { item in
@@ -243,6 +243,16 @@ struct PickEntryShopSheet: View {
     }
 }
 
+/// 换店那张量到的两样（放在引用里、不进 @State：量的过程不重画）。
+private final class ShopListMeasure {
+    var rows: CGFloat = 0
+    /// 中段内容的高（最新一次）。
+    var content: CGFloat = 0
+    /// 放不下时中段给过的最大高（`STShopPickerCap.available`）。
+    var available: CGFloat = 0
+    var task: Task<Void, Never>?
+}
+
 private struct PickEntryShopSheetBody: View {
     let tx: Transaction
     @Environment(AppRouter.self) private var router
@@ -250,6 +260,14 @@ private struct PickEntryShopSheetBody: View {
     @State private var selected: String?
     @State private var remember = true
     @State private var failed: String?
+    /// 放大显示的 320（题 619 A · 第 19 处）：店列表的最高收多少，开关才不压在钮后面。
+    @Environment(\.stTight) private var tight
+    @Environment(\.colorScheme) private var scheme
+    @State private var listCap = STShopPickerCap.normal
+    /// 量到的行高（记在这里、把列表的高钉住）：弹层中段在「能滑 / 不滑」之间换时里面整个重建，列表自己量的高从 0 起，
+    /// 中段一时矮一时高 ⇒ 收完停在哪一种、下沿有没有渐隐时有时无（补修二）。
+    @State private var listRows: CGFloat = 0
+    @State private var listMeasure = ShopListMeasure()
 
     var body: some View {
         let shops = ShopsEngine.openShops(context: context)
@@ -260,7 +278,9 @@ private struct PickEntryShopSheetBody: View {
                       sub: L("\(tx.merchant) \(sheetMoney(tx)) · 现在在\(ReceiptCopy.shopLabel(canonical: tx.category)) · 换了店页和月结单跟着变，章不动",
                              "\(tx.merchant) \(sheetMoney(tx)) · now in \(ReceiptCopy.shopName(canonical: tx.category)) · shop page and statement follow, stamps stay")) {
             FailLine(text: failed)
-            STShopPicker(items: items, selected: pick) { selected = $0.id }
+            STShopPicker(items: items, selected: pick, maxHeight: listCap, onRowsHeight: tight ? rowsMeasured : nil) { selected = $0.id }
+                .frame(height: tight && listRows > 0 ? STShopPickerCap.shown(rows: listRows, cap: listCap, border: listBorder) : nil, alignment: .top)
+                .stDefaultMargin(top: 12)
             STList {
                 STListRow(label: L("以后「\(tx.merchant)」都记到这家店", "Always file \"\(tx.merchant)\" here"),
                           small: L("成一条规则 · 掌柜下次直接带你去 · 设置 → 掌柜的规则里能改",
@@ -270,6 +290,36 @@ private struct PickEntryShopSheetBody: View {
         } buttons: {
             SheetButtons(confirm: L("就这家", "This one"), enabled: pick != nil,
                          onCancel: { router.dismissSheet() }, onConfirm: { save(pick) })
+        }
+        .onMiddleSizes(tight ? sizesMeasured : nil)
+    }
+
+    /// 店列表那圈框（白天 3、夜街 2，同 `STShopPicker`）。
+    private var listBorder: CGFloat { scheme == .light ? 3 : 2 }
+
+    private func rowsMeasured(_ height: CGFloat) {
+        guard height > 0 else { return }
+        listMeasure.rows = height
+        if height != listRows { listRows = height }
+        fitList()
+    }
+
+    private func sizesMeasured(_ content: CGFloat, _ given: CGFloat) {
+        listMeasure.content = content
+        listMeasure.available = STShopPickerCap.available(listMeasure.available, content: content, given: given)
+        fitList()
+    }
+
+    /// 两样尺寸分头报上来，中间会有对不上的一拍：等它们停下来（0.12 秒没有新的）再收列表。
+    private func fitList() {
+        listMeasure.task?.cancel()
+        listMeasure.task = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(120))
+            guard !Task.isCancelled else { return }
+            let shown = STShopPickerCap.shown(rows: listMeasure.rows, cap: listCap, border: listBorder)
+            guard listMeasure.available > 0 else { return }
+            let next = STShopPickerCap.next(cap: listCap, shown: shown, cut: listMeasure.content - listMeasure.available)
+            if next != listCap { listCap = next }
         }
     }
 
@@ -463,7 +513,7 @@ private struct TagsSheetBody: View {
             if staged.contains(.tax) {
                 STFields {
                     ReceiptTextField(k: "REASON", text: $reason, placeholder: L("报税备注", "tax note"),
-                                     ghost: L("报税备注 · 可不写", "tax note · optional"))
+                                     ghost: L("报税备注 · 可不写", "tax note · optional"), stacksGhost: true)
                     STField(k: "TAX YEAR", v: L("\(StickerEngine.taxYearLabel(position.taxYear)) · 4.6 起 · 这是第 \(position.position) 张",
                                                 "\(StickerEngine.taxYearLabel(position.taxYear)) · from 6 Apr · receipt no. \(position.position)"))
                 }

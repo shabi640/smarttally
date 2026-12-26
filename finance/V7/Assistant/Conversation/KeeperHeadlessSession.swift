@@ -237,6 +237,9 @@ final class KeeperHeadlessSession {
                                           clock: { clock.now }, lang: { lang }, onDeviceReady: { ready })
         conversation.consentReader = { consent.value }
         conversation.consentWriter = { value, _ in consent.value = value }
+        // 下一版 · 中国内地：同意卡点「好」时写的那一区也记在这一份自己的盒子里（⛔ 不碰用户的存储）。
+        let consentRegion = Box(KeeperRegion.us)
+        conversation.consentRegionWriter = { region in consentRegion.value = region }
         conversation.entitledReader = { subscribed }
         conversation.paywall = { _, completion in completion(subscribed) }     // 无界面：没有订阅页可摆
         conversation.feedback = false
@@ -582,8 +585,7 @@ final class KeeperHeadlessSession {
     /// 真用户只有在频道根页、没开弹层时才看得到掌柜条 / 卡：每一步动手之前回到掌柜频道根页（上一句 `show_page` 跳走的页、开的弹层都收掉）。
     private func resetRouter() {
         if router.sheet != nil || router.pendingSheet != nil { router.dismissSheet() }
-        router.go(.keeper)
-        router.popToRoot()
+        router.showKeeperChat()             // 两格时右格不动（Duo 契约 §3.2，Q2）
     }
 
     /// 本地适配 ①：照 `KeeperConversation.handleCloud` 放手那一支办（`forgetAsks` → `toolLoop.run` → 落点）。
@@ -1473,6 +1475,7 @@ final class KeeperHeadlessRecorder: AssistantTransport, @unchecked Sendable {
         case .subscriptionRejected: return "subscription_rejected"
         case .subscriptionDeviceLimit: return "subscription_device_limit"
         case .subscriptionPeriodQuotaExceeded: return "subscription_period_quota_exceeded"
+        case .consentRegionChanged: return "consent_region_changed"
         }
     }
 }

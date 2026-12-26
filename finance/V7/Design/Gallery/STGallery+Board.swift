@@ -136,16 +136,16 @@ extension STComponentGallery {
             STGallerySection(id: "coach", title: "STCoachBubble（55 屏文档流 · 54 屏绝对定位）", bare: true) {
                 AnyView(VStack(spacing: 0) {
                     boardPage(spine: true) {
-                        STCoachBubble(ST.t("每晚 22:00 我提醒你收摊：打一张日结单，整条街亮，+1 封。没花钱也收摊，封一样多；忘了第二天补也算。",
-                                           "Every night at 22:00 I remind you to Close up: print a day close, the whole street lights up, +1 seal. Close up even if you spent nothing, same seal; forgot? Close it the next day, it still counts."),
+                        STCoachBubble(ST.t("每晚 22:00 我提醒你收摊：打一张日结单，整条街亮，+1 封。没花钱也收摊。",
+                                           "Every night at 22:00 I remind you to Close up: print a day close, the whole street lights up, +1 seal. Close up even if you spent nothing."),
                                       bold: ST.isEnglish ? ["22:00", "Close up", "Close up even if you spent nothing"] : ["22:00", "收摊", "没花钱也收摊"],
                                       direction: .up, number: 3, flow: true)
                     }
                     // 54 屏：x 24 / y 528 / w 262 / up / 1；x 24 / y 672 / w 300 / down / 2（这里 y 都减 500）
                     ZStack(alignment: .topLeading) {
                         Color.clear
-                        STCoachBubble(ST.t("点一块招牌进店，自己填金额。房子、订阅这两家想设再设。",
-                                           "Tap a sign to enter the shop and type the amount yourself. Home and Subs can wait."),
+                        STCoachBubble(ST.t("点一块招牌进店，自己填金额。",
+                                           "Tap a sign to enter the shop and type the amount yourself."),
                                       bold: [ST.t("招牌", "sign")], direction: .up, number: 1, width: 262)
                             .offset(x: 24, y: 28)
                         STCoachBubble(ST.t("或者在这儿跟掌柜说一句「星巴克 4.6」——店和时间它填，你看一眼就付。",
@@ -162,7 +162,7 @@ extension STComponentGallery {
             STGallerySection(id: "choice", title: "STChoiceCard（56 屏）", bare: true) {
                 AnyView(boardPage(spine: false) {
                     STChoiceCard(title: ST.t("先看看 · 什么都不设", "Just watch · set nothing"),
-                                 sub: ST.t("今天几张 · 本月多少 · 比上月同期多多少 · 想设随时说一句", "Today's receipts · this month · vs last month · say the word any time"),
+                                 sub: ST.t("今天几张 · 本月多少 · 比上月同期多多少", "Today's receipts · this month · vs last month"),
                                  on: true)
                     STChoiceCard(title: ST.t("设本月电力", "Set monthly power"),
                                  sub: ST.t("给这个月定一个数（不含房租订阅）· 月底守住了月结单盖「守」章 · 没守住什么都不扣",
@@ -181,11 +181,11 @@ extension STComponentGallery {
                         STObStep(icon: "moon", title: ST.t("晚上收摊 = 打日结单", "Close up at night = day close"),
                                  sub: ST.t("22:00 提醒 · 没花钱也收摊 · +1 封", "22:00 reminder · even on a no-spend day · +1 seal"))
                         STObStep(icon: "bolt", title: ST.t("想规划再通电", "Power on when you want to plan"),
-                                 sub: ST.t("说一句「这个月电力 1200」· 不说就只看花了多少", "Say \"power 1200 this month\" · or don't, and just watch"))
+                                 sub: ST.t("说一句「这个月电力 1200」", "Say \"power 1200 this month\""))
                     }
                     STObKicker(ST.t("CURRENCY · 主街的币种", "CURRENCY · MAIN STREET"))
-                    STNote(ST.t("以后出国再加别的币种，各自一条街，永远不相加。语言跟系统走，设置里能改。",
-                                "Add other currencies when you travel; each gets its own street, never summed. Language follows the system; change it in Settings."))
+                    STNote(ST.t("以后出国再加别的币种，各自一条街。语言跟系统走，设置里能改。",
+                                "Add other currencies when you travel; each gets its own street. Language follows the system; change it in Settings."))
                     STObLink(prefix: ST.t("换过手机？", "New phone? "), link: ST.t("导入备份", "Import a backup"), suffix: " · CSV / JSON")
                     STObTitle(ST.t("想规划着花？\n可选", "Want to plan?\nOptional"), bold: [ST.t("可选", "Optional")])
                 })

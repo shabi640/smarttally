@@ -12,6 +12,8 @@
 //  .goal.done { border-color: #6F8A00 }   .goal.done .segs i.on { background: #6F8A00 }
 //  [data-theme="light"] .goal { box-shadow: inset 0 0 0 0 transparent }（等于没有，两种主题一样）
 //  段条用 STSegments（20 格，gap 3）。
+//  下一版 · 小屏（设计 DA §3 R2，所有者已点头；窄屏 = 窗口宽 < 402 才生效，402 及更宽不变）：底下那一行两段之间至少留 12，并排放不下就上下两行、都靠左（`STMetaRow`）；
+//  叠开后某一段自己还比一行长，那一段只在「 · 」后折（W1）；放得下 = 原来的 `STFlexRow`，逐点同。
 //
 
 import SwiftUI
@@ -57,12 +59,9 @@ struct STGoalCard: View {
                        offColor: ST.Color.hex(0xE5E3DA))
                 .padding(.top, 8)
 
-            STFlexRow {
-                STRich.plain(left).stType(capType).stMinContentWidth(STMeasure.minContent(left, capType))
-                STRich.plain(pace).stType(capType).stMinContentWidth(STMeasure.minContent(pace, capType))
-            }
-            .foregroundStyle(ST.Color.hex(0x555555))
-            .padding(.top, 6)
+            STGoalCardCap(left: left, pace: pace, type: capType)
+                .foregroundStyle(ST.Color.hex(0x555555))
+                .padding(.top, 6)
         }
         .foregroundStyle(ST.Color.black)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -80,5 +79,43 @@ struct STGoalCard: View {
         b.foregroundColor = ST.Color.hex(0x666666)
         a += b
         return a
+    }
+}
+
+/// 目标卡底下那一行（`.goal .cap`）：402 及更宽 = 原来的 `STFlexRow`；窄屏 = `STMetaRow(gap: 12)`，叠开后一段还放不下只在「 · 」后折（W1）。
+struct STGoalCardCap: View {
+    var left: String
+    var pace: String
+    var type: STType
+
+    @Environment(\.stNarrow) private var narrow
+
+    var body: some View {
+        if narrow {
+            STMetaRow(gap: STMetaRow.minGap) {
+                segment(left)
+                segment(pace)
+            }
+        } else {
+            // 402 及更宽：两段一行放得下 = 原来的 `STFlexRow`（`STMetaRow` 放得下时就是它）；位数多、两段加起来比一行长（宽三：越南盾「VND 14,000,000 to go」被挤成「VND / 14,000,000 to / go」）
+            // 就上下两行、都靠左（同窄屏）。gap 0：只在两段本身加起来放不下时才叠，放得下的一个像素不变。
+            STMetaRow(gap: 0) {
+                plain(left)
+                plain(pace)
+            }
+        }
+    }
+
+    private func plain(_ s: String) -> some View {
+        STRich.plain(s).stType(type).stMinContentWidth(STMeasure.minContent(s, type))
+    }
+
+    @ViewBuilder private func segment(_ s: String) -> some View {
+        if s.isEmpty {
+            plain(s)
+        } else {
+            STFoldText(s, style: type, original: STRich.plain(s).stType(type))
+                .stMinContentWidth(STMeasure.minContent(s, type))
+        }
     }
 }

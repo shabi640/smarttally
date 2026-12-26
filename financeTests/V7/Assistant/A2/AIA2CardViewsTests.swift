@@ -149,6 +149,33 @@ struct AIA2CardViewsTests {
         #expect(KeeperStatementCardCopy.meta(live, previousLabel: nil, lang: "zh-Hans").0.hasPrefix("收摊 "))
     }
 
+    /// 月结单卡的三行点了都去卡底「打开月结单 ›」那一个地方（那一期的 C2，账本频道里推出来）；TOTAL、底下的小字、第 4 行以后的没有去处
+    /// （所有者 2026-12-05 题 305 A 顺带补漏，UI-SPEC §3.13 第 81 行）。
+    @Test func everyRowOfTheStatementCardOpensTheSameStatementAsTheFootLink() throws {
+        let w = try AIA2World()
+        defer { w.tearDown() }
+        for lang in ["zh-Hans", "en"] {
+            let d = try #require(KeeperCardDataBuilder.statement(period: "last_period", currency: nil, context: w.ctx, now: w.now, lang: lang))
+            let open = KeeperStatementCardCopy.openTarget(d)
+            #expect(open == .route(.statement(periodKey: "2026-10", currency: "GBP"), channel: .ledger))
+            let rows = KeeperStatementCardCopy.rows(d, lang: lang)
+            #expect(rows.count == 3)
+            for row in rows {
+                #expect(KeeperStatementCardCopy.rowTarget(d, rowID: row.id) == open)
+            }
+            #expect(KeeperStatementCardCopy.rowTarget(d, rowID: "TOTAL") == nil)
+            #expect(KeeperStatementCardCopy.rowTarget(d, rowID: "meta") == nil)
+            #expect(KeeperStatementCardCopy.rowTarget(d, rowID: "line-3") == nil)
+        }
+        // 进行中的一期（活月结单）：行照样去那一期，账期键是进行中的那一期
+        let live = try #require(KeeperCardDataBuilder.statement(period: nil, currency: nil, context: w.ctx, now: w.now, lang: "zh-Hans"))
+        let liveOpen = KeeperStatementCardCopy.openTarget(live)
+        #expect(liveOpen == .route(.statement(periodKey: live.periodKey, currency: live.currency), channel: .ledger))
+        for row in KeeperStatementCardCopy.rows(live, lang: "zh-Hans") {
+            #expect(KeeperStatementCardCopy.rowTarget(live, rowID: row.id) == liveOpen)
+        }
+    }
+
     // MARK: - 趋势卡
 
     @Test func trendCardCopyHasNoPercentages() throws {
@@ -205,5 +232,18 @@ struct AIA2CardViewsTests {
         #expect(mine != nil)
         #expect(mine == street.power)
         #expect(KeeperPowerBlockData.make(currency: "JPY", context: w.ctx, lang: "zh-Hans") == nil)   // 电力是英镑的
+    }
+
+    /// 聊天里的电力条点了开「本月电力」弹层（E2，`.power`）；没设电力（画不出条）= 没有去处，那行小字不是按钮（所有者 2026-12-05 题 305 A）。
+    @Test func powerBlockTapOpensThePowerSheetOnlyWhenThereIsABar() throws {
+        let w = try AIA2World(pinClock: true)
+        defer { w.tearDown() }
+        try MockupFixture.seedPowerPlan(context: w.ctx)
+        let bar = KeeperPowerBlockData.make(currency: "GBP", context: w.ctx, lang: "zh-Hans")
+        #expect(bar != nil)
+        #expect(KeeperPowerBlockData.tapTarget(bar) == .sheet(.power))
+        let noBar = KeeperPowerBlockData.make(currency: "JPY", context: w.ctx, lang: "zh-Hans")
+        #expect(noBar == nil)
+        #expect(KeeperPowerBlockData.tapTarget(noBar) == nil)
     }
 }

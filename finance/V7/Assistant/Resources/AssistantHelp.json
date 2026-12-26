@@ -260,8 +260,8 @@
     },
     {
      "body": {
-      "en": "That's why bills are only printed when you next open the app, a week without opening it empties the 22:00 reminders, and the stamps and widgets for receipts logged by Shortcuts, Siri or Apple Pay update only the next time you open it. If one step fails the others still run.",
-      "zh": "所以账单要等你打开 App 才会补打，一周不打开 App，22:00 提醒就会排空；快捷指令、Siri、Apple Pay 记进来的账，章和小组件要到下次打开 App 才更新。其中一步失败不影响后面的几步。"
+      "en": "That's why bills are only printed when you next open the app, a week without opening it empties the 22:00 reminders, and the stamps and widgets for receipts logged by Shortcuts, Siri or Apple Pay update only the next time you open it.",
+      "zh": "所以账单要等你打开 App 才会补打，一周不打开 App，22:00 提醒就会排空；快捷指令、Siri、Apple Pay 记进来的账，章和小组件要到下次打开 App 才更新。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -1062,8 +1062,8 @@
     },
     {
      "body": {
-      "en": "Exchange rates keep moving, so adding currencies into one figure would quietly change it. The only conversion is the \"≈ £310 for reference only\" line on a foreign street, which uses a single rate and is never part of any total.",
-      "zh": "汇率天天变，把不同币种加成一个数，那个数就会悄悄变掉。所以只有外币街上那一行「≈ £310 只是参考」用一个汇率做了折算，它不进任何合计。"
+      "en": "Exchange rates keep moving, so adding currencies into one figure would quietly change it. The only conversion is the \"≈ £310\" line on a foreign street, which uses a single rate and is never part of any total.",
+      "zh": "汇率天天变，把不同币种加成一个数，那个数就会悄悄变掉。所以只有外币街上那一行「≈ £310」用一个汇率做了折算，它不进任何合计。"
      },
      "label": {
       "en": "WHY",
@@ -1139,8 +1139,8 @@
    "paras": [
     {
      "body": {
-      "en": "Exchange rates are used for the \"≈ for reference only\" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); on-device it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.",
-      "zh": "汇率用在外币街上「≈ 只是参考」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。"
+      "en": "Exchange rates are used for the \"≈\" line on a foreign street, and the online Keeper reads the same table for its ≈ figures (never fetching for them); on-device it doesn't convert. The app fetches a table for your main currency from a public exchange-rate service at most once a day and caches it on the phone.",
+      "zh": "汇率用在外币街上「≈」的那一行；联网的掌柜给外币「≈」参考数时也读同一张表（不为它多联网一次），没联网的掌柜不折算。App 按你的主币种从一个公开的汇率服务取一张表，每天最多取一次，缓存在手机里。"
      },
      "label": {
       "en": "IN SHORT",
@@ -1149,8 +1149,8 @@
     },
     {
      "body": {
-      "en": "Rates are only needed when a foreign street exists; with a single currency the app doesn't connect at all for them. If it can't get new ones it uses the old table, and with none at all it shows no conversion rather than making one up. The screen doesn't currently print the rate's date or warn that rates are stale, but the online Keeper says which day's rate it used when the table wasn't fetched today.",
-      "zh": "只有出现外币街才需要汇率；全是单一币种就一次也不联网。取不到时用旧的表，再没有就不显示折算，不会拿编的汇率换算。目前界面上不印汇率的日期，也没有「汇率过期」的提示；联网的掌柜用到的表不是今天取的，会说是哪天的汇率。"
+      "en": "Rates are only needed when a foreign street exists; with a single currency the app doesn't connect at all for them. If it can't get new ones it uses the old table, and with none at all it shows no conversion. The screen doesn't print the rate's date or warn that rates are stale, but the online Keeper says which day's rate it used when the table wasn't fetched today.",
+      "zh": "只有出现外币街才需要汇率；全是单一币种就一次也不联网。取不到时用旧的表，再没有就不显示折算。界面上不印汇率的日期，也没有「汇率过期」的提示；联网的掌柜用到的表不是今天取的，会说是哪天的汇率。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -1273,8 +1273,8 @@
    "paras": [
     {
      "body": {
-      "en": "Closing up prints a day close for the day and earns one seal. From 22:00 a big Close up · print day close button appears on the Street. A day with no spending can be closed too, for the same single seal.",
-      "zh": "收摊就是给这一天打一张日结单，得一个封。22:00 起街区上会出现「收摊 · 打日结单」的大钮；没花钱的一天也能收，封一样多。"
+      "en": "Closing up prints a day close for the day and earns one seal. From 22:00 a big Close up · print day close button appears on the Street. A day with no spending can be closed too.",
+      "zh": "收摊就是给这一天打一张日结单，得一个封。22:00 起街区上会出现「收摊 · 打日结单」的大钮；没花钱的一天也能收。"
      },
      "label": {
       "en": "IN SHORT",
@@ -1294,7 +1294,7 @@
     {
      "body": {
       "en": "A day close only counts shop receipts; income, IOUs and the vault are left out, and each currency is totalled on its own. A past day with receipts but no close shows as not closed in the Ledger; a past day with nothing at all shows as not logged, and nothing is taken away. A day can't be closed twice, and a day that hasn't come yet can't be closed.",
-      "zh": "日结单只算店里的小票，进账、借还和金库不在里面；每个币种各合计，不相加。过去的日子有小票却没收，账本里写「未收摊」；什么都没有也没收，写「没登记」，不扣任何东西。同一天不能收两次，还没到的日子收不了。"
+      "zh": "日结单只算店里的小票，进账、借还和金库不在里面；每个币种各合计。过去的日子有小票却没收，账本里写「未收摊」；什么都没有也没收，写「没登记」，不扣任何东西。同一天不能收两次，还没到的日子收不了。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -1381,8 +1381,8 @@
     },
     {
      "body": {
-      "en": "Closing a day after midnight has passed counts as a late close. History logs it as a late close, but the seal is the same as a normal one and your closing streak carries on.",
-      "zh": "过了 0 点再收前一天，就算补收。补收在回执里会记成「补收摊」，但封和正常收摊一样多，连续收摊的天数也不断。"
+      "en": "Closing a day after midnight has passed counts as a late close. History logs it as a late close, and your closing streak carries on.",
+      "zh": "过了 0 点再收前一天，就算补收。补收在回执里会记成「补收摊」，连续收摊的天数也不断。"
      },
      "label": {
       "en": "WHY",
@@ -1478,8 +1478,8 @@
     },
     {
      "body": {
-      "en": "The notification has two buttons: Later does nothing and won't ping again, and Close up · print day close closes that notification's day without opening the app; tapped after midnight, it counts as a late close. The app schedules only the next 7 days, so a week without opening it ends the reminders until you open it again. Its title shows today's count and total; other currencies used today follow, each on its own and never added together.",
-      "zh": "通知上有两个钮：「一会儿」什么都不做，不会再追一条；「收摊 · 打日结单」不用打开 App 就把那条通知那一天收了，过了 0 点才按就算补收。App 一次只往后排 7 天，连续一周不打开它，提醒就断了，打开一次又续上。提醒的标题写今天几张、花了多少；今天还记过别的币种，就接在后面各写各的，不相加。"
+      "en": "The notification has two buttons: Later does nothing and won't ping again, and Close up · print day close opens the app, closes that notification's day and shows its day close; tapped after midnight it counts as a late close, and if that day is already closed you see its day close again. The app schedules only the next 7 days, so a week without opening it ends the reminders until you open it again. Its title shows today's count and total; other currencies used today follow, each on its own.",
+      "zh": "通知上有两个钮：「一会儿」什么都不做，不会再追一条；「收摊 · 打日结单」打开 App，把那条通知那一天收了，摆出日结单；过了 0 点才按就算补收，那天已经收过就再摆一次那张日结单。App 一次只往后排 7 天，连续一周不打开它，提醒就断了，打开一次又续上。提醒的标题写今天几张、花了多少；今天还记过别的币种，就接在后面各写各的。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -1687,8 +1687,8 @@
     },
     {
      "body": {
-      "en": "paylog://close now only takes you to the Street and doesn't close by itself; you press Close up yourself. The Close up button on the widget is a different route and closes with one press. paylog://add works like paylog://pay and opens an empty shop page.",
-      "zh": "paylog://close 现在只把你带回街区，不会自己收摊，收摊要你自己按；小组件上的收摊钮是另一条路，按一下就收。paylog://add 和 paylog://pay 一样，打开一张空的进店页。"
+      "en": "paylog://close only takes you to the Street and doesn't close by itself; you press Close up yourself. The Close up button on the widget is a different route and closes with one press. paylog://add works like paylog://pay and opens an empty shop page.",
+      "zh": "paylog://close 只把你带回街区，不会自己收摊，收摊要你自己按；小组件上的收摊钮是另一条路，按一下就收。paylog://add 和 paylog://pay 一样，打开一张空的进店页。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -1789,8 +1789,8 @@
     },
     {
      "body": {
-      "en": "Once this period has receipts in a second currency, a currency pill shows at the top of the Street, and tapping it opens that currency's own street; currencies are never added together. A bare ¥ follows your main currency when that is yuan or yen; otherwise the Keeper goes by any place named in the sentence and asks you if it can't tell. A bare $ is taken as US dollars. An amount you tell the Keeper that ends in yuan (元) with no currency named is logged in Chinese yuan (or your main currency if that is a yuan); one ending in kuai (块) is logged in your main currency.",
-      "zh": "本期有了第二种币种的小票，街区顶上会出现币种的胶囊，点它进另一条街；不同币种各算各的，永远不相加。光写 ¥ 时，主币种是人民币或日元就按主币种；不然看句子里的地名，判断不了就问你。光写 $ 记美元。跟掌柜说的金额后面是「元」、没说币种的，按人民币记（主币种本身就是元的，按主币种）；是「块」「块钱」的，按主币种记。"
+      "en": "Once this period has receipts in a second currency, a currency pill shows at the top of the Street, and tapping it opens that currency's own street. A bare ¥ follows your main currency when that is yuan or yen; otherwise the Keeper goes by any place named in the sentence and asks you if it can't tell. A bare $ is taken as US dollars. An amount you tell the Keeper that ends in yuan (元) with no currency named is logged in Chinese yuan (or your main currency if that is a yuan); one ending in kuai (块) is logged in your main currency.",
+      "zh": "本期有了第二种币种的小票，街区顶上会出现币种的胶囊，点它进另一条街；不同币种各算各的。光写 ¥ 时，主币种是人民币或日元就按主币种；不然看句子里的地名，判断不了就问你。光写 $ 记美元。跟掌柜说的金额后面是「元」、没说币种的，按人民币记（主币种本身就是元的，按主币种）；是「块」「块钱」的，按主币种记。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -1975,8 +1975,8 @@
    "paras": [
     {
      "body": {
-      "en": "Set a receipt's date earlier than today and it becomes a late entry, marked LATE on the receipt. It is recorded all the same, still earns its stamp, and costs you nothing.",
-      "zh": "把小票的日期设成比今天早，就是补记；小票上会标「补记」。补记的账照样入账，照样盖章，也不会扣什么。"
+      "en": "Set a receipt's date earlier than today and it becomes a late entry, marked LATE on the receipt. It is recorded all the same and still earns its stamp.",
+      "zh": "把小票的日期设成比今天早，就是补记；小票上会标「补记」。补记的账照样入账，照样盖章。"
      },
      "label": {
       "en": "IN SHORT",
@@ -2183,8 +2183,8 @@
     },
     {
      "body": {
-      "en": "If it keeps happening the database probably can't open (the ledger then drops to read-only, and Settings · About says the database couldn't open). Restart the app once; if it still fails, copy the diagnostics from About and send feedback.",
-      "zh": "一直这样的话，多半是数据库打不开（这时账本退到只读状态，设置 · 关于里会写「库打不开」）。先重启一次 App；还不行，就用关于页复制诊断信息发反馈。"
+      "en": "If it keeps happening, quit the app completely and open it again; if it still fails, copy the diagnostics from About and send feedback. When the ledger can't be opened, this line is replaced by \"The ledger can't be opened right now; nothing was written.\"",
+      "zh": "一直这样的话，先完全退出 App 再打开一次；还不行，就用关于页复制诊断信息发反馈。账本打不开时，这一句会换成「账本现在打不开，什么都没写。」"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -2193,6 +2193,7 @@
     }
    ],
    "related": [
+    "storage.rebuild",
     "storage.where",
     "keeper.unavailable"
    ],
@@ -2221,6 +2222,8 @@
     "restore data",
     "where to import a backup",
     "does import overwrite",
+    "restore from backup",
+    "import in Settings",
     "Import my old data",
     "Does restoring a backup change my billing day?",
     "Backup includes reminder settings?",
@@ -2246,6 +2249,8 @@
     "恢复数据",
     "备份在哪导入",
     "导入会覆盖吗",
+    "从备份恢复",
+    "设置里能导入吗",
     "怎么恢复备份？",
     "导入会覆盖我现在的账吗？",
     "设置里怎么找不到导入？",
@@ -2267,8 +2272,8 @@
    "paras": [
     {
      "body": {
-      "en": "Choose JSON backup in Settings · Export / backup and share it: receipts, shops, stamps, rules, History and a few settings are all in one file, meant for a new phone. Restoring is only offered in step 1 of the guide (\"New phone? Import a backup\"); there's no import in Settings.",
-      "zh": "设置 · 导出 / 备份里选「JSON 备份」再分享，小票、店、章、规则、回执和几项设置都在一个文件里，换机用。恢复只在新手引导的第一步：「换过手机？导入备份」，设置页里没有导入入口。"
+      "en": "Choose JSON backup in Settings · Export / backup and share it: receipts, shops, stamps, rules, History and a few settings are all in one file, meant for a new phone. You can restore it in two places: \"New phone? Import a backup\" in step 1 of the guide, and Settings · Restore from backup.",
+      "zh": "设置 · 导出 / 备份里选「JSON 备份」再分享，小票、店、章、规则、回执和几项设置都在一个文件里，换机用。恢复在两处：新手引导第一步的「换过手机？导入备份」，和设置 · 从备份恢复。"
      },
      "label": {
       "en": "IN SHORT",
@@ -2278,7 +2283,7 @@
     {
      "body": {
       "en": "Importing clears and replaces: the whole file is checked first, then the books on the phone are swapped in one go, and any error rolls everything back. It isn't a merge and can't be undone, and the confirmation says how many receipts the phone has now and how many it will have. The settings in the backup (main currency, month start, the switches and so on) are restored too.",
-      "zh": "导入是「清空再导入」：先把整份文件检查一遍，再一次性换掉手机上现有的账，出错就整个退回；它不是合并，也不能撤销，确认框会先告诉你手机上现在有多少张、导入后是多少张。导入时备份里的设置（主币种、结账日、五个开关等）也会写回来。"
+      "zh": "导入是「清空再导入」：先把整份文件检查一遍，再一次性换掉手机上现有的账，出错就整个退回；它不是合并，也不能撤销，确认框会先告诉你手机上现在有多少张、导入后是多少张。导入时备份里的设置（主币种、结账日、四个开关等）也会写回来。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -2287,8 +2292,8 @@
     },
     {
      "body": {
-      "en": "Only this version's JSON backup is accepted: choosing a CSV is refused with a message that a CSV is just a table to look at and a JSON backup is needed, and files from other apps or a backup from the older version can't be imported. A backup carries no photos themselves, only their file names.",
-      "zh": "只认这一版的 JSON 备份：选了 CSV 会被拒收，提示「CSV 是导出看的表格，导入要选 JSON 备份」；别的记账 App 的文件、旧版的备份也都导不进来。备份里不含照片本身，只有文件名。"
+      "en": "Only a JSON backup exported from Smart Tally is accepted: choosing a CSV is refused with a message that a CSV is just a table to look at and a JSON backup is needed, and files from other apps can't be imported. A backup carries no photos themselves, only their file names.",
+      "zh": "只认 Smart Tally 导出的 JSON 备份：选了 CSV 会被拒收，提示「CSV 是导出看的表格，导入要选 JSON 备份」；别的记账 App 的文件也导不进来。备份里不含照片本身，只有文件名。"
      },
      "label": {
       "en": "WHY",
@@ -2299,7 +2304,8 @@
    "related": [
     "export.csv",
     "export.legacy_files",
-    "storage.where"
+    "storage.where",
+    "storage.rebuild"
    ],
    "removed": false,
    "title": {
@@ -2414,48 +2420,41 @@
     "automatic backup",
     "SmartTally-LatestBackup",
     "auto backup file",
-    "my 1.0 ledger",
-    "old version data",
-    "old data gone after update",
-    "how to recover old data",
-    "import 1.0 backup",
+    "where is the automatic backup",
+    "how often does it back up",
+    "restore from the automatic backup",
+    "how old is the automatic backup",
+    "no automatic backup row",
     "why did import fail",
-    "Can I get my old 1.0 transactions back?",
     "Where is the automatic backup file?",
     "Is there an automatic backup?",
     "Can I restore from SmartTally-LatestBackup.json?",
-    "Where did the old 'Export ledger' button in Settings go?",
-    "Can I get my old 1.0 entries back?"
+    "Where did the old 'Export ledger' button in Settings go?"
    ],
    "keysZh": [
     "自动备份",
     "SmartTally-LatestBackup",
     "自动备份文件",
-    "1.0 的账",
-    "旧版账本",
-    "升级后旧账没了",
-    "旧数据怎么找回",
-    "1.0 备份导入",
+    "自动备份在哪",
+    "自动备份多久一次",
+    "用自动备份恢复",
+    "自动备份是哪天的",
+    "为什么没有用自动备份那一行",
     "为什么导入失败",
-    "升级到新版后我以前的账去哪了？",
-    "旧版本的数据会自动迁移吗",
-    "为什么新版本账本是空的",
     "App 有自动备份吗？",
     "文件 App 里那个 LatestBackup 是什么",
     "自动备份包含章和月结单吗？",
     "有自动备份吗？",
     "删了 App 自动备份还在吗？",
     "以前的税务 CSV 去哪了？",
-    "1.0 导出的 JSON 还能用吗？",
-    "升级后我以前的账都没了？",
-    "升级前我需要先导出备份吗？"
+    "1.0 导出的 JSON 还能用吗？"
    ],
    "page": "settings",
    "paras": [
     {
      "body": {
-      "en": "The first time this version starts it deletes the older version's ledger database, with no migration and no way to recover it; the only way back to old books is a JSON backup this version recognises.",
-      "zh": "这一版第一次启动时会把旧版的账本数据库删掉，不迁移，也不能恢复；想找回旧账，只能靠一份这一版能认的 JSON 备份。"
+      "en": "Each time the app goes to the background it writes a backup of the same kind as a JSON backup to the Smart Tally folder in the Files app, named SmartTally-LatestBackup.json. There's only this one, replaced by the newest each time, and nothing is written while the ledger can't be opened.",
+      "zh": "App 每次退到后台，都会写一份和「JSON 备份」同样的备份，放在「文件」App 的 Smart Tally 文件夹里，叫 SmartTally-LatestBackup.json；只有这一份，每次写都换成最新的。账本打不开时不写。"
      },
      "label": {
       "en": "IN SHORT",
@@ -2464,8 +2463,8 @@
     },
     {
      "body": {
-      "en": "The Smart Tally folder in the Files app may also hold SmartTally-LatestBackup.json, an automatic backup in the older version's format that lacks this version's fields and tables, and this version's import rejects it. It's written by the older logging path (Shortcuts and so on) and can't be used as a backup of this version.",
-      "zh": "「文件」App 的 Smart Tally 文件夹里还会看到 SmartTally-LatestBackup.json，那是旧版格式的自动备份，缺这一版的字段和表，这一版导入会拒收它。它由旧的记账通道（快捷指令等）写入，不能当作这一版的备份来用。"
+      "en": "In Settings · Restore from backup, when there's a usable automatic backup on the phone the first row is \"Use the automatic backup\", with the day it's from and how many receipts and shops it holds; tap it to restore from that one. If the row isn't there, there's no usable automatic backup yet: tap \"Pick a backup file\" and choose one you exported.",
+      "zh": "设置 · 从备份恢复里，手机上有能用的自动备份时，第一行是「用自动备份」，小字写着它是哪天的、几张小票几家店，点它就用这一份恢复；没有这一行，就是还没有能用的自动备份，点「选一个备份文件」，选你导出过的那份。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -2475,12 +2474,13 @@
    ],
    "related": [
     "export.backup",
+    "storage.rebuild",
     "storage.where"
    ],
    "removed": false,
    "title": {
-    "en": "The SmartTally-LatestBackup.json in Files, and your ledger from the older version",
-    "zh": "「文件」里那份 SmartTally-LatestBackup.json 和旧版的账"
+    "en": "The automatic backup: SmartTally-LatestBackup.json in Files",
+    "zh": "自动备份：「文件」里那份 SmartTally-LatestBackup.json"
    }
   },
   {
@@ -3076,8 +3076,8 @@
     },
     {
      "body": {
-      "en": "Also sent, card payments with no rule: merchant name and your shop names, for Keeper AI to pick a shop.",
-      "zh": "会发出去的还有，刷卡记的账：没有规则的商家名和你的店名，给掌柜 AI 定店。"
+      "en": "Also sent: card payments with no rule, merchant name and your shop names, for Keeper AI to pick a shop; and Scan & Log when Apple Intelligence isn't available, the text read from the screenshot and your shop names, for Keeper AI to read the payment (emails, phone numbers, addresses and long numbers the phone recognises are removed first).",
+      "zh": "会发出去的还有：刷卡记的账，没有规则的商家名和你的店名，给掌柜 AI 定店；截图记账，Apple 智能用不了时，截图里认出的文字和你的店名，给掌柜 AI 读出这一笔（认得出的邮箱、电话、地址和长串号码先在手机上抹掉）。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -3086,8 +3086,8 @@
     },
     {
      "body": {
-      "en": "What is never sent: the whole ledger, backups and receipt photos; the coordinates saved on a receipt aren't sent either, only the place name. Sent to: Anthropic, which runs the model and stores the data only in the US; on the way it goes through Cloudflare, a US firm, at its data centre nearest you, which may be outside the US. Kept for: our server keeps none of it. Anthropic deletes it within 30 days by default; up to 2 years if flagged for a policy violation; longer if required by law. Never used for training. The full privacy policy is under About Smart Tally at the bottom of Settings.",
-      "zh": "不会发的有：整本账、备份和小票照片；小票上存的定位坐标也不发，地点只发名字。发到哪：美国的 Anthropic，它只在美国的设施上运行模型，数据也存在美国；路上经过 Cloudflare（美国公司），在它离你最近的机房转发，那个机房不一定在美国。留多久：我们的服务器只转手，不留这些内容。Anthropic 那边默认 30 天内删掉；被它的自动审查判成违规的，最长留 2 年；法律要求时会更久。不拿去训练模型。隐私政策的全文在设置最下面的「关于 Smart Tally」里。"
+      "en": "Never sent: the whole ledger, backups, receipt photos and the screenshot itself; nor the coordinates saved on a receipt, only the place name. Sent to: Anthropic, which runs the model and stores the data only in the US; on the way it goes through Cloudflare, a US firm, at its data centre nearest you, which may be outside the US. Kept for: our server keeps none of it. Anthropic deletes it within 30 days by default; up to 2 years if flagged for a policy violation; longer if required by law. Never used for training. The full privacy policy is under About Smart Tally at the bottom of Settings.",
+      "zh": "不会发的有：整本账、备份、小票照片和截图本身；小票上存的定位坐标也不发，地点只发名字。发到哪：美国的 Anthropic，它只在美国的设施上运行模型，数据也存在美国；路上经过 Cloudflare（美国公司），在它离你最近的机房转发，那个机房不一定在美国。留多久：我们的服务器只转手，不留这些内容。Anthropic 那边默认 30 天内删掉；被它的自动审查判成违规的，最长留 2 年；法律要求时会更久。不拿去训练模型。隐私政策的全文在设置最下面的「关于 Smart Tally」里。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -3096,8 +3096,8 @@
     },
     {
      "body": {
-      "en": "If you tap Not now, the Keeper uses the phone's own Apple Intelligence, and if there isn't one it is simply unavailable for now, while logging by hand works as usual. If you agreed but have no connection the Keeper doesn't switch to the phone's model by itself; it asks you to try again. The Board's AI task and logging through Siri and Shortcuts aren't affected by this consent and still use the model on the phone.",
-      "zh": "点「先不用」，掌柜就改用手机自带的 Apple 智能，没有的话掌柜暂时用不了，手记照常。同意了但没网时，掌柜不会自己换回手机自带的，而是请你再试一次。告示的 AI 题、Siri 和快捷指令的记账不受这个同意影响，仍用手机上的模型。"
+      "en": "If you tap Not now, the Keeper uses the phone's own Apple Intelligence, and if there isn't one it is simply unavailable for now, while logging by hand works as usual; Scan & Log and card-tap logging stay on the phone too. If you agreed but have no connection, the Keeper doesn't switch to the phone's model by itself; it asks you to try again, and Scan & Log gives a plain recognition draft. The Board's AI task and Log by Sentence in Siri and Shortcuts aren't affected by this consent and still use the model on the phone.",
+      "zh": "点「先不用」，掌柜就改用手机自带的 Apple 智能，没有的话掌柜暂时用不了，手记照常；截图记账和刷卡记账也都只在手机上办。同意了但没网时，掌柜不会自己换回手机自带的，而是请你再试一次；截图记账这时给普通的识别草稿。告示的 AI 题、Siri 和快捷指令里的一句话记账不受这个同意影响，仍用手机上的模型。"
      },
      "label": {
       "en": "WHY",
@@ -3318,8 +3318,8 @@
     },
     {
      "body": {
-      "en": "It doesn't set \"spend less\" targets for you either: when power runs out the street just dims and no stamp is taken. To look back at your spending you can ask \"how much this month\" or \"more than last month?\".",
-      "zh": "它也不替你定「少花钱」的目标：电力用完，街只是暗一下，章一个不扣。想看过去的花销，可以问「这个月花了多少」「比上个月多吗」。"
+      "en": "It doesn't set \"spend less\" targets for you either: when power runs out, the street dims. To look back at your spending you can ask \"how much this month\" or \"more than last month?\".",
+      "zh": "它也不替你定「少花钱」的目标：电力用完，街暗一下。想看过去的花销，可以问「这个月花了多少」「比上个月多吗」。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -3572,8 +3572,8 @@
     },
     {
      "body": {
-      "en": "Periods like \"this month\" (by your month start), \"last month\", \"last week\" and \"this year\" work, and weeks start on Monday. Each currency is answered on its own and never added together; see \"What counts as spent\" for how the numbers are defined. An answer card shows 3 rows and expands in place to 20; online, more than 20 also gets See all, which opens Search. A shop whose refunds outweigh its spending has a negative total; an online breakdown by shop puts it last, and an offline one leaves it out.",
-      "zh": "时段认「这个月」（按结账日）、「上个月」「上周」「今年」这类说法；周从周一算起。每个币种各答各的，永远不相加。数字口径见「什么算花了多少」。答案卡先印 3 行，能就地展开到 20 行；联网时超过 20 张还有「看全部」，去搜索页看。一家店退款比花的多时，它的合计是负数：联网时按店拆开排在最后，没联网时按店拆开不列它。"
+      "en": "Periods like \"this month\" (by your month start), \"last month\", \"last week\" and \"this year\" work, and weeks start on Monday. Each currency is answered on its own; see \"What counts as spent\" for how the numbers are defined. An answer card shows 3 rows and expands in place to 20; online, more than 20 also gets See all, which opens Search. A shop whose refunds outweigh its spending has a negative total; an online breakdown by shop puts it last, and an offline one leaves it out.",
+      "zh": "时段认「这个月」（按结账日）、「上个月」「上周」「今年」这类说法；周从周一算起。每个币种各答各的。数字口径见「什么算花了多少」。答案卡先印 3 行，能就地展开到 20 行；联网时超过 20 张还有「看全部」，去搜索页看。一家店退款比花的多时，它的合计是负数：联网时按店拆开排在最后，没联网时按店拆开不列它。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -3583,7 +3583,7 @@
     {
      "body": {
       "en": "Online the Keeper can also compare with the same stretch a year ago or any stretch you name, give a daily average, and give a ≈ reference figure for a foreign amount at the rate cached on the phone; on-device it can't, and only compares with the period right before. It doesn't forecast and can't look up a card balance.",
-      "zh": "联网时掌柜还能比去年同期、比你说的任意一段，给日均，外币按手机上缓存的汇率给一个「≈」参考数（只是参考）；没联网时这些都不行，比较只能和紧挨着的上一期比。掌柜不做预测，也查不到储值卡或卡的余额。"
+      "zh": "联网时掌柜还能比去年同期、比你说的任意一段，给日均，外币按手机上缓存的汇率给一个「≈」参考数；没联网时这些都不行，比较只能和紧挨着的上一期比。掌柜不做预测，也查不到储值卡或卡的余额。"
      },
      "label": {
       "en": "WHY",
@@ -3592,8 +3592,8 @@
     },
     {
      "body": {
-      "en": "Ask \"power left?\" for power; tax receipts are in the Shoebox in the Ledger; ask one thing at a time, and write amounts as digits. A merchant filter matches names containing the words, so \"Starbucks\" also finds \"Starbucks Reserve\", and a misspelt name finds nothing. Offline, an \"Only X\" sticker under an answer narrows it to that merchant within the shop.",
-      "zh": "问电力要问「电力还剩多少」；报税的小票在账本里的鞋盒；一次只问一件事，金额条件要用阿拉伯数字。限定商户是按名字里包含这几个字来找：「星巴克」也会算上「星巴克臻选」；名字打错了就找不到。没联网时答案下面的「只看某某」贴纸，点了只算这家店里那个商户的小票。"
+      "en": "Ask \"power left?\" for power; tax receipts are in the Shoebox in the Ledger; ask one thing at a time, and write amounts as digits. A merchant filter matches names containing the words, so \"Corner Café\" also finds \"Corner Café Two\", and a misspelt name finds nothing. Offline, an \"Only X\" sticker under an answer narrows it to that merchant within the shop.",
+      "zh": "问电力要问「电力还剩多少」；报税的小票在账本里的鞋盒；一次只问一件事，金额条件要用阿拉伯数字。限定商户是按名字里包含这几个字来找：「街角咖啡」也会算上「街角咖啡二店」；名字打错了就找不到。没联网时答案下面的「只看某某」贴纸，点了只算这家店里那个商户的小票。"
      },
      "label": {
       "en": "INSTEAD",
@@ -3689,8 +3689,8 @@
     },
     {
      "body": {
-      "en": "The phone's own model has four states: available, not turned on (including an unsupported language or region), device not supported, and model downloading, re-checked when you return to the app. With no model the Keeper bar is greyed out and says the Keeper is out and to tap a shop to go in. Scan & Log in Shortcuts falls back to a plain recognition draft when the model isn't available, and Apple Pay automatic logging still uses Keeper AI to pick a shop for a merchant with no rule if you subscribe to Keeper online and agreed to it, otherwise files it under Other.",
-      "zh": "手机自带的模型有四种状态：可用、未开启（包括语言或地区不支持）、设备不支持、模型下载中，回到前台时会重新检查。没有模型时，掌柜条会灰着，写「掌柜不在，点店面进店」。快捷指令里的截图记账在模型用不了时会退成普通的识别草稿，钱包自动记账遇到没有规则的商家，订了掌柜联网并同意过的照样用掌柜 AI 定店，不然落「其他」。"
+      "en": "The phone's own model has four states: available, not turned on (including an unsupported language or region), device not supported, and model downloading, re-checked when you return to the app. With no model the Keeper bar is greyed out and says the Keeper is out and to tap a shop to go in. If you subscribe to Keeper online and agreed to it, Keeper AI still reads Scan & Log screenshots and picks a shop for Apple Pay payments from a merchant with no rule; otherwise Scan & Log gives a plain recognition draft and such payments go under Other.",
+      "zh": "手机自带的模型有四种状态：可用、未开启（包括语言或地区不支持）、设备不支持、模型下载中，回到前台时会重新检查。没有模型时，掌柜条会灰着，写「掌柜不在，点店面进店」。快捷指令里的截图记账在模型用不了时，订了掌柜联网并同意过的交给掌柜 AI 读，不然退成普通的识别草稿；钱包自动记账遇到没有规则的商家，订了掌柜联网并同意过的照样用掌柜 AI 定店，不然落「其他」。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -4438,8 +4438,8 @@
     },
     {
      "body": {
-      "en": "To change phones export a JSON backup and import it (Settings · Export / backup, with import in step 1 of the guide). For automatic logging when you pay by card, use the Wallet transaction automation in Shortcuts.",
-      "zh": "换手机用 JSON 备份导出再导入（设置 · 导出 / 备份，导入在新手引导第一步）。想让刷卡自动记账，可以用快捷指令里的「钱包交易」自动化。"
+      "en": "To change phones export a JSON backup and import it (Settings · Export / backup; import in step 1 of the guide or in Settings · Restore from backup). For automatic logging when you pay by card, use the Wallet transaction automation in Shortcuts.",
+      "zh": "换手机用 JSON 备份导出再导入（设置 · 导出 / 备份；导入在新手引导第一步，或设置 · 从备份恢复）。想让刷卡自动记账，可以用快捷指令里的「钱包交易」自动化。"
      },
      "label": {
       "en": "INSTEAD",
@@ -5112,8 +5112,8 @@
     },
     {
      "body": {
-      "en": "The total is listed per currency, never added across currencies. To see spending, use the Street, the statement, or ask the Keeper how much you spent this month.",
-      "zh": "一共多少按币种分开列，不相加。想看花销，用街区、月结单，或直接问掌柜「这个月花了多少」。"
+      "en": "The total is listed per currency. To see spending, use the Street, the statement, or ask the Keeper how much you spent this month.",
+      "zh": "一共多少按币种分开列。想看花销，用街区、月结单，或直接问掌柜「这个月花了多少」。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -5211,8 +5211,8 @@
     },
     {
      "body": {
-      "en": "Receipts that fixed bills print count as spending, so shop totals on the Street and the statement include them; power and shop limits leave them out unless the bill is set to count in power. Each currency is totalled separately and never added together.",
-      "zh": "固定账单自动打出的小票算花销，街区店面和月结单的合计都含它们；电力和按店额度不含，除非那条账单勾了「算进电力」。每个币种各算各的，永远不相加。"
+      "en": "Receipts that fixed bills print count as spending, so shop totals on the Street and the statement include them; power and shop limits leave them out unless the bill is set to count in power. Each currency is totalled separately.",
+      "zh": "固定账单自动打出的小票算花销，街区店面和月结单的合计都含它们；电力和按店额度不含，除非那条账单勾了「算进电力」。每个币种各算各的。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -5486,8 +5486,8 @@
     },
     {
      "body": {
-      "en": "Once power is set the street is powered: there's a power bar and the signs show what's left. You don't have to set it; without it you just watch what you spend, and logging, closing up, stamps and seals work exactly the same. When power runs out the street only goes dark and no stamp is taken away.",
-      "zh": "设了电力，街上就通电：多一条电力条，招牌上写还剩多少。不设也完全可以，就只看花了多少，记账、收摊、章和封两边一模一样；电力用完，街只是暗一下，章不扣。"
+      "en": "Once power is set the street is powered: there's a power bar and the signs show what's left. Without it you just watch what you spend. When power runs out the street goes dark and no stamp is taken away.",
+      "zh": "设了电力，街上就通电：多一条电力条，招牌上写还剩多少。不设就只看花了多少；电力用完，街暗一下，章不扣。"
      },
      "label": {
       "en": "WHY",
@@ -6044,8 +6044,8 @@
    "paras": [
     {
      "body": {
-      "en": "A receipt itself can't have a photo; only a warranty item can hold an invoice photo (take one or pick from your photos). To keep a document, register it as a warranty item.",
-      "zh": "小票本身不能加照片，只有保修件能加发票照片（拍一张或从相册选）。想把单据存下来，就把它登记成一件保修。"
+      "en": "On a receipt, tap snap or pick on the PHOTO row to add a photo; once it has one, tap view to replace or remove it. A warranty item's invoice photo works the same way on its own page.",
+      "zh": "小票页 PHOTO 那一行点「拍」或「选」，给这张小票加一张照片；有了照片点「看」，能换一张或不要了。保修件的发票照片在保修那一页加，做法一样。"
      },
      "label": {
       "en": "IN SHORT",
@@ -6054,8 +6054,8 @@
     },
     {
      "body": {
-      "en": "Photos are kept in the app's Documents/Photos (JPEG at 0.85 quality, not resized), with only the file name in the database, and they're visible in the Files app. Removing a sticker, deleting a warranty item or deleting a receipt never deletes the photo, so that undo keeps working.",
-      "zh": "照片存在 App 的 Documents/Photos 里（JPEG，质量 0.85，不缩放），数据库里只记文件名；用「文件」App 能看到。撕掉贴纸、删保修件、删小票都不会删照片，为的是能撤销。"
+      "en": "Photos are kept in the app's Documents/Photos (JPEG, at most 3,000 pixels on the long side) with only the file name in the database, and they're visible in the Files app. Adding, replacing or removing a photo leaves a History entry you can undo. A receipt with the Warranty sticker shares its photo with that warranty item. Once a deleted receipt or removed photo is past undo (the app keeps only the latest 200 History entries) and nothing else uses the photo, its file is cleared; for 30 days after you replace the whole ledger, nothing is cleared.",
+      "zh": "照片存在 App 的 Documents/Photos 里（JPEG，长边最多 3,000 像素），数据库里只记文件名，「文件」App 里看得到。加、换、去掉照片都记一条回执，能撤销。贴了「保」的小票，照片也在那件保修上。删掉的小票、去掉的照片，过了撤销的期限（App 只留最新 200 条回执）、别处也没用到，照片文件就清掉；换过整本账之后的 30 天里一张都不清。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -6064,8 +6064,8 @@
     },
     {
      "body": {
-      "en": "A JSON backup only carries the file names and not the photos themselves, so after restoring on a new phone the photos are gone.",
-      "zh": "JSON 备份只带文件名、不带照片本身，换手机恢复后照片就没了。"
+      "en": "A JSON backup carries only the file names, not the photos. When you restore one, photos still on the phone are linked back; ones already cleared don't come back, and those receipts show no photo. Moving to a new phone with just a JSON backup leaves the photos behind.",
+      "zh": "JSON 备份只带文件名、不带照片本身。拿备份恢复时，手机里还在的照片会接上；已经清掉的回不来，那几张小票就没有照片。只用 JSON 备份换手机，照片不会跟过去。"
      },
      "label": {
       "en": "WHY",
@@ -6080,8 +6080,8 @@
    ],
    "removed": false,
    "title": {
-    "en": "Can a receipt have a photo",
-    "zh": "能不能给小票加照片"
+    "en": "Receipt photos",
+    "zh": "小票照片"
    }
   },
   {
@@ -6098,7 +6098,6 @@
     "logged by mistake",
     "take back",
     "undo last receipt",
-    "How do I turn off the printer sound?",
     "How do I undo my last change?",
     "I paid the wrong shop, can I take it back right away?",
     "Can I still undo that payment tomorrow?",
@@ -6492,8 +6491,8 @@
     },
     {
      "body": {
-      "en": "The \"≈ for reference only\" line on a foreign street is always shown and can't be switched off, and all other amounts are shown as they are.",
-      "zh": "外币街上的「≈ 只是参考」一直会显示，不能关；其余金额也都按原样显示。"
+      "en": "The \"≈\" line on a foreign street is always shown and can't be switched off, and all other amounts are shown as they are.",
+      "zh": "外币街上的「≈」一直会显示，不能关；其余金额也都按原样显示。"
      },
      "label": {
       "en": "INSTEAD",
@@ -7725,8 +7724,8 @@
     },
     {
      "body": {
-      "en": "Rules are used when the Keeper leads you into logging and for automatic logging from Shortcuts and Apple Pay; when you tap a shop sign and pay yourself you choose the shop and no rule is consulted. The \"used N times\" figure on the rules page doesn't currently go up, so don't rely on it.",
-      "zh": "规则用在掌柜带路记账，以及快捷指令和 Apple Pay 的自动记账；你自己点店招进店付款时，店是你选的，不查规则。规则页上的「用过 N 次」目前不会增长，别当真。"
+      "en": "Rules are used when the Keeper leads you into logging and for automatic logging from Shortcuts and Apple Pay; when you tap a shop sign and pay yourself you choose the shop and no rule is consulted.",
+      "zh": "规则用在掌柜带路记账，以及快捷指令和 Apple Pay 的自动记账；你自己点店招进店付款时，店是你选的，不查规则。"
      },
      "label": {
       "en": "WHY",
@@ -8132,13 +8131,9 @@
     "在哪改设置",
     "设置选项",
     "设置在哪？",
-    "打小票的声音怎么关？",
     "怎么关掉位置记录？",
     "周一换告示关掉会怎样？",
     "能改成英文吗？",
-    "静音模式下还会响吗？",
-    "震动能关吗？",
-    "收摊的时候也有声音吗？",
     "告示每周都会换吗？",
     "关了以后告示还在吗？",
     "告示什么时候换新？",
@@ -8162,8 +8157,8 @@
     },
     {
      "body": {
-      "en": "Hours: 22:00 closing reminder, New board every Monday, Street items, Sound. Power and limits: Monthly power, Limits by shop, Fixed bills. Ledger: Month starts on, Shops, Main currency, Location on receipts, Late entries get stamps, Bank, Keeper's rules, History, Export / backup, Guide, Home screen widgets, About. The small text and the value on each row are worked out live, such as how many fixed bills or rules there are and which day your month starts. Switches take effect immediately, and turning on the 22:00 closing reminder also asks for notification permission.",
-      "zh": "营业有：22:00 收摊提醒、周一换告示、街上的东西、音效。电力和额度有：本月电力、按店定额度、固定账单。账本有：结账日、店、主币种、小票带位置、补记也盖章、钱庄、掌柜的规则、回执、导出 / 备份、新手引导、主屏小组件、关于。每一行的小字和右边的值都是现算的，比如固定账单几条、规则几条、结账日是几号。开关改了马上生效；打开「22:00 收摊提醒」时会顺便要通知权限。"
+      "en": "Hours: 22:00 closing reminder, New board every Monday, Street items. Power and limits: Monthly power, Limits by shop, Fixed bills. Ledger: Month starts on, Shops, Main currency, Location on receipts, Late entries get stamps, Bank, Keeper's rules, History, Export / backup, Restore from backup, Guide, Home screen widgets, About. The small text and the value on each row are worked out live, such as how many fixed bills or rules there are and which day your month starts. Switches take effect immediately, and turning on the 22:00 closing reminder also asks for notification permission.",
+      "zh": "营业有：22:00 收摊提醒、周一换告示、街上的东西。电力和额度有：本月电力、按店定额度、固定账单。账本有：结账日、店、主币种、小票带位置、补记也盖章、钱庄、掌柜的规则、回执、导出 / 备份、从备份恢复、新手引导、主屏小组件、关于。每一行的小字和右边的值都是现算的，比如固定账单几条、规则几条、结账日是几号。开关改了马上生效；打开「22:00 收摊提醒」时会顺便要通知权限。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -8211,64 +8206,32 @@
    },
    "id": "settings.sound_haptics",
    "keysEn": [
-    "receipt printing sound",
-    "sound effects",
-    "turn off sound",
-    "silent",
     "vibration",
     "haptics",
-    "printer sound",
-    "how to turn off the receipt sound",
-    "closing up sound",
     "light tap",
     "why does it vibrate",
     "vibration when reordering shops",
-    "Mute the receipt sound",
-    "Sound effects off",
-    "Why does my phone make a printing noise when I log something?",
-    "Why does the app make a printer noise?",
-    "Can I change the receipt sound?",
     "Why does my phone vibrate when a receipt prints?"
    ],
    "keysZh": [
-    "打小票的声音",
-    "音效",
-    "关掉音效",
-    "静音",
     "震动",
     "触感",
-    "打印声",
-    "打小票声音怎么关",
-    "收摊响声",
     "轻震",
     "为什么会震",
     "排店震动",
     "震一下",
-    "怎么关掉打印声音？",
-    "记账的时候那个声音能关吗",
-    "静音模式下还会响吗？",
     "盖章时的震动可以关吗？"
    ],
    "page": "settings",
    "paras": [
     {
      "body": {
-      "en": "Printing a receipt and closing up in the app plays a 0.6-second printer sound; turn it off with Sound · receipt printer in Settings, on by default. The sound follows your phone's silent switch.",
-      "zh": "打小票、前台收摊时会播一声 0.6 秒的打印声，设置里的「音效 · 打小票的声音」可以关，默认开。声音遵守手机的静音键。"
-     },
-     "label": {
-      "en": "IN SHORT",
-      "zh": "一句话"
-     }
-    },
-    {
-     "body": {
       "en": "Haptics have no separate switch: a firm tap when a receipt prints, two heavy ones when you close up, and a light tap when you reorder shops.",
       "zh": "触感没有单独的开关：打小票时硬震一下，收摊时重震两下，给店排序时轻点一下。"
      },
      "label": {
-      "en": "WHAT FOLLOWS IT",
-      "zh": "哪些跟着走"
+      "en": "IN SHORT",
+      "zh": "一句话"
      }
     }
    ],
@@ -8277,8 +8240,8 @@
    ],
    "removed": false,
    "title": {
-    "en": "Sound and haptics",
-    "zh": "音效和触感"
+    "en": "Haptics",
+    "zh": "触感"
    }
   },
   {
@@ -8390,8 +8353,8 @@
     },
     {
      "body": {
-      "en": "To cancel: on Settings › Subscription, tap \"Cancel subscription\". It opens Apple's subscription sheet, where you cancel; you can also cancel in the iPhone's Settings › Apple Account › Subscriptions. After you cancel, the Keeper stays online until the end of the current period (cancel during the free month and it stays online free until that month ends), nothing more is charged, and then the Keeper works on-device; logging, closing up and the ledger carry on. To keep it, tap \"Keep subscription\" at the bottom of the same page before the period ends.",
-      "zh": "怎么取消：在「设置 › 订阅」里点「取消订阅」，打开的是 Apple 的订阅管理弹层，在那里取消；也可以在 iPhone 的「设置 › Apple 账户 › 订阅」里取消。取消之后掌柜照样联网到这一期结束（首月免费里取消的，照样免费联网到免费期结束），之后不再扣钱，掌柜改用手机自带的；记账、收摊、账本照常。想接着订，到期前在同一页点页底的「继续订」。"
+      "en": "To cancel: on Settings › Subscription, tap \"Cancel subscription\". It opens Apple's subscription sheet, where you cancel; you can also cancel in the iPhone's Settings › Apple Account › Subscriptions. After you cancel, the Keeper stays online until the end of the current period (cancel during the free month and it stays online free until that month ends), nothing more is charged, and then the Keeper works on-device. To keep it, tap \"Keep subscription\" at the bottom of the same page before the period ends.",
+      "zh": "怎么取消：在「设置 › 订阅」里点「取消订阅」，打开的是 Apple 的订阅管理弹层，在那里取消；也可以在 iPhone 的「设置 › Apple 账户 › 订阅」里取消。取消之后掌柜照样联网到这一期结束（首月免费里取消的，照样免费联网到免费期结束），之后不再扣钱，掌柜改用手机自带的。想接着订，到期前在同一页点页底的「继续订」。"
      },
      "label": {
       "en": "TO CHANGE IT",
@@ -8410,8 +8373,8 @@
     },
     {
      "body": {
-      "en": "If a monthly charge fails: Apple allows a grace period first, and the Keeper stays online through it. On Settings › Subscription, tap \"Update payment method\" at the bottom; it opens Apple's subscription sheet; the payment method is changed under Apple Account › Payment & Shipping, and Apple then charges again. If the grace period ends without a charge, the Keeper goes on-device; once the payment method is updated and the charge goes through, it comes back online. To stop instead, tap \"Cancel subscription\" and Apple stops retrying. Logging, closing up and the ledger carry on throughout.",
-      "zh": "月费没扣成：Apple 会先留一段宽限期，这段时间掌柜照样联网；在「设置 › 订阅」页底点「去更新付款方式」，打开的是 Apple 的订阅管理弹层，付款方式在 Apple 账户的「付款与配送」里换，换好了 Apple 会自动补扣。宽限期过了还没扣成，掌柜联网先停、改用手机自带的；付款方式更新好、补扣成了就接着联网。不想续了也可以点「取消订阅」，Apple 就不再重试。记账、收摊、账本一直照常。"
+      "en": "If a monthly charge fails: Apple allows a grace period first, and the Keeper stays online through it. On Settings › Subscription, tap \"Update payment method\" at the bottom; it opens Apple's subscription sheet; the payment method is changed under Apple Account › Payment & Shipping, and Apple then charges again. If the grace period ends without a charge, the Keeper goes on-device; once the payment method is updated and the charge goes through, it comes back online. To stop instead, tap \"Cancel subscription\" and Apple stops retrying.",
+      "zh": "月费没扣成：Apple 会先留一段宽限期，这段时间掌柜照样联网；在「设置 › 订阅」页底点「去更新付款方式」，打开的是 Apple 的订阅管理弹层，付款方式在 Apple 账户的「付款与配送」里换，换好了 Apple 会自动补扣。宽限期过了还没扣成，掌柜联网先停、改用手机自带的；付款方式更新好、补扣成了就接着联网。不想续了也可以点「取消订阅」，Apple 就不再重试。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -8751,8 +8714,8 @@
     },
     {
      "body": {
-      "en": "A shop can't be deleted, only closed or merged into another, and closing never deletes receipts. Default shops aren't brought back once closed or merged. The Bank isn't a shop; it stays at the end of the street. A shop's page (limit, its receipts) opens from the shop manager, from a shop's line in a statement, or from Limits by shop in Settings.",
-      "zh": "店不能删，只能关掉或并进别的店，关店不删小票。默认店关掉或合并后不会再自动补回来。钱庄不是一家店，它固定在街尾。店页（改额度、看这家店的小票）可以从店的管理、月结单里按店的那一行，或设置里的「按店定额度」进。"
+      "en": "A shop can't be deleted, only closed or merged into another, and closing never deletes receipts. Default shops aren't brought back once closed or merged. The Bank isn't a shop; it stays at the end of the street. A shop's page (limit, its receipts) opens when you long-press its sign on the Street, or from the shop manager, a shop's line in a statement, or Limits by shop in Settings.",
+      "zh": "店不能删，只能关掉或并进别的店，关店不删小票。默认店关掉或合并后不会再自动补回来。钱庄不是一家店，它固定在街尾。店页（改额度、看这家店的小票）在街上长按店招就能进，也可以从店的管理、月结单里按店的那一行，或设置里的「按店定额度」进。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -9190,8 +9153,8 @@
     },
     {
      "body": {
-      "en": "Siri phrases currently exist only in English, such as \"Scan a receipt in Smart Tally\" and \"Add an expense in …\". The action names are English too, because the system reads them before the app starts. Confirming inside Shortcuts is tap-only, as the system only allows buttons there; to type a change, choose Edit in the app….",
-      "zh": "Siri 的口令目前只有英文，比如「Scan a receipt in Smart Tally」「Add an expense in …」。这些快捷指令的动作名也是英文，因为系统在 App 启动前就要读到它们。快捷指令里的确认只能点、不能打字（系统只让快捷指令放按钮）；要改字，点「在 App 里改…」。"
+      "en": "Siri phrases exist only in English, such as \"Scan a receipt in Smart Tally\" and \"Add an expense in …\". The action names are English too, because the system reads them before the app starts. Confirming inside Shortcuts is tap-only, as the system only allows buttons there; to type a change, choose Edit in the app….",
+      "zh": "Siri 的口令只有英文，比如「Scan a receipt in Smart Tally」「Add an expense in …」。这些快捷指令的动作名也是英文，因为系统在 App 启动前就要读到它们。快捷指令里的确认只能点、不能打字（系统只让快捷指令放按钮）；要改字，点「在 App 里改…」。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -9311,6 +9274,8 @@
     "AI off can it still recognise",
     "orange dot on the draft",
     "Japanese receipt recognised as CNY",
+    "is my screenshot sent",
+    "recognise without Apple Intelligence",
     "Does 'AUS$20' become Australian dollars?",
     "Why did my Japanese receipt come out as CNY?",
     "Why does a receipt with no symbol use my home currency?",
@@ -9340,6 +9305,8 @@
     "确认卡橙点",
     "橙点是什么意思",
     "识别成了人民币",
+    "截图会发出去吗",
+    "没有 Apple 智能怎么识别",
     "小票上写 HK$ 会记成港币吗？",
     "截图里只有 $ 会记成什么币？",
     "zł 能识别成波兰币吗？",
@@ -9363,8 +9330,8 @@
    "paras": [
     {
      "body": {
-      "en": "Hook Scan & Log up in Shortcuts and hand it a screenshot or receipt photo: the app reads the text on the phone (with the phone's own text recognition, which detects the language), uses the on-device model to pull out merchant, amount, date, currency and category, and gives you a draft to confirm. The image itself isn't saved.",
-      "zh": "在快捷指令里接上 Scan & Log，把截图或小票照片交给它：App 会在手机上读出文字（用手机系统的文字识别，自动认语言）、用端侧模型抽出商家、金额、日期、币种和分类，生成一张草稿让你确认。图片本身不会保存。"
+      "en": "Hand Scan & Log a screenshot or receipt photo in Shortcuts: the app reads the text on the phone, pulls out merchant, amount, date, currency and category, and gives you a draft to confirm. Apple Intelligence does the pulling out on the phone; when it isn't available, Keeper AI does if you subscribe to Keeper online and agreed to it. The image isn't saved.",
+      "zh": "在快捷指令里接上 Scan & Log，把截图或小票照片交给它：App 会在手机上读出文字（用手机系统的文字识别，自动认语言），再抽出商家、金额、日期、币种和分类，生成一张草稿让你确认。Apple 智能能用就在手机上抽；用不了时，订了掌柜联网并同意过的交给掌柜 AI 抽。图片本身不会保存。"
      },
      "label": {
       "en": "IN SHORT",
@@ -9383,8 +9350,8 @@
     },
     {
      "body": {
-      "en": "When the model isn't available it falls back to a plain recognition draft and doesn't fail; if nothing can be recognised you can choose to open the app and log by hand. A receipt has no photo slot, so the image from this path doesn't end up in the ledger either. If the capture looks like Control Centre or the status bar (signal and battery, but no currency or amount), it says so and saves nothing: capture the payment page again, or choose to open the app and log it by hand.",
-      "zh": "模型用不了时，它退成普通的识别草稿，不会出错；识别不了时可以选择打开 App 手动记。小票本身没有照片入口，所以这条路径里的图片也不会进账本。截到的像是控制中心或状态栏（只有信号、电量，看不出币种和金额），它会说「截到的可能是控制中心或系统界面」、什么都不记：回付款页重截，或点「打开 App 手动记一笔」。"
+      "en": "When the phone's model can't be used and Keeper AI can't step in (no Keeper online, or no answer this time), it falls back to a plain recognition draft; if nothing can be recognised you can open the app and log by hand. Keeper AI gets only the text and your shop names, with the emails, phone numbers, addresses and long numbers the phone recognises removed first; never the image. If the capture looks like Control Centre or the status bar (signal and battery, but no currency or amount), it says so and saves nothing: capture the payment page again, or choose to open the app and log it by hand.",
+      "zh": "手机上的模型用不了、又轮不到掌柜 AI（没订掌柜联网、没同意，或这次没回话）时，它退成普通的识别草稿；识别不了时可以选择打开 App 手动记。交给掌柜 AI 的只有认出的文字和你的店名，认得出的邮箱、电话、地址和长串号码先在手机上抹掉，图片不发。截到的像是控制中心或状态栏（只有信号、电量，看不出币种和金额），它会说「这张截图里没有付款信息」、什么都不记：回付款页重截，或点「打开 App 手动记一笔」。"
      },
      "label": {
       "en": "WHY",
@@ -9419,6 +9386,9 @@
     "why can't it log refunds",
     "why can't it log income",
     "several at once",
+    "why can't it log savings",
+    "can Siri log a split",
+    "fronted money for a friend",
     "Log a spend with Siri",
     "Why does Siri say 'Future spending can't be logged here'?",
     "I said 'refund 20 from Amazon' and it refused — why?"
@@ -9433,6 +9403,10 @@
     "为什么不能记退款",
     "为什么不能记收入",
     "一次记多笔",
+    "为什么不能记存钱",
+    "Siri 能记 AA 吗",
+    "垫了怎么记",
+    "帮同事垫的钱",
     "Siri 中文短语能用吗？",
     "一句话记账记到哪个分类？",
     "一句话记账要确认吗？",
@@ -9455,8 +9429,8 @@
     },
     {
      "body": {
-      "en": "It refuses a date that hasn't happened yet, refunds, income, more than one amount in a sentence, and recurring charges. It doesn't learn rules. For those, go back to the app and tell the Keeper or log by hand.",
-      "zh": "它会拒绝：还没发生的日期、退款、收入、一句话里有多个金额、周期性的账。它不会学规则。这些情况请回到 App，对掌柜说，或手动记。"
+      "en": "It refuses a date that hasn't happened yet, refunds, income, savings, splits, money someone else paid for you, more than one amount in a sentence, and recurring charges, and each one comes with a line on what to do instead. Money you fronted for a named person (\"fronted 50 for Sam\") is logged as an IOU Sam owes you; just \"fronted\", or a mention of work, your boss or a claim, is logged as a claim waiting for work to pay back. It doesn't learn rules.",
+      "zh": "它会拒绝：还没发生的日期、退款、收入、存钱、AA、别人替你付的钱、一句话里有多个金额、周期性的账，每一种都会回一句下一步怎么办。说了替谁垫的（「帮小王垫了 50」），记成小王欠你的欠条；只说「垫了」，或说到公司、老板、报销，记成等公司报销。它不会学规则。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -9941,6 +9915,90 @@
     "en": "Export and backup",
     "zh": "导出和备份"
    },
+   "id": "storage.rebuild",
+   "keysEn": [
+    "ledger didn't open",
+    "ledger won't open",
+    "ledger can't be opened",
+    "nothing was written",
+    "entries won't save",
+    "database can't open what now",
+    "database is broken",
+    "ledger is broken",
+    "rebuild the ledger",
+    "rebuild from a backup",
+    "should I delete and reinstall the app",
+    "after rebuilding",
+    "rebuild failed"
+   ],
+   "keysZh": [
+    "账本没打开",
+    "账本这次没打开",
+    "账本打不开怎么办",
+    "账本现在打不开",
+    "什么都没写",
+    "现在记的东西存不住",
+    "库打不开怎么办",
+    "数据库坏了",
+    "账本坏了",
+    "用备份把账本建回来",
+    "重建账本",
+    "用备份重建",
+    "要不要删 App 重装",
+    "重建好了然后呢",
+    "没重建成"
+   ],
+   "page": "settings",
+   "paras": [
+    {
+     "body": {
+      "en": "If the ledger doesn't open, the Keeper bar says \"Ledger didn't open. Entries won't save. Quit and reopen the app.\" and the Street, Board, Ledger and Keeper pages show a \"Settings › Restore from backup\" strip above it. Quit the app completely and reopen it; if that doesn't help, tap the strip (or Settings · Restore from backup), pick a backup, tap Rebuild.",
+      "zh": "账本这次没打开时，掌柜条上写「账本这次没打开，现在记的东西存不住。完全退出 App 再打开试试。」，街区、告示、账本、掌柜这四页的掌柜条上面多一条「设置 › 从备份恢复」。先完全退出 App 再打开；还是这样，就点那一条（或者设置 · 从备份恢复），选一份备份，按「重建」。"
+     },
+     "label": {
+      "en": "IN SHORT",
+      "zh": "一句话"
+     }
+    },
+    {
+     "body": {
+      "en": "Rebuilding makes a new ledger from the backup, and the old ledger file is moved aside, not deleted; the confirmation before you tap Rebuild says how many receipts and shops the backup holds. Once it's rebuilt, quit the app completely and open it again to start using the new ledger; until then the rows on the restore page are greyed out. If the old ledger opens this time when you tap Rebuild, nothing is changed, and again you quit and reopen the app.",
+      "zh": "重建会用这份备份建一本新账本，原来那份账本文件挪到一边，不删；按「重建」之前的确认框会写备份里有几张小票、几家店。重建好了，要完全退出 App 再打开，新账本才用得上；在那之前，恢复页上的行都灰着、点不了。按「重建」时原来的账本要是这回打得开了，就什么都不动，同样完全退出 App 再打开。"
+     },
+     "label": {
+      "en": "WHAT FOLLOWS IT",
+      "zh": "哪些跟着走"
+     }
+    },
+    {
+     "body": {
+      "en": "While the ledger can't be opened the app runs on an empty, read-only in-memory ledger, and logging or editing says \"The ledger can't be opened right now; nothing was written.\"; the rebuilt ledger is saved on the phone and is only picked up when the app opens again. If a rebuild fails, the moved files are put back and it says \"Couldn't save it. Nothing on this phone changed. Check your storage.\"; if they couldn't all be put back it says \"Rebuild failed.\": don't delete the app, and copy the diagnostics from Settings · About and send feedback.",
+      "zh": "账本打不开时，App 用的是一个空的、只读的内存库，记账、改账都会说「账本现在打不开，什么都没写。」；重建好的新账本存在手机上，要等 App 重新打开才接得上。没重建成时，挪走的文件会原样放回去，写「没能存进去，本机一张没动。先看看手机存储。」；连放回去也没放全时，写「没重建成。」，这时先别删 App，到设置 · 关于复制诊断信息发反馈。"
+     },
+     "label": {
+      "en": "WHY",
+      "zh": "为什么这样"
+     }
+    }
+   ],
+   "related": [
+    "storage.where",
+    "export.legacy_files",
+    "export.backup",
+    "about.page"
+   ],
+   "removed": false,
+   "title": {
+    "en": "When the ledger doesn't open: rebuilding it from a backup",
+    "zh": "账本没打开时，用备份把账本建回来"
+   }
+  },
+  {
+   "area": "export",
+   "group": {
+    "en": "Export and backup",
+    "zh": "导出和备份"
+   },
    "id": "storage.where",
    "keysEn": [
     "where is my data stored",
@@ -9952,12 +10010,16 @@
     "database can't open",
     "do widgets and shortcuts share the ledger",
     "privacy",
+    "will updating wipe my entries",
+    "is my ledger kept after an update",
     "Is my data synced to iCloud?",
     "Where is the database file stored on my phone?",
     "Does the app upload my receipts anywhere?",
     "Why does the app say it is running in memory?",
     "Can I still export my data if the database failed?",
+    "Can I get my old 1.0 transactions back?",
     "How many receipts do I have in total?",
+    "Can I get my old 1.0 entries back?",
     "Is my ledger synced to iCloud?",
     "Why does the app want camera access?",
     "Does Smart Tally need internet?"
@@ -9972,17 +10034,24 @@
     "库打不开",
     "小组件和快捷指令用同一个账本吗",
     "隐私",
+    "升级会不会清空",
+    "更新后账还在吗",
     "我的账本数据存在哪里？",
     "换手机数据会自动过去吗？",
     "小组件和快捷指令用的是同一个账本吗？",
     "为什么记不了账，提示数据库不可用？",
     "关于页里『库 打不开』是什么意思",
+    "升级到新版后我以前的账去哪了？",
+    "旧版本的数据会自动迁移吗",
+    "为什么新版本账本是空的",
     "小组件为什么没更新？",
     "小组件上的本月是怎么算的",
     "锁屏小组件显示的电力准不准",
     "怎么把诊断信息发给开发者？",
     "我的库是不是降级了？",
     "诊断信息里会有我的金额吗？",
+    "升级后我以前的账都没了？",
+    "升级前我需要先导出备份吗？",
     "App 会用我的定位吗？",
     "在'文件'App 里能看到 Smart Tally 的文件夹吗？"
    ],
@@ -9990,8 +10059,8 @@
    "paras": [
     {
      "body": {
-      "en": "The ledger is a local database on the phone, shared by the app, the widgets and Shortcuts; there's no iCloud sync and nothing moves to a new phone by itself, so use a JSON backup.",
-      "zh": "账本是手机上的本地数据库，主 App、小组件和快捷指令共用同一份；没有 iCloud 同步，换手机不会自动带过去，要用 JSON 备份。"
+      "en": "The ledger is a local database on the phone, shared by the app, the widgets and Shortcuts; there's no iCloud sync and nothing moves to a new phone by itself, so use a JSON backup. Updating from Smart Tally 1.0 keeps your ledger as it is.",
+      "zh": "账本是手机上的本地数据库，主 App、小组件和快捷指令共用同一份；没有 iCloud 同步，换手机不会自动带过去，要用 JSON 备份。从 Smart Tally 1.0 升级上来，账本原样留着。"
      },
      "label": {
       "en": "IN SHORT",
@@ -10000,8 +10069,8 @@
     },
     {
      "body": {
-      "en": "If the database can't be opened the app falls back to an empty, read-only in-memory ledger: every write is refused and the About page says the database couldn't open, with diagnostic information (no amounts or merchants) that you can copy or send with feedback. Widgets read data the app writes: before you've opened the app after installing or updating, or when the database can't open, they show an empty state (the home screen one says \"Open Smart Tally to start\").",
-      "zh": "数据库偶尔会打不开，这时 App 退到一个空的、只读的内存库：一切写入都会被拒绝，关于页会写「库打不开」，页面还附带一份不含金额和商家的诊断信息可以复制或发给反馈。小组件读的是 App 写下的一份数据：装好或升级后还没打开过 App、或者数据库打不开时，小组件只显示空的样子（主屏写「打开 Smart Tally 开街」）。"
+      "en": "If the database can't be opened the app falls back to an empty, read-only in-memory ledger: every write is refused and the About page says the database couldn't open, with diagnostic information (no amounts or merchants) that you can copy or send with feedback; Settings · Restore from backup can then rebuild the ledger from a backup. Widgets read data the app writes: before you've opened the app after installing or updating, or when the database can't open, they show an empty state (the home screen one says \"Open Smart Tally to start\").",
+      "zh": "数据库打不开时，App 退到一个空的、只读的内存库：一切写入都会被拒绝，关于页会写「库 打不开，退到了内存库」，页面还附带一份不含金额和商家的诊断信息可以复制或发给反馈；这时到设置 · 从备份恢复，能用一份备份把账本建回来。小组件读的是 App 写下的一份数据：装好或升级后还没打开过 App、或者数据库打不开时，小组件只显示空的样子（主屏写「打开 Smart Tally 开街」）。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -10010,8 +10079,8 @@
     },
     {
      "body": {
-      "en": "The permissions this version needs are the camera and photo library (warranty photos), the microphone and speech recognition (talking to the Keeper); it doesn't ask for location, and a place is only saved from coordinates passed in by Apple Pay automatic logging.",
-      "zh": "这一版需要的权限只有相机、相册（保修照片）、麦克风和语音识别（对掌柜说话），不要定位；位置只来自 Apple Pay 自动记账传来的坐标。"
+      "en": "The permissions this version needs are the camera and photo library (photos for receipts and warranty items), the microphone and speech recognition (talking to the Keeper); it doesn't ask for location, and a place is only saved from coordinates passed in by Apple Pay automatic logging.",
+      "zh": "这一版需要的权限只有相机、相册（小票和保修件的照片）、麦克风和语音识别（对掌柜说话），不要定位；位置只来自 Apple Pay 自动记账传来的坐标。"
      },
      "label": {
       "en": "WHY",
@@ -10021,6 +10090,7 @@
    ],
    "related": [
     "export.backup",
+    "storage.rebuild",
     "widgets.how"
    ],
    "removed": false,
@@ -10073,8 +10143,8 @@
     },
     {
      "body": {
-      "en": "The IOU count isn't on the sign; it's in Settings (\"5 IOUs\") and on the widget. What others owe you includes loans, others' shares of AA splits and claims waiting to be reimbursed; IOUs are counted one by one and never netted (see \"How IOUs are counted\"). Income is for this period only; the vault, IOUs and claims are balances over all time. Figures are per currency and never added across currencies, and none of this counts as spending or uses power.",
-      "zh": "欠条张数不在招牌上，在设置页（「N 张欠条」）和小组件。「别人欠你」包括借出、AA 里别人的份额和等报销的垫付；欠条逐张算、两个方向不相抵，见「欠条怎么算」。进账只算本期，金库、欠条、报销按全部时间的余额算。数字按币种分开，不相加；这些钱都不算花掉、不进电力。"
+      "en": "The IOU count isn't on the sign; it's in Settings (\"5 IOUs\") and on the widget. What others owe you includes loans, others' shares of AA splits and claims waiting to be reimbursed; IOUs are counted one by one and never netted (see \"How IOUs are counted\"). Income is for this period only; the vault, IOUs and claims are balances over all time. Figures are per currency, and none of this counts as spending or uses power.",
+      "zh": "欠条张数不在招牌上，在设置页（「N 张欠条」）和小组件。「别人欠你」包括借出、AA 里别人的份额和等报销的垫付；欠条逐张算、两个方向不相抵，见「欠条怎么算」。进账只算本期，金库、欠条、报销按全部时间的余额算。数字按币种分开；这些钱都不算花掉、不进电力。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -10266,6 +10336,7 @@
     "converted amount only approximate",
     "is the exchange rate shown",
     "≈ without internet",
+    "≈ is only a guide",
     "How do I see my yen spending?",
     "Can I pick the currency when I log by hand?",
     "Why is there a separate yen street?",
@@ -10291,6 +10362,7 @@
     "≈ 是按什么汇率",
     "没网还显示 ≈ 吗",
     "换算是近似的",
+    "≈ 只是参考",
     "我在日本花的日元怎么记？",
     "日元和英镑能加在一起看总数吗？",
     "≈ £310 是按什么汇率算的？",
@@ -10309,8 +10381,8 @@
    "paras": [
     {
      "body": {
-      "en": "Each currency is its own street, and they're never added together. When this period has receipts in a second currency, a currency pill appears at the top of the Street and tapping it switches streets; the main-currency street always comes first.",
-      "zh": "每种币种各是一条街，永远不相加。当前这一期里有第二种币种的小票时，街区顶上会出现币种的胶囊，点它切到那条街；主币种的街总在最前面。"
+      "en": "Each currency is its own street. When this period has receipts in a second currency, a currency pill appears at the top of the Street and tapping it switches streets; the main-currency street always comes first.",
+      "zh": "每种币种各是一条街。当前这一期里有第二种币种的小票时，街区顶上会出现币种的胶囊，点它切到那条街；主币种的街总在最前面。"
      },
      "label": {
       "en": "IN SHORT",
@@ -10319,8 +10391,8 @@
     },
     {
      "body": {
-      "en": "A foreign street shows a \"≈ £310 for reference only\" figure: its total converted to your main currency with a single exchange rate, rounded to whole units at 100 or more and to one decimal below that. It's only a guide, isn't part of any total, and no rate date is shown.",
-      "zh": "外币街上会有一个「≈ £310 只是参考」，是用一个汇率把整条街的合计换成主币种，大于等于 100 取整、否则留一位小数。它只是参考，不进任何合计，也不印汇率日期。"
+      "en": "A foreign street shows a \"≈ £310\" figure: its total converted to your main currency with a single exchange rate, rounded to whole units at 100 or more and to one decimal below that. It isn't part of any total, and no rate date is shown.",
+      "zh": "外币街上会有一个「≈ £310」，是用一个汇率把整条街的合计换成主币种，大于等于 100 取整、否则留一位小数。它不进任何合计，也不印汇率日期。"
      },
      "label": {
       "en": "WHAT FOLLOWS IT",
@@ -10329,8 +10401,8 @@
     },
     {
      "body": {
-      "en": "Once that period is over the foreign street's entry no longer appears; the earlier receipts remain in Search, the Ledger and statements, with one statement per currency. In Settings, \"1 yen street\" after Main currency means you also have one yen street; it isn't a street's name.",
-      "zh": "过了那一期，外币街的入口就不再出现；之前的小票照常在搜索、账本和月结单里，每个币种各一张月结单。设置「主币种」那一行后面的「日元街 1 条」（英文 1 yen street）是说你另有 1 条日元街，不是街的名字。"
+      "en": "Once that period is over, the Street no longer shows that street's pill; to visit it, tap Main currency in Settings, then Go to the yen street; the earlier receipts remain in Search, the Ledger and statements, with one statement per currency. In Settings, \"1 yen street\" after Main currency means you also have one yen street; it isn't a street's name.",
+      "zh": "过了那一期，街区顶上就不再摆那条街的胶囊，要去就在设置里点「主币种」，再点「去日元街」；之前的小票照常在搜索、账本和月结单里，每个币种各一张月结单。设置「主币种」那一行后面的「日元街 1 条」（英文 1 yen street）是说你另有 1 条日元街，不是街的名字。"
      },
      "label": {
       "en": "WHY",
@@ -10345,8 +10417,8 @@
    ],
    "removed": false,
    "title": {
-    "en": "One street per currency, and \"≈\" is only a guide",
-    "zh": "每个币种一条街，「≈」只是参考"
+    "en": "One street per currency, and how \"≈\" works",
+    "zh": "每个币种一条街，「≈」怎么算"
    }
   },
   {
@@ -10481,6 +10553,7 @@
     "招牌熄了",
     "固定标",
     "到日子了标",
+    "长按店招",
     "咖啡这个月花了多少？",
     "为什么有的店是虚线？",
     "钱庄招牌上的数字是什么意思？",
@@ -10512,8 +10585,8 @@
     },
     {
      "body": {
-      "en": "Tapping a shop sign enters the shop to pay, not the shop page. The shop page (limit, rename, close) is reached from Settings · Shops or from a shop's line in a statement. The signs sit in one row that you swipe sideways; change their order by dragging in Settings · Shops.",
-      "zh": "点一块店招是进店付款，不是进店页；店页（改额度、改名、关店）要从设置 · 店，或月结单里按店的那一行进。店招排成一行，左右滑着看；顺序在设置 · 店里拖着改。"
+      "en": "Tapping a shop sign enters the shop to pay; long-pressing it opens the shop page (limit, rename, close). The signs sit in one row that you swipe sideways; change their order by dragging in Settings · Shops.",
+      "zh": "点一块店招是进店付款；长按是进这家店的店页（改额度、改名、关店）。店招排成一行，左右滑着看；顺序在设置 · 店里拖着改。"
      },
      "label": {
       "en": "TO CHANGE IT",
@@ -10743,8 +10816,8 @@
     },
     {
      "body": {
-      "en": "\"With photos\" currently has no photos to attach: a receipt itself can't have a photo (only a warranty item can), so the export sheet says none of these receipts has a photo.",
-      "zh": "「附小票照片」目前没有照片可附：小票本身加不了照片（只有保修件能），所以导出弹层会写「这些小票都没拍照片」。"
+      "en": "\"with photos\" is the PDF of receipts with each receipt's photo printed under it; receipts without one get their page as usual. Add photos on the receipt's PHOTO row.",
+      "zh": "「附小票照片」是 PDF 小票合集，每张小票下面印上它的照片；没照片的那张照常一页。照片在小票页 PHOTO 那一行加。"
      },
      "label": {
       "en": "WHY",
@@ -11278,8 +11351,8 @@
     },
     {
      "body": {
-      "en": "Only warranty items can have an invoice photo (taken with the camera or picked from your photos); a receipt itself has no way to add a photo.",
-      "zh": "只有保修件能加发票照片（拍照或相册），小票本身没有加照片的入口。"
+      "en": "Take or pick the invoice photo on the PHOTO row here. For an item from a receipt, the receipt's photo comes along.",
+      "zh": "发票照片在这一页 PHOTO 那一行拍或选。从小票来的那件，小票上的照片会一起过来。"
      },
      "label": {
       "en": "TO CHANGE IT",
@@ -11679,8 +11752,8 @@
    "paras": [
     {
      "body": {
-      "en": "Spent this month comes in small and medium on the home screen and circular, rectangular and inline on the lock screen; it's the same widget as before, so ones you already placed keep working. It shows this period's spending, the comparison with the same stretch of the previous period, and power left or over; it opens the Ledger and shows no percentage.",
-      "zh": "「本月已花」有主屏小号和中号，以及锁屏的圆形、长条和一行，沿用旧版的同一个小组件，老用户放着的不会失效。它显示本期已花、比上期同期多少、电力剩或多出多少，点开进账本，不显示百分比。"
+      "en": "Spent this month comes in small and medium on the home screen and circular, rectangular and inline on the lock screen. It shows this period's spending, the comparison with the same stretch of the previous period, and power left or over; it opens the Ledger and shows no percentage.",
+      "zh": "「本月已花」有主屏小号和中号，以及锁屏的圆形、长条和一行。它显示本期已花、比上期同期多少、电力剩或多出多少，点开进账本，不显示百分比。"
      },
      "label": {
       "en": "IN SHORT",

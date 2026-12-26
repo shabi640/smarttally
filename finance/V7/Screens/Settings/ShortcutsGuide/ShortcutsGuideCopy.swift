@@ -48,6 +48,8 @@ struct ShortcutsGuideStep: Hashable {
     var tagStyle: TagStyle = .ghost
     /// 标题下面的小字；nil = 没有。
     var hint: String?
+    /// 小字里界面上的名字（钮名 / 页名；按在小字里出现的先后），窄屏折行时一整块不拆（W3，设计 D/answers.md 2.5）。字本身一个没改。
+    var hintBlocks: [String] = []
     /// 接线示意（只有「接两根线」那一步有）。
     var wire: [ShortcutsGuideWire] = []
     /// 橙字警告（跟在接线示意下面）。
@@ -69,6 +71,8 @@ struct ShortcutsGuideWay: Hashable {
     /// 名字后面的小标（「iPhone 15 Pro 及以后」）；nil = 没有。
     var badge: String?
     var path: String
+    /// 路径里界面上的名字（钮名 / 页名；按在路径里出现的先后），窄屏折行时一整块不拆；路径里的「›」不出现在行首（设计 D/answers.md 2.5）。字本身一个没改。
+    var pathBlocks: [String] = []
 }
 
 // MARK: - 文案
@@ -107,7 +111,9 @@ enum ShortcutsGuideCopy {
             ShortcutsGuideStep(
                 title: L("添加快捷指令", "Add the shortcut", lang),
                 hint: L("点了会离开 App，去「快捷指令」；在那儿点「添加快捷指令」",
-                        "This leaves the app for Shortcuts; tap Add Shortcut there", lang)),
+                        "This leaves the app for Shortcuts; tap Add Shortcut there", lang),
+                // 块要连着句里挨着的收尾标点写（「令」」；」是一块）：折行件按字符范围认块。
+                hintBlocks: lang.hasPrefix("zh") ? ["「快捷指令」；", "「添加快捷指令」"] : ["Add Shortcut"]),
             ShortcutsGuideStep(
                 title: L("选一种按法", "Pick a trigger", lang),
                 tag: L("三选一", "one of three", lang)),
@@ -126,18 +132,24 @@ enum ShortcutsGuideCopy {
         [
             ShortcutsGuideWay(name: L("控制中心", "Control Centre", lang), badge: nil,
                               path: L("打开控制中心 › ＋ › 添加控制 › 快捷指令 › 选它",
-                                      "Open it › ＋ › Add a Control › Shortcuts › pick it", lang)),
+                                      "Open it › ＋ › Add a Control › Shortcuts › pick it", lang),
+                              pathBlocks: lang.hasPrefix("zh") ? ["控制中心", "添加控制", "快捷指令"] : ["Add a Control"]),
             ShortcutsGuideWay(name: L("操作按钮", "Action Button", lang),
                               badge: L("iPhone 15 Pro 及以后", "iPhone 15 Pro and later", lang),
-                              path: L("设置 › 操作按钮 › 快捷指令 › 选它", "Settings › Action Button › Shortcut › pick it", lang)),
+                              path: L("设置 › 操作按钮 › 快捷指令 › 选它", "Settings › Action Button › Shortcut › pick it", lang),
+                              pathBlocks: lang.hasPrefix("zh") ? ["设置", "操作按钮", "快捷指令"] : ["Action Button"]),
             ShortcutsGuideWay(name: L("轻点背面", "Back Tap", lang), badge: nil,
                               path: L("设置 › 无障碍 › 触控 › 轻点背面 › 轻点两下 › 选它",
-                                      "Settings › Accessibility › Touch › Back Tap › Double Tap › pick it", lang)),
+                                      "Settings › Accessibility › Touch › Back Tap › Double Tap › pick it", lang),
+                              pathBlocks: lang.hasPrefix("zh") ? ["设置", "无障碍", "触控", "轻点背面", "轻点两下"] : ["Back Tap", "Double Tap"]),
         ]
     }
 
+    /// E8-14 页脚小字。下一版 · 截图记账交给掌柜 AI 读（所有者 2026-12-06 题 495 = A，字以方案 §5.0 ① 为准）：原来是「截图不存，只在手机上读。」，
+    /// 现在 Apple 智能用不了、又开着掌柜联网时，认出的文字（不是图）会交给掌柜 AI 读，所以不能再说「只在手机上读」。
     static func scanNote(lang: String) -> String {
-        L("截图不存，只在手机上读。", "The screenshot isn't kept and is read on your phone.", lang)
+        L("截图不存，图不发。Apple 智能用不了、又开着掌柜联网时，认出的文字交给掌柜 AI 读。",
+          "The screenshot isn't kept or sent. When Apple Intelligence isn't available and the Keeper is online, Keeper AI reads the recognised text.", lang)
     }
 
     // MARK: 207 刷卡记账
@@ -147,7 +159,7 @@ enum ShortcutsGuideCopy {
     /// 钮下面那句。步数按 `walletSteps` 现算，不写死。
     static func walletLead(lang: String) -> String {
         let n = walletSteps(lang: lang).count
-        return L("下面 \(n) 步都在「快捷指令」里做，做完回来就行", "The \(n) steps below are done in Shortcuts", lang)
+        return L("下面 \(n) 步都在「快捷指令」里做", "The \(n) steps below are done in Shortcuts", lang)
     }
 
     /// 七张紧凑步骤卡。
@@ -182,10 +194,10 @@ enum ShortcutsGuideCopy {
     /// 页底三句，每句前面带一个「·」。
     static func walletNotes(lang: String) -> [String] {
         [
-            L("只有这台 iPhone 当面刷卡才会记；网页和 App 里的 Apple Pay 不会，那些用截图记账。",
-              "Logs in-person taps with this iPhone only. For Apple Pay online or in apps, use screenshot logging.", lang),
+            L("这台 iPhone 当面刷卡时记；网页和 App 里的 Apple Pay 用截图记账。",
+              "Logs in-person taps with this iPhone. For Apple Pay online or in apps, use screenshot logging.", lang),
             L("一分钟内同一家、同一金额只记一笔。", "Same merchant and amount within a minute: logged once.", lang),
-            L("系统偶尔会漏一笔，看到了手动补。", "iOS sometimes misses one; add it by hand.", lang),
+            L("漏记的，进店补一笔。", "Missed one? Add it in its shop.", lang),
         ]
     }
 

@@ -460,7 +460,7 @@ struct SubscriptionManageModel: Equatable {
                     model.dock = Dock(caption: caption.text, captionBold: caption.bold, title: title, action: .purchase)
                 }
             } else {
-                model.dock = Dock(caption: L("价钱要从 Apple 那儿取，取到之前不写数。", "The price comes from Apple; no number is shown until it arrives.", lang),
+                model.dock = Dock(caption: L("价钱还没从 Apple 取到。", "The price hasn't come from Apple yet.", lang),
                                   captionBold: [], title: L("开始订阅", "Subscribe", lang), action: .purchase)
             }
         }
@@ -549,15 +549,15 @@ struct SubscriptionManageModel: Equatable {
 
     /// 页底那段小字（103 / 104）。
     static func cancelNote(lang: String) -> String {
-        L("取消是在 Apple 的弹层里按，一步到位；我们不拦、不问为什么。不订了，记账、收摊、账本照常，掌柜改用手机自带的。",
-          "You cancel on Apple's sheet, in one step; we don't block you or ask why. Without it, logging and the ledger work as usual; the Keeper goes on-device.",
+        L("取消是在 Apple 的弹层里按，一步到位。不订了，记账、收摊、账本照常，掌柜改用手机自带的。",
+          "You cancel on Apple's sheet, in one step. Without it, logging and the ledger work as usual; the Keeper goes on-device.",
           lang)
     }
 
     /// 125 页底那段小字：后半句（提醒、回到原价）要有那一次提醒才印。
     static func offerNote(snapshot s: SubscriptionSnapshot, lang: String, calendar: Calendar) -> String {
-        var text = L("优惠码是在 Apple 的弹层里兑的，价钱以 Apple 的收据为准。",
-                     "Codes are redeemed on Apple's sheet; Apple's receipt is the price that counts.", lang)
+        var text = L("优惠码在 Apple 的弹层里兑。",
+                     "Codes are redeemed on Apple's sheet.", lang)
         if let r = s.reminder(calendar: calendar), r.kind == .offerEnding, let std = s.price {
             let days = SubscriptionReminder.leadDays
             text += L("优惠到期前 \(days) 天提醒你一次，之后回到每月 \(std.display)。",

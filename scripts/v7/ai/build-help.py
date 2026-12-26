@@ -2,8 +2,8 @@
 """生成帮助数据 finance/V7/Assistant/Resources/AssistantHelp.json（E1，契约 §2.13）。
 
 用法（在仓库根目录；全程不联网）：
-  python3 -I scripts/v7/ai/build-help.py             # 生成产物
-  python3 -I scripts/v7/ai/build-help.py --check      # 只比对现有产物与本次生成是否逐字节一致（不一致 exit 1）
+  python3 -I scripts/v7/ai/build-help.py             # 生成产物（AssistantHelp.json 与 AssistantHelpCN.json 两份）
+  python3 -I scripts/v7/ai/build-help.py --check      # 只比对现有两份产物与本次生成是否逐字节一致（任一不一致 exit 1）
   python3 -I scripts/v7/ai/build-help.py --eval       # 命中率自测（固定种子；见 docs/v7/ai/E1-NOTES.md）
   python3 -I scripts/v7/ai/build-help.py --sample     # 重写 Swift 单测用的抽样文件 financeTests/V7/Assistant/E1/HelpEvalSample.json
   python3 -I scripts/v7/ai/build-help.py --replay <calls.jsonl>   # 重放对方实测的 help_search 调用，报各步命中率（W5；数据在 docs/v7/ai/win/data/）
@@ -14,6 +14,11 @@
   · docs/v7/ai/spec/user-questions.jsonl                         检索键的来源之一 + 自测题
   · finance/V7/Assistant/Present/AssistantPresenter.swift         AssistantPage 的取值（page 只能用这里的）
 产物：{"version": 1, "sections": [...]}；节按 id 排序、键排序、缩进 1、结尾一个换行 —— 重跑逐字节不变。
+另一份产物 finance/V7/Assistant/Resources/AssistantHelpCN.json（中国内地这一路：App Store 账户在内地时，掌柜联网走阿里云的通义千问、
+不调手机上的 Apple 模型，帮助里有几段说法要换）：{"version": 1, "overlays": {节 id: {"paras": {段号（从 0 起，字符串）: {"zh", "en"}},
+"keysZh": [...], "keysEn": [...]}}}。来源是 help-src 里的 `z@cn:` / `e@cn:`（这一段在内地的中英文）和 `kz@cn:` / `ke@cn:`（内地另加的检索键）；
+段里的 `{{CN_FILING}}` 原样留在产物里，App 读入时换成备案那一句（见 AssistantHelpIndex.applying）。
+⛔ 基础产物 AssistantHelp.json 的内容与这些新行首无关：build_sections / render 不看它们；--eval / --sample / --replay 也不看。
 
 检索算法（本文件的 tokenize / HelpIndex 与 finance/V7/Assistant/Help/AssistantHelpIndex.swift 逐步对应，
 单测里拿 Python 这边算出的第一名去对 Swift 的结果）：中文去掉虚词后按二元切、英文按词（简单去词尾）；
@@ -35,12 +40,16 @@ ROOT = Path(__file__).resolve().parents[3]
 SRC_DIR = ROOT / "scripts/v7/ai/help-src"
 SPEC_DIR = ROOT / "docs/v7/ai/spec"
 OUT = ROOT / "finance/V7/Assistant/Resources/AssistantHelp.json"
+OUT_CN = ROOT / "finance/V7/Assistant/Resources/AssistantHelpCN.json"
 PRESENTER = ROOT / "finance/V7/Assistant/Present/AssistantPresenter.swift"
 SAMPLE_OUT = ROOT / "financeTests/V7/Assistant/E1/HelpEvalSample.json"
 
 # 每段 ≤ 600 字；第一段 ≤ 360 字（帮助页与 help_get 一次一段；第四轮 W5 起 help_search 给整节，合计上限另见 SEARCH_CHARS）。
 MAX_PARA = 600
 MAX_FIRST = 360
+# 内地这一路的变体段里可以写一个记号：App 读入时换成「，备案名称「X」，备案号 Y」那一句（号码没填 = 空串）。算长度时按 60 个字算。
+CN_MARK = "{{CN_FILING}}"
+CN_MARK_CHARS = 60
 SEED = 20261111
 # 各节的 area（帮助页的分组退回用；第四轮 W5 起不再是 help_search 的参数）。⚠️ 与 Swift 的 AssistantHelpTools.areas 逐项相同。
 AREAS = ["receipts", "query", "budget", "shops", "rules", "bills", "bank", "tax", "warranty", "currency",
@@ -48,6 +57,13 @@ AREAS = ["receipts", "query", "budget", "shops", "rules", "bills", "bank", "tax"
 # help_search：查询截到 80 字、一次最多 3 节、合计 ≤ 3,000 字符（与 Swift 的 AssistantHelpIndex.queryCharLimit / searchCharLimit 相同）。
 QUERY_CHARS = 80
 SEARCH_CHARS = 3000
+# 不挂成检索键的规格问法（逐字）：1.1 起去掉了「打小票的声音」（所有者 2026-12-05「不好听，直接不要声音了」），
+# 规格文件 docs/v7/ai/spec/user-questions.jsonl 是所有者的、不改，所以只在 build_sections 挂键那一处挡掉这两句；
+# 其余口径（--eval / --replay 读问法、自测二分）不动。
+RETIRED_QUESTION_KEYS = {
+    "打小票的声音怎么关？",
+    "How do I turn off the printer sound?",
+}
 
 # 段前的小标签（稿图 89 与 i18n-en-4.js）；instead 是「已移除」条目的替代办法（稿图没有，A3 照 label 原样印）。
 # close：稿图 0a10f38d 的 89 把第二段的标签换成「收摊」（M3）；英文照英文稿渲染出来的字「Close up」（i18n-en-1.js 的通用词条，
@@ -430,7 +446,8 @@ def parse_sources():
                 if len(parts) < 3:
                     raise SystemExit(where + "：@ 行要 id | area | group [| page] [| removed]")
                 cur = {"id": parts[0], "area": parts[1], "group": parts[2], "page": None, "removed": False,
-                       "refs": [], "related": [], "title": None, "kz": [], "ke": [], "paras": [], "where": where}
+                       "refs": [], "related": [], "title": None, "kz": [], "ke": [], "paras": [], "where": where,
+                       "kz_cn": [], "ke_cn": []}       # kz_cn / ke_cn：内地这一路另加的检索键（只进 AssistantHelpCN.json）
                 for extra in parts[3:]:
                     if extra and extra != "-":
                         cur["page"] = extra
@@ -456,15 +473,56 @@ def parse_sources():
             elif tag == "p":
                 if rest not in LABELS:
                     raise SystemExit(where + "：段标签只能是 " + "/".join(LABELS))
-                para = {"label": rest, "zh": None, "en": None}
+                # zh_cn / en_cn：这一段在内地这一路的中英文；cn_where：它们各自的「文件:行号」（校验报错用）。基础产物不看这三项。
+                para = {"label": rest, "zh": None, "en": None, "zh_cn": None, "en_cn": None, "cn_where": {}}
                 cur["paras"].append(para)
             elif tag == "z":
                 para["zh"] = rest
             elif tag == "e":
                 para["en"] = rest
+            elif tag in ("z@cn", "e@cn"):
+                if para is None or para["zh"] is None or para["en"] is None:
+                    raise SystemExit(where + "：" + tag + " 只能紧跟在同一段的 z: / e: 之后（下一个 p: 或 @ 之前）")
+                key = "zh_cn" if tag == "z@cn" else "en_cn"
+                if para[key] is not None:
+                    raise SystemExit(where + "：这一段已经有一行 " + tag)
+                para[key] = rest
+                para["cn_where"][key] = where
+            elif tag == "kz@cn":
+                cur["kz_cn"] += [x.strip() for x in rest.split(";") if x.strip()]
+            elif tag == "ke@cn":
+                cur["ke_cn"] += [x.strip() for x in rest.split(";") if x.strip()]
             else:
                 raise SystemExit(where + "：认不得的行首 " + tag)
     return sections
+
+
+def cn_len(text):
+    """内地变体段的长度：{{CN_FILING}} 按 60 个字算（App 读入时它换成「，备案名称「…」，备案号 …」）。"""
+    return len(text.replace(CN_MARK, "字" * CN_MARK_CHARS))
+
+
+def validate_cn_para(s, i, p):
+    """一段的内地变体（z@cn / e@cn）：中英都得有；长度按基础那条规矩（第一段 ≤ 360、其余 ≤ 600，记号按 60 字算）；
+    {{ / }} 只许以 {{CN_FILING}} 的样子出现。→ 错误列表（带「文件:行号」）。"""
+    if p["zh_cn"] is None and p["en_cn"] is None:
+        return []
+    errors = []
+    any_where = next(iter(p["cn_where"].values()))
+    for lang, tag, key in (("zh", "z@cn", "zh_cn"), ("en", "e@cn", "en_cn")):
+        text = p[key]
+        w = p["cn_where"].get(key, any_where)
+        if not text:
+            errors.append("%s：第 %d 段的内地变体缺 %s（变体段中英都得有）" % (w, i + 1, tag))
+            continue
+        limit = MAX_FIRST if i == 0 else MAX_PARA
+        n = cn_len(text)
+        if n > limit:
+            errors.append("%s：第 %d 段 %s %d 字（%s 按 %d 字算），超过 %d" % (w, i + 1, tag, n, CN_MARK, CN_MARK_CHARS, limit))
+        rest = text.replace(CN_MARK, "")
+        if "{{" in rest or "}}" in rest:
+            errors.append("%s：第 %d 段 %s 里的 {{ 或 }} 只许以 %s 的样子出现" % (w, i + 1, tag, CN_MARK))
+    return errors
 
 
 def validate(raw, spec_ids, areas, pages):
@@ -494,6 +552,9 @@ def validate(raw, spec_ids, areas, pages):
                 limit = MAX_FIRST if i == 0 else MAX_PARA
                 if len(text) > limit:
                     errors.append("%s：第 %d 段 %s %d 字，超过 %d" % (w, i + 1, lang, len(text), limit))
+                if "{{" in text or "}}" in text:     # 基础这一路不许有任何 {{…}}（记号只在内地变体段里）
+                    errors.append("%s：第 %d 段 %s 里有 {{ 或 }}（只有内地变体段 z@cn / e@cn 里能写 %s）" % (w, i + 1, lang, CN_MARK))
+            errors += validate_cn_para(s, i, p)
         if s["paras"] and s["paras"][0]["label"] != "short":
             errors.append(w + "：第一段必须是 short（一句话）")
         for r in s["refs"]:
@@ -501,6 +562,10 @@ def validate(raw, spec_ids, areas, pages):
                 errors.append("%s：refs %s 不在清单里" % (w, r))
         if len(s["related"]) > 4:
             errors.append(w + "：related 最多 4 个")
+        for what, texts in (("标题", list(s["title"].values()) if s["title"] else []), ("检索键 kz/ke", s["kz"] + s["ke"]),
+                            ("检索键 kz@cn/ke@cn", s["kz_cn"] + s["ke_cn"])):
+            if any("{{" in t or "}}" in t for t in texts):
+                errors.append("%s：%s 里不许有 {{ 或 }}" % (w, what))
     for s in raw:
         for r in s["related"]:
             if r not in ids:
@@ -519,6 +584,8 @@ def build_sections(raw, with_question_keys=True):
     if with_question_keys:
         for q in load_questions():
             if split_of(q["q"]) != "train":
+                continue
+            if q["q"] in RETIRED_QUESTION_KEYS:
                 continue
             lang = "zh" if any(_is_cjk(c) for c in q["q"]) else "en"
             for sid in by_ref.get(q["id"], []):
@@ -550,6 +617,31 @@ def build_sections(raw, with_question_keys=True):
 
 def render(sections):
     return json.dumps({"version": 1, "sections": sections}, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
+
+
+def build_overlay(raw):
+    """→ 内地这一路的覆盖：{节 id: {"paras": {段号（从 0 起，字符串）: {"zh", "en"}}, "keysZh": [...], "keysEn": [...]}}（用不到的格不写）。
+    段号 = 这一节里 p: 的先后（第一个 p: = "0"）。{{CN_FILING}} 原样留着，App 读入时才换。只读 zh_cn / en_cn / kz_cn / ke_cn，不碰基础产物。"""
+    overlays = {}
+    for s in raw:
+        entry = {}
+        paras = {}
+        for i, p in enumerate(s["paras"]):
+            if p["zh_cn"] is not None and p["en_cn"] is not None:
+                paras[str(i)] = {"zh": p["zh_cn"], "en": p["en_cn"]}
+        if paras:
+            entry["paras"] = paras
+        if s["kz_cn"]:
+            entry["keysZh"] = list(s["kz_cn"])
+        if s["ke_cn"]:
+            entry["keysEn"] = list(s["ke_cn"])
+        if entry:
+            overlays[s["id"]] = entry
+    return overlays
+
+
+def render_overlay(overlays):
+    return json.dumps({"version": 1, "overlays": overlays}, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -669,16 +761,30 @@ def main():
             print("写了 %s（%d 条）" % (SAMPLE_OUT.relative_to(ROOT), len(payload)))
         return 0
     text = render(build_sections(raw))
+    overlays = build_overlay(raw)
+    text_cn = render_overlay(overlays)
+    cn_paras = sum(len(o.get("paras", {})) for o in overlays.values())
+    cn_note = "%d 节、%d 段，%d 字节" % (len(overlays), cn_paras, len(text_cn.encode("utf-8")))
     if "--check" in args:
+        ok = True
         current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
         if current != text:
             print("AssistantHelp.json 与 build-help.py 的产物不一致（重跑一次不带参数的 build-help.py）")
-            return 1
-        print("AssistantHelp.json 是最新的（%d 节，%d 字节）" % (len(json.loads(text)["sections"]), len(text.encode("utf-8"))))
-        return 0
+            ok = False
+        else:
+            print("AssistantHelp.json 是最新的（%d 节，%d 字节）" % (len(json.loads(text)["sections"]), len(text.encode("utf-8"))))
+        current_cn = OUT_CN.read_text(encoding="utf-8") if OUT_CN.exists() else ""
+        if current_cn != text_cn:
+            print("AssistantHelpCN.json 与 build-help.py 的产物不一致（重跑一次不带参数的 build-help.py）")
+            ok = False
+        else:
+            print("AssistantHelpCN.json 是最新的（%s）" % cn_note)
+        return 0 if ok else 1
     OUT.write_text(text, encoding="utf-8")
     secs = json.loads(text)["sections"]
     print("写了 %s：%d 节、%d 字节" % (OUT.relative_to(ROOT), len(secs), len(text.encode("utf-8"))))
+    OUT_CN.write_text(text_cn, encoding="utf-8")
+    print("写了 %s：%s" % (OUT_CN.relative_to(ROOT), cn_note))
     return 0
 
 

@@ -16,6 +16,8 @@
 //     也在纸条上面那截 18pt 渐变之上（渐变画在钮那一栏上沿外面，内容最后留的那一截就是为它留的）；「有优惠码？」配 `redeem=offline` 真点一下，
 //     看得到 OFFLINE 那张纸条。条款和隐私点了会跳出 App（开网页），不真点。
 //  启动写法同 `S2APaywallUITests.launch`（`-v7Fixture mockup -v7Screen … -v7Sub … -v7SubScript …`；DEBUG 构建才认）：⛔ 不碰 StoreKit、不碰任何账号。
+//  下一版 · 订阅前先出同意卡（POST-1.0 1.8）：夹具启动时联网同意是「没问过」，在订阅页点「开始订阅」/「有优惠码？」会先出同意卡。这个类测的是纸条出来之后的版式、
+//  不是同意，所以每一趟都带 `-v7Consent granted`（调试构建专用：启动就是「点过同意」，购买 / 兑码照旧直接办）。没点过同意那一条整路在 `S2APaywallUITests` B 路。
 //  每一步截图存成附件（keepAlways）。跑法：`bash scripts/v7/test.sh financeUITests/R7BPaywallNoticeUITests`
 //
 
@@ -32,7 +34,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
     private let offlinePurchase = "这次没订成，也没扣钱"
     private let offlineRestore = "这次没查成"
     private let offlineRedeem = "兑换的弹层没开成"
-    private let offlineCatalog = "价钱要从 Apple 那儿取"
+    private let offlineCatalog = "连上网就能看到价钱"
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -50,7 +52,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         launch(screen: "99-paywall", script: "purchase=failed,restore=offline")
         let subscribe = button(containing: "开始订阅 · £2.99 / 月")
         XCTAssertTrue(subscribe.waitForExistence(timeout: 15))
-        let ref = button(containing: "恢复购买").frame
+        let ref = button(containing: "恢复购买").frameOnceStable()
         shot("1a-01-没出纸条")
         subscribe.tap()
         XCTAssertTrue(text(containing: notDone).waitForExistence(timeout: 10), "purchase=failed：应出 NOT DONE 纸条")
@@ -68,7 +70,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         launch(screen: "99-paywall", script: "purchase=pending,restore=notfound")
         let subscribe = button(containing: "开始订阅 · £2.99 / 月")
         XCTAssertTrue(subscribe.waitForExistence(timeout: 15))
-        let ref = button(containing: "恢复购买").frame
+        let ref = button(containing: "恢复购买").frameOnceStable()
         subscribe.tap()
         XCTAssertTrue(text(containing: waiting).waitForExistence(timeout: 10), "purchase=pending：应出 WAITING 纸条")
         settle()
@@ -85,7 +87,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         launch(screen: "99-paywall", script: "purchase=offline,restore=notfound")
         let subscribe = button(containing: "开始订阅 · £2.99 / 月")
         XCTAssertTrue(subscribe.waitForExistence(timeout: 15))
-        let ref = button(containing: "恢复购买").frame
+        let ref = button(containing: "恢复购买").frameOnceStable()
         subscribe.tap()
         XCTAssertTrue(text(containing: offlinePurchase).waitForExistence(timeout: 10), "purchase=offline：应出 OFFLINE（买的时候）纸条")
         settle()
@@ -101,7 +103,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         // 参照：没有纸条的 99。
         launch(screen: "99-paywall")
         XCTAssertTrue(button(containing: "开始订阅 · £2.99 / 月").waitForExistence(timeout: 15))
-        let ref = button(containing: "恢复购买").frame
+        let ref = button(containing: "恢复购买").frameOnceStable()
         XCTAssertFalse(ref.isEmpty)
         app.terminate()
 
@@ -115,7 +117,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         shot("1d-02-102-点了恢复")
         app.terminate()
 
-        // 价钱没取到：大数「—」、OFFLINE 纸条（价钱要从 Apple 那儿取…）。
+        // 价钱没取到：大数「—」、OFFLINE 纸条（连上网就能看到价钱）。
         launch(screen: "99-paywall", sub: "offline")
         XCTAssertTrue(text(containing: offlineCatalog).waitForExistence(timeout: 15), "价钱没取到：应出 OFFLINE 纸条")
         settle()
@@ -134,7 +136,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         launch(screen: "99-paywall", script: "purchase=failed,redeem=offline,restore=notfound")
         let subscribe = button(containing: "开始订阅 · £2.99 / 月")
         XCTAssertTrue(subscribe.waitForExistence(timeout: 15))
-        let ref = button(containing: "恢复购买").frame
+        let ref = button(containing: "恢复购买").frameOnceStable()
         subscribe.tap()
         let notice = text(containing: notDone)
         XCTAssertTrue(notice.waitForExistence(timeout: 10))
@@ -194,7 +196,7 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         XCTAssertTrue(text(containing: "让掌柜联网，先用一个月").exists)
         let back = button(containing: "掌柜")
         XCTAssertTrue(back.waitForExistence(timeout: 5), "146 左上应有「‹ 掌柜」")
-        let ref = back.frame
+        let ref = back.frameOnceStable()
         shot("2a-01-146")
         subscribe.tap()
         XCTAssertTrue(text(containing: notDone).waitForExistence(timeout: 10))
@@ -216,7 +218,8 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         XCTAssertTrue(text(containing: "续上，掌柜接着联网").exists)
         let back = button(containing: "掌柜")
         XCTAssertTrue(back.waitForExistence(timeout: 5), "111 左上应有「‹ 掌柜」")
-        let ref = back.frame
+        // 参照值要等系统的启动放大动画落完再量（门里撞过一次：量在窗口还是 1/3 大的时候，参照 (5.3, 18.7, 18.9, 14.7)，落定后是 (16, 56, 56.7, 44)）。
+        let ref = back.frameOnceStable()
         shot("2b-01-111")
         resubscribe.tap()
         XCTAssertTrue(text(containing: notDone).waitForExistence(timeout: 10))
@@ -274,9 +277,10 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         XCUIDevice.shared.appearance = .dark
         app = XCUIApplication()
         app.launchArguments = ["-v7Fixture", "mockup", "-v7Screen", screen, "-v7Lang", "zh", "-v7Theme", "dark",
-                               "-v7Now", "2026-11-24T09:41:00", "-v7Sub", sub]
+                               "-v7Now", "2026-11-24T09:41:00", "-v7Sub", sub, "-v7Consent", "granted"]
         if let script { app.launchArguments += ["-v7SubScript", script] }
         app.launch()
+        app.waitForWindowToFillScreen()   // 等系统启动放大动画落完再往下走（UITestSettle.swift）
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App 30 秒没到前台")
     }
 
@@ -324,15 +328,16 @@ final class R7BPaywallNoticeUITests: XCTestCase {
         return condition()
     }
 
+    /// 大小写不敏感（这台 Mac 开着 Accessibility Inspector 时，一些钮的读屏标签会变成全大写）。
     @MainActor
     private func button(containing label: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
     }
 
     @MainActor
     private func text(containing label: String) -> XCUIElement {
         // 不限元素类型：钮里面的字并进了钮的标签，`staticTexts` 里找不到。
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
     }
 
     @MainActor

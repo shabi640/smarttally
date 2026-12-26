@@ -52,7 +52,7 @@ enum KeeperHeadlessCards {
         case .answer(let card):
             // 分栏（第四轮 W12，钱两个方向都有时）：黑块里印几栏、不印 `big` / `text` / `note`（`big` / `note` 是 nil，`text` 照旧带着、没上屏）。
             // 每栏的数取卡上那一份（`KeeperAnswerSplit.Column`，拼字时存下的原值），⛔ 不另算。
-            // 第五轮 R5A（稿图 187 / 188）：栏下另起的「另有 ¥5,000 · 1 笔」（`also`）、大数下面那行「另有 €40 · 1 张 · 不和英镑相加」（`also`，
+            // 第五轮 R5A（稿图 187 / 188）：栏下另起的「另有 ¥5,000 · 1 笔」（`also`）、大数下面那行「另有 €40 · 1 张」（`also`，
             // 分栏的卡没有这一行）都是卡上印的字，照拼好的那一份出。
             let split: AssistantJSON? = card.split.map { s in
                 .array(s.columns.map { c in
@@ -247,11 +247,11 @@ enum KeeperHeadlessLedger {
         return out
     }
 
-    /// 七项设置（`propose_setting` 能改的五个开关 + 主币种 + 结账日）。
+    /// 六项设置（`propose_setting` 能改的四个开关 + 主币种 + 结账日）。
     static func settings() -> AssistantJSON {
         ["home_currency": .string(StreetSettings.homeCurrency), "billing_day": .number(Double(StreetSettings.billingDay)),
          "close_reminder_on": .bool(StreetSettings.closeReminderOn), "board_weekly_refresh_on": .bool(StreetSettings.boardWeeklyRefreshOn),
-         "sound_on": .bool(StreetSettings.soundOn), "location_on_receipts": .bool(StreetSettings.locationOnReceipts),
+         "location_on_receipts": .bool(StreetSettings.locationOnReceipts),
          "late_entry_stamps": .bool(StreetSettings.lateEntryStamps)]
     }
 

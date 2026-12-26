@@ -49,5 +49,16 @@
 	</array>
 	<key>STRelayBaseURL</key>
 	<string>$(ST_RELAY_BASE_URL)</string>
+	<!-- 只开一个窗口（用户裁定 G1-7，docs/v7/duo/RULINGS.md）：iPhone Duo 内屏上不许同一个 App 同时开两个窗口。
+	     ⛔ 别把 pbxproj 里的 `INFOPLIST_KEY_UIApplicationSceneManifest_Generation` 改回 YES：
+	     Xcode 的这个生成开关给的是「适合多窗口 App 的那一份」清单（UIApplicationSupportsMultipleScenes = true），
+	     而且本仓库上面 UILaunchScreen 那段已经写过：生成出来的会盖掉手写的同名键，手写的 false 就白写了。
+	     所以 pbxproj 里 App 那个 target 的 Debug / Release 两份配置里这个生成开关同时改成了 NO，清单只认这里手写的这一份。
+	     普通 iPhone 本来就没有多窗口，这一处只在 iPhone Duo 内屏上有区别。 -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
 </dict>
 </plist>

@@ -221,10 +221,10 @@ struct AIN5DraftCardTests {
         #expect(zh[4].items == ["帮我收摊", "开一家宠物店", "先还小王 100", "固定账单在哪改"])
         let en = KeeperFormat.exampleRows(lang: "en")
         // 英文照英文稿 90（i18n-en-4.js / i18n-en-5.js；第三轮 i18n-en-6.js 的 `egp::`：「I owe Li 24」「My subscription」）
-        #expect(en.map(\.items) == [["Starbucks 32", "Nando's 96 split four ways", "Split, Li paid, I owe 24", "I owe Li 24"],
-                                    ["How much coffee this month", "All of this year's Tesco", "What did I buy on the 8th", "Who owes me", "Who do I owe"],
+        #expect(en.map(\.items) == [["Coffee 32", "Dinner 96 split four ways", "Split, Li paid, I owe 24", "I owe Li 24"],
+                                    ["How much coffee this month", "All of this year's coffee", "What did I buy on the 8th", "Who owes me", "Who do I owe"],
                                     ["Last month's statement", "Where most money goes", "My subscription"],
-                                    ["Delete the Starbucks one", "This month's Tesco → Grocery", "Undo", "Set coffee limit to 150"],
+                                    ["Delete the coffee one", "This month's supermarkets → Grocery", "Undo", "Set coffee limit to 150"],
                                     ["Close up for me", "Open a pet shop", "Pay Wang back 100", "Where are fixed bills"],
                                     ["1 am receipt: which day", "Why is this month higher"]])     // 第三轮 S4：新稿 90（i18n-en-7）
     }

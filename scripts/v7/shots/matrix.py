@@ -11,6 +11,8 @@
   `缺` / `缺·败`  没有实拍 / 最近一次拍失败（failed.txt）
   `未接线`   MockupScreenRegistry 里没有这个 id（拍到的是街区兜底，不算数）
   `不做`     scripts/v7/shots/not-built.tsv 里列的屏（苹果的系统弹层、用户裁定不做的）：不拍、不进任何合计
+iPhone Duo 的屏（id 带 `-duo-`）不在主矩阵、「未接线」「差异最大的 15 个」「不做的屏」里：它们在 Duo 那台上拍
+（scripts/v7/duo/duo-shoot-all.sh），单列一节「iPhone Duo 的屏」，只写姿态和接线、不算差异分数。
 """
 from __future__ import annotations
 
@@ -40,6 +42,24 @@ def cell(c: dict) -> str:
     return f"**{s}** ⚠️" if c.get("big_diff") else s
 
 
+def is_duo(sid: str) -> bool:
+    """iPhone Duo 的屏：id 带 `-duo-`（实拍批量脚本 duo-shoot-all.sh、shoot-all.sh 的过滤用同一条）。"""
+    return "-duo-" in sid
+
+
+def duo_pose(sid: str) -> str:
+    """拍这一屏时 Duo 摆哪种姿态（= duo-shot.sh 的姿态参数；规则同 MockupScreensDuo.swift / duo-shoot-all.sh）。"""
+    if "-duo-out-" in sid:
+        return "out"
+    if "-duo-inp-" in sid:
+        return "in-port"
+    if "-duo-in-fold" in sid:
+        return "half"
+    if "-duo-in-split" in sid or "-duo-split-" in sid:
+        return "split-left"
+    return "in-land"
+
+
 def md_escape(s: str) -> str:
     return str(s).replace("|", "\\|").replace("\n", " ")
 
@@ -48,12 +68,14 @@ def render(sm: dict, summary_path: Path) -> str:
     t = sm["totals"]
     p = sm["params"]
     combos = sm["combos"]
-    phone = [r for r in sm["screens"] if r.get("in_mockups")]
+    in_mock = [r for r in sm["screens"] if r.get("in_mockups")]
+    phone = [r for r in in_mock if not is_duo(r["id"])]    # iPhone 17 Pro 上拍的屏（主矩阵）
+    duo = [r for r in in_mock if is_duo(r["id"])]          # iPhone Duo 的屏（单列一节）
     extra = [r for r in sm["screens"] if not r.get("in_mockups")]
     med = t.get("median_score")
     lines: list[str] = []
     w = lines.append
-    nb = t.get("not_built") or []
+    nb = [x for x in (t.get("not_built") or []) if not is_duo(x["id"])]   # 不做的屏（Duo 的不在这里：它们在 Duo 那台上拍）
     w(f"# v7 屏幕矩阵：{t['screens']} 屏 × 中英 × 夜街 / 白天")
     w("")
     w("> ⚙️ 由 `scripts/v7/shots/matrix.py` 从 compare.py 的 `summary.json` 生成，⛔ 别手改。总控每轮："
@@ -69,8 +91,13 @@ def render(sm: dict, summary_path: Path) -> str:
     w("")
     w(f"- {t['screens']} 屏 · {t['combos']} 组合：**有图 {t['have']}** · 缺 {t['missing']}（其中拍失败 {t['failed']}）· "
       f"未接线 {t['unwired_screens']} 屏（{t['unwired_screens'] * len(combos)} 组合）")
-    if nb:
-        w(f"- 稿图一共 {t.get('mockup_screens', '—')} 屏，其中 {len(nb)} 屏不做（见下面「不做的屏」），不进这里的任何一个数")
+    if nb or duo:
+        parts = []
+        if nb:
+            parts.append(f"其中 {len(nb)} 屏不做（见下面「不做的屏」）")
+        if duo:
+            parts.append(f"另有 {len(duo)} 屏是 iPhone Duo 的（在 Duo 那台上拍：scripts/v7/duo/duo-shoot-all.sh，见下面「iPhone Duo 的屏」；不算在「不做」里）")
+        w(f"- 稿图一共 {t.get('mockup_screens', '—')} 屏，" + "，".join(parts) + "，都不进这里的任何一个数")
     if p.get("pil"):
         w(f"- 强差异像素占比（越小越像）：中位数 {'—' if med is None else f'{med:.1f}%'}；"
           f"≥ {p['flag']:g}% 的 {len(t['big_diff'])} 个组合；已接线却≈街区的 {len(t['street_like_registered'])} 个组合")
@@ -92,6 +119,7 @@ def render(sm: dict, summary_path: Path) -> str:
     w("| `缺` / `缺·败` | 没有实拍 / 最近一次拍失败（原因见下面「拍失败」） |")
     w("| `未接线` | `MockupScreenRegistry.all()` 里还没有这个 id（拍出来是街区兜底，不算数） |")
     w("| `不做` | `scripts/v7/shots/not-built.tsv` 里列的屏：苹果的系统弹层、用户裁定不做的。不拍、不对照 |")
+    w("| iPhone Duo 那一节 | id 带 `-duo-` 的屏：在 Duo 模拟器上拍（`scripts/v7/duo/duo-shoot-all.sh`），不进主矩阵和任何合计；那一节只写拍的时候摆哪种姿态、有没有接线，不算差异分数（Duo 这一趟靠人看对照报告） |")
     w("")
     w("## 矩阵")
     w("")
@@ -101,6 +129,19 @@ def render(sm: dict, summary_path: Path) -> str:
         g = "/".join(r.get("groups") or []) or "—"
         w(f"| {i} | `{r['id']}` | {g} | " + " | ".join(cell(r["combos"][k]) for k in combos) + " |")
     w("")
+    if duo:
+        w(f"## iPhone Duo 的屏（{len(duo)} 屏 · 在 Duo 那台上拍）")
+        w("")
+        w("> 不进上面的矩阵和任何合计；用 `bash scripts/v7/duo/duo-shoot-all.sh <out-dir>` 在 Duo 模拟器上拍（要 Mac 没锁屏、Device Hub 摸得到），"
+          "对照报告也在那边出。姿态 = 屏号里的 out / inp / in-fold / in-split / split（规则同 `MockupScreensDuo.swift`）。")
+        w("")
+        w("| # | id | 姿态 | 接线 |")
+        w("|---|---|---|---|")
+        for i, r in enumerate(duo, 1):
+            reg = r.get("registered")
+            wired = "已接线" if reg is True else ("未接线" if reg is False else "—（没读到注册表）")
+            w(f"| {i} | `{r['id']}` | {duo_pose(r['id'])} | {wired} |")
+        w("")
     fails = [(r["id"], k, r["combos"][k]["failed"]) for r in sm["screens"] for k in combos
              if r["combos"][k].get("failed") and not r["combos"][k].get("shot")]
     w("## 拍失败（failed.txt）")
@@ -178,8 +219,11 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, "utf-8")
     t = sm["totals"]
+    # 「不做」不含 Duo 的屏（它们在 Duo 那台上拍，单列一节），Duo 几屏另印
+    n_not_built = len([x for x in (t.get("not_built") or []) if not is_duo(x["id"])])
+    n_duo = len([r for r in sm["screens"] if r.get("in_mockups") and is_duo(r["id"])])
     print(f"matrix: {out}（{t['screens']} 屏 · 有图 {t['have']} · 缺 {t['missing']} · 未接线 {t['unwired_screens']} 屏"
-          f" · 不做 {len(t.get('not_built') or [])} 屏）")
+          f" · 不做 {n_not_built} 屏 · 另有 Duo {n_duo} 屏）")
     return 0
 
 

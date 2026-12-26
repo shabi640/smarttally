@@ -109,10 +109,12 @@ extension View {
     }
 
     /// white-space: nowrap; overflow: hidden —— 一行、超出直接裁掉（CSS 没写 text-overflow，不出省略号）。
+    /// 只裁左右：行高 1 的字，p / y / g 的字尾伸出行盒，原来的 `.clipped()` 把上下也裁了（146 英「Try the Keeper online」的 y、p 少一截）。
+    /// 行的位置、间距不动，只是字尾露出来（`STSideClip`）。
     func stClipLine(alignment: Alignment = .leading) -> some View {
         fixedSize(horizontal: true, vertical: false)
             .frame(minWidth: 0, maxWidth: .infinity, alignment: alignment)
-            .clipped()
+            .clipShape(STSideClip())
     }
 
     /// CSS `vertical-align: middle`（行内块放在一行 Noto Sans SC 字里，例：小票行名字后面的「补记」标签）：
@@ -339,5 +341,12 @@ extension View {
     /// 发光：CSS `box-shadow: 0 0 <blur>px <color>`。CSS 的 blur 半径 ≈ 2σ，SwiftUI 的 radius 取 σ ⇒ blur / 2。
     func stGlow(_ color: Color, blur: CGFloat) -> some View {
         shadow(color: color, radius: blur / 2)
+    }
+}
+
+/// 只裁左右的剪裁形状：宽 = 视图的宽，上下各放开一个视图高（字尾、字头伸出行盒也看得见）。
+struct STSideClip: Shape {
+    func path(in rect: CGRect) -> Path {
+        Rectangle().path(in: rect.insetBy(dx: 0, dy: -rect.height))
     }
 }

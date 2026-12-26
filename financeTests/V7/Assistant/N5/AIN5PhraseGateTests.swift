@@ -118,7 +118,9 @@ struct AIN5PhraseGateTests {
                 // 联网：至少发出一跳（规则直接办成的不发，也算走通）。
                 if KeeperIOUPhrases.needsTools(said) {
                     #expect(r.online == [.tools], "放手的句子联网应直接走工具循环：\(said)")
-                    #expect(r.offline.contains(needsCloud), "放手的句子没联网应说要联网：\(said)")
+                    // 题 529 A：其中「别人替你付」的那几句没联网答「在钱庄 · 借还记一张欠条…」，不说要联网
+                    let expected = KeeperIOUPhrases.paidByOther(said) ? KeeperCopy.paidByOther(lang) : needsCloud
+                    #expect(r.offline.contains(expected), "放手的句子没联网应说要联网（别人替你付的答记欠条）：\(said)")
                 }
             }
         }

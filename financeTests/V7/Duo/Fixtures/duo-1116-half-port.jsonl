@@ -1,0 +1,4 @@
+{"src":"1116/half-port-01.jsonl","seq":1,"t":1.073,"scene":"47266EAD","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[],"occ":[],"hinge":null}
+{"src":"1116/half-port-01.jsonl","seq":2,"t":1.212,"scene":"47266EAD","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[],"occ":[],"hinge":null}
+{"src":"1116/half-port-01.jsonl","seq":3,"t":1.216,"scene":"47266EAD","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[],"occ":[],"hinge":null}
+{"src":"1116/half-port-01.jsonl","seq":4,"t":1.284,"scene":"47266EAD","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[[0,455.5,669,40,true]],"occ":[[21,215.667,37,58,false],[525,0,144,82,true]],"hinge":"partiallyOpen"}

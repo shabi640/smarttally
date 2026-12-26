@@ -5,7 +5,7 @@
 //  中文照 screens.html 的 `53-ob-start` / `54-ob-say` / `55-ob-close` / `56-ob-power` 四段，英文照 mockups/i18n-en-3.js
 //  「53–56 新手引导」那一节（键是中文原文、数字归一成 #）。英文一律直引号（UI-SPEC §12.1：中日文字体里的弯引号是全角）。
 //  词典里没有的几句（55「刚记的 · …亮了」、55 底部「下一步」、SAMPLE、币种弹层、导入备份的两张弹层）是我补的，标在各函数上。
-//  「22:00」一律从 `DayCloseEngine.closeHour` 拼（收摊时刻只有一个真相）；「星巴克 32」「电力 1200」「星巴克 4.6」是稿里的例句，不是数据。
+//  「22:00」一律从 `DayCloseEngine.closeHour` 拼（收摊时刻只有一个真相）；「咖啡 32」「电力 1200」「咖啡 4.6」是例句，不是数据（稿图 53–56 里是「星巴克」，App 里 2026-12-16 起换成普通词，RULINGS 第 225 条）。
 //
 
 import Foundation
@@ -45,11 +45,11 @@ enum OnboardingCopy {
         let t = closeTime
         return [
             ("store", L("记一笔 = 进店打小票", "Log = pay in a shop", lang),
-             L("点招牌，或者跟掌柜说一句「星巴克 32」· +1 章", "Tap a sign, or tell the Keeper \"Starbucks 32\" · +1 stamp", lang)),
+             L("点招牌，或者跟掌柜说一句「咖啡 32」· +1 章", "Tap a sign, or tell the Keeper \"Coffee 32\" · +1 stamp", lang)),
             ("moon", L("晚上收摊 = 打日结单", "Close up at night = day close", lang),
              L("\(t) 提醒 · 没花钱也收摊 · +1 封", "\(t) reminder · even on a no-spend day · +1 seal", lang)),
             ("bolt", L("想规划再通电", "Power on when you want to plan", lang),
-             L("说一句「这个月电力 1200」· 不说就只看花了多少", "Say \"power 1200 this month\" · or don't, and just watch", lang)),
+             L("说一句「这个月电力 1200」", "Say \"power 1200 this month\"", lang)),
         ]
     }
 
@@ -60,8 +60,8 @@ enum OnboardingCopy {
     static func moreChip(lang: String = AppLanguage.current) -> String { L("更多", "more", lang) }
 
     static func currencyNote(lang: String = AppLanguage.current) -> String {
-        L("以后出国再加别的币种，各自一条街，永远不相加。语言跟系统走，设置里能改。",
-          "Add other currencies when you travel; each gets its own street, never summed. Language follows the system; change it in Settings.",
+        L("以后出国再加别的币种，各自一条街。语言跟系统走，设置里能改。",
+          "Add other currencies when you travel; each gets its own street. Language follows the system; change it in Settings.",
           lang)
     }
 
@@ -82,13 +82,18 @@ enum OnboardingCopy {
         StreetMoney.symbol(code).trimmingCharacters(in: .whitespaces)
     }
 
-    /// 币种的名字：U1 的街名表（英镑 / Pound、日元 / Yen …，与胶囊、牌子同一份）；表外的用系统的币种名（「瑞典克朗」/ "Swedish Krona"）。
+    /// 引导里英文的常用 8 种叫法（Pound / Yen …）；1.1 · 342 之前和胶囊同一份，现在胶囊改读设置那一套，引导的英文**保持原样**、自己留一份。
+    private static let enCommon: [String: String] = [
+        "GBP": "Pound", "JPY": "Yen", "EUR": "Euro", "USD": "Dollar", "CNY": "Yuan", "HKD": "HK dollar", "CHF": "Franc", "KRW": "Won",
+    ]
+
+    /// 币种的名字：中文读设置那一套（`CurrencyCatalog.nameZh`：英镑、澳元、加元…，没有短名的退系统中文名）；
+    /// 英文常用 8 种 Pound / Yen …，表外的用系统的币种名（"Swedish Krona"）。
     static func currencyName(_ code: String, lang: String = AppLanguage.current) -> String {
         let c = StreetMoney.normalized(code)
-        let known = StreetCopy.currencyName(c)
-        if known.zh != c { return L(zh: known.zh, en: known.en, lang) }
-        let locale = Locale(identifier: lang.hasPrefix("zh") ? "zh_Hans" : "en_GB")
-        return locale.localizedString(forCurrencyCode: c) ?? c
+        if lang.hasPrefix("zh") { return CurrencyCatalog.nameZh(c) }
+        if let known = enCommon[c] { return known }
+        return Locale(identifier: "en_GB").localizedString(forCurrencyCode: c) ?? c
     }
 
     /// 一枚币种芯片：「£ GBP · 英镑」（选中的带名字）/「€ EUR」；符号本身就是几个字母的（HK$、CHF）只写符号（稿：「HK$」）。
@@ -109,21 +114,21 @@ enum OnboardingCopy {
 
     /// 气泡 ①（指着街）。
     static func sayBubbleShop(lang: String = AppLanguage.current) -> (text: String, bold: [String]) {
-        (L("点一块招牌进店，自己填金额。房子、订阅这两家想设再设。",
-           "Tap a sign to enter the shop and type the amount yourself. Home and Subs can wait.", lang),
+        (L("点一块招牌进店，自己填金额。",
+           "Tap a sign to enter the shop and type the amount yourself.", lang),
          [L("招牌", "sign", lang)])
     }
 
     /// 气泡 ②（指着掌柜条）。
     static func sayBubbleKeeper(lang: String = AppLanguage.current) -> (text: String, bold: [String]) {
-        (L("或者在这儿跟掌柜说一句「星巴克 4.6」——店和时间它填，你看一眼就付。",
-           "Or tell the Keeper \"Starbucks 4.6\" here: it fills in shop and time, you check and pay.", lang),
+        (L("或者在这儿跟掌柜说一句「咖啡 4.6」——店和时间它填，你看一眼就付。",
+           "Or tell the Keeper \"Coffee 4.6\" here: it fills in shop and time, you check and pay.", lang),
          [L("跟掌柜说一句", "tell the Keeper", lang)])
     }
 
     /// 第 2 步替你打在掌柜条里的那句（稿 54：`aibar({ text: '星巴克 4.6' })`）。
     static func sayExample(lang: String = AppLanguage.current) -> String {
-        L("星巴克 4.6", "Starbucks 4.6", lang)
+        L("咖啡 4.6", "Coffee 4.6", lang)
     }
 
     // MARK: - 55 收摊
@@ -146,8 +151,8 @@ enum OnboardingCopy {
     /// 气泡 ③（文档流里，指着大钮）。加粗的词按出现顺序给（`STRich.runs` 顺着找）。
     static func closeBubble(lang: String = AppLanguage.current) -> (text: String, bold: [String]) {
         let t = closeTime
-        return (L("每晚 \(t) 我提醒你收摊：打一张日结单，整条街亮，+1 封。没花钱也收摊，封一样多；忘了第二天补也算。",
-                  "Every night at \(t) I remind you to Close up: print a day close, the whole street lights up, +1 seal. Close up even if you spent nothing, same seal; forgot? Close it the next day, it still counts.",
+        return (L("每晚 \(t) 我提醒你收摊：打一张日结单，整条街亮，+1 封。没花钱也收摊。",
+                  "Every night at \(t) I remind you to Close up: print a day close, the whole street lights up, +1 seal. Close up even if you spent nothing.",
                   lang),
                 lang.hasPrefix("zh") ? [t, "收摊", "没花钱也收摊"] : [t, "Close up", "Close up even if you spent nothing"])
     }
@@ -193,14 +198,14 @@ enum OnboardingCopy {
     }
 
     static func powerLead(lang: String = AppLanguage.current) -> String {
-        L("两种人同一条街。设了本月电力，街上就通电：多一条电力、招牌上写剩多少，都是钱数。不设就只看今天几张、本月多少。记账、收摊、章封两边一模一样。",
-          "Same street for both kinds of people. Set monthly power and the street powers on: a power bar, and \"left\" on each sign, all in money. Don't, and you just see today's receipts and this month's total. Logging, closing up, stamps and seals are identical.",
+        L("设了本月电力，街上就通电：多一条电力，招牌上写剩多少。",
+          "Set monthly power and the street powers on: a power bar, and \"left\" on each sign.",
           lang)
     }
 
     static func watchChoice(lang: String = AppLanguage.current) -> (title: String, sub: String) {
         (L("先看看 · 什么都不设", "Just watch · set nothing", lang),
-         L("今天几张 · 本月多少 · 比上月同期多多少 · 想设随时说一句", "Today's receipts · this month · vs last month · say the word any time", lang))
+         L("今天几张 · 本月多少 · 比上月同期多多少", "Today's receipts · this month · vs last month", lang))
     }
 
     static func powerChoice(lang: String = AppLanguage.current) -> (title: String, sub: String) {
@@ -210,8 +215,8 @@ enum OnboardingCopy {
     }
 
     static func powerNote(lang: String = AppLanguage.current) -> String {
-        L("掌柜永远不替你定「少花钱」的目标；电力用完街只是暗一下，章一个不扣。",
-          "The Keeper never sets a \"spend less\" goal for you; when power runs out the street just dims, no stamps lost.", lang)
+        L("掌柜永远不替你定「少花钱」的目标；电力用完，街暗一下。",
+          "The Keeper never sets a \"spend less\" goal for you; when power runs out, the street dims.", lang)
     }
 
     static func previewKicker(lang: String = AppLanguage.current) -> String {
@@ -245,7 +250,7 @@ enum OnboardingCopy {
 
     static func currencySheet(lang: String = AppLanguage.current) -> (title: String, sub: String, search: String, cancel: String, empty: String) {
         (L("主街的币种", "Main street currency", lang),
-         L("别的币种以后各自一条街，永远不相加", "Other currencies get their own streets later, never summed", lang),
+         L("别的币种以后各自一条街", "Other currencies get their own streets later", lang),
          L("搜币种：代码或名字", "Search: code or name", lang),
          L("算了", "Cancel", lang),
          L("没找到这个币种", "No currency matches", lang))
@@ -259,7 +264,7 @@ enum OnboardingCopy {
     static func importReplace(phoneReceipts: Int, backupReceipts: Int, backupShops: Int,
                               lang: String = AppLanguage.current) -> (title: String, sub: String, cancel: String, replace: String) {
         (L("用这份备份换掉手机上的账？", "Replace the books on this phone?", lang),
-         L("手机上现在有 \(phoneReceipts) 张小票；导入后换成备份里的 \(backupReceipts) 张小票、\(backupShops) 家店。换了就回不去。",
+         L("手机上现在有 \(STMoney.grouped(phoneReceipts)) 张小票；导入后换成备份里的 \(STMoney.grouped(backupReceipts)) 张小票、\(STMoney.grouped(backupShops)) 家店。换了就回不去。",
            "This phone has \(StreetDates.plural(phoneReceipts, "receipt")) now. Importing replaces them with the backup's \(StreetDates.plural(backupReceipts, "receipt")) and \(StreetDates.plural(backupShops, "shop")). This can't be undone.",
            lang),
          L("算了", "Cancel", lang),

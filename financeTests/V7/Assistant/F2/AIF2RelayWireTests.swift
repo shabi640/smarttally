@@ -130,6 +130,31 @@ struct AIF2RelayWireTests {
         }
     }
 
+    /// 回包顶层的 `model` 带出来（截图记账评测要核「答的是不是要的那个模型」）；没有 / 不是字符串 = nil；别的格不受影响。
+    @Test func responseCarriesTheModelName() throws {
+        let withModel = try RelayWire.response(from: AIF2FakeRelay.message().body)
+        #expect(withModel.model == "claude-haiku-5-5")
+        #expect(withModel.stopReason == .endTurn)
+        #expect(withModel.text == "好")
+
+        func message(model: AssistantJSON?) -> Data {
+            var object: [String: AssistantJSON] = ["id": "msg_test", "type": "message", "role": "assistant",
+                                                   "content": [["type": "text", "text": "好"]], "stop_reason": "end_turn",
+                                                   "usage": ["input_tokens": 10, "output_tokens": 2]]
+            object["model"] = model
+            return AssistantJSON.object(object).renderedData()
+        }
+        #expect(try RelayWire.response(from: message(model: nil)).model == nil, "回包里没有 model")
+        #expect(try RelayWire.response(from: message(model: 5)).model == nil, "不是字符串当没有")
+        #expect(try RelayWire.response(from: message(model: "claude-haiku-5-5")).model == "claude-haiku-5-5")
+
+        // 别处造的回复（测试里的假传输）不用管它：默认 nil；带不带它，回复就是不同的两份。
+        let plain = AssistantCloudResponse(content: [], stopReason: .endTurn)
+        #expect(plain.model == nil)
+        #expect(plain != AssistantCloudResponse(content: [], stopReason: .endTurn, model: "claude-haiku-5-5"))
+        #expect(plain == AssistantCloudResponse(content: [], stopReason: .endTurn, usage: AssistantUsage(), model: nil))
+    }
+
     @Test func unreadableResponseIsMalformed() {
         #expect(throws: AssistantTransportError.malformed) { try RelayWire.response(from: Data("<html>".utf8)) }
         #expect(throws: AssistantTransportError.malformed) { try RelayWire.response(from: Data("{\"type\":\"message\"}".utf8)) }
@@ -186,6 +211,19 @@ struct AIF2RelayWireTests {
         #expect(RelayWire.error(status: 429, code: nil, retryAfter: 3) == .busy(retryAfter: 3))
         #expect(RelayWire.error(status: 504, code: nil, retryAfter: nil) == .offline)
         #expect(RelayWire.error(status: 502, code: nil, retryAfter: nil) == .server(status: 502))
+    }
+
+    /// 没带 `code` 的 403 = 服务器前面那层代理（Cloudflare）自己回的网页，不是我们的服务器：当「现在连不上」，⛔ 不当「这台设备用不了」
+    /// （POST-1.0 1.9；RULINGS H5-150）。带 code 的 403 一个都没变（上面那张表钉着）；没带 code 的 401 照旧 `unauthorized`（上面那条钉着）。
+    @Test func aForbiddenWithoutCodeIsOfflineNotUnauthorized() {
+        #expect(RelayWire.error(status: 403, code: nil, retryAfter: nil) == .offline)
+        #expect(RelayWire.error(status: 403, code: nil, retryAfter: 30) == .offline, "带不带 Retry-After 都一样")
+        for code in ["device_revoked", "device_unknown", "attestation_invalid", "assertion_invalid"] {
+            #expect(RelayWire.error(status: 403, code: code, retryAfter: nil) == .unauthorized, "\(code)")
+        }
+        for code in RelayWire.subscriptionRejections.sorted() {
+            #expect(RelayWire.error(status: 403, code: code, retryAfter: nil) == .subscriptionRejected, "\(code)")
+        }
     }
 
     // MARK: 两种哈希（协议 §4 / §5）

@@ -35,18 +35,18 @@ struct AIR5AAnswerCardTests {
 
     // MARK: - 187 · 钱庄答案卡上别的币种（第 5 条：掌柜那一句说币种的名字；第 2、4 条：行分两截、主币种的先印）
 
-    /// 「谁还欠我钱」：句末「另有 Lucas €40.00，不和英镑相加。」—— 说「英镑」，不说代号 GBP（改之前：「不和 GBP 相加」）。
+    /// 「谁还欠我钱」：句末「另有 Lucas €40.00。」（文60：不再说不和英镑相加；这一条的名字是 R5A 时留的，当时句末说「英镑」、不说代号 GBP）。
     @Test func whoOwesMeSaysPoundsNotGBP() async throws {
         let w = try KeeperWorld()
         try lucas(w.context)
         let a = try answer(await w.say("谁还欠我钱"))
-        #expect(a.text.hasSuffix("本月收回 £24.00。另有 Lucas €40.00，不和英镑相加。"), "\(a.text)")
+        #expect(a.text.hasSuffix("本月收回 £24.00。另有 Lucas €40.00。"), "\(a.text)")
         #expect(!a.text.contains("GBP"))
 
         let en = try KeeperWorld(lang: "en")
         try lucas(en.context)
         let b = try answer(await en.say("Who owes me money?"))
-        #expect(b.text.hasSuffix("Got back £24.00 this month. Plus Lucas €40.00, kept apart from pounds."), "\(b.text)")
+        #expect(b.text.hasSuffix("Got back £24.00 this month. Plus Lucas €40.00."), "\(b.text)")
     }
 
     /// 卡上的行：主币种的四张在前（照旧新的在上），Lucas 那张排在最后（改之前照日期混着排：11.21 的他插在 11.20 小李前面）。
@@ -62,7 +62,7 @@ struct AIR5AAnswerCardTests {
         let w = try KeeperWorld()
         let euro = try lucas(w.context, .iOwe, amount: 15)
         let a = try answer(await w.say("我欠谁"))
-        #expect(a.text == "1 张欠条：小王 £300.00。本月还了 £200.00。另有 Lucas €15.00，不和英镑相加。", "\(a.text)")
+        #expect(a.text == "1 张欠条：小王 £300.00。本月还了 £200.00。另有 Lucas €15.00。", "\(a.text)")
         #expect(a.receiptIDs.last == euro, "\(a.receiptIDs)")
         #expect(a.receiptIDs.first == IDs.iouWangRepaid)
     }
@@ -149,7 +149,7 @@ struct AIR5AAnswerCardTests {
         guard case .answer(let card)? = w.blocks.last else { throw Missing.card }
         #expect(card.split?.columns.map(\.title) == ["花出去", "进账", "存进金库"])
         #expect(card.split?.columns.map(\.sub) == ["3 张", "1 笔", "1 笔"], "\(card.split?.columns.map(\.sub) ?? [])")
-        #expect(card.split?.note == "几个方向各算各的，不相加也不相抵")
+        #expect(card.split?.note == "几个方向各算各的")
     }
 
     /// 英文（i18n-en-9.js）：Spent「3 receipts」｜Income「1 entry」｜Into the Vault / From the Vault「1 entry」（改之前 payment / deposit / withdrawal）。
@@ -163,7 +163,7 @@ struct AIR5AAnswerCardTests {
         #expect(card.split?.columns.map(\.title) == ["Spent", "Income", "Into the Vault", "From the Vault"])
         #expect(card.split?.columns.map(\.sub) == ["3 receipts", "1 entry", "1 entry", "1 entry"],
                 "\(card.split?.columns.map(\.sub) ?? [])")
-        #expect(card.split?.note == "Kept apart · never added, never netted")
+        #expect(card.split?.note == "Kept apart")
     }
 
     // MARK: - 190 · 问欠条时两栏叫什么（RULINGS H5-116：照设计的建议）
@@ -230,14 +230,14 @@ struct AIR5AAnswerCardTests {
         #expect(card.note == KeeperCopy.spendNote("zh-Hans"), "\(card.note ?? "nil")")
     }
 
-    /// 掌柜引擎那条路（没联网的规则）：「上个月呢」那一句说「不和英镑相加」；卡上的行在英镑的那几张后面接上日元的咖啡
+    /// 掌柜引擎那条路（没联网的规则）：「上个月呢」那一句末尾另起「另有 ¥1,840。」；卡上的行在英镑的那几张后面接上日元的咖啡
     /// （改之前卡上只有英镑的行，日元的只在那一句里）。
     @Test func engineSpendingAnswerNamesThePound() async throws {
         let w = try KeeperWorld()
         try MockupFixture.seedAfterKeeperEntry(context: w.context, lang: w.lang)
         _ = await w.say("这个月咖啡多少")
         let a = try answer(await w.say("上个月呢"))
-        #expect(a.say == "上个月咖啡 £96.00，19 次。另有 ¥1,840，不和英镑相加。", "\(a.say ?? "nil")")
+        #expect(a.say == "上个月咖啡 £96.00，19 次。另有 ¥1,840。", "\(a.say ?? "nil")")
         let yen = Set((try? w.context.fetch(FetchDescriptor<Transaction>()))?.filter { $0.currencyCode == "JPY" }.map(\.id) ?? [])
         let firstYen = try #require(a.receiptIDs.firstIndex { yen.contains($0) }, "卡上没有日元的行：\(a.receiptIDs.count) 张")
         #expect(a.receiptIDs[..<firstYen].allSatisfy { !yen.contains($0) })
@@ -247,7 +247,7 @@ struct AIR5AAnswerCardTests {
         try MockupFixture.seedAfterKeeperEntry(context: en.context, lang: en.lang)
         _ = await en.say("how much coffee this month")
         let b = try answer(await en.say("and last month?"))
-        #expect(b.say == "Coffee last month was £96.00, 19 visits. Plus ¥1,840, kept apart from pounds.", "\(b.say ?? "nil")")
+        #expect(b.say == "Coffee last month was £96.00, 19 visits. Plus ¥1,840.", "\(b.say ?? "nil")")
     }
 
     // MARK: - 70 / 191 · 小组件钱庄那一格

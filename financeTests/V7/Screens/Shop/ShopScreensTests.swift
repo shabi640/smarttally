@@ -233,6 +233,17 @@ struct ShopScreensTests {
         #expect(LimitDraft.text(for: 46.25, minorUnits: 2) == "46.25")
     }
 
+    /// 金额框左边：有符号的币种照旧「£ GBP / 月」，符号就是三字母代码的（越南盾）只印一次。
+    @Test func limitBoxLabelPrintsTheCodeOnceWhenItIsTheSymbol() {
+        #expect(LimitBoxLabel.text("GBP", lang: "zh-Hans") == "£ GBP / 月")
+        #expect(LimitBoxLabel.text("GBP", lang: "en") == "£ GBP / month")
+        #expect(LimitBoxLabel.text("KRW", lang: "en") == "₩ KRW / month")
+        #expect(LimitBoxLabel.text("JPY", lang: "zh-Hans") == "¥ JPY / 月")
+        #expect(LimitBoxLabel.text("VND", lang: "en") == "VND / month")
+        #expect(LimitBoxLabel.text("VND", lang: "zh-Hans") == "VND / 月")
+        #expect(LimitBoxLabel.text("CHF", lang: "en") == "CHF / month")
+    }
+
     @Test func limitPurposeAllowsNone() {
         let id = UUID()
         #expect(LimitSheetPurpose.shopLimit(shopID: id).allowsNone(hasCurrent: true))

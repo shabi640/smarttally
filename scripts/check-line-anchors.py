@@ -39,7 +39,7 @@ PROJECT.md §7-90 逐条实读过一批，并立了常设裁定：
 而裸行号在本仓极其高频（一句话里指自己下面三行）。放开它等于把这道门淹成假阳堆。
 实测：四个 target 目录里今天写出自己文件名的锚点 **0 处**（`--census` 末尾那行印的就是它）。
 
-**范围**：`finance/` + `PayLogWidget/` + `PayLogNotificationContent/` + `financeTests/`
+**范围**：`finance/` + `PayLogWidget/` + `financeTests/`（`PayLogNotificationContent/` 2026-11-09 删了）
 （`ROOTS`，就是 CLAUDE.md「下次改任何全局文案，枚举口径必须含四个 target 目录」那四个）。
 ⚠️ `financeUITests/` **不在射程内**（那条口径只列到四个），但**锚点指向哪里不受限制** ——
 指进 `financeUITests/` 的锚点照样被抓（今天存量里就有 2 条）。
@@ -178,8 +178,8 @@ import re
 import sys
 from pathlib import Path
 
-# CLAUDE.md「枚举口径必须含四个 target 目录」那四个。
-ROOTS = ["finance", "PayLogWidget", "PayLogNotificationContent", "financeTests"]
+# 现在还在的三个 target 目录（`PayLogNotificationContent/` 通知扩展 2026-11-09 `da2aba6a` 故意删了）。
+ROOTS = ["finance", "PayLogWidget", "financeTests"]
 
 BASELINE_NAME = "line-anchors-baseline.txt"
 

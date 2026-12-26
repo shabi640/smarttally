@@ -123,14 +123,64 @@ struct KeeperGoStripText: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(verbatim: title)
-                .stType(.sans(.black, 14, lh: 1.25))
+            KeeperGoStripTitle(text: title)
                 .foregroundStyle(light ? ST.Color.black : ST.Color.white)
             if let sub {
-                Text(verbatim: sub)
-                    .stType(.mono(9, lh: 1.5, em: 0.04))
+                KeeperGoStripSub(text: sub)
                     .foregroundStyle(light ? ST.Color.hex(0x6A6A70) : ST.Color.hex(0xBDBDB5))
             }
         }
+    }
+}
+
+/// 去处条的标题（sans 900 14）：不带「 · 」「 › 」的 = 原来的 `Text`；带「 · 」的一行放不下（所有宽都接，`wideJudged: true`：402 及更宽系统折得合规 / 判不准留原视图），只在「 · 」后折、「·」留在上一行行尾，每一段一整块不拆
+/// （W1 / W3，设计 D/answers.md 2.5：112 英「Subscription ·」/「Smart Tally Monthly」，产品名不拆）；带「 › 」的路径「›」不出现在行首。
+/// `STFoldText(judgeDots: true)`：系统自己折得合规的，还是原来那个 `Text`，一个像素不挪；读屏标签 = 原句。
+/// 卯：402 上系统自己的防孤字折法总把 112 英折成「Subscription · Smart」/「Tally Monthly」（产品名被拆），`STFoldText` 判不准就留了原样。
+/// 带「 · 」的标题，`original:` 那个 `Text` 用的字把**最后一段**里的空格换成不断开的空格（U+00A0，写法同 `STDebtCap.glueCounts`；读屏标签仍是原句），
+/// 系统就只能折在「·」后；最后一段自己比一行还宽时不换（`glued`，量到这一行多宽再定；还没量到当放得下）。
+struct KeeperGoStripTitle: View {
+    let text: String
+
+    private static let style = STType.sans(.black, 14, lh: 1.25)
+
+    /// 这一行（标题可用的宽）多宽；没量到 = 无穷大（先按放得下的排）。
+    @State private var lineWidth: CGFloat = .infinity
+
+    /// 带「 · 」的串：最后一段（最后一个「 · 」之后）里的空格换成不断开的空格 U+00A0；最后一段自己比 `lineWidth` 还宽、或没有空格、或没有「 · 」⇒ 原样。纯函数，单测直接测。
+    static func glued(_ text: String, lineWidth: CGFloat) -> String {
+        guard let r = text.range(of: " · ", options: .backwards) else { return text }
+        let last = String(text[r.upperBound...])
+        guard last.contains(" ") else { return text }
+        let gluedLast = last.replacingOccurrences(of: " ", with: "\u{00A0}")
+        guard STMeasure.width(gluedLast, style) <= lineWidth else { return text }
+        return String(text[..<r.upperBound]) + gluedLast
+    }
+
+    var body: some View {
+        if text.contains(" · ") {
+            STFoldText(text, style: Self.style, judgeDots: true, glueArrows: true, wideJudged: true,
+                       original: Text(verbatim: Self.glued(text, lineWidth: lineWidth)).stType(Self.style)
+                           .accessibilityLabel(Text(verbatim: text)))   // 画的字里有 U+00A0；一行放得下走原视图，读屏标签要是原句
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { lineWidth = $0 }
+        } else if text.contains(" › ") {
+            STFoldText(text, style: Self.style, judgeDots: true, glueArrows: true, wideJudged: true, original: Text(verbatim: text).stType(Self.style))
+        } else {
+            Text(verbatim: text).stType(Self.style)
+        }
+    }
+}
+
+/// 去处条的小字（mono 9）：一行放不下只在「 · 」后折（所有宽都接，`wideJudged: true`）（W1：「·」留在上一行行尾、一段之内不断；没有「 · 」的整句末行不留孤字，
+/// `STFoldText`：折得合规还是原来那个 `Text`；读屏标签 = 原句）。
+struct KeeperGoStripSub: View {
+    let text: String
+
+    private static let style = STType.mono(9, lh: 1.5, em: 0.04)
+
+    var body: some View {
+        STFoldText(text, style: Self.style, avoidOrphan: !text.contains(" · "), naturalWrap: !text.contains(" · "),
+                   wideJudged: true, original: STRich.plain(text).stType(Self.style))
     }
 }

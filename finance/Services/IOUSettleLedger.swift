@@ -575,10 +575,10 @@ extension IOUSettleLedger.Refusal: LocalizedError {
             return L("那笔还款后来被动过了，这一下撤不回来。",
                      "That repayment has changed since — this can’t be undone.", lang)
         case .nothingToFile:
-            // ⚠️ 逐字复用 `IOUView.requestDoor` 那句现成的（⛔ 别另写一句）—— 助手那一侧的预览拒绝
-            //    `EntryRefusalCopy.entryEdit(.alreadyFiled)` 也是这一句：同一件事一个说法。
-            return L("这些账已经都收进已结清了。",
-                     "These entries are already filed under Settled.", lang)
+            // ⚠️ 助手那一侧的预览拒绝 `EntryRefusalCopy.entryEdit(.alreadyFiled)` 是同一句
+            //    （`AW4FixesTests` 钉着两份逐字相等；⛔ 别另写一句）：同一件事一个说法。
+            return L("这些欠条已经都结清了。",
+                     "These IOUs are already settled.", lang)
         }
     }
 }

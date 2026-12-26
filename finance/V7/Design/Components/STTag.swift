@@ -18,6 +18,8 @@ struct STTag: View {
     @Environment(\.stEnglish) private var en
     @Environment(\.stInSheet) private var inSheet
     @Environment(\.colorScheme) private var scheme
+    /// 字缩到几倍（黑块右上角的角标放不下时，`STBlackBlockKRow` 往下传；别处永远是 1）。
+    @Environment(\.stTagScale) private var scale
 
     init(_ text: String, style: Style = .black) {
         self.text = text; self.style = style
@@ -25,7 +27,7 @@ struct STTag: View {
 
     var body: some View {
         let core = Text(verbatim: text)
-            .stType(.mono(10, bold: true, lh: 1, em: en ? 0.06 : 0.14, upper: true))
+            .stType(.mono(10 * scale, bold: true, lh: 1, em: en ? 0.06 : 0.14, upper: true))
             .foregroundStyle(fg)
             .fixedSize()
             .padding(EdgeInsets(top: 4, leading: 7, bottom: 3, trailing: 7))
@@ -59,5 +61,18 @@ struct STTag: View {
             if scheme == .light && inSheet { return ST.Color.hex(0xE5E3DA) }
             return ST.Color.panel2
         }
+    }
+}
+
+
+/// `STTag` 的字缩到几倍（默认 1 = 原样）。
+struct STTagScaleKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+extension EnvironmentValues {
+    var stTagScale: CGFloat {
+        get { self[STTagScaleKey.self] }
+        set { self[STTagScaleKey.self] = newValue }
     }
 }

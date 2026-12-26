@@ -19,6 +19,8 @@ struct ShopsPage: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Environment(\.stEnglish) private var en
+    @Environment(\.stTight) private var tight
+    @Environment(\.stPane) private var pane
     @Query private var shops: [TransactionCategory]
     @Query(sort: \ChangeRecord.at, order: .reverse) private var history: [ChangeRecord]
 
@@ -73,10 +75,11 @@ struct ShopsPage: View {
     // MARK: - 开着的店
 
     private func openList(_ m: ShopsPageModel) -> some View {
-        ShopReorderList(rows: m.open, preview: preview, dragging: $dragging, onDrop: reorder) { r, lifted, live in
-            shopRow(r, lifted: lifted, live: live)
+        let stacks = tight && stacksRows(m)
+        return ShopReorderList(rows: m.open, preview: preview, dragging: $dragging, onDrop: reorder) { r, lifted, live in
+            shopRow(r, lifted: lifted, live: live, stacks: stacks)
         } footer: {
-            bankRow
+            bankRow(stacks: stacks)
         }
         .onChange(of: dragging) { _, id in
             guard id != nil else { return }
@@ -86,13 +89,24 @@ struct ShopsPage: View {
     }
 
     /// 一家店一行：名字 + 小字 + 改名 / 合并 / 关店 + 拖手。`live == false` 是跟着手指走的那一张（不接点按）。
-    private func shopRow(_ r: ShopsPageModel.Row, lifted: Bool, live: Bool) -> some View {
+    private func shopRow(_ r: ShopsPageModel.Row, lifted: Bool, live: Bool, stacks: Bool) -> some View {
         STListRow(label: r.name, small: r.small,
                   acts: [STListAct(L("改名", "rename")) { if live { router.present(.rename(shopID: r.id)) } },
                          STListAct(L("合并", "merge")) { if live { router.push(.merge(r.id)) } },
                          STListAct(L("关店", "close")) { if live { router.present(.closeShop(shopID: r.id)) } }],
-                  lift: lifted, grip: true,
+                  lift: lifted, grip: true, stacks: stacks,
                   onTap: live ? { router.push(.shop(r.id)) } : nil)
+    }
+
+    /// 320（`\.stTight`）上：有一家的名字在原来那一列里要从单词中间断 ⇒ 整张单子（连钱庄那行、拖起来的那张）都把小钮挪到下面（题 619 A · T4）。
+    private func stacksRows(_ m: ShopsPageModel) -> Bool {
+        let tag = STType.mono(10, bold: true, lh: 1, em: en ? 0.06 : 0.14)
+        let titles = [L("改名", "rename"), L("合并", "merge"), L("关店", "close")].map { STMeasure.width($0.uppercased(), tag) }
+        let name = STType.sans(.bold, en ? 14 : 15, lh: 1.3)
+        // 单子内宽 = 窗口宽 − 页边距 − 单子的框 2 × 2
+        let list = (STNarrow.currentWindowWidth() ?? STNarrow.breakpoint) - pane.pageLeading - pane.pageTrailing - 4
+        let column = STListActsFit.labelColumn(list: list, actTitleWidths: titles, grip: en ? 22 : 8)
+        return STListActsFit.stacks(names: m.open.map(\.name), column: column) { STMeasure.width($0, name) }
     }
 
     /// 松手 / 读屏挪了一家 ⇒ 街上的顺序（可撤销）。
@@ -105,9 +119,9 @@ struct ShopsPage: View {
         }
     }
 
-    private var bankRow: some View {
+    private func bankRow(stacks: Bool) -> some View {
         STListRow(label: L("钱庄", "Bank"), small: L("借还 · AA · 报销 · 不能关", "IOUs · splits · claims · can't close"),
-                  grip: true) {
+                  grip: true, stacks: stacks) {
             STTag(L("改名", "rename"), style: .ghost)
         }
     }

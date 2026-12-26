@@ -41,7 +41,6 @@ struct SettingsTests {
             #expect(StreetSettings.billingDay == 1)
             #expect(StreetSettings.closeReminderOn)
             #expect(StreetSettings.boardWeeklyRefreshOn)
-            #expect(StreetSettings.soundOn)
             #expect(StreetSettings.locationOnReceipts)
             #expect(StreetSettings.lateEntryStamps)
             #expect(StreetSettings.firstOpenAt == nil)
@@ -50,6 +49,8 @@ struct SettingsTests {
             #expect(StreetSettings.lastBillsRunAt == nil)
             #expect(StreetSettings.lastBoardWeekKey == nil)
             #expect(StreetSettings.lastStatementPeriodKey == nil)
+            #expect(StreetSettings.lastLedgerReplacedAt == nil)
+            #expect(StreetSettings.photoSweepFirstReachedAt == nil)
             let home = StreetSettings.homeCurrency
             #expect(home.count == 3)
             #expect(home == home.uppercased())
@@ -63,12 +64,12 @@ struct SettingsTests {
         withCleanSettings {
             let t = V7Test.date(2026, 8, 1, 10, 0)
             StreetSettings.closeReminderOn = false
-            StreetSettings.soundOn = false
+            StreetSettings.locationOnReceipts = false
             StreetSettings.firstOpenAt = t
             StreetSettings.lastBoardWeekKey = "2026-W48"
             StreetSettings.lastStatementPeriodKey = "2026-10"
             #expect(!StreetSettings.closeReminderOn)
-            #expect(!StreetSettings.soundOn)
+            #expect(!StreetSettings.locationOnReceipts)
             #expect(StreetSettings.boardWeeklyRefreshOn)
             #expect(StreetSettings.firstOpenAt == t)
             #expect(StreetSettings.lastBoardWeekKey == "2026-W48")
@@ -78,6 +79,17 @@ struct SettingsTests {
             StreetSettings.resetAll()
             #expect(StreetSettings.closeReminderOn)
             #expect(StreetSettings.lastBoardWeekKey == nil)
+        }
+    }
+
+    /// 1.1 拿掉了音效开关；升级上来的手机 suite 里还留着 `v7.soundOn`，`resetAll` 要顺手把它清掉。
+    @Test func resetAllAlsoClearsTheRetiredSoundKey() {
+        withCleanSettings {
+            let legacyKey = "v7.soundOn"
+            StreetSettings.defaults.set(false, forKey: legacyKey)
+            #expect(StreetSettings.defaults.object(forKey: legacyKey) != nil)
+            StreetSettings.resetAll()
+            #expect(StreetSettings.defaults.object(forKey: legacyKey) == nil)
         }
     }
 
@@ -117,12 +129,12 @@ struct SettingsTests {
 
     @Test func fixtureAppliesMockupSettings() {
         withCleanSettings {
-            StreetSettings.soundOn = false
+            StreetSettings.locationOnReceipts = false
             StreetSettings.billingDay = 20
             MockupFixture.apply(settings: ())
             #expect(StreetSettings.billingDay == 1)
             #expect(StreetSettings.homeCurrency == "GBP")
-            #expect(StreetSettings.soundOn)
+            #expect(StreetSettings.locationOnReceipts)
             #expect(StreetSettings.firstOpenAt == MockupFixture.firstOpenAt)
             #expect(StreetSettings.lastBoardWeekKey == "2026-W48")
         }

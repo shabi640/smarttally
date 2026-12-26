@@ -223,9 +223,18 @@ enum ManualCurrencyMemory {
 /// The same copy serves pending, saved, evicted and expired cards; never suggest logging again.
 enum DraftSnippetFallbackText {
     static func message(lang: String = AppLanguage.current) -> String {
-        L("这张卡片暂时无法显示。请打开 Smart Tally 查看。",
+        L("这张卡片显示不了。请打开 Smart Tally 查看。",
           "This card is unavailable. Open Smart Tally to check.", lang)
     }
+}
+
+/// 这一份草稿是谁读出来的（截图记账确认框的第一行用，`SmartLedgerImageIntent.resultPrefix`）。
+/// 下一版 · 截图记账交给掌柜 AI 读（所有者 2026-12-06 22:01 UTC 题 492 = A：RULINGS 第 196 条；整件事见第 187–201 条）：
+/// - `onDevice`：手机上的模型读的（今天的样子；也是 `open` 的默认值，别的调用点不用改）；
+/// - `keeperAI`：手机模型用不了、订着掌柜联网并点过新卡，掌柜 AI 读出来的（`ScreenshotCloudReader`）；
+/// - `heuristic`：谁都没读成，是本机启发式凑的草稿（这时确认框第一行印的是 `aiFailure` 那句原因，和今天一字不差）。
+enum DraftReader: String, Sendable {
+    case onDevice, keeperAI, heuristic
 }
 
 @MainActor
@@ -253,6 +262,8 @@ final class DraftEditStore {
         var saved: SavedSummary?
         /// AI 整条链路失败时带上原因，卡片顶部会显示它。
         let aiFailure: LedgerIntentError?
+        /// 谁读出来的（确认框第一行用：掌柜 AI 读成功、没有疑点时那一行换字，见 `SmartLedgerImageIntent.resultPrefix`）。
+        let readBy: DraftReader
         let createdAt: Date
 
         var isEdited: Bool { !touched.isEmpty }
@@ -283,7 +294,8 @@ final class DraftEditStore {
 
     func open(draft: TransactionDraft,
               audit: DraftAudit,
-              aiFailure: LedgerIntentError? = nil) -> String {
+              aiFailure: LedgerIntentError? = nil,
+              readBy: DraftReader = .onDevice) -> String {
         prune()
         let token = UUID().uuidString
         sessions[token] = Session(draft: draft,
@@ -291,6 +303,7 @@ final class DraftEditStore {
                                   audit: audit,
                                   focus: audit.focus,
                                   aiFailure: aiFailure,
+                                  readBy: readBy,
                                   createdAt: now())
         // 满了就把最老的挤出去，避免一个没人点「添加」的卡片把 store 撑爆。
         if sessions.count > Self.capacity,

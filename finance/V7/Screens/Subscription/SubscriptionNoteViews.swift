@@ -27,7 +27,7 @@ struct SubscriptionStreetNote: View {
         let now = StreetClock.now()
         if enabled, let reminder = subscription.snapshot.reminder, reminder.isShowing(now: now) {
             let copy = SubscriptionReminderCopy.make(reminder, now: now, lang: en ? "en" : "zh-Hans")
-            STPaperNote(small: copy.noteSmall, text: STStripPart(copy.noteText, bold: copy.noteBold), button: copy.noteButton) {
+            STPaperNote(small: copy.noteSmall, text: STStripPart(copy.noteText, bold: copy.noteBold), button: copy.noteButton, blocks: copy.noteBlocks) {
                 SubscriptionNav.openManage(router)
             }
         }
@@ -77,8 +77,7 @@ struct SubscriptionLapseCard: View {
                     .stType(.mono(9, lh: 1.4, em: en ? 0.1 : 0.18))
                     .foregroundStyle(ST.Color.hex(0x666666))
                     .padding(.bottom, 4)
-                Text(verbatim: copy.text)
-                    .stType(.sans(.medium, 12, lh: 1.55))
+                STPaperNotePlainWideText(text: copy.text)
                     .foregroundStyle(ST.Color.black)
                     .fixedSize(horizontal: false, vertical: true)
             }

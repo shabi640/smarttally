@@ -316,7 +316,9 @@ enum LedgerExport {
     ///
     /// 刻意**不**标 @MainActor：隔离跟随传入的 context（谁持有 context 谁来调），
     /// 与 TransactionManager 的姿势一致 —— 手动导出在视图层用它的 context 调；
-    /// 自动快照（LedgerAutoBackup）在**串行后台队列**上用自己新开的 context 调。
+    /// 2026-11-24 起自动备份（LedgerAutoBackup）不再调它：自动备份改写 v7 的备份格式（`ExportEngine.makeBackup`）。
+    /// 现在 `finance/` 里调它的只剩本文件里 1.0 的几个导出函数（`writeFile` / `writeCSVFile` / `writeTaxCSVFile`，
+    /// 2026-11-24 grep：这三个在本文件之外没有调用方，v7 的导出走 `ExportEngine`）；测试还在用它造 1.0 格式的文件。
     static func snapshot(context: ModelContext, defaults: UserDefaults = .standard) throws -> LedgerSnapshot {
         let txs = try context.fetch(
             FetchDescriptor<Transaction>(sortBy: [SortDescriptor(\.date, order: .reverse)])
@@ -533,6 +535,15 @@ enum LedgerExport {
 /// 自动快照（§0.8 ④ 的后一半）：每次数据变动后，把完整账本覆盖写到
 /// `Documents/SmartTally-LatestBackup.json` —— 灾难前的最后一份永远存在。
 ///
+/// ⭐ **2026-11-24 起写的是 v7 的备份格式**（`ExportEngine.makeBackup` + `ExportEngine.encoder()`，13 张表全量 + 一小段设置，
+/// 与「导出 · JSON 备份」同一份、`ExportEngine.decodeBackup` 认得）。在这之前写的是 1.0 的 `LedgerSnapshot`（formatVersion 10，
+/// 只有小票 / 店名 / 规则 / 固定账单 / 四项设置），而 v7 的导入只认 `format == "smart-tally-v7"`，会把它当成「不是 Smart Tally 的备份」——
+/// 也就是说用户账本坏了想从这份自动备份恢复，在 v7 里是恢复不进去的。依据：POST-1.0 4.1、RULINGS H5-137 第 56 小点、H5-150、题 107
+/// （领班按建议先做，等所有者答；所有者没答之前这是领班的建议、不是他的裁定）。读它的是 `LedgerRestore`（找得到才算数：旧格式 / 坏的一律当没有）。
+/// ⚠️ 升级设备上 1.0 格式的旧文件会在第一次写（含退后台那一次）被换成 v7 格式；v7 的库是全新的、不带 1.0 数据（用户决策 #4），旧文件里的内容 v7 本来就读不回去。
+/// 写入点：1.0 留下的那些 `write` 调用 + `financeApp` 在 scenePhase 变 `.background` 时调的一次
+/// （`finance/V7/` 下只有 `TransactionManager+Keeper.swift` 一处自己调它，v7 的回执 / 规则 / 贴纸写入路径不调，靠退后台那一次兜住）。
+///
 /// 为什么写在 Documents：配合 Info.plist 的 `UIFileSharingEnabled` +
 /// `LSSupportsOpeningDocumentsInPlace`，用户在「文件」App 里能直接摸到这份备份，
 /// 它也随 iCloud 整机备份走。删 App 会连它一起删 —— 所以手动「导出账本」
@@ -541,19 +552,22 @@ enum LedgerExport {
 /// **写盘是异步的（串行后台队列 + latest-wins 合并，2026-08 起）。**
 /// 这里原来有一段「为什么不做防抖」的论证，前提是「几百行 → 几十 KB → 毫秒级」——
 /// 三个数在 2 万行账本上全破（snapshot 395ms + encode 82ms + 写 5.7MB，
-/// 实测 ≈0.5s/次，占「保存一笔」总代价的 96%，数据见 当时的命令行探针，已不在仓内）：
+/// 实测 ≈0.5s/次，占「保存一笔」总代价的 96%，数据见 当时的命令行探针，已不在仓内；
+/// ⚠️ 这几个数量的是 1.0 的快照，2026-11-24 换成 v7 的 13 张表之后没有重量）：
 /// 同步写等于每记一笔都在主线程付一次整本账的序列化。现在：
 /// · `write(context:)` 只「标脏 + 调度」，微秒级返回；
 /// · 串行队列取到任务时在**后台 context**（同一个容器新开的 `ModelContext`）
 ///   重新 snapshot **此刻**的最新状态写一份 —— 高频连写只落最后一份（latest-wins），
 ///   永远不会拿旧快照覆盖新快照（队列串行 + 每次现取现编）；
-/// · App 离开前台时 `financeApp` 调 `flush()` 同步等在途写完成（配 `beginBackgroundTask`）。
+/// · 1.0 的 `financeApp` 在 App 离开前台时调 `flush()` 同步等在途写完成（配 `beginBackgroundTask`）；
+///   ⚠️ v7 的 `financeApp` 重写后没有这一步（2026-11-24 grep：`finance/` 里没有 `flush()` 的调用方，只有测试在调）。
+///   现在退后台那一次是 `write`、不 `flush`、不挂 `beginBackgroundTask`：写盘在后台队列上、原子替换（`.atomic`），
+///   进程挂起 / 被杀时没写完，旧文件原样留着、不会写出半截 —— 只是备份不够新。后台那几秒里一份 v7 备份要多久写完没在真机上量过。
 ///
 /// **丢失窗口的语义**（这是设计，不是漏）：备份从「与写库同步」变成「写库后至队列
-/// 空闲时」，在途窗口通常亚秒级；正常退后台/切走由 flush 收口，窗口 ≈ 0。
-/// 只有「前台运行中进程被硬杀（崩溃/强杀）且恰好撞进在途窗口」才可能让**备份**
-/// 落后最后一两笔 —— 账本本身在 SwiftData 里已经落盘，丢的只是备份的新鲜度，
-/// 下一次任何写库或 flush 立刻补齐。拿这一条换掉「每笔保存卡半秒起」，值。
+/// 空闲时」，在途窗口通常亚秒级。可能让**备份**落后最后一两笔的：进程在窗口里被硬杀（崩溃/强杀），
+/// 或退后台那一次没来得及写完就被挂起 —— 账本本身在 SwiftData 里已经落盘，丢的只是备份的新鲜度，
+/// 下一次任何写库或退后台立刻补齐。拿这一条换掉「每笔保存卡半秒起」，值。
 enum LedgerAutoBackup {
 
     /// ⚠️ **2026-08-22 品牌改名（PayLog → Smart Tally）改的这一格**，用户拍板：
@@ -646,10 +660,13 @@ enum LedgerAutoBackup {
     /// 没落库的变动它看不见。2026-10-01 实数：28 个调用点，TransactionManager 23，
     /// IOUSettleLedger 1、SingleEntryEdit 1、BulkLedgerEdit 2、ExpenseClaimLedger 1。
     /// 重数只匹配非注释行里的调用，并排除本文件；改写入族时同步核实。
+    /// （2026-11-24 起另有 `financeApp` 在 scenePhase 变 `.background` 时调一次，上面的数没把它算进去。）
     static func write(context: ModelContext) {
         // 降级（内存容器）时绝不写：那份数据不是真账本，
         // 拿它覆盖掉磁盘上最后一份好备份，正是这个功能要防的那种灾难。
-        guard !SharedModelContainer.shared.isDegraded else { return }
+        // （判据与 `SharedModelContainer.shared.isDegraded` 相同：`LedgerStoreHealth.isDegraded` 在生产里就是读它；
+        //  多出来的 `forcedDegraded` 是 task-local，只有单测会设，给「降级不写」留一个能测的口子。）
+        guard !LedgerStoreHealth.isDegraded else { return }
         // 单测进程里也不写：测试用的是内存容器里的假数据，
         // 不能覆盖宿主 App（可能带着真账本）Documents 里的真备份。
         // 唯一例外：测试显式设了 `testTargetDirectory` —— 那时写的是测试自己的
@@ -723,8 +740,10 @@ enum LedgerAutoBackup {
             let context = ModelContext(container)
             let data: Data
             do {
-                let snap = try LedgerExport.snapshot(context: context)
-                data = try LedgerExport.makeEncoder().encode(snap)
+                // v7 格式（见类型头注）：和「导出 · JSON 备份」同一个 `makeBackup` + 同一个 encoder；
+                // `context` 是上面新开的后台 context，⛔ 不用调用方那一个（ModelContext 不过线程）。
+                let backup = try ExportEngine.makeBackup(context: context)
+                data = try ExportEngine.encoder().encode(backup)
             } catch {
                 // 快照取不到 / 编不出来：两个去处都没得写。静默吞掉，理由见上。
                 return
@@ -758,8 +777,10 @@ enum LedgerAutoBackup {
 
     /// **同步**等在途备份全部落盘（含还压在队列里没开跑的那份）。
     ///
-    /// 谁在调：`financeApp` 在 scenePhase 离开 `.active` 时 —— 备份异步化后唯一
-    /// 像样的丢失窗口是「进程带着在途写被杀」，flush 把「正常退后台」从窗口里排除掉。
+    /// 谁在调：1.0 的 `financeApp` 在 scenePhase 离开 `.active` 时（备份异步化后唯一
+    /// 像样的丢失窗口是「进程带着在途写被杀」，flush 把「正常退后台」从窗口里排除掉）。
+    /// ⚠️ v7 的 `financeApp` 不调它了（2026-11-24 grep：`finance/` 里零调用方，只有 `LedgerAutoBackupTests` 在用）；
+    /// 退后台那一次只 `write`，见类型头注。
     /// 语义：返回即「flush 之前调度的所有备份已在磁盘上」。队列空时是纯 no-op（微秒级）；
     /// 最坏等一次全量写（20k 账本实测亚秒级）。可从任意线程调。
     static func flush() {

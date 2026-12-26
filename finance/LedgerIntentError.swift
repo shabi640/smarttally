@@ -25,6 +25,10 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
     case noTextRecognized
     /// 设备不支持 Apple Intelligence
     case deviceNotSupported
+    /// 下一版 · 中国内地（所有者 2026-11-24：内地掌柜只走千问）：App Store 账户在中国内地时，快捷指令这两条路（一句话记账 / 截图记账）不调手机上的 Apple 模型。
+    /// 一句话记账 `LogSentenceIntent` 在抽取之前抛它；截图记账 `SmartLedgerImageIntent` 在「2. AI 提取」那一步抛它，被 `catch let error as LedgerIntentError`
+    /// 接住 ⇒ 降级到现成的启发式草稿，确认框第一行印这一句（`localizedMessage`）。
+    case onDeviceAIOffInRegion
     /// 用户没开 Apple Intelligence
     case appleIntelligenceNotEnabled
     /// 模型还在下载/准备
@@ -55,7 +59,7 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
     /// 别的失败「稍后重试」是真出路，而这一支重试一万次也是同一个结果
     /// （Apple Intelligence 的可用语言跟随**系统设置**，App 侧改不了）。
     /// 套在 `aiFailed` 的宿主句里，用户读到的是「AI 识别失败：当前语言或地区暂不支持。
-    /// 可以稍后重试」—— 一句**指错出路**的话。
+    /// 稍后再试」—— 一句**指错出路**的话。
     ///
     /// ⭐ 这一支要说的是两件事：① 不是你说错了；② 出路在**系统设置**里
     /// （Apple 智能与 Siri → 语言）。原来还有第三件「③ 手动那条路一直在」，
@@ -104,7 +108,7 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
     ///   `.decodingFailure` 三支，从轮 1 起就这么写着。
     ///
     /// ⚠️ 措辞是**名词性半句**，不带句号、不带「请稍后重试」——
-    /// 那句出路已经在宿主句子里了（「可以稍后重试，或打开 App 手动记一笔。」），
+    /// 那句出路已经在宿主句子里了（「稍后再试，或打开 App 手动记一笔。」），
     /// 关联值再说一遍就是同一件事说两遍（宪章①）。
     enum AIFailureReason {
         /// 模型忙 / 并发被限流。
@@ -173,8 +177,15 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
             // 同上一条：三个上屏面、三面皆真。指路保留 —— 这一支的出路真的在系统设置里；
             // ⛔ 原句「在那之前，可以在 App 里手动记账」删去：在两个降级面上是假出路
             //    （屏上就是读好的这一笔，不需要也不该去手动重记）。
-            return L("Apple Intelligence 还没开启，这次没用上 AI。可以在「设置 → Apple 智能与 Siri」里开启。",
-                     "Apple Intelligence isn’t turned on, so AI wasn’t used this time. You can turn it on in Settings → Apple Intelligence & Siri.")
+            return L("Apple Intelligence 没开，这次没用上 AI。在「设置 → Apple 智能与 Siri」里打开。",
+                     "Apple Intelligence is off, so AI wasn’t used this time. Turn it on in Settings → Apple Intelligence & Siri.")
+        case .onDeviceAIOffInRegion:
+            // 下一版 · 中国内地。这句今天有**两个上屏面**，措辞必须两面皆真（同 `.deviceNotSupported` 那条「几个上屏面都要真」的写法：只陈述事实、不劝人绕路）：
+            //    ① 快捷指令「截图记账」确认框首行（`SmartLedgerImageIntent.reasonLine` 的 aiFailure 支）：降级到启发式草稿，读好的这一笔就在同一屏、马上能存；
+            //    ② 快捷指令「一句话记账」（`LogSentenceIntent`）的错误横幅：真中止，这次没读这句话。
+            //    所以只说「内地账户不用手机上的 AI，这次没用上 AI」，⛔ 不写「可以手动记」（①上是假出路），也不指去系统设置（这不是设置能改的）。
+            return L("App Store 账户在中国内地时，Smart Tally 不用手机上的 AI，这次没用上 AI。",
+                     "With an App Store account in mainland China, Smart Tally doesn't use the phone's AI, so AI wasn't used this time.")
         case .modelNotReady:
             return L("AI 模型正在下载或准备中，请稍后再试。",
                      "The AI model is still downloading or getting ready. Try again shortly.")
@@ -199,16 +210,16 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
             return L("周期账的重复周期无效，只支持每周、每月、每年。",
                      "That repeat interval isn’t valid — recurring entries support weekly, monthly and yearly only.")
         case .notAPaymentPage:
-            return L("这张图看起来是控制中心或系统界面，没有找到付款信息。请回到付款页再截一次。",
-                     "This looks like Control Centre or a system overlay — no payment info found. Go back to the payment page and capture it again.")
+            return L("这张图里没有付款信息。请回到付款页再截一次。",
+                     "No payment info in this image. Go back to the payment page and capture it again.")
         case .aiContextTooLong:
             return L("识别的内容太多了。试着只截「付款金额那一块」，或把截图裁小一点再试。",
                      "There’s too much text to process. Capture just the part with the payment total, or crop the screenshot smaller and retry.")
         case .aiGuardrail:
-            return L("这张图的内容被 AI 安全策略拦下了，没能识别。可以打开 App 手动记一笔。",
-                     "The AI safety policy blocked this image, so it wasn’t processed. You can log this entry by hand in the app.")
+            return L("这张图的内容被 AI 安全策略拦下了，没能识别。打开 App 手动记一笔。",
+                     "The AI safety policy blocked this image, so it wasn’t processed. Log it by hand in the app.")
         case .aiFailed(let reason):
-            return L("AI 识别失败：\(reason)。可以稍后重试，或打开 App 手动记一笔。",
+            return L("AI 识别失败：\(reason)。稍后再试，或打开 App 手动记一笔。",
                      "Recognition failed: \(reason). Try again later, or log this entry by hand in the app.")
         case .aiLanguageUnsupported:
             // ⛔ **不许出现「稍后重试」**：这一支重试永远是同一个结果（碑在枚举那一条）。
@@ -219,8 +230,8 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
             return L("AI 读不了这台设备当前的语言。在「设置 → Apple 智能与 Siri」里换成它支持的语言。",
                      "The AI can’t read this device’s current language. Switch to a language it supports in Settings → Apple Intelligence & Siri.")
         case .databaseUnavailable:
-            return L("账本数据库打不开，这一笔没有保存（存进去也会在退出后丢失）。请打开 Smart Tally 查看原因。",
-                     "The ledger database couldn’t be opened, so nothing was saved (anything stored now would be lost on quit). Open Smart Tally to see why.")
+            return L("账本数据库打不开，这一笔没有保存。请打开 Smart Tally 查看原因。",
+                     "The ledger database couldn’t be opened, so nothing was saved. Open Smart Tally to see why.")
         case .draftSessionExpired:
             // The token may have belonged to an already saved receipt before process loss.
             return DraftSnippetFallbackText.message()
@@ -242,8 +253,8 @@ enum LedgerIntentError: Error, CustomLocalizedStringResourceConvertible {
             // 映射是对的。只陈述发生了什么 + 一条真的走得通的出路。
             // 也不许写「实际扣款出来后会自动再记一次」：钱包触发器会不会为后续的
             // 实际扣款再跑一次，没有核实过，不许教一个可能不存在的行为。
-            return L("这笔的金额是 0，没有保存 —— 0 元的账没有信息量（加油站、充电桩的预授权常常是 0）。真的扣款金额出来后，可以打开 App 手动记一笔。",
-                     "This one came through as zero, so nothing was saved — a zero entry carries no information (pre-authorisations at fuel pumps and chargers are often zero). Once the real amount is charged, log it by hand in the app.")
+            return L("这笔的金额是 0，没有保存（加油站、充电桩的预授权常常是 0）。真的扣款金额出来后，打开 App 手动记一笔。",
+                     "This one came through as zero, so nothing was saved (pre-authorisations at fuel pumps and chargers are often zero). Once the real amount is charged, log it by hand in the app.")
         }
     }
 }

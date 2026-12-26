@@ -8,8 +8,8 @@ p: short
 z: 店就是分类：每张小票都归一家店。第一次打开会种下九家默认的店（咖啡、吃饭、日用、出行、买买、玩乐、房子、订阅、其他）。店在设置里的「店」管理：开新店、改名、合并、关店、排顺序。
 e: Shops are your categories: every receipt belongs to a shop. The first time you open the app nine default shops are created (Coffee, Food, Grocery, Travel, Shopping, Fun, Home, Subs and Other). Manage them under Settings · Shops: open, rename, merge, close and reorder.
 p: follows
-z: 店不能删，只能关掉或并进别的店，关店不删小票。默认店关掉或合并后不会再自动补回来。钱庄不是一家店，它固定在街尾。店页（改额度、看这家店的小票）可以从店的管理、月结单里按店的那一行，或设置里的「按店定额度」进。
-e: A shop can't be deleted, only closed or merged into another, and closing never deletes receipts. Default shops aren't brought back once closed or merged. The Bank isn't a shop; it stays at the end of the street. A shop's page (limit, its receipts) opens from the shop manager, from a shop's line in a statement, or from Limits by shop in Settings.
+z: 店不能删，只能关掉或并进别的店，关店不删小票。默认店关掉或合并后不会再自动补回来。钱庄不是一家店，它固定在街尾。店页（改额度、看这家店的小票）在街上长按店招就能进，也可以从店的管理、月结单里按店的那一行，或设置里的「按店定额度」进。
+e: A shop can't be deleted, only closed or merged into another, and closing never deletes receipts. Default shops aren't brought back once closed or merged. The Bank isn't a shop; it stays at the end of the street. A shop's page (limit, its receipts) opens when you long-press its sign on the Street, or from the shop manager, a shop's line in a statement, or Limits by shop in Settings.
 p: change
 z: 排顺序：在店的管理里可以调整店的顺序，街上就按这个顺序排，关掉的店排在后面。
 e: To reorder: you can change the order of shops in the shop manager; the street follows it, and closed shops go after the open ones.
@@ -82,8 +82,8 @@ p: follows
 z: 匹配先看商家名是否一样，再看去掉大小写、撇号、门店号和标点后是否一样，最后看是否互相包含（取最长的那条，较短的一边至少 3 个字）。没有规则时，掌柜按你以前在这个商家最常去的店猜，再不行就看商家名是不是某家店的名字，猜不出落「其他」。关掉的店不会被猜。
 e: Matching first looks for the same merchant name, then the same after ignoring case, apostrophes, branch numbers and punctuation, then for one containing the other (the longest rule wins, and the shorter side needs at least 3 characters). With no rule the Keeper guesses the shop you most often used for that merchant, then whether the name is a shop's name, and otherwise falls back to Other. Closed shops are never guessed.
 p: why
-z: 规则用在掌柜带路记账，以及快捷指令和 Apple Pay 的自动记账；你自己点店招进店付款时，店是你选的，不查规则。规则页上的「用过 N 次」目前不会增长，别当真。
-e: Rules are used when the Keeper leads you into logging and for automatic logging from Shortcuts and Apple Pay; when you tap a shop sign and pay yourself you choose the shop and no rule is consulted. The "used N times" figure on the rules page doesn't currently go up, so don't rely on it.
+z: 规则用在掌柜带路记账，以及快捷指令和 Apple Pay 的自动记账；你自己点店招进店付款时，店是你选的，不查规则。
+e: Rules are used when the Keeper leads you into logging and for automatic logging from Shortcuts and Apple Pay; when you tap a shop sign and pay yourself you choose the shop and no rule is consulted.
 
 @ rules.set | rules | shops | rules
 refs: rules.set, keeper-rule-edit, rules.move_history, rules.delete, num.rule_history_preview, receipts.recategorize_merchant_history_1_0, rules.upsert_1_0, rules.conflict_and_dedupe_1_0

@@ -138,7 +138,10 @@ struct TransactionManager {
         /// ⛔ **默认必须是 true** —— 规则表全靠这一趟用起来。
         consultsMerchantRules: Bool = true,
         presetID: UUID? = nil,
-        splitSourceID: UUID? = nil
+        splitSourceID: UUID? = nil,
+        /// 这一笔从哪条路进来的（`ReceiptSource`：`shortcut` / `ocr` …）。nil = 不写（别的调用点一个字节没动）。
+        /// ⛔ 不进幂等守卫的谓词（同 note 的理由）：同一次记账动作触发两次，来源必然相同。
+        source: String? = nil
     ) throws -> SaveOutcome {
         let merchant = ST.straightQuotes(merchant)   // v7：商户名里的弯引号统一成直引号（Nando’s → Nando's）
 
@@ -257,7 +260,8 @@ struct TransactionManager {
             splitTag: LedgerEntryKind.normalized(splitTag),
             taxTag: LedgerEntryKind.normalized(taxTag),
             warrantyUntil: warrantyUntil,
-            splitSourceID: splitSourceID
+            splitSourceID: splitSourceID,
+            source: source
         )
 
         if let presetID {
@@ -266,6 +270,14 @@ struct TransactionManager {
             if try context.fetch(descriptor).isEmpty { transaction.id = presetID }
         }
         context.insert(transaction)
+        // 规则「用过 N 次」（57 屏）：这是一张**新落库**的店里小票（撞幂等守卫的上面已经 return 了），
+        // 它的店恰好是商家规则指向的那家（`ruleThatPlaced`）⇒ 那条规则用过一次，和小票同一次 save 落库。
+        // 判的是「存下的店 == 规则此刻指向的店」：刷卡 / 一句话 / 截图记账三条路都落到这里，分类传没传进来都一样判；
+        // 用户在确认前换成别家 ⇒ 对不上 ⇒ 不数。⛔ 借还的人名（`consultsMerchantRules == false`）和进账 / 充值 / 存入等档位不是店里的小票，不数。
+        if consultsMerchantRules, transaction.entryKind == nil || transaction.entryKind == LedgerEntryKind.reimbursable.rawValue,
+           let rule = ruleThatPlaced(merchant: cleanMerchant, in: actualCategory) {
+            bumpRuleHit(rule)
+        }
         // ⚠️ 走 `saveOrRollback` 而不是裸 `save()`：存不下去时这条 pending insert
         // 必须一起丢掉。留着它 = @Query 驱动的账单页已经多出一行，而下一次任何成功的
         // save（改一条规则、记下一笔）都会把这笔「报了失败的账」冲进库（碑在 `saveOrRollback`）。
@@ -600,8 +612,11 @@ struct TransactionManager {
     /// 分三级匹配，先精确后模糊。规则表规模是「你手动纠正过的商户数」——
     /// 几十到几百行，全量取出来在 Swift 侧比对完全够用，也就绕开了
     /// #Predicate 不能调任意函数的限制。
+    ///
+    /// 命中的规则指向一家**关着的店**时当没命中（下一版 · POST-1.0 7.9；`openShopRule(for:)`，在 `TransactionManager+Shops.swift`）：
+    /// 保存 / 改账 / 银行与固定账单没给店名的那几条路都经这里，不再把小票悄悄记进一家招牌收起来的店，落「没分类」（屏上是「其他」）。
     func suggestCategory(for merchant: String) -> String {
-        matchingRule(for: merchant)?.category ?? "Uncategorized"
+        openShopRule(for: merchant)?.category ?? "Uncategorized"
     }
 
     /// 三级匹配的**唯一**实现：返回**是哪一条规则**命中了这个商户。

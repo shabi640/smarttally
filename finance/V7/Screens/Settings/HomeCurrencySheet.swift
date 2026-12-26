@@ -7,6 +7,11 @@
 //  顺序与叫法见 `CurrencyCatalog`。确认 → `SettingsActions.setHomeCurrency`（写 `StreetSettings.homeCurrency` +
 //  `settingsChanged(key: "homeCurrency")`）。改主币种只影响新记的默认币种与电力所在的街；旧小票、往期月结单一张不动。
 //  本月电力不跟着换币种（£1,200 换成日元不是同一个数）：电力还在旧币种上时底下一行字说清楚，要换就重新设一次。
+//  1.1 起（所有者 2026-12-05 题 302 B）：币种列表正下方另起一个框「去 XX 街」（`HomeCurrencyStreetList`），一条别的街一行（过了期的老街也列，
+//  数据和设置那行小字同一份 `SettingsFacts.otherStreetCodes`），点了 = 弹层收起、什么都不存（等于「取消」）、切到街区并推出那条街（A29，`HomeCurrencyStreets.visit`）；
+//  一条别的街都没有时整块不画；键盘起来（搜币种）时收起、落下再出现（动画同列表缩放的 easeOut 0.25）。
+//  这张弹层只有设置页托着（`SettingsPage.showCurrency`）：用户点「主币种」那一行开，掌柜的去处条（D12）带人去设置页后由预填槽 `AssistantPrefill.homeCurrency` 开；
+//  两种开法都经 `onClose` 收。
 //
 
 import SwiftUI
@@ -16,6 +21,7 @@ struct HomeCurrencySheet: View {
     var onClose: () -> Void
 
     @Environment(\.modelContext) private var context
+    @Environment(AppRouter.self) private var router
     @Environment(\.stEnglish) private var en
     /// 键盘起来时列表 300 → 150（面板 + 键盘 336 才不顶出屏；同 U11 的 53 币种弹层，总控 11-09）。
     @Environment(\.stKeyboardOverlap) private var keyboardOverlap
@@ -24,6 +30,10 @@ struct HomeCurrencySheet: View {
     @State private var home = StreetSettings.homeCurrency
     @State private var selected = StreetSettings.homeCurrency
     @State private var codes: [String] = []
+    /// 主币种以外的街（「去 XX 街」那几行；和设置那行小字同一份）。
+    @State private var streets: [String] = []
+    /// 键盘起来了没（`keyboardOverlap > 0` 的镜像，用 `withAnimation` 改，「去 XX 街」那一块才有出入场的动画）。
+    @State private var keyboardUp = false
     @State private var query = ""
     @State private var powerCurrency: String?
 
@@ -51,6 +61,10 @@ struct HomeCurrencySheet: View {
             .frame(height: keyboardOverlap > 0 ? 150 : 300)
             .animation(.easeOut(duration: 0.25), value: keyboardOverlap)
             .stDefaultMargin(top: 10)
+            if HomeCurrencyStreets.shows(streets: streets, keyboardUp: keyboardUp) {
+                HomeCurrencyStreetList(streets: streets, lang: lang) { goToStreet($0) }
+                    .transition(.opacity)
+            }
             if let pc = powerCurrency, pc != selected {
                 STNote(L("本月电力还按 \(pc) 算 · 换到新币种要重新设一次", "This month's power stays in \(pc) · set it again to switch", lang),
                        color: ST.Color.orange)
@@ -70,6 +84,7 @@ struct HomeCurrencySheet: View {
             home = StreetSettings.homeCurrency
             selected = home
             codes = CurrencyCatalog.ordered(home: home, streets: StreetEngine.currencies(context: context))
+            streets = SettingsFacts.otherStreetCodes(home: home, context: context)
             // 掌柜预选的币种（`propose_setting(home_currency)`，C2）：取走即清；只是先选好，按「就 …」才写。
             if let code = AssistantPrefill.homeCurrency {
                 AssistantPrefill.homeCurrency = nil
@@ -78,6 +93,15 @@ struct HomeCurrencySheet: View {
             }
             powerCurrency = PowerEngine.currentPlan(context: context)?.currencyCode
         }
+        .onChange(of: keyboardOverlap, initial: true) { _, now in
+            withAnimation(.easeOut(duration: 0.25)) { keyboardUp = now > 0 }
+        }
+    }
+
+    /// 「去 XX 街」：弹层先收起（什么都不存，等于「取消」），再切到街区推出那条街。
+    private func goToStreet(_ code: String) {
+        onClose()
+        HomeCurrencyStreets.visit(code, router: router)
     }
 
     private func row(_ code: String) -> some View {

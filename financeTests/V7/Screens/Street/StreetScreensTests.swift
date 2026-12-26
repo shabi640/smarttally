@@ -120,7 +120,7 @@ struct StreetScreensTests {
         #expect(StreetCopy.closeButton(lang: "en") == "Close up · print day close")
         #expect(StreetCopy.streetLine(days: 5, total: "¥58,900", count: 23, lang: "zh-Hans") == "这条街 5 天 · ¥58,900 · 23 张")
         #expect(StreetCopy.streetLine(days: 5, total: "¥58,900", count: 23, lang: "en") == "This street: 5 days · ¥58,900 · 23 receipts")
-        #expect(StreetCopy.approxLine("≈ £310", lang: "en") == "≈ £310 for reference only")
+        #expect(StreetCopy.approxLine("≈ £310", lang: "en") == "≈ £310")
         #expect(StreetCopy.powerLeft(left: "£318", of: "1,200", lang: "en") == "Left £318 / 1,200")
         #expect(StreetCopy.powerDays(days: 6, perDay: "£53", lang: "zh-Hans") == "还有 6 天 · 每天还能 £53")
         #expect(StreetCopy.powerDays(days: 6, perDay: "£53", lang: "en") == "6 days to go · per day £53")
@@ -506,8 +506,8 @@ struct StreetScreensTests {
         #expect(m.today.n == "还没有小票")
         #expect(m.today.stampsLine == "0 个章")
         #expect(m.today.tag == .notOpenYet)
-        #expect(m.today.capL.text == "不用设额度，不用设任何东西")
-        #expect(m.today.capR?.text == "想设以后去掌柜那儿")
+        #expect(m.today.capL.text == "不用设任何东西")
+        #expect(m.today.capR == nil)             // 右下那句「想设以后去掌柜那儿」文案过一遍时整句删了
         #expect(m.decorations.sky == nil)
         #expect(m.decorations.lamps.isEmpty)
         #expect(m.decorations.plaque == ["SINCE 11.01 · 第 1 天", "0 张 · 0 封", "东西 0 / 32"])
@@ -564,7 +564,7 @@ struct StreetScreensTests {
         #expect(m.today.n == "6 张小票")
         #expect(m.today.tag == .open)
         #expect(m.today.capL.text == "这条街 5 天 · ¥58,900 · 23 张")
-        #expect(m.today.capR?.text == "≈ £310 只是参考")
+        #expect(m.today.capR?.text == "≈ £310")
         #expect(m.power == nil)
         #expect(m.decorations.sky == nil)         // 天上那串只挂主街（25 稿图）
         #expect(m.decorations.lampStyle == .gas)  // 路灯、长椅、橱窗是你的，带着走
@@ -589,7 +589,7 @@ struct StreetScreensTests {
         let en = w.home(lang: "en", currency: "JPY", rate: 1.0 / 190)
         #expect(en.streets.map(\.title) == ["£ Pound street", "¥ Yen · from 10.03"])
         #expect(en.today.capL.text == "This street: 5 days · ¥58,900 · 23 receipts")
-        #expect(en.today.capR?.text == "≈ £310 for reference only")
+        #expect(en.today.capR?.text == "≈ £310")
         #expect(en.keeperHint == "Tell the Keeper: Ichiran 1180")
         // 回到主街那天（10.07）：日元街这一期有小票 ⇒ 主街也摆胶囊
         #expect(w.home().streets.count == 2)

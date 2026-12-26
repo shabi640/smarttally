@@ -47,14 +47,14 @@ private let sentenceLogger = Logger(subsystem: "personal.finance", category: "lo
 struct LogSentenceIntent: AppIntent {
     static var title: LocalizedStringResource = "Log by Sentence"
     static var description = IntentDescription(
-        "Reads one sentence such as \"Starbucks 4.50\" and logs it, after showing you what it read.",
+        "Reads one sentence such as \"Coffee 4.50\" and logs it, after showing you what it read.",
         searchKeywords: ["Smart Tally", "log", "expense", "sentence", "spend", "记账"])
     /// ⚠️ 必须 false：这个动作在快捷指令/Siri 里跑完就该回到用户手上，
     /// 改成 true 等于每记一笔都把 App 顶到脸上。`check-appintents-metadata.py` 钉着这一条。
     static var openAppWhenRun: Bool = false
 
     @Parameter(title: "Sentence",
-               description: "What you spent, in your own words — for example \"Starbucks 4.50\" or \"Tesco 12.40 yesterday\".",
+               description: "What you spent, in your own words — for example \"Coffee 4.50\" or \"Groceries 12.40 yesterday\".",
                requestValueDialog: "What did you spend?")
     var sentence: String
 
@@ -68,6 +68,8 @@ struct LogSentenceIntent: AppIntent {
     /// 确认 snippet 的限制见 `DraftEditSession.ConfirmStyle`，不泛指整个宿主。
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        // 下一版 · 中国内地：进门起一个后台任务读一次 App Store 店面（不等结果；⛔ 不 await，非内地的人不能因此慢一点）。
+        KeeperRegionStore.refreshInBackground()
         let utterance = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !utterance.isEmpty else {
             return .result(dialog: Self.dialog(
@@ -79,18 +81,35 @@ struct LogSentenceIntent: AppIntent {
         }
 
         // ① 代码侧拒绝边界先跑（零模型调用、确定性）。
-        //    ⚠️ 拒绝**不是错误**：快捷指令里抛错会给一条红色横幅，而「请在记账表单中选择「退款」。」
+        //    ⚠️ 拒绝**不是错误**：快捷指令里抛错会给一条红色横幅，而「退款请回 App 记……」
         //    是一句正常的答复。⛔ 别改成 throw（同 `.list` 档「用户取消不该是红条」那条碑）。
         if let refusal = LedgerSentenceRules.refusal(for: utterance) {
             sentenceLogger.info("✍️ refused by wording gate (\(refusal.rawValue, privacy: .public))")
             return .result(dialog: Self.dialog(Self.refusalText(refusal)))
         }
+        // ①' 1.1 · 三种新的不记（RULINGS 第 202–203 条；判据在 v7 一侧 `SiriSentenceJudge`，只读调用上面那份 1.0 词表）：AA、存钱、别人替你付。
+        //    排在 ① 之后、内地那道闸之前 ⇒ 内地账户也先听到这三句；「好几个数」是抽取之后才判的，所以「和小王 AA 了 100，我出 50」先听 AA。
+        if let notLogged = SiriSentenceJudge.notLogged(utterance) {
+            sentenceLogger.info("✍️ not logged (\(notLogged.rawValue, privacy: .public))")
+            return .result(dialog: Self.dialog(SiriSentenceJudge.text(notLogged, lang: AppLanguage.current)))
+        }
+
+        // 下一版 · 中国内地：App Store 账户在内地时这条路不调手机上的 Apple 模型（内地掌柜只走千问）。排在 ① 的拒绝闸之后、② 抽取之前：
+        // 零模型调用的拒绝话术照旧先说；到这里就是要调模型了，抛 `onDeviceAIOffInRegion`（一句照实的话，这一次没读这句话）。
+        guard KeeperRegion.onDeviceModelAllowed else { throw LedgerIntentError.onDeviceAIOffInRegion }
 
         // ② 抽取（唯一一次模型调用）。⚠️ 它只给商户与分类 —— 金额/币种/日期在代码侧。
         let manager = TransactionManager(context: SharedModelContainer.shared.container.mainContext)
-        let draft = try await LedgerSentenceExtractor.extract(utterance: utterance,
-                                                              manager: manager,
-                                                              homeCurrency: HomeCurrency.current)
+        // 1.1 · 「替 / 帮 X 垫付了 120」：1.0 把「人名 + 付了 N」的数收起来 ⇒ 读出了替谁垫的句子，交给 1.0 之前把「垫付」当「垫」看（只影响读数，`SiriSentenceJudge.readingText`）。
+        let extracted = try await LedgerSentenceExtractor.extract(utterance: SiriSentenceJudge.readingText(utterance),
+                                                                  manager: manager,
+                                                                  homeCurrency: HomeCurrency.current)
+        // 下一版 · POST-1.0 7.9：抽取那一步（`finance/Services/`，⛔ 不动）按商家规则预填的分类，若指向一家已经关掉的店 ⇒ 当没命中：
+        // 清掉分类，确认框印「按你的规则归类」、保存时 `save` 走 `suggestCategory`（同样当没命中）落「其他」。⚠️ 唯一的补丁点：
+        // 下面的拒绝闸、确认框摘要、`transactionDraft`、`categoryIsExplicit` 读的都是这一份。
+        // 1.1 · 「帮 / 替 X 垫（付）」：草稿档位是报销、读出了 X ⇒ 改成借给 X 的欠条（商户 = X、清掉分类），照「借给张三 500」那条现成的路落
+        //（RULINGS 第 202、204 条；公司 / 老板 / 报销这类词一律不读，照旧报销）。排在 `clearingClosedShopRule` 之后。
+        let draft = SiriSentenceJudge.readingFrontedFor(manager.clearingClosedShopRule(in: extracted), utterance: utterance)
         sentenceLogger.info("""
             ✍️ parsed (amount candidates \(draft.amountCandidateCount, privacy: .public), \
             merchant \(draft.merchant == nil ? "missing" : "present", privacy: .public), \
@@ -102,8 +121,8 @@ struct LogSentenceIntent: AppIntent {
             return .result(dialog: Self.dialog(Self.refusalText(refusal)))
         }
         // 缺金额：没有确认框可弹，这句话就是全部回答 ⇒ 必须给出下一步（带上数字再说一句）。
-        // ⭐ 2026-09-28 UI 简化第三轮：与助手页草稿卡缺金额那一行（`SmartSettingsView.missingFieldText`）
-        //   逐字同一句、同一条 key。原来那句「没读到金额，这一笔我不敢猜。…」删了（规格：⛔ 不自我辩解、不拟人）。
+        // ⭐ 2026-09-28 UI 简化第三轮：原来那句「没读到金额，这一笔我不敢猜。…」删了（规格：⛔ 不自我辩解、不拟人）。
+        //   （当时与助手页草稿卡那一行逐字同一句；那一页这一版没有了，这句现在只在这里说。）
         // ⭐ AW3 ⑯（2026-10-31，NF-v29-6）：金额是被进账那两道网收走的 ⇒ ⛔ 不请用户补金额（补个数就成了一张支出卡），
         //   改说「像是钱进来、这一笔没记」（判据与话术在 `notConfirmableText`）。
         guard draft.canConfirm else {
@@ -111,7 +130,11 @@ struct LogSentenceIntent: AppIntent {
         }
 
         // ④ 确认（⛔ 不可省）。取消时 `requestConfirmation` 自己抛，什么都不保存。
-        let transactionDraft = draft.transactionDraft(today: Date())
+        var transactionDraft = draft.transactionDraft(today: Date())
+        // 借出没读出是谁 ⇒ 落库商户存「别人 / someone」（照 `ReceiptWriter.payIOU`；确认框上印过 `（没读到是谁）`）。
+        if draft.kind == .loan, transactionDraft.merchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            transactionDraft.merchant = L("别人", "someone", AppLanguage.current)
+        }
         do {
             try await requestConfirmation(
                 actionName: .add,
@@ -152,7 +175,8 @@ struct LogSentenceIntent: AppIntent {
             quantity: transactionDraft.quantity,
             unit: transactionDraft.quantity == nil ? nil : Transaction.sessionUnit,
             splitTag: transactionDraft.splitTag,
-            taxTag: transactionDraft.taxTag)
+            taxTag: transactionDraft.taxTag,
+            source: ReceiptSource.shortcut)   // 1.1：来源 = 快捷指令（契约 §1.2；以前是空的）
 
         // 当场取值（`SmartLedgerImageIntent.SavedSummary` 同款卫生习惯）：dialog 在
         // perform 返回之后才渲染，`@Model` 的字段不留到那之后再读。
@@ -163,6 +187,7 @@ struct LogSentenceIntent: AppIntent {
         let txCategory = tx.category
         let txDate = tx.date
         let txCreatedAt = tx.createdAt
+        let txEntryKind = tx.entryKind
         let lang = AppLanguage.current
 
         // 洞察 suffix —— 逐字照 `LogWalletTransactionIntent` 的七行契约：
@@ -187,15 +212,35 @@ struct LogSentenceIntent: AppIntent {
 
         sentenceLogger.info("✍️ saved (duplicate=\(outcome.wasDuplicate, privacy: .public))")
 
-        var lines = [LogWalletTransactionIntent.receiptPrefix(wasDuplicate: outcome.wasDuplicate,
-                                                              txDate: txDate),
-                     LogWalletTransactionIntent.receiptBody(merchant: txMerchant,
-                                                            currency: txCurrency,
-                                                            amount: txAmount,
-                                                            category: txCategory,
-                                                            date: txDate)]
+        let text = Self.receiptDialogText(prefix: LogWalletTransactionIntent.receiptPrefix(wasDuplicate: outcome.wasDuplicate,
+                                                                                           txDate: txDate),
+                                          body: LogWalletTransactionIntent.receiptBody(merchant: txMerchant,
+                                                                                       currency: txCurrency,
+                                                                                       amount: txAmount,
+                                                                                       category: txCategory,
+                                                                                       date: txDate),
+                                          entryKind: txEntryKind,
+                                          suffix: suffix,
+                                          lang: lang)
+        return .result(dialog: Self.dialog(text))
+    }
+
+    /// 记好之后的回话（纯静态，单测入口）。回话正文 `body` 是 `LogWalletTransactionIntent.receiptBody`（和刷卡共用，⛔ 不改它）：
+    /// · 借出（`loanOut`）：去掉「🏷️」那一行（借给人没有店，文123），末尾加「⇄ 欠条」；
+    /// · 报销（`reimbursable`）：正文照旧，末尾加「⇄ 等报销」；
+    /// · 其余照旧（原来就是 前缀 + 正文 + 洞察尾巴）。
+    /// 「⇄」那一行走 `DestinationLabel.phrase`，和确认框、记账表单、详情页同一份词。
+    static func receiptDialogText(prefix: String, body: String, entryKind: String?, suffix: String?,
+                                  lang: String = AppLanguage.current) -> String {
+        let isLoan = entryKind == LedgerEntryKind.loanOut.rawValue
+        var bodyLines = body.components(separatedBy: "\n")
+        if isLoan { bodyLines.removeAll { $0.hasPrefix("🏷️") } }
+        var lines = [prefix, bodyLines.joined(separator: "\n")]
+        if isLoan || entryKind == LedgerEntryKind.reimbursable.rawValue {
+            lines.append("⇄ " + DestinationLabel.phrase(kindRaw: entryKind, accountName: nil, lang: lang))
+        }
         if let suffix { lines.append("\n" + suffix) }
-        return .result(dialog: Self.dialog(lines.joined(separator: "\n")))
+        return lines.joined(separator: "\n")
     }
 
     // MARK: - 文案（纯静态，单测入口）
@@ -215,7 +260,9 @@ struct LogSentenceIntent: AppIntent {
                             calendar: Calendar = .current,
                             using money: (Double, String) -> String = { MoneyFormatter.string($0, code: $1) }) -> String {
         let amountText = money(draft.amount ?? 0, draft.currency)
-        let merchant = draft.merchant ?? L("未知商户", "Unknown merchant", lang)
+        // 借出（借给人）：没有店 ⇒ 不印「🏷️」那一行（文123）；没读到是谁 ⇒ 「🏠 别人」+ 末尾「（没读到是谁）」（文125）。
+        let isLoan = draft.kind == .loan
+        let merchant = draft.merchant ?? (isLoan ? L("别人", "someone", lang) : L("未知商户", "Unknown merchant", lang))
         let date = LedgerSentenceRules.date(for: draft.day, today: now, calendar: calendar)
         let dayText = date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted)
             .locale(appLocale(lang)))
@@ -223,9 +270,11 @@ struct LogSentenceIntent: AppIntent {
             L("读出来是这样，确认后保存:", "Here’s what I read — confirm to save:", lang),
             "🏠 \(merchant)",
             "💰 \(amountText)",
-            "🏷️ \(draft.category.map { ShopNaming.displayName(canonical: $0, lang: lang) } ?? L("按你的规则归类", "Filed by your rules", lang))",
-            "📅 \(dayText)",
         ]
+        if !isLoan {
+            lines.append("🏷️ \(draft.category.map { ShopNaming.displayName(canonical: $0, lang: lang) } ?? L("按你的规则归类", "Filed by your rules", lang))")
+        }
+        lines.append("📅 \(dayText)")
         // 档位（R-M4）：读出来了就必须印 —— 这一格决定这笔进不进合计，
         // 确认框上看不见它等于替用户改口径。
         // ⭐ **2026-09-01 P1：印的是去向短语**（`DestinationLabel.phrase`，与记账表单
@@ -251,10 +300,10 @@ struct LogSentenceIntent: AppIntent {
             lines.append("📝 \(note)")
         }
         if draft.shared {
-            lines.append("👥 \(L("共享", "Shared", lang))")
+            lines.append("👥 \(L("贴「AA」", "Split sticker", lang))")
         }
         if draft.taxRelevant {
-            lines.append("🧾 \(L("报税时要用", "Tax-relevant", lang))")
+            lines.append("🧾 \(L("贴「税」", "Tax sticker", lang))")
         }
         // 次数（W1-B 读出来、W4 印上来）：与档位那一行同一条理由 —— 读出来了就必须印。
         // 这一格会跟着落库（下面 ⑤ 显式传 `quantity:`），确认框上看不见它就等于
@@ -269,8 +318,8 @@ struct LogSentenceIntent: AppIntent {
             lines.append(L("（你没说日期，按今天记）", "(you didn’t say a date, so today)", lang))
         }
         if draft.merchant == nil {
-            lines.append(L("（没读到商户，保存后可以在 App 里补）",
-                           "(no merchant found — you can add one in the app afterwards)", lang))
+            lines.append(isLoan ? L("（没读到是谁）", "(no name found)", lang)
+                                : L("（没读到商户）", "(no merchant found)", lang))
         }
         return lines.joined(separator: "\n")
     }
@@ -295,57 +344,56 @@ struct LogSentenceIntent: AppIntent {
     /// · 金额是被**进账那两道网**收走的（`LedgerSentenceRules.amountHeldAsMoneyIn`）⇒ 说「像是钱进来、这一笔没记」，再指一条真走得通的说法：
     ///   六语「我付了…… / I paid … / J’ai payé … / Ich habe … bezahlt / Pagué… / Paguei…」零模型实测都落一张可确认的支出草稿
     ///   （`AW3MoneyInSiriLineTests` 钉着；中文必须带「我」——「付了小费 20」照旧读不出方向，所以话术里写的是「我付了」）。
-    /// · 其余缺金额（真没说数）照旧那一句（与助手页草稿卡 `SmartSettingsView.missingFieldText` 逐字同一句、同一条 key）。
+    /// · 其余缺金额（真没说数）照旧那一句。
     static func notConfirmableText(utterance: String, lang: String = AppLanguage.current) -> String {
         if LedgerSentenceRules.amountHeldAsMoneyIn(utterance) {
-            return L("看起来是钱进来了，这一笔没有记。如果是你付出去的，请说「我付了……」再记一次。",
-                     "This looks like money coming in, so nothing was logged. If you paid it, say “I paid …” and try again.",
+            return L("看起来是钱进来了，这一笔没有记。进账、借来的钱在 App 的钱庄里记；是你付出去的，就说「我付了……」再记一次。",
+                     "This looks like money coming in, so nothing was logged. Log income or money you borrowed in the app’s Bank; if you paid it, say “I paid …” and try again.",
                      lang)
         }
-        return L("请补充金额，例如「星巴克 32」。",
-                 "Add an amount, for example “Starbucks 4.50”.",
+        return L("请补充金额，例如「咖啡 32」。",
+                 "Add an amount, for example “Coffee 4.50”.",
                  lang)
     }
 
     static func assistantOnlyText(_ lang: String) -> String {
-        L("这条快捷指令用来新记一笔。查询或修改账，请在 App 里打开记账助手。",
-          "This shortcut logs a new entry. To query or change entries, open the assistant in the app.", lang)
+        L("这条快捷指令用来新记一笔。查账、改账请在 App 里问掌柜。",
+          "This shortcut logs a new entry. To look up or change entries, ask the Keeper in the app.", lang)
     }
 
-    /// 域内拒绝的话术。⭐ **每一条 = 限制事实 + 下一步**（点名做不到的是哪一件事、这件事在哪儿做；
-    /// 收入那一档没有一条路可指，只说限制）。
-    /// ⚠️ 与 `SmartSettingsView.logRefusalText` 是**同一族措辞的两个渲染点**：
-    /// 判据只有一份（`LedgerSentenceRefusal`），而这两处的落地环境不同
-    /// （一处能摆 chips、一处只能说一句话）。改措辞时两处一起改。
-    /// ⭐ 2026-09-28 UI 简化第三轮：五档**逐字**照搬助手页那一份（同一组 key，四语译文共用）。
-    ///   原来这里那五句带「我只记…」「我不敢挑一个记」「记错方向比记不上更糟」这类自我辩解 ——
-    ///   助手页 09-24 已缩短，这一处当时没跟上，同一件事在 Siri 与助手页上是两种说法。
+    /// 域内拒绝的话术。⭐ **每一条 = 限制事实 + 下一步**（点名做不到的是哪一件事、这件事在哪儿做）。
+    /// 判据只有一份（`LedgerSentenceRefusal`）；这里是它在快捷指令里的渲染点（只能说一句话、摆不了 chips）。
+    /// 1.1 起（文案补充小表文93–文97）：指路都改成这一版真有的去处——小票页的「退款」贴纸、设置里的固定账单、钱庄的进账柜台；
+    /// 助手页那一份（`SmartSettingsView.logRefusalText`）这一版已经没有了，不再有「逐字同一份」的对照。
+    /// ⭐ 2026-09-28 UI 简化第三轮：话术缩成「限制事实 + 下一步」，没有「我只记…」「我不敢挑一个记」这类自我辩解。
     static func refusalText(_ refusal: LedgerSentenceRefusal,
                             lang: String = AppLanguage.current) -> String {
         switch refusal {
         case .futureDate:
-            return L("不能记录未来的支出。请到「周期账」安排。",
-                     "Future spending can’t be logged here. Plan it in Recurring.",
+            return L("未来的支出先不记，到那天再记。",
+                     "Future spending can’t be logged. Log it on the day.",
                      lang)
         case .unsupportedDate:
-            return L("请在记账表单中选择这个日期。", "Choose this date in the entry form.", lang)
+            return L("这个日期请回 App 记：点招牌进店，在 TIME 那一格选。",
+                     "Log this date in the app: tap a shop sign, then set it under TIME.",
+                     lang)
         case .multipleAmounts:
             return L("确认这一笔要记的金额后，请连同币种重新输入。",
                      "Confirm the amount for this entry, then enter it with its currency.",
                      lang)
         case .refund:
-            return L("请在记账表单中选择「退款」。",
-                     "Select “Refund” in the entry form.",
+            return L("退款请回 App 记：记上这一笔，再到它的小票页贴「退款」。",
+                     "Log refunds in the app: log the amount, then add the “Refund” sticker on its receipt page.",
                      lang)
         case .recurringEntry:
-            return L("重复的账请到「周期账」添加。",
-                     "Add recurring items in Recurring.",
+            return L("重复的账加在「设置 · 固定账单」，只按月。",
+                     "Add recurring bills in Settings · Fixed bills (monthly only).",
                      lang)
         case .income:
-            // ⭐ 2026-09-06（碑在 `LedgerSentenceRefusal.income`）：一次性收入没有地方记 ⇒ 只说限制，⛔ 不指
-            //   一条不存在的路；10-13（B098）去掉「暂 / yet」。措辞与 `SmartSettingsView.logRefusalText` 逐字同一句。
-            return L("不支持记录收入。",
-                     "Income entries aren’t supported.",
+            // ⭐ 1.1：这一版能记进账（钱庄的进账柜台，或者跟掌柜说一句）⇒ 指到那两处（文97）。
+            //   （2026-09-06 的旧话「不支持记录收入」是因为那时一次性收入没有地方记。）
+            return L("收入在 App 的钱庄里记（「记一笔进账」），也可以跟掌柜说「工资 3200」。",
+                     "Log income in the app’s Bank (Log income), or tell the Keeper “salary 3200”.",
                      lang)
         }
     }

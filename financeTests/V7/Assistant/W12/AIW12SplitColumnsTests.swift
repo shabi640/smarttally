@@ -37,7 +37,7 @@ struct AIW12SplitColumnsTests {
 
     // MARK: - 稿图 174
 
-    /// 「这个月的还款」：还出去 £200 · 1 笔 · 我欠的 ｜ 收回来 £24 · 1 笔 · 欠我的；底下「两个方向各算各的，不相加也不相抵」。
+    /// 「这个月的还款」：还出去 £200 · 1 笔 · 我欠的 ｜ 收回来 £24 · 1 笔 · 欠我的；底下「两个方向各算各的」。
     /// 两栏的数就是返回里 `by_dir` 的那一份（同一次 `hits.byDir`）。
     @Test func repaymentsMatchMockup174() async throws {
         let w = try B1World()
@@ -45,7 +45,7 @@ struct AIW12SplitColumnsTests {
         let (card, value) = try await card(w, ["kinds": ["repayment"], "period": "this_period"])
         let split = try #require(card.split)
         #expect(columns(split) == ["还出去｜£200｜1 笔 · 我欠的", "收回来｜£24｜1 笔 · 欠我的"])
-        #expect(split.note == "两个方向各算各的，不相加也不相抵")
+        #expect(split.note == "两个方向各算各的")
         let out = try #require(value["by_dir"]?["GBP"]?["out"]?.doubleValue)
         let back = try #require(value["by_dir"]?["GBP"]?["in"]?.doubleValue)
         #expect(split.columns.map(\.big) == [STMoney.compact(out, "GBP"), STMoney.compact(back, "GBP")])
@@ -53,13 +53,13 @@ struct AIW12SplitColumnsTests {
         #expect(card.receiptIDs.count == 2)                 // 下面照旧贴两张还款
     }
 
-    /// 英文（i18n-en-8.js）：Paid back £200 · 1 payment · I owed ｜ Got back £24 · 1 payment · owed me；Kept apart · never added, never netted。
+    /// 英文（i18n-en-8.js）：Paid back £200 · 1 payment · I owed ｜ Got back £24 · 1 payment · owed me；Kept apart。
     @Test func repaymentsInEnglish() async throws {
         let w = try B1World(lang: "en")
         w.presenter.source = .live
         let (card, _) = try await card(w, ["kinds": ["repayment"], "period": "this_period"])
         #expect(columns(card.split) == ["Paid back｜£200｜1 payment · I owed", "Got back｜£24｜1 payment · owed me"])
-        #expect(card.split?.note == "Kept apart · never added, never netted")
+        #expect(card.split?.note == "Kept apart")
     }
 
     // MARK: - 别的几类钱的两个方向（问法表见 `AssistantAnswerSplit` 文件头）
@@ -108,7 +108,7 @@ struct AIW12SplitColumnsTests {
         let split = try #require(card.split)
         #expect(split.columns.map(\.title) == ["出去的", "进来的", "存进金库", "从金库取"])
         #expect(split.columns.map(\.sub).prefix(2) == ["2 笔", "2 笔"])
-        #expect(split.note == "几个方向各算各的，不相加也不相抵")
+        #expect(split.note == "几个方向各算各的")
         #expect(value["by_dir"]?["GBP"]?["to_vault"] != nil)
     }
 

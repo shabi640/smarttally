@@ -2,12 +2,13 @@
 //  EngineWiring.swift
 //  finance · v7 导航壳（P1-N；简报 N-shell「补充（E7 回报）」）
 //
-//  掌柜和通知要**同步**写别的引擎的表，但引擎之间⛔ 不互相 import —— E7 留了两只可注入的协议（`KeeperActions` /
-//  `NotificationActions`，见 `finance/V7/Keeper/KeeperActions.swift`），真实现由壳（组合根）在这里接到 E1 / E2 / E3 的引擎上，
+//  掌柜和通知要**同步**写别的引擎的表（通知那一只是把「要收哪一天」交给壳，壳收），但引擎之间⛔ 不互相 import —— E7 留了两只可注入的协议
+//  （`KeeperActions` / `NotificationActions`，见 `finance/V7/Keeper/KeeperActions.swift`），真实现由壳（组合根）在这里接到 E1 / E2 / E3 的引擎上，
 //  `RootComposition.wire` 启动时注入。听写也在这里对上壳的 `KeeperDictating`。
 //
 
 import Foundation
+import Observation
 import SwiftData
 
 /// 壳这边找不到掌柜说的那样东西（店名 / 账单名对不上库里任何一行）。
@@ -56,11 +57,39 @@ struct ShellKeeperActions: KeeperActions {
     }
 }
 
-/// 22:00 通知上的「☾ 收摊」→ 收那条通知所属的日历日（过了 0 点才按 = 补收，E1 按日历判 `isLate`）；已经收过就什么都不做。
+/// 22:00 通知上的「☾ 收摊 · 打日结单」（钮带 `.foreground`，App 被拉到前台）→ 只把「要收哪一天」记在 `NotificationCloseSignal` 里，
+/// 不在通知回调里当场收：冷启动时发章的处理器可能还没装上。App 起来、启动那一趟跑完之后由 `ShellHandoff.drainNotificationClose` 取走，
+/// 走 `AppRouter.closeDayFromNotification`（收掉弹层 → 回街区 A1 → 收那一天 → 摆那一天的日结单，同小组件的「收摊」钮）。
+/// 收的是那条通知所属的日历日（过了 0 点才按 = 补收，E1 按日历判 `isLate`）；已经收过就不再收、只再摆一次那张日结单。
 struct ShellNotificationActions: NotificationActions {
-    func closeDay(dayKey: String, context: ModelContext) throws {
-        guard DayCloseEngine.canClose(dayKey: dayKey, context: context) else { return }
-        try DayCloseEngine.close(dayKey: dayKey, context: context)
+    func requestClose(dayKey: String) throws {
+        NotificationCloseSignal.shared.request(dayKey: dayKey)
+    }
+}
+
+/// 22:00 通知上「☾ 收摊 · 打日结单」按下之后、壳还没收的那一天（只在内存里：通知动作和 App 在同一个进程，不用 App Group 槽）。
+/// 形状同 `WidgetCloseSignal`：`@Observable`，financeApp 在 `requestCount` 变的时候 `drainHandoff()`；
+/// 冷启动时它先被记下，启动那一趟末尾的 drain 会取到。
+@Observable @MainActor
+final class NotificationCloseSignal {
+    static let shared = NotificationCloseSignal()
+
+    /// 排着的「要收哪一天」（后按的覆盖先按的）；`take()` 取走即清。
+    private(set) var pendingDayKey: String?
+    /// 每记一次加一（同一天连按两次也要让 `.onChange` 看见）。
+    private(set) var requestCount = 0
+
+    init() {}
+
+    func request(dayKey: String) {
+        pendingDayKey = dayKey
+        requestCount += 1
+    }
+
+    /// 取走（取过一次就清空，不会收第二回）。
+    func take() -> String? {
+        defer { pendingDayKey = nil }
+        return pendingDayKey
     }
 }
 

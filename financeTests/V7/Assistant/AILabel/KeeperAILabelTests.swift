@@ -35,9 +35,33 @@ struct KeeperAILabelTests {
 
     @Test func labelSitsRightBelowTheLiftedBarsShadow() {
         let root = AppRouter(channel: .keeper)
-        #expect(KeeperAILabel.bottomPadding == 17)
-        #expect(KeeperAILabel.bottomPadding == KeeperAILabel.barBottom(root) - KeeperAILabel.barShadow - KeeperAILabel.type.lineBox)
+        #expect(KeeperAILabel.bottomPadding() == 17)
+        #expect(KeeperAILabel.bottomPadding() == KeeperAILabel.barBottom(root) - KeeperAILabel.barShadow - KeeperAILabel.type.lineBox)
     }
+
+    /// SE（没有横条，条平时离底 14，题 590 A）：条在掌柜页再抬 8 + 7，字的行盒底离屏底正好 8；402 和原来一样（条 38、字离底 17）。
+    @Test func onSEThePadIsLiftedSevenMoreSoTheLabelSitsEightFromTheBottom() {
+        let se = STPhoneTier.metrics(windowHeight: 667, safeTop: 20, safeBottom: 0)
+        let root = AppRouter(channel: .keeper)
+        #expect(KeeperAILabel.noBarExtraLift == 7)
+        #expect(KeeperAILabel.hasNoBar(se) && !KeeperAILabel.hasNoBar(.phone))
+        #expect(KeeperAILabel.lift(se) == 15 && KeeperAILabel.lift(.phone) == 8)
+        #expect(KeeperAILabel.barBottom(root, pane: se) == 29)    // 14 + 15
+        #expect(KeeperAILabel.bottomPadding(se) == 8)
+        #expect(KeeperAILabel.bottomPadding(se) == KeeperAILabel.barBottom(root, pane: se) - KeeperAILabel.barShadow - KeeperAILabel.type.lineBox)
+        // 掌柜页以外的页，SE 的条就是离底 14（不抬）
+        keeperPush(root)
+        #expect(KeeperAILabel.barBottom(root, pane: se) == 14)
+        for channel in [STChannel.street, .board, .ledger] { #expect(KeeperAILabel.barBottom(AppRouter(channel: channel), pane: se) == 14) }
+        // 402 / 393（pane = .phone）一个数不变
+        #expect(KeeperAILabel.barBottom(AppRouter(channel: .keeper), pane: .phone) == 38)
+        #expect(KeeperAILabel.bottomPadding(.phone) == 17)
+        // 折叠屏的格不走这一条（条离底 24 比 30 小，但 kind != .phone）
+        let duo = STPaneMetrics.duo(kind: .main, topBar: 0, rail: nil, compactHeight: false)
+        #expect(!KeeperAILabel.hasNoBar(duo))
+    }
+
+    private func keeperPush(_ r: AppRouter) { r.push(.receipt(UUID())) }
 
     @Test func barBottomIsLiftedOnlyOnTheKeeperChannelRoot() {
         let keeper = AppRouter(channel: .keeper)

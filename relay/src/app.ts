@@ -13,21 +13,33 @@ import { randomBytes, type X509Certificate } from 'node:crypto';
 import { Hono, type Context } from 'hono';
 import { streamSSE } from 'hono/streaming';
 import type Anthropic from '@anthropic-ai/sdk';
-import type { Config } from './config.js';
+import type { Config, Upstream } from './config.js';
 import { RelayError, errorBody } from './errors.js';
 import { deviceHash, sanitizeGeo, subscriptionHash, type Logger, type RequestLogFields } from './log.js';
 import type { DeviceRow, Store } from './store.js';
 import { SlidingWindowLimiter, ConcurrencyLimiter, ConversationMemory, utcDay, secondsUntilUtcMidnight } from './limits.js';
 import { AttestError, sha256, verifyAssertion, verifyAttestation } from './attest/appAttest.js';
 import { checkChallenge, issueChallenge } from './attest/challenge.js';
-import { signSession, verifySession, safeEqualString, type SessionClaims } from './auth/token.js';
+import { signSession, verifySession, upstreamOf, safeEqualString, type SessionClaims } from './auth/token.js';
 import { HEADER_ASSERTION, HEADER_TIMESTAMP, parseTimestamp, requestClientData } from './attest/requestSignature.js';
 import { JwsError, MAX_TRANSACTION_JWS_CHARS, sha256Hex } from './appstore/jws.js';
-import { SubscriptionCheckUnavailable, SubscriptionReject, type SubscriptionVerifier } from './appstore/subscription.js';
+import { SubscriptionCheckUnavailable, SubscriptionReject, type SubscriptionVerifier, type VerifiedSubscription } from './appstore/subscription.js';
 import { decodeNotification } from './appstore/notifications.js';
 import { sanitizeKeeperBody, type KeeperRequest } from './keeper/sanitize.js';
 import { buildCountParams, buildUpstreamParams, mapUpstreamError, upstreamDeclined } from './keeper/upstream.js';
 import { RequestMeter, type MeterResult } from './keeper/meter.js';
+import {
+  QWEN_GEO_LABEL,
+  buildQwenParams,
+  isQwenBillingProblem,
+  isQwenContentBlocked,
+  mapQwenError,
+  qwenMaxOutputTokens,
+  syntheticRefusal,
+  toQwenSseEvents,
+  toQwenWireMessage,
+  type QwenWireMessage,
+} from './keeper/upstream-qwen.js';
 
 export const PROTOCOL_VERSION = 1;
 export const CHALLENGE_TTL_MS = 5 * 60 * 1000;
@@ -54,6 +66,11 @@ export interface Deps {
   store: Store;
   logger: Logger;
   anthropic: Anthropic;
+  /**
+   * 通义千问的客户端（同一个 SDK、另一个 baseURL 与 key；QWEN_ENABLED=true 时 server.ts 才建）。没有 ⇒ 千问这一路不可用：
+   * 票说 qwen 的一律 401 token_invalid（App 重握手，拿到 `upstream_region: "us"`）。
+   */
+  qwen?: Anthropic | undefined;
   rootCa: X509Certificate | undefined; // 没有根证书时，登记端点回 relay_misconfigured
   /**
    * 订阅校验（苹果根证书 Apple Root CA - G3 与 App Store Server API 的凭据都齐了才建得出来）。
@@ -92,6 +109,50 @@ export function createApp(deps: Deps) {
   const subscriptionExpectations = { bundleId: cfg.bundleId, productId: cfg.appStoreProductId, allowSandbox: cfg.appStoreAllowSandbox };
   /** 美元 → 微美元（花费在库里一律记微美元的整数）。 */
   const microUsd = (usd: number) => Math.round(usd * 1_000_000);
+  /**
+   * 千问这一路眼下用不用得了：总开关开着、而且建了千问客户端。票说 `qwen` 而这里是 false（总开关关了、重启之后，或没建客户端）⇒ 401 token_invalid，
+   * App 照常重握手、拿到 `upstream_region: "us"`。⛔ 绝不把一张千问票的话转给 Anthropic，反之亦然。
+   */
+  const qwenAvailable = cfg.qwen.enabled && deps.qwen !== undefined;
+  /**
+   * 请求日志的 `upstream` 一格。只在千问总开关开着时写（那时两家都可能，这一格才有区别）；关着时不写——日志与没有这一路时逐行相同。
+   */
+  const noteUpstream = (log: Partial<RequestLogFields>, upstream: Upstream) => {
+    if (cfg.qwen.enabled) log.upstream = upstream;
+  };
+
+  /**
+   * 每笔订阅每天 / 每一期的花费上限（微美元）。Anthropic 那一路就是 SUBSCRIPTION_DAILY / PERIOD_BUDGET_USD；
+   * 千问那一路（内地订阅，价钱低得多）可以单独配人民币上限（CN_SUBSCRIPTION_*_BUDGET_CNY，数待所有者定），比较时换成微美元 round(元 ÷ 汇率 × 1e6)；
+   * 不配 = 与美元上限相同。到顶的码、`resets_at`、`Retry-After` 两边完全一样。
+   */
+  const subscriptionBudgetsMicroUsd = (upstream: Upstream): { daily: number; period: number } => {
+    const q = cfg.qwen;
+    const pick = (cny: number | undefined, usd: number) =>
+      upstream === 'qwen' && cny !== undefined && q.cnyPerUsd !== undefined ? Math.round((cny / q.cnyPerUsd) * 1_000_000) : microUsd(usd);
+    return {
+      daily: pick(q.cnSubscriptionDailyBudgetCny, cfg.subscriptionDailyBudgetUsd),
+      period: pick(q.cnSubscriptionPeriodBudgetCny, cfg.subscriptionPeriodBudgetUsd),
+    };
+  };
+
+  /**
+   * 换票时定这笔订阅走哪家上游（设计稿 B1）。依据是**苹果回的那笔最新交易**的店面（不信手机自报的）；手机带来的那份只拿来对照。
+   * 总开关关着 ⇒ 店面不读不比、不写任何告警，一律 anthropic（与没有这一路时一模一样）。
+   * 店面不影响收不收这笔订阅，只决定上游；苹果回的交易缺店面（或形状不对）⇒ 按 anthropic 走（缺字段时走老路，不会把外区的人送去内地）。
+   * ⛔ 日志里绝不写店面的值（那是用户账户所在的国家）：两条告警只带请求号、订阅 hash 和固定文字。
+   */
+  const upstreamForSubscription = (reqId: string, otid: string, verified: VerifiedSubscription): Upstream => {
+    if (!cfg.qwen.enabled) return 'anthropic';
+    if (verified.storefront === undefined) {
+      logger.warn({ event: 'storefront_missing', req_id: reqId, sub: subHash(otid), detail: '苹果回的交易没有店面（或形状不对）：按 Anthropic 走' });
+      return 'anthropic';
+    }
+    if (verified.storefrontMismatch) {
+      logger.warn({ event: 'storefront_mismatch', req_id: reqId, sub: subHash(otid), detail: '手机带来的凭据与苹果回的交易店面不一致：以苹果回的为准' });
+    }
+    return cfg.qwen.cnStorefronts.includes(verified.storefront) ? 'qwen' : 'anthropic';
+  };
 
   // ---- 公共：请求号、计时、安全头、日志 ----
   app.use('*', async (c, next) => {
@@ -379,7 +440,15 @@ export function createApp(deps: Deps) {
         extra: { limit: cfg.subscriptionMaxDevices },
       });
     }
-    const { token, claims } = signSession(cfg.sessionSecret, { sub: keyIdStr, env: device.environment, otid, gen }, nowSec, expSec);
+    // 上游：票上只在千问时写 `up`（没有 = Anthropic），所以总开关关着时发出的票与以前逐字节相同。
+    const upstream = upstreamForSubscription(c.get('reqId'), otid, verified);
+    noteUpstream(c.get('log'), upstream);
+    const { token, claims } = signSession(
+      cfg.sessionSecret,
+      { sub: keyIdStr, env: device.environment, otid, gen, ...(upstream === 'qwen' ? { up: 'qwen' as const } : {}) },
+      nowSec,
+      expSec,
+    );
     return c.json({
       token,
       token_type: 'Bearer',
@@ -387,6 +456,8 @@ export function createApp(deps: Deps) {
       expires_at: new Date(claims.exp * 1000).toISOString(),
       // App 用它校正自己的钟（逐请求签名里的时间戳按服务器的钟算，PROTOCOL §8.0）。
       server_time: nowMs,
+      // 这张票走哪家上游：`us` = Anthropic 那一路（与 INFERENCE_GEO 无关），`cn` = 通义千问（北京）。总是带（总开关关着也带 `us`）；旧 App 忽略这一格。
+      upstream_region: upstream === 'qwen' ? 'cn' : 'us',
     });
   });
 
@@ -462,6 +533,7 @@ export function createApp(deps: Deps) {
     if (cfg.devBypassToken && safeEqualString(token, cfg.devBypassToken)) {
       c.get('log').auth = 'bypass';
       c.get('log').dev = devHash(DEV_BYPASS_DEVICE);
+      noteUpstream(c.get('log'), cfg.devBypassUpstream ?? 'anthropic');
       return { deviceId: DEV_BYPASS_DEVICE, auth: 'bypass' };
     }
     const check = verifySession(cfg.sessionSecret, token, Math.floor(now() / 1000));
@@ -475,6 +547,7 @@ export function createApp(deps: Deps) {
     c.get('log').dev = devHash(claims.sub);
     c.get('log').sub = subHash(claims.otid);
     c.get('log').auth = 'session';
+    noteUpstream(c.get('log'), upstreamOf(claims));
     if (!device) throw new RelayError(403, 'device_unknown', '这台设备没有登记');
     if (device.revoked) throw new RelayError(403, 'device_revoked', '这台设备已被停用');
     // 票绑着订阅的「代」：退款 / 撤销 / 到期的通知来过（代数变了），或服务器已经不认识这笔订阅，这张票就是废的。
@@ -488,6 +561,11 @@ export function createApp(deps: Deps) {
     // 不让它活到过期。同样回 token_invalid——App 重握手，握手那头自然落 subscription_sandbox_rejected。
     if (sub.environment !== 'Production' && !cfg.appStoreAllowSandbox) {
       logger.warn({ event: 'sandbox_ticket_rejected', req_id: c.get('reqId'), dev: devHash(claims.sub), sub: subHash(claims.otid), detail: '沙盒订阅的票，本服务的沙盒开关关着' });
+      throw new RelayError(401, 'token_invalid', '会话令牌已作废');
+    }
+    // 千问的票，而服务器现在没开千问（总开关关了、重启之后）：作废。App 重握手，拿到的 `upstream_region` 是 `us`。
+    if (upstreamOf(claims) === 'qwen' && !qwenAvailable) {
+      logger.warn({ event: 'qwen_ticket_rejected', req_id: c.get('reqId'), dev: devHash(claims.sub), sub: subHash(claims.otid), detail: '千问的票，本服务的千问总开关关着' });
       throw new RelayError(401, 'token_invalid', '会话令牌已作废');
     }
     return { deviceId: claims.sub, auth: 'session', token, device, claims };
@@ -526,15 +604,15 @@ export function createApp(deps: Deps) {
   };
 
   /**
-   * 每笔订阅每一期的花费（RULINGS F9-53：$3，一期跟这笔订阅的续费日走，首月免费那一期同样）。到顶 ⇒ 429 subscription_period_quota_exceeded。
+   * 每笔订阅每一期的花费（RULINGS F9-53：$3，一期跟这笔订阅的续费日走，首月免费那一期同样；千问那一路的上限可以单独配，见 subscriptionBudgetsMicroUsd）。到顶 ⇒ 429 subscription_period_quota_exceeded。
    * 有下一次续费日（苹果说订着、自动续开着）才带 `resets_at` = 这一期的结束时刻（ISO），同时带 Retry-After；
    * 自动续关着 / 不知道开没开 / 宽限期里，没有下一次续费日，不带（App 只说前半句）。
    * 花费是转发之后才记的，所以到顶前的最后那一次请求会多放过去（PROTOCOL §8.5）。
    */
-  const checkPeriodBudget = (otid: string, t: number) => {
+  const checkPeriodBudget = (otid: string, t: number, budgetMicroUsd: number) => {
     const sub = store.getSubscription(otid); // 现读：验票之后又读了请求体，这期间别的设备的请求可能刚记了账
     if (!sub) throw new RelayError(401, 'token_invalid', '会话令牌已作废');
-    if (sub.periodCostMicroUsd < microUsd(cfg.subscriptionPeriodBudgetUsd)) return;
+    if (sub.periodCostMicroUsd < budgetMicroUsd) return;
     const end = sub.periodEndMs;
     const renews = sub.status === 'active' && sub.autoRenew === true && end !== undefined && end > t;
     throw new RelayError(
@@ -560,6 +638,8 @@ export function createApp(deps: Deps) {
 
     // 限速 → 并发 → 订阅这一期的花费 → 设备日额度 → 订阅日额度（花费 + 次数 / token）→ 全局预算。旁路流量走一份单独的小配额、不记在任何订阅名下。
     const otid = caller.auth === 'session' ? caller.claims.otid : undefined;
+    // 上游：按票（开发旁路按配置）定，不再问苹果。
+    const upstream: Upstream = caller.auth === 'session' ? upstreamOf(caller.claims) : (cfg.devBypassUpstream ?? 'anthropic');
     const dailyRequests = caller.auth === 'bypass' ? cfg.devBypassDailyRequests : cfg.deviceDailyRequests;
     const dailyTokens = caller.auth === 'bypass' ? cfg.devBypassDailyTokens : cfg.deviceDailyTokens;
     const t = now();
@@ -604,7 +684,8 @@ export function createApp(deps: Deps) {
       const day = utcDay(t);
       const untilMidnight = secondsUntilUtcMidnight(t);
       // 每期限额排在所有日额度前面：期限更久，同时到顶时先说它（不然会说「明天再来」，明天来了还是不行）。
-      if (otid !== undefined) checkPeriodBudget(otid, t);
+      const budgets = subscriptionBudgetsMicroUsd(upstream);
+      if (otid !== undefined) checkPeriodBudget(otid, t, budgets.period);
       const usage = store.getDeviceUsage(caller.deviceId, day);
       if (usage.requests >= dailyRequests) {
         throw new RelayError(429, 'quota_requests_exceeded', '今天的请求次数用完了', { retryAfterSeconds: untilMidnight });
@@ -617,7 +698,7 @@ export function createApp(deps: Deps) {
         // 三道同一个码、同一句「今天的次数用完了」。
         const subUsage = store.getSubscriptionUsage(otid, day);
         if (
-          subUsage.costMicroUsd >= microUsd(cfg.subscriptionDailyBudgetUsd) ||
+          subUsage.costMicroUsd >= budgets.daily ||
           subUsage.requests >= cfg.subscriptionDailyRequests ||
           subUsage.tokens >= cfg.subscriptionDailyTokens
         ) {
@@ -629,6 +710,9 @@ export function createApp(deps: Deps) {
       }
       store.addDeviceRequest(caller.deviceId, day);
       if (otid !== undefined) store.addSubscriptionRequest(otid, day);
+
+      // 千问分支：在「记一次请求」之后、Anthropic 的硬闸之前分出去（整段胶水在下面的 forwardQwen；Anthropic 的硬闸、转发一行没动）。
+      if (upstream === 'qwen') return await forwardQwen({ c, req, bytes, caller, otid, day, abort, abortCause: () => abortCause, cleanup, log });
 
       // 硬闸：两个触发条件，任一成立就先数 token（数不成就不转发——宁可不答，不冒越线的险）：
       // ① 请求体字节数 ≥ COUNT_TOKENS_ABOVE_BYTES（内容只剩纯文本类块，字节数是 token 数的上界）；
@@ -783,6 +867,121 @@ export function createApp(deps: Deps) {
     }
   });
 
+  interface QwenCall {
+    c: Context<{ Variables: Vars }>;
+    req: KeeperRequest;
+    bytes: number;
+    caller: Caller;
+    otid: string | undefined;
+    day: string;
+    abort: AbortController;
+    abortCause: () => 'deadline' | 'client' | undefined;
+    /** 并发名额 / 总时限计时器 / 客户端断开监听的收尾（幂等；掌柜端点那头 Anthropic 路用的是同一个）。 */
+    cleanup: () => void;
+    log: Partial<RequestLogFields>;
+  }
+
+  /**
+   * 千问这一路的整段胶水（设计稿 B2；领班定的几条在 PROTOCOL §8）：在「记一次请求」之后被调，替掉 Anthropic 的「硬闸 → 记账 → 转发 → 回包」：
+   *  1. 硬闸（**不调计数接口**，千问没有）：请求体字节 ≥ QWEN_MAX_PROMPT_BYTES ⇒ 422（`prompt_bytes` / `limit_bytes`，日志 gate:'bytes'）；
+   *     tools 路线同会话记着的规模 ≥ QWEN_MAX_PROMPT_TOKENS ⇒ 422（`prompt_tokens` / `limit`，gate:'context'）。不设 X-Relay-Prompt-Tokens。
+   *  2. 记账：千问的美元价目；补记上界 = 路线 max_tokens ＋ 思考的那一份；输入估算 = min(QWEN_MAX_PROMPT_BYTES, max(请求体字节, 会话记忆))。
+   *  3. 转发（非 beta 的 stream，一律先收整条）；总时限 / 客户端断开 / 并发名额的收尾与 Anthropic 路是同一套（调用方传进来的 abort / cleanup）。
+   *  4. 内容审查拦截（任一种错误体形状、流里的 error 事件）⇒ **200 合成拒答**，日志 code=upstream_content_blocked、stop=refusal；记不记账照现有规则
+   *     （没收到 message_start 就被拦 ⇒ 不记；收到之后被拦 ⇒ 按中止补记那一档记）。
+   *  5. 其余上游错误 ⇒ mapQwenError，照常回 JSON 错误。成功 ⇒ 剥掉 thinking 块再回；`"stream": true` 回合成的 SSE（回包之前的错误都在上面，不会有 SSE 里的 error 事件）。
+   * 返回时 cleanup 已经调过（合成的 SSE 写给客户端不再需要总时限与并发名额）。
+   */
+  async function forwardQwen(k: QwenCall): Promise<Response> {
+    const { c, req, bytes, caller, otid, day, abort, log } = k;
+    const q = cfg.qwen;
+    const client = deps.qwen;
+    const prices = q.prices;
+    // 没有客户端 / 没有汇率（开着总开关时配置已保证有；这里是最后一道）：拒绝，绝不按 0 价记账。
+    if (!client || !prices) throw new RelayError(503, 'relay_misconfigured', '服务器没有配置千问上游');
+    const t = now();
+    const mapQwen = (e: unknown): RelayError => {
+      const cause = k.abortCause();
+      if (cause === 'client') return new RelayError(499, 'client_closed', '客户端已断开');
+      if (cause === 'deadline') return new RelayError(504, 'upstream_timeout', '上游超时', { retryAfterSeconds: 10 });
+      return mapQwenError(e);
+    };
+
+    // 1. 硬闸：不数 token，按请求体字节与同会话上一轮的真实规模卡（只封成本，千问上下文 100 万）。
+    const convKey = req.route === 'tools' && req.conversationId ? `${caller.deviceId}|${req.conversationId}` : undefined;
+    const remembered = convKey ? conversations.get(convKey, t) : undefined;
+    if (bytes >= q.maxPromptBytes) {
+      log.gate = 'bytes';
+      throw new RelayError(422, 'context_too_large', '这段对话太长了，请新开一段', { extra: { prompt_bytes: bytes, limit_bytes: q.maxPromptBytes } });
+    }
+    if (remembered !== undefined && remembered >= q.maxPromptTokens) {
+      log.gate = 'context';
+      throw new RelayError(422, 'context_too_large', '这段对话太长了，请新开一段', { extra: { prompt_tokens: remembered, limit: q.maxPromptTokens } });
+    }
+    // 客户端在这之前就走了（或者总时限已经到点）：请求还没发给上游，到此为止、不记账。
+    if (abort.signal.aborted) throw mapQwen(undefined);
+
+    // 2. 记账。
+    const meter = new RequestMeter(store, prices, caller.deviceId, day, otid, {
+      maxOutputTokens: qwenMaxOutputTokens(q, req.route),
+      inputEstimate: Math.min(q.maxPromptBytes, Math.max(bytes, remembered ?? 0)),
+      outputTokensPerSecond: cfg.maxOutputTokensPerSecond,
+      now,
+    });
+
+    // 3. 转发。KeeperRequest 的参数是 Beta 类型、SDK 非 beta 的 message / usage 是另一套类型：JSON 形状一样，meter 吃 Beta 的，这里在边界转换。
+    const stream = client.messages.stream(buildQwenParams(q, req), { signal: abort.signal });
+    stream.on('error', () => {}); // 不让 SDK 在没人监听时把错误抛成未处理的 rejection
+    stream.on('streamEvent', (ev) => {
+      if (ev.type === 'message_start') meter.onStart(ev.message.usage as unknown as Anthropic.Beta.BetaUsage);
+    });
+    // 连 message_start 都没收到就结束的，记不记：与 Anthropic 路同一条规则（客户端断开 / 上游明确回了错 ⇒ 不记；总时限到点、SDK 超时这类 ⇒ 记）。
+    const chargeUnstarted = (err: unknown) => k.abortCause() !== 'client' && !(err !== undefined && upstreamDeclined(err));
+    const settle = (message: Anthropic.Message | undefined, err?: unknown) => {
+      log.geo = QWEN_GEO_LABEL; // 常量：运行地点由接入点（北京）决定，不是回包报的；inference_geo_mismatch 只对 Anthropic 路
+      const r = message
+        ? meter.finish(message.usage as unknown as Anthropic.Beta.BetaUsage)
+        : meter.abort(stream.currentMessage as unknown as Anthropic.Beta.BetaMessage | undefined, chargeUnstarted(err));
+      if (r) record(r, message as unknown as Anthropic.Beta.BetaMessage | undefined, log, convKey, { limit: q.maxPromptTokens, name: 'QWEN_MAX_PROMPT_TOKENS' });
+    };
+
+    let wire: QwenWireMessage;
+    try {
+      try {
+        const message = await stream.finalMessage();
+        settle(message);
+        wire = toQwenWireMessage(message);
+      } catch (e) {
+        settle(undefined, e);
+        // 内容审查拦截：回 200 合成拒答（不是错误；App 现成的拒答落点接得住）。我们自己中止的（客户端断开 / 总时限）不算。
+        if (!k.abortCause() && isQwenContentBlocked(e)) {
+          const mapped = mapQwenError(e);
+          log.code = 'upstream_content_blocked';
+          log.stop = 'refusal';
+          if (mapped.opts.upstreamStatus !== undefined) log.upstream_status = mapped.opts.upstreamStatus;
+          if (mapped.opts.upstreamType !== undefined) log.upstream_type = mapped.opts.upstreamType;
+          wire = syntheticRefusal(q.model);
+        } else {
+          if (isQwenBillingProblem(e)) {
+            logger.warn({ event: 'qwen_billing_problem', req_id: c.get('reqId'), detail: '千问上游回 403（欠费 / 免费额度用完）：部署者要处理，充值或换付费方案' });
+          }
+          throw mapQwen(e);
+        }
+      }
+    } finally {
+      k.cleanup();
+    }
+    // 4. 回包：一律先收整条、剥掉 thinking 之后再回；stream:true 回合成的 SSE。
+    if (!req.stream) return c.json(wire);
+    return streamSSE(c, async (sse) => {
+      try {
+        for (const ev of toQwenSseEvents(wire)) await sse.writeSSE({ event: ev.event, data: JSON.stringify(ev.data) });
+      } catch {
+        // 写给客户端失败（断开）：上游早就收完了，没有要中止的，也没有要补记的。
+      }
+    });
+  }
+
   /**
    * SDK 的 finalMessage() 会在顶层多挂一个 parsed_output（结构化输出的解析结果，上游并没有这个字段）。
    * 去掉它，回给 App 的就是上游原样的 message。content 里的块 SDK 只加了不可枚举属性，序列化时本来就不出现。
@@ -811,6 +1010,7 @@ export function createApp(deps: Deps) {
     message: Anthropic.Beta.BetaMessage | undefined,
     log: Partial<RequestLogFields>,
     convKey: string | undefined,
+    hardGate: { limit: number; name: string } = { limit: cfg.maxPromptTokens, name: 'MAX_PROMPT_TOKENS' }, // 千问那一路比它自己的 QWEN_MAX_PROMPT_TOKENS
   ) {
     log.in_tok = r.inputTokens;
     log.out_tok = r.outputTokens;
@@ -824,8 +1024,8 @@ export function createApp(deps: Deps) {
     // 下一次断开的输入估算就成了「这一笔的输入 + 估的输出」，一次比一次大，过了 60,000 这段对话之后每句都先数一次 token。
     if (convKey && !r.estimated) conversations.set(convKey, r.contextTokens, now());
     const prompt = r.inputTokens + r.cacheReadTokens + r.cacheWriteTokens;
-    if (prompt > cfg.maxPromptTokens) {
-      logger.warn({ event: 'hard_gate_miss', detail: '一次转发的输入超过了 MAX_PROMPT_TOKENS', n_prompt_tokens: prompt });
+    if (prompt > hardGate.limit) {
+      logger.warn({ event: 'hard_gate_miss', detail: `一次转发的输入超过了 ${hardGate.name}`, n_prompt_tokens: prompt });
     }
   }
 

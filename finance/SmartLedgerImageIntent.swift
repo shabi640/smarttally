@@ -21,6 +21,16 @@
 //  后来加的所有交互（确认卡片、就地纠错、App 交接）都在 perform() 内部完成，
 //  对快捷指令编辑器完全不可见。
 //
+//  ## 认字段（第 2 步）谁来读（下一版 · 截图记账交给掌柜 AI 读；RULINGS 第 187–201 条，题 210–215、490–496、500）
+//
+//  识字永远在手机上（Vision）。认字段：手机模型能用 ⇒ 手机模型（照旧）；手机模型**因为三种原因用不了**
+//  （不支持 / 没开 Apple 智能 / 模型还在下载 —— `ScreenshotCloudReader.covers`）⇒ 看这个人订着掌柜联网、并点过带截图那一行的新同意卡
+//  （`ScreenshotCloudReader.cloudPermission`）：是 ⇒ 认出的文字先在手机上抹掉邮箱 / 电话 / 地址 / 长串号码，连同金额候选和店名单
+//  经转发服务的 `extract` 路线交给掌柜 AI，10 秒内拿到能用的答案就装成和手机模型一样的 `AITransactionResult`；
+//  否 / 超时 / 出错 / 答案作废 ⇒ 悄悄退回本机启发式草稿，确认框和今天一字不差（214）。内地店面、`modelUnavailable`、模型跑了出错的几种不问。
+//  拿到结果之后「日期接地 → 币种议会 → 规则 → 审计」是同一段代码（`land`），手机模型那条路的行为没变。
+//  确认框第一行：掌柜 AI 读成功、没有疑点时印「掌柜 AI 读的:」，有疑点照旧先说疑点（`resultPrefix`、`DraftEditStore.Session.readBy`）。
+//
 
 import AppIntents
 import SwiftData
@@ -183,8 +193,11 @@ struct SmartLedgerImageIntent: AppIntent {
     // AppIntents.swiftinterface:867 `init(_:categoryName:searchKeywords:)`。
     // ⚠️ 关键词表与 `OpenQuickAddIntent` 保持同一套抓手（那边是 "manual"/"记一笔"）——
     // 两个 intent 分别是「拍/截图记」和「手动记」，用户在搜索框里打的词是同一批。
+    // 动作说明（`description`，快捷指令编辑器里看得到；不是动作名、也不是参数签名，改它不会让用户手上那条指令「需要修复」）：
+    // 2026-12-10 删了 `on device`（方案 §5.2、任务书 §3 第 5 条）—— Apple 智能用不了时这一步可能交给掌柜 AI 读，说「在手机上」就不准了；
+    // ⛔ 也不写 Apple（11-18 苹果退过信：动作说明不能含 apple）。`searchKeywords` 不动。
     static var description = IntentDescription(
-        "Reads a payment screenshot or receipt photo on device and logs the expense — no separate text-extraction step.",
+        "Reads a payment screenshot or receipt photo and logs the expense — no separate text-extraction step.",
         searchKeywords: ["Smart Tally", "receipt", "expense", "记账", "截图"])
     static var openAppWhenRun: Bool = false
 
@@ -229,6 +242,8 @@ struct SmartLedgerImageIntent: AppIntent {
     //    Tier 0「2 次点击、不开 App」的承诺不受影响。
     @MainActor
     func perform() async throws -> some IntentResult & OpensIntent & ShowsSnippetIntent & ProvidesDialog {
+        // 下一版 · 中国内地：进门起一个后台任务读一次 App Store 店面（不等结果；⛔ 不 await，非内地的人不能因此慢一点）。
+        KeeperRegionStore.refreshInBackground()
         LedgerDiagnostics.begin()
         let context = ModelContext(SharedModelContainer.shared.container)
         let manager = TransactionManager(context: context)
@@ -304,8 +319,8 @@ struct SmartLedgerImageIntent: AppIntent {
         if ocrDeadEnd == nil,
            let rejectReason = DraftAudit.nonPaymentCaptureReason(ocrText: text) {
             LedgerDiagnostics.step("②b 拒绝闸门：\(rejectReason)")
-            ocrDeadEnd = L("截到的可能是控制中心或系统界面，没有找到付款信息。请回到付款页再截一次，或者现在打开 App 手动记一笔？",
-                           "This looks like Control Centre or a system overlay — no payment info found. Go back to the payment page and capture again, or log it manually in the app now?")
+            ocrDeadEnd = L("这张截图里没有付款信息。请回到付款页再截一次，或者现在打开 App 手动记一笔？",
+                           "No payment info in this screenshot. Go back to the payment page and capture again, or log it manually in the app now?")
         }
 
         if let reason = ocrDeadEnd {
@@ -353,139 +368,54 @@ struct SmartLedgerImageIntent: AppIntent {
         // ⚠️ 这里**不再直接抛错终止**。以前 AI 一失败（模型没就绪 / 护栏 / 上下文超长）
         // 这一笔就白截了：用户看到一条红色横幅，而付款页早就翻过去了，只能凭记忆补。
         // 现在降级到启发式草稿、卡片照弹，改一下就能存。
-        var draft: TransactionDraft
-        var aiDateRaw: String?
-        var aiFailure: LedgerIntentError?
+        //
+        // 下一版：先拿一份 `AITransactionResult?`（手机模型的；手机模型因三种原因用不了时是掌柜 AI 的），再统一往下走（`land`）。
+        var aiResult: AITransactionResult?
+        var failure: LedgerIntentError?
+        var readBy: DraftReader = .onDevice
 
         do {
+            // 下一版 · 中国内地：App Store 账户在内地时不调手机上的 Apple 模型（内地掌柜只走千问）。抛的这一句被下面
+            // `catch let error as LedgerIntentError` 接住 ⇒ 照现成的启发式草稿降级，确认框第一行印这一句（`reasonLine`）。
+            guard KeeperRegion.onDeviceModelAllowed else { throw LedgerIntentError.onDeviceAIOffInRegion }
             let analyzer = TransactionAIAnalyzer()
-            let aiResult = try await analyzer.analyze(
+            aiResult = try await analyzer.analyze(
                 text: text,
                 availableCategories: manager.getAllCategoryNames(),
                 layout: .reconstructed
             )
-            LedgerDiagnostics.step("③ AI 提取成功")
-            aiDateRaw = aiResult.date
-
-            // 日期接地校验：AI 报的日期必须**原文里真的有**。
-            //
-            // 实测：Apple Pay 那种只有金额和卡号的付款页上，模型会凭空造一个日期
-            // （造出了 2024-04-01）。日期错了不像金额那么显眼，却会把这一笔排进错误的月份、
-            // 让月度合计和分析页一起算错，事后极难发现。造出来的一律丢掉，退回「今天」。
-            let groundedDate: Date? = DraftAudit.isDateGrounded(aiResult.date, in: text)
-                ? TransactionDraft.parseAIDate(aiResult.date)
-                : nil
-            if groundedDate == nil && aiResult.date.lowercased() != "none" {
-                LedgerDiagnostics.step("③c AI 编了个原文里没有的日期，已丢弃")
-                aiDateRaw = "none"
-            }
-
-            // ⚠️ merchant 必须过 `parseAIMerchant`：schema 的 "none" 哨兵留成字面串的话，
-            // 下面第 2.5 步的 `merchantCurrencyHistory(for:)` 会拿它当一个**真商户名**去查 ——
-            // 所有没认出商户的小票共用一个币种历史桶，理由与实测写在那个函数上。
-            draft = TransactionDraft(
-                amount: aiResult.amount,
-                currency: aiResult.currency,
-                merchant: TransactionDraft.parseAIMerchant(aiResult.merchant),
-                categoryName: aiResult.category,
-                date: groundedDate ?? Date(),
-                cardName: TransactionDraft.parseAICardName(aiResult.cardName)
-            )
         } catch let error as LedgerIntentError {
-            LedgerDiagnostics.step("③ AI 失败（\(error)），降级到启发式草稿")
-            aiFailure = error
-            // ⚠️ 必须传 fallbackCurrency：不传就吃函数签名里的默认值 "GBP"，而它是有效
-            // ISO 码，会被下面 decideCurrency 分支③（无符号线索时照单全收）直接放行 ——
-            // 本币不是 GBP 的用户在「AI 失败 + 无符号样本」上会被静默记成英镑。
-            draft = DraftAudit.heuristicDraft(ocrText: text, fallbackCurrency: HomeCurrency.current)
+            failure = error
+            // 下一版 · 截图记账交给掌柜 AI 读（所有者 2026-12-04 / 12-06 / 12-07：RULINGS 第 187–201 条，题 210–215、490–496、500）：
+            // 手机模型**因为这三种原因用不了**（不支持 / 没开 Apple 智能 / 模型还在下载；`covers` 只认这三种，内地店面、`modelUnavailable`、
+            // 模型跑了出错的几种照旧不问）才问掌柜 AI —— 许不许（同意 + 新卡 + 订着）、抹个人信息、10 秒截止都在 `ScreenshotCloudReader.read` 里。
+            // 读成功 ⇒ 装成和手机模型一样的结果、`failure = nil`，从 `land` 里「③」那一行起走同一段代码；
+            // 其余一律（没许 / 超时 / 出错 / 作废 / 没发）悄悄退回今天的本机草稿，`failure` 仍是原来那一种，确认框第一行和今天一字不差。
+            // ⛔ 面包屑只记结构（`Attempt.breadcrumb`），不记字、不记金额、不记商家、不记店名。
+            if ScreenshotCloudReader.covers(error) {
+                let attempt = await ScreenshotCloudReader.live().read(
+                    ocrText: text, shops: ScreenshotCloudReader.shopNames(context: context))
+                if attempt.status == .accepted, let fields = attempt.fields {
+                    aiResult = fields.asResult
+                    failure = nil
+                    readBy = .keeperAI
+                } else {
+                    LedgerDiagnostics.step("③ 掌柜 AI：\(attempt.breadcrumb) → 本机草稿")
+                }
+            }
         }
 
-        // 2.5 币种：**不听 AI 的**，只要原文里的符号线索唯一，那就是答案。
-        //
-        // 真实翻车样本：Amazon.co.uk 购物车页上印着 `£`，符号识别也正确判出 GBP，
-        // 但 AI 说 EUR —— 一笔英镑消费被记成欧元。用户的两条观察都成立且很强：
-        // 「一张截图里不可能出现两种币种」+「日常消费绝大多数是本币」。
-        let home = HomeCurrency.current
-        let recentCurrencies = manager.recentCurrencies()
-        // §0.10 一期：DataDetector 第二证据通道。检测必须在这里（async 上下文）跑，
-        // DraftAudit 保持纯同步 —— 票以参数传进 decideCurrency / audit。
-        // `[]`（零匹配）也要如实传下去：它是「符号被读成字母」疑点的必要条件。
-        let appleVotes = await DraftAudit.appleCurrencyVotes(in: text)
-        LedgerDiagnostics.step("③a DataDetector 币种票：\(appleVotes.isEmpty ? "无" : appleVotes.joined(separator: ","))")
-        // §0.10 二期：商户币种记忆（账本实时派生：三级归一化匹配 + 多数决 + 并列取最近）。
-        // 议会里的 off-image 票 —— 权重 1.0 但永不单独翻案。采集必须在这里（有 manager），
-        // DraftAudit 只认参数。
-        let merchantHistory = DraftAudit.isUnusableMerchant(draft.merchant)
-            ? nil : manager.merchantCurrencyHistory(for: draft.merchant)
-        if let history = merchantHistory {
-            LedgerDiagnostics.step("③a 商户币种历史：\(history.code) ×\(history.count)")
-        }
-        // AI 的原值在改写前留档：audit 的零噪音红线（议会结论==兜底值时不亮疑点）要用它。
-        let aiCurrency = draft.currency
-        let decided = DraftAudit.decideCurrency(ocrText: text,
-                                                aiCurrency: draft.currency,
-                                                homeCurrency: home,
-                                                appleVotes: appleVotes,
-                                                historyCurrency: merchantHistory?.code,
-                                                glyphVote: glyphVote)
-        if decided.code != draft.currency {
-            LedgerDiagnostics.step("③b 币种由原文线索定为 \(decided.code)（AI 说的是 \(draft.currency)）")
-            draft.currency = decided.code
-        }
+        // 2.5 → 3.5：币种议会 / 规则 / 审计 / 反向候选 —— 抽成 `land`（评测入口也调它），逻辑一字没动，见那里。
+        let landing = await Self.land(aiResult: aiResult, aiFailure: failure, readBy: readBy,
+                                      text: text, rawText: rawText, superscriptRestored: superscriptRestored,
+                                      glyphVote: glyphVote, manager: manager, homeCurrency: HomeCurrency.current)
+        let draft = landing.draft
+        let audit = landing.audit
+        let reverseFixes = landing.reverseFixes
+        let aiFailure = landing.aiFailure
 
-        // 2.6 规则优先于 AI（§0.8 ⑤，方向对调）。
-        //
-        // 以前用户自建的规则只在 AI 说 Uncategorized 时才被查（TransactionManager.save
-        // 里的 `finalCategory == nil || == "Uncategorized"`），AI 给出具体分类时规则完全
-        // 不生效：错的规则永不自愈，还每次都弹「与规则不一致」的警告。
-        // 现在对调：命中规则就用规则值当**确认前的默认草稿值**，AI 的答案降级为确认框里的
-        // 一个候选（「分类改为 Y（AI 建议）」，采集在 DraftAudit.categoryCandidates）。
-        // 用户点那个候选 = touched.category = ruleIntent 判 .upsert = 错规则被当场覆盖 ——
-        // 这正是错规则唯一的自愈通路。
-        //
-        // ⚠️ 铁律：这里只换「确认前的默认值」。已入库记录的改写守卫
-        // （saveAndFinish 的 categoryIsExplicit）一个字没动 ——
-        // AI 和规则都**不许**自动改写一笔已经存在的账。
-        let aiCategory = draft.categoryName
-        let ruleCategory = manager.matchingRule(for: draft.merchant)
-            .flatMap { Self.nonDefaultRule($0.category) }
-        if let rule = ruleCategory, rule != draft.categoryName {
-            LedgerDiagnostics.step("③d 分类默认值取自你的规则（AI 的建议降级为候选）")
-            draft.categoryName = rule
-        }
-
-        // 3. 审计：哪一格可疑、每一格有哪些候选。**全部从 OCR 原文捞，不再问一次 AI。**
-        let audit = DraftAudit.audit(
-            draft: draft,
-            ocrText: text,
-            knownCategories: manager.getAllCategoryNames(),
-            ruleSuggestion: ruleCategory,
-            // AI 失败时草稿来自启发式：`aiCategory` 装的是出厂哨兵 Uncategorized，不是 AI 的答案。
-            aiCategory: aiFailure == nil ? aiCategory : nil,
-            aiDateRaw: aiDateRaw,
-            aiFailed: aiFailure != nil,
-            superscriptRestored: superscriptRestored,
-            homeCurrency: home,
-            recentCurrencies: recentCurrencies,
-            appleCurrencyVotes: appleVotes,
-            aiCurrency: aiCurrency,
-            historyCurrency: merchantHistory?.code,
-            glyphVote: glyphVote
-        )
-
-        // 3.5 上标便士还原档的**反向候选**（「不，它真的是 £1606」）。
-        //
-        // 只有这里知道**还原之前**那串数字 —— `audit` 拿到的是还原后的 `text`。
-        // 不给这个候选，整页只有一个价格时确认列表就是个死胡同：一句
-        // 「便士是我还原出来的，看一眼」配着唯一可点的「仍然保存」。见函数注释。
-        let reverseFixes = superscriptRestored
-            ? Self.unrestoredPenceCandidates(amount: draft.amount, rawOCRText: rawText)
-            : []
-        if !reverseFixes.isEmpty {
-            LedgerDiagnostics.step("③e 上标还原档备了一个反向候选（原文那串整数）")
-        }
-
-        let token = DraftEditStore.shared.open(draft: draft, audit: audit, aiFailure: aiFailure)
+        let token = DraftEditStore.shared.open(draft: draft, audit: audit, aiFailure: aiFailure,
+                                               readBy: landing.readBy)
         // ⚠️ 这里**没有** defer close，而且不能加回来。
         //
         // 现在每一条返回路径都带着一个绑定了这个 token 的 snippet intent，
@@ -537,7 +467,7 @@ struct SmartLedgerImageIntent: AppIntent {
             do {
                 try await requestConfirmation(
                     actionName: .add,
-                    dialog: Self.summaryDialog(draft, prefix: L("识别结果:", "Scanned result:")),
+                    dialog: Self.summaryDialog(draft, prefix: Self.resultPrefix(readBy: landing.readBy)),
                     snippetIntent: ConfirmDraftSnippetIntent(session: token)
                 )
             } catch {
@@ -667,8 +597,8 @@ struct SmartLedgerImageIntent: AppIntent {
                     //    行为上仍然不保存（这是唯一安全的方向），但说的是实话。
                     LedgerDiagnostics.finish("确认列表返回了一个认不出来的选项，没有保存")
                     return .result(dialog: IntentDialog(LocalizedStringResource(stringLiteral:
-                                       L("没认出你选的是哪一项，这一笔没有保存。可以在 Smart Tally 里手动记。",
-                                         "Couldn’t tell which option you picked — nothing was saved. You can log it manually in Smart Tally."))),
+                                       L("没认出你选的是哪一项，这一笔没有保存。在 Smart Tally 里手动记一笔。",
+                                         "Couldn’t tell which option you picked — nothing was saved. Log it by hand in Smart Tally."))),
                                    snippetIntent: EmptySnippetIntent())
                 }
             }
@@ -679,7 +609,7 @@ struct SmartLedgerImageIntent: AppIntent {
                 try await requestConfirmation(
                     actionName: .add,
                     dialog: Self.summaryDialog(draft,
-                                               prefix: L("识别结果:", "Scanned result:"),
+                                               prefix: Self.resultPrefix(readBy: landing.readBy),
                                                suffix: L("确认后保存这一笔。",
                                                          "Confirm to save this entry."))
                 )
@@ -731,7 +661,8 @@ struct SmartLedgerImageIntent: AppIntent {
             rule: DraftEditStore.shared.ruleIntent(for: token),
             isAutoRecord: !session.isEdited,
             // 只有用户在卡片上真的挑过分类，才允许去改写幂等守卫返回的那笔既有记录。
-            categoryIsExplicit: session.touched.contains(.category)
+            categoryIsExplicit: session.touched.contains(.category),
+            source: ReceiptSource.ocr
         )
         LedgerDiagnostics.finish(outcome.wasDuplicate
                                  ? "命中 60 秒幂等守卫，用的是已存在的那一笔"
@@ -980,6 +911,16 @@ struct SmartLedgerImageIntent: AppIntent {
         return suspicionLine(s, lang: lang)
     }
 
+    /// 确认框第一行 / `.card` `.text` 两档的前缀（没有疑点时说的那一句）：手机模型读的 = 「识别结果:」（今天的字）；
+    /// 掌柜 AI 读成功 = 「掌柜 AI 读的:」（所有者 2026-12-06 22:01 UTC 题 492 = A，RULINGS 第 196 条；冒号跟「识别结果:」同一种半角冒号，方案 §5.0 末句）。
+    /// 本机草稿（`.heuristic`）那条路第一行印的是 `aiFailure` 那句原因，走不到这里；真走到了按今天的字。
+    static func resultPrefix(readBy: DraftReader,
+                             lang: String = AppLanguage.current) -> String {
+        readBy == .keeperAI
+            ? L("掌柜 AI 读的:", "Read by Keeper AI:", lang)
+            : L("识别结果:", "Scanned result:", lang)
+    }
+
     /// 疑点那一句（`reasonLine` 里 AI 整条失败之后的那一段）。
     ///
     /// 抽成 static 只为能被单测钉住 —— `perform()` 里那段测不到，`fieldToOffer` 是同一个先例。
@@ -989,7 +930,7 @@ struct SmartLedgerImageIntent: AppIntent {
                               lang: String = AppLanguage.current) -> String {
         // 「说哪一格」的判据住在 `spokenSuspicionField`（唯一一份，理由见那里）。
         guard let field = spokenSuspicionField(s), let reason = s.audit.suspicion(field) else {
-            return L("识别结果:", "Scanned result:", lang)
+            return resultPrefix(readBy: s.readBy, lang: lang)
         }
         // `DraftAudit` 早就备好了 21 对 reasonZH/reasonEN —— 在这之前唯一的消费者是那两个
         // 画不出来的卡片档文件，也就是说双语文案一直是死代码。这里把它接上。
@@ -1000,6 +941,19 @@ struct SmartLedgerImageIntent: AppIntent {
     /// `matchingRule` 命中的规则若存的是哨兵值（历史数据），也一并按「没有规则」处理。
     private static func nonDefaultRule(_ suggestion: String) -> String? {
         suggestion == "Uncategorized" ? nil : suggestion
+    }
+
+    /// 确认前的分类默认值（2.6 那一步）：商家规则指向的店。⭐ 规则指向一家**已经关掉的店**时当没命中（`openShopRule(for:)`，下一版 · POST-1.0 7.9），
+    /// 哨兵值按「没有规则」。抽成函数只为单测能直接钉（`ClosedShopRuleTests`）；调用点只有 `land` 里那一处（原来在 `perform` 里，2026-12-10 连同整段落点抽进 `land`）。
+    /// 模型挑的店是一家关着的 ⇒ 退回「没分类」的哨兵（`Uncategorized`）；开着的、解析不到店的（1.0 留下的自由分类名）、本来就是哨兵的原样。
+    /// 抽成函数只为单测能直接钉（`ClosedShopRuleTests`）；调用点只有 `land` 里那一处。
+    static func categoryUnlessClosedShop(_ name: String, manager: TransactionManager) -> String {
+        guard name != "Uncategorized", manager.namesClosedShop(name) else { return name }
+        return "Uncategorized"
+    }
+
+    static func ruleDefaultCategory(for merchant: String, manager: TransactionManager) -> String? {
+        manager.openShopRule(for: merchant).flatMap { nonDefaultRule($0.category) }
     }
 
     /// **确认那一步**的摘要：列表档 `requestChoice`、纯文字档与卡片档 `requestConfirmation`
@@ -1068,6 +1022,194 @@ struct SmartLedgerImageIntent: AppIntent {
             : L("已保存", "Saved", lang)
         guard let suffix else { return status }
         return status + "\n" + suffix
+    }
+}
+
+// MARK: - 落点：拿到结果 → 日期接地 → 收拾商家 / 卡名 → 币种议会 → 规则 → 审计 → 反向候选
+
+/// `SmartLedgerImageIntent.land` 的结果：确认前的那份草稿、审计、反向候选，和「谁读的」。
+struct ScreenshotLanding {
+    var draft: TransactionDraft
+    var audit: DraftAudit
+    /// 3.5 那一步的反向候选（上标便士还原档的「不，它真的是 £1606」）。
+    var reverseFixes: [DraftCandidate]
+    /// 谁都没读成时的原因（= 确认框第一行印的那一句）；读成了 = nil。
+    var aiFailure: LedgerIntentError?
+    var readBy: DraftReader
+}
+
+extension SmartLedgerImageIntent {
+
+    /// `perform()` 第 2 步之后的那一段，原样抽出来（2026-12-10；`perform()` 和跑题入口都调它，手机模型那条路的语句一个字节没动，
+    /// 只把 `HomeCurrency.current` 换成了参数 `homeCurrency` —— `perform` 照旧传 `HomeCurrency.current`）：
+    /// 日期接地 → 收拾商家 / 卡名 → 币种议会（2.5）→ 规则压过 AI 的分类（2.6）→ 审计（3）→ 上标便士的反向候选（3.5）。
+    ///
+    /// - Parameters:
+    ///   - aiResult: 非 nil ⇒ 当 AI 的答案往下走（`readBy` 是 `.onDevice` = 手机模型的，或 `.keeperAI` = 掌柜 AI 的，装成同一种结果）；
+    ///     nil ⇒ 走本机启发式草稿，这时 `aiFailure` 必须非 nil（是哪一种就印哪一句；真传了 nil 也不崩，按「原因不明」当 `modelUnavailable` 记）。
+    ///   - aiFailure: `aiResult` 为 nil 时的失败原因。`aiResult` 非 nil 时被忽略（结果里一律是 nil）。
+    ///   - readBy: 见上。`aiResult` 为 nil 时被忽略（结果里一律是 `.heuristic`）。
+    ///   - text: 还原上标便士之后、发给读者的那份文字（掌柜 AI 读的那一路在落点里再折一次全角，见函数开头）；`rawText`：还原之前的（3.5 要用）。
+    ///   - glyphVote: `ReceiptOCR` 的字形票（没有 = nil）。
+    ///   - manager: 账本入口（跑题入口传空账本的）。
+    ///   - homeCurrency: 主币种（`perform` 传 `HomeCurrency.current`；跑题入口按题里的 `home_currency` 传）。
+    @MainActor
+    static func land(aiResult: AITransactionResult?,
+                     aiFailure: LedgerIntentError?,
+                     readBy: DraftReader,
+                     text: String,
+                     rawText: String,
+                     superscriptRestored: Bool,
+                     glyphVote: String?,
+                     manager: TransactionManager,
+                     homeCurrency: String) async -> ScreenshotLanding {
+        // 掌柜 AI 读的那一路：发出去的字在抹之前做过全角转半角（`ScreenshotTextScrubber.foldFullWidth`），模型挑的金额 / 日期是照折过的字挑的；
+        // 落点要拿同一份字核（日期接地、币种议会、审计都用它），否则原文里的 `１２８０` 解析不了 ⇒ 亮「在原文里找不到」、`２０２６－１２－１０` 接不了地 ⇒ 日期退成今天。
+        // 只在「有结果、而且是掌柜 AI 读的」时折；手机模型那一路、本机草稿那一路一个字节不变。`rawText`（上标便士那一步）不动。
+        let text = (aiResult != nil && readBy == .keeperAI) ? ScreenshotTextScrubber.foldFullWidth(text) : text
+        var draft: TransactionDraft
+        var aiDateRaw: String?
+        let failure: LedgerIntentError?
+        let landedBy: DraftReader
+
+        if let aiResult {
+            // 手机模型读的：「③ AI 提取成功」；掌柜 AI 读的：「③ 掌柜 AI 读成功」（只记结构）。从这一行起两条路走同一段代码。
+            LedgerDiagnostics.step(readBy == .keeperAI ? "③ 掌柜 AI 读成功" : "③ AI 提取成功")
+            aiDateRaw = aiResult.date
+            failure = nil
+            landedBy = readBy
+
+            // 日期接地校验：AI 报的日期必须**原文里真的有**。
+            //
+            // 实测：Apple Pay 那种只有金额和卡号的付款页上，模型会凭空造一个日期
+            // （造出了 2024-04-01）。日期错了不像金额那么显眼，却会把这一笔排进错误的月份、
+            // 让月度合计和分析页一起算错，事后极难发现。造出来的一律丢掉，退回「今天」。
+            let groundedDate: Date? = DraftAudit.isDateGrounded(aiResult.date, in: text)
+                ? TransactionDraft.parseAIDate(aiResult.date)
+                : nil
+            if groundedDate == nil && aiResult.date.lowercased() != "none" {
+                LedgerDiagnostics.step("③c AI 编了个原文里没有的日期，已丢弃")
+                aiDateRaw = "none"
+            }
+
+            // ⚠️ merchant 必须过 `parseAIMerchant`：schema 的 "none" 哨兵留成字面串的话，
+            // 下面第 2.5 步的 `merchantCurrencyHistory(for:)` 会拿它当一个**真商户名**去查 ——
+            // 所有没认出商户的小票共用一个币种历史桶，理由与实测写在那个函数上。
+            draft = TransactionDraft(
+                amount: aiResult.amount,
+                currency: aiResult.currency,
+                merchant: TransactionDraft.parseAIMerchant(aiResult.merchant),
+                categoryName: aiResult.category,
+                date: groundedDate ?? Date(),
+                cardName: TransactionDraft.parseAICardName(aiResult.cardName)
+            )
+        } else {
+            let error = aiFailure ?? LedgerIntentError.modelUnavailable(LedgerIntentError.AIFailureReason.unknown.text)
+            LedgerDiagnostics.step("③ AI 失败（\(error)），降级到启发式草稿")
+            failure = error
+            landedBy = .heuristic
+            // ⚠️ 必须传 fallbackCurrency：不传就吃函数签名里的默认值 "GBP"，而它是有效
+            // ISO 码，会被下面 decideCurrency 分支③（无符号线索时照单全收）直接放行 ——
+            // 本币不是 GBP 的用户在「AI 失败 + 无符号样本」上会被静默记成英镑。
+            draft = DraftAudit.heuristicDraft(ocrText: text, fallbackCurrency: homeCurrency)
+        }
+
+        // 2.5 币种：**不听 AI 的**，只要原文里的符号线索唯一，那就是答案。
+        //
+        // 真实翻车样本：Amazon.co.uk 购物车页上印着 `£`，符号识别也正确判出 GBP，
+        // 但 AI 说 EUR —— 一笔英镑消费被记成欧元。用户的两条观察都成立且很强：
+        // 「一张截图里不可能出现两种币种」+「日常消费绝大多数是本币」。
+        let home = homeCurrency
+        let recentCurrencies = manager.recentCurrencies()
+        // §0.10 一期：DataDetector 第二证据通道。检测必须在这里（async 上下文）跑，
+        // DraftAudit 保持纯同步 —— 票以参数传进 decideCurrency / audit。
+        // `[]`（零匹配）也要如实传下去：它是「符号被读成字母」疑点的必要条件。
+        let appleVotes = await DraftAudit.appleCurrencyVotes(in: text)
+        LedgerDiagnostics.step("③a DataDetector 币种票：\(appleVotes.isEmpty ? "无" : appleVotes.joined(separator: ","))")
+        // §0.10 二期：商户币种记忆（账本实时派生：三级归一化匹配 + 多数决 + 并列取最近）。
+        // 议会里的 off-image 票 —— 权重 1.0 但永不单独翻案。采集必须在这里（有 manager），
+        // DraftAudit 只认参数。
+        let merchantHistory = DraftAudit.isUnusableMerchant(draft.merchant)
+            ? nil : manager.merchantCurrencyHistory(for: draft.merchant)
+        if let history = merchantHistory {
+            LedgerDiagnostics.step("③a 商户币种历史：\(history.code) ×\(history.count)")
+        }
+        // AI 的原值在改写前留档：audit 的零噪音红线（议会结论==兜底值时不亮疑点）要用它。
+        let aiCurrency = draft.currency
+        let decided = DraftAudit.decideCurrency(ocrText: text,
+                                                aiCurrency: draft.currency,
+                                                homeCurrency: home,
+                                                appleVotes: appleVotes,
+                                                historyCurrency: merchantHistory?.code,
+                                                glyphVote: glyphVote)
+        if decided.code != draft.currency {
+            if landedBy == .keeperAI {
+                // 掌柜 AI 的币种是模型自由写的一格（≤ 8 个字、不含空白，但可能是截图里没抹掉的短号码、店名片段、卡尾号）；
+                // 面包屑进 UserDefaults（跟着设备备份走、「拷贝诊断详情」会带上）和系统日志（`privacy: .public`），所以这一路只记「被改了」，不记模型的原值。
+                // `decided.code` 是议会定的码，可以留。手机模型那一路（下面 else）的语句一个字节没动。
+                LedgerDiagnostics.step("③b 币种由原文线索定为 \(decided.code)（掌柜 AI 给的币种与此不同，原值不记）")
+            } else {
+                LedgerDiagnostics.step("③b 币种由原文线索定为 \(decided.code)（AI 说的是 \(draft.currency)）")
+            }
+            draft.currency = decided.code
+        }
+
+        // 2.6 规则优先于 AI（§0.8 ⑤，方向对调）。
+        //
+        // 以前用户自建的规则只在 AI 说 Uncategorized 时才被查（TransactionManager.save
+        // 里的 `finalCategory == nil || == "Uncategorized"`），AI 给出具体分类时规则完全
+        // 不生效：错的规则永不自愈，还每次都弹「与规则不一致」的警告。
+        // 现在对调：命中规则就用规则值当**确认前的默认草稿值**，AI 的答案降级为确认框里的
+        // 一个候选（「分类改为 Y（AI 建议）」，采集在 DraftAudit.categoryCandidates）。
+        // 用户点那个候选 = touched.category = ruleIntent 判 .upsert = 错规则被当场覆盖 ——
+        // 这正是错规则唯一的自愈通路。
+        //
+        // ⚠️ 铁律：这里只换「确认前的默认值」。已入库记录的改写守卫
+        // （saveAndFinish 的 categoryIsExplicit）一个字没动 ——
+        // AI 和规则都**不许**自动改写一笔已经存在的账。
+        // 模型（手机上的，或掌柜 AI）挑的店是一家关着的 ⇒ 当没挑（给手机模型的名单是 `getAllCategoryNames()`，关着的店也在里面）。
+        draft.categoryName = Self.categoryUnlessClosedShop(draft.categoryName, manager: manager)
+        let aiCategory = draft.categoryName
+        // 规则指向一家已经关掉的店 ⇒ 当这条规则没命中（下一版 · POST-1.0 7.9）：确认框不预填那家关着的店，AI 的分类照旧是默认值。
+        let ruleCategory = Self.ruleDefaultCategory(for: draft.merchant, manager: manager)
+        if let rule = ruleCategory, rule != draft.categoryName {
+            LedgerDiagnostics.step("③d 分类默认值取自你的规则（AI 的建议降级为候选）")
+            draft.categoryName = rule
+        }
+
+        // 3. 审计：哪一格可疑、每一格有哪些候选。**全部从 OCR 原文捞，不再问一次 AI。**
+        let audit = DraftAudit.audit(
+            draft: draft,
+            ocrText: text,
+            knownCategories: manager.getAllCategoryNames(),
+            ruleSuggestion: ruleCategory,
+            // AI 失败时草稿来自启发式：`aiCategory` 装的是出厂哨兵 Uncategorized，不是 AI 的答案。
+            aiCategory: failure == nil ? aiCategory : nil,
+            aiDateRaw: aiDateRaw,
+            aiFailed: failure != nil,
+            superscriptRestored: superscriptRestored,
+            homeCurrency: home,
+            recentCurrencies: recentCurrencies,
+            appleCurrencyVotes: appleVotes,
+            aiCurrency: aiCurrency,
+            historyCurrency: merchantHistory?.code,
+            glyphVote: glyphVote
+        )
+
+        // 3.5 上标便士还原档的**反向候选**（「不，它真的是 £1606」）。
+        //
+        // 只有这里知道**还原之前**那串数字 —— `audit` 拿到的是还原后的 `text`。
+        // 不给这个候选，整页只有一个价格时确认列表就是个死胡同：一句
+        // 「便士是我还原出来的，看一眼」配着唯一可点的「仍然保存」。见函数注释。
+        let reverseFixes = superscriptRestored
+            ? Self.unrestoredPenceCandidates(amount: draft.amount, rawOCRText: rawText)
+            : []
+        if !reverseFixes.isEmpty {
+            LedgerDiagnostics.step("③e 上标还原档备了一个反向候选（原文那串整数）")
+        }
+
+        return ScreenshotLanding(draft: draft, audit: audit, reverseFixes: reverseFixes,
+                                 aiFailure: failure, readBy: landedBy)
     }
 }
 

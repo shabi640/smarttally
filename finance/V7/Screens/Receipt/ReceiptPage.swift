@@ -4,7 +4,8 @@
 //
 //  screens.html ENTRY_PAGE：‹ 街区 ·「小票」· ⋯ → 小票（顶上小地图：有坐标才有；行：时刻 · 商家〔补记〕· 店 · 备注 · 金额；
 //  PAID〔已记〕；GBP · 卡 · 线下 │ 本月第 12 次来吃饭铺）→ 字段（tight）：
-//  AMOUNT〔改〕→ 60 · SHOP〔换店〕→ 58 · WHERE〔地图〕→ 26 · TIME〔改〕→ 40 · NOTE〔改〕→ 39 · TAGS〔贴纸〕→ 64 ·
+//  AMOUNT〔改〕→ 60 · SHOP〔换店〕→ 58 · WHERE〔地图〕→ 26 · TIME〔改〕→ 40 · NOTE〔改〕→ 39 · PHOTO〔拍〕〔选〕/〔看〕→ 系统相机 / 选照片 / C10 ·
+//  TAGS〔贴纸〕→ 64 ·
 //  ADDED「11 月 24 日 09:12 补记的」〔+1 章〕（只有补记的才有）→ 掌柜一句（事实）→「撤销」「删除」（47，橙字黑钮）。
 //  来路 / 去路照 UI-SPEC §3.13：‹ 回上一页（街区频道里就是 01）；⋯ → 31 搜索；地图 → 26 今天的路线。
 //  「撤销」= 撤销最近一条涉及这张小票、还能撤销的回执（没有就灰着）；撤销掉的是「记了这张」⇒ 小票没了，退回上一页。
@@ -49,7 +50,10 @@ struct ReceiptPage: View {
                     OwedReceiptSheets(receiptID: receiptID, sheet: s, close: { owedSheet = nil })
                 }
             }
-            .ignoresSafeArea()
+            // 不套 `.ignoresSafeArea()`：宿主顶在安全区顶，矮屏放不下时弹层不压状态栏（暗幕与宿主底边自己忽略安全区，放得下时位置不变）。
+            // 只横向、只 container（折叠屏上的一句，写法同 `NewShopPage` 的两个宿主）：Duo 上导航栈里的页拿到的是窗口的真安全区（竖条那一边 84，D4 实测），宿主不横向忽略的话
+            // 框已经被让掉 84、面板（`STSheetRailInset`）再让 84 就多让一份，暗幕也盖不到条那一列；手机竖屏横向安全区是 0，这一句不起作用。
+            .ignoresSafeArea(.container, edges: .horizontal)
         }
         .onChange(of: owedSheet) { _, s in if let s { lastOwedSheet = s } }
         .onAppear { openMockupSheet() }
@@ -63,7 +67,7 @@ struct ReceiptPage: View {
     }
 
     private var backLabel: String {
-        switch router.channel {
+        switch router.backLabelChannel {
         case .street: return L("街区", "Street")
         case .board: return L("告示", "Board")
         case .ledger: return L("账本", "Ledger")
@@ -108,6 +112,7 @@ struct ReceiptPage: View {
             row(k: "TIME", v: ReceiptFormat.monthDayTime(tx.date), tag: L("改", "edit")) { router.present(.time(receiptID: tx.id)) }
             row(k: "NOTE", v: TransactionManager.normalizedNote(tx.note), placeholder: L("写一句（写了多一个章）", "Add a note (+1 stamp)"),
                 tag: L("改", "edit")) { router.present(.note(receiptID: tx.id)) }
+            ReceiptPhotoRow(fileName: tx.photoFileName, receiptID: tx.id, failed: $failed)
             Button { router.present(.tags(receiptID: tx.id)) } label: {
                 ReceiptTagsField(marks: marks(tx, stop: stop), stickers: highlighted(tx), trailing: taxTrailing(tx))
                     .contentShape(Rectangle())
@@ -278,62 +283,6 @@ struct ReceiptPage: View {
     private func loadSnapshot(_ stop: STRouteStop?) async {
         guard let stop else { snapshot = nil; return }
         snapshot = await MapSnapshotService.image(for: [stop], size: CGSize(width: 338, height: 64), dark: scheme == .dark)
-    }
-}
-
-/// TAGS 一行（STField 的版式：k 56 宽 · 值 · 第三列「贴纸」灰标签）：普通的记号用字，税 / 保画成黑底荧光黄的小块
-/// （UI-SPEC §8「贴了『税』→ 小票 TAGS 多一张黑底荧光黄的『税』」；稿里 `<b style="background:var(--black);color:var(--lime)">税</b>`）。
-struct ReceiptTagsField: View {
-    let marks: [String]
-    let stickers: [String]
-    /// 贴纸块后面跟的一句（报税备注），没有就不画。
-    var trailing: String? = nil
-
-    @Environment(\.stEnglish) private var en
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        let light = scheme == .light
-        HStack(alignment: .center, spacing: 10) {
-            Text(verbatim: "TAGS")
-                .stType(.mono(9, lh: 1.3, em: en ? 0.12 : 0.18))
-                .foregroundStyle(ST.Color.ink2)
-                .frame(width: 56, alignment: .leading)
-            HStack(spacing: 6) {
-                if marks.isEmpty && stickers.isEmpty {
-                    Text(verbatim: L("没贴", "none"))
-                        .stType(.sans(.medium, 15, lh: 1.3))
-                        .foregroundStyle(ST.Color.ink3)
-                } else {
-                    let plain = marks.joined(separator: " · ") + (stickers.isEmpty || marks.isEmpty ? "" : " ·")
-                    if !plain.isEmpty {
-                        Text(verbatim: plain).stType(.sans(.bold, 15, lh: 1.3)).foregroundStyle(ST.Color.ink).fixedSize()
-                    }
-                    ForEach(stickers, id: \.self) { s in
-                        // 稿里是行内 `color: var(--lime)`（固定 #D8FF2A，两种主题都一样），不是 --lime-text。
-                        Text(verbatim: s)
-                            .stType(.sans(.bold, 15, lh: 1.3))
-                            .foregroundStyle(ST.Color.lime)
-                            .fixedSize()
-                            .padding(.horizontal, 5)
-                            .padding(.vertical, 1)
-                            .background(ST.Color.black)
-                    }
-                    if let trailing {
-                        Text(verbatim: trailing).stType(.sans(.bold, 15, lh: 1.3)).foregroundStyle(ST.Color.ink).lineLimit(1)
-                    }
-                }
-            }
-            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-            .clipped()
-            STTag(L("贴纸", "stickers"), style: .ghost)
-        }
-        .padding(.vertical, 7)
-        .padding(.horizontal, 14)
-        .frame(minHeight: 40)
-        .frame(maxWidth: .infinity)
-        .background(light ? ST.Color.pureWhite : ST.Color.panel)
-        .stBorder(2, light ? ST.Color.hex(0xD6D4CC) : ST.Color.line)
     }
 }
 

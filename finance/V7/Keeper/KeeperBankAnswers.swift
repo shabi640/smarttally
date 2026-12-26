@@ -213,7 +213,7 @@ enum KeeperBankAnswers {
                                              repaid: BankKit.sum(rows.map(\.repaid), code),
                                              otherSide: other.isEmpty ? nil : BankKit.sum(other.map(\.amount), code),
                                              notThatWay: notThatWay, code: code, asOf: when?.lastDay, lang)
-            + KeeperBankCopy.othersClause(split.others, code: code, lang)
+            + KeeperBankCopy.othersClause(split.others, lang)
         var chips: [String] = []
         if let when {
             // 那时候的账：⛔ 不给「阿明还了我 24」这种动作贴纸（还的是现在的账），给一张回到现在的「这个月呢」。
@@ -223,7 +223,7 @@ enum KeeperBankAnswers {
                                            : KeeperBankCopy.chipRepay(display, amount: total, code: code, lang))
         }
         chips.append(side == .owedToMe ? KeeperBankCopy.chipWhoOwesMe(lang) : KeeperBankCopy.chipWhoDoIOwe(lang))
-        // 卡（R5A · 187）：跟这个人别的币种的欠条排在主币种后面，大数下面单起一行「另有 ¥5,000 · 1 张 · 不和英镑相加」。
+        // 卡（R5A · 187）：跟这个人别的币种的欠条排在主币种后面，大数下面单起一行「另有 ¥5,000 · 1 张」。
         let foreign = (side == .owedToMe ? owed : owe).filter { $0.currency != code }
         return .answer(KeeperAnswer(k: KeeperBankCopy.personTitle(display, period: when?.label, lang),
                                     big: KeeperMoney.exact(total, code),
@@ -284,7 +284,7 @@ enum KeeperBankAnswers {
                                                repaid: flowTotal(moneyIn: false, b, code: code, env),
                                                billingDay: env.billingDay, code: code, asOf: when?.lastDay, lang)
                 + KeeperBankCopy.bothOthersClause(owed: otherTotals(owed, except: code), owe: otherTotals(owe, except: code),
-                                                  code: code, lang)
+                                                  lang)
             var chips = [KeeperBankCopy.chipWhoOwesMe(lang), KeeperBankCopy.chipWhoDoIOwe(lang)]
             if let when { chips.insert(periodChip(when.period, lang), at: 0) }
             return .answer(KeeperAnswer(k: KeeperBankCopy.totalsTitle(nil, period: when?.label, lang),
@@ -300,7 +300,7 @@ enum KeeperBankAnswers {
         let text = KeeperBankCopy.sideText(side: side, count: rows.count, people: people,
                                            flow: flowTotal(moneyIn: isOwed, b, code: code, env), billingDay: env.billingDay,
                                            code: code, asOf: when?.lastDay, lang)
-            + KeeperBankCopy.othersByNameClause(otherNames(otherRows, lang), code: code, lang)
+            + KeeperBankCopy.othersByNameClause(otherNames(otherRows, lang), lang)
         var chips: [String] = []
         if let when { chips.append(periodChip(when.period, lang)) }
         if isOwed {
@@ -327,8 +327,8 @@ enum KeeperBankAnswers {
         let code = split.code
         let items = split.main.map { (who: KeeperBankCopy.who($0, env.lang), amount: $0.amount, date: $0.date) }
         let text = KeeperBankCopy.flowText(moneyIn: moneyIn, items: items, code: code, env.lang)
-            + KeeperBankCopy.othersClause(split.others, code: code, env.lang)
-        // 卡（R5A · 187 / 188）：别的币种的那几笔排在主币种后面（按币种码），大数下面单起一行「另有 ¥5,000 · 1 笔 · 不和英镑相加」。
+            + KeeperBankCopy.othersClause(split.others, env.lang)
+        // 卡（R5A · 187 / 188）：别的币种的那几笔排在主币种后面（按币种码），大数下面单起一行「另有 ¥5,000 · 1 笔」。
         let foreign = rows.filter { $0.currency != code }
         let groups = Dictionary(grouping: foreign, by: \.currency)
         let ids = split.main.map(\.id) + groups.keys.sorted().flatMap { (groups[$0] ?? []).map(\.id) }
@@ -363,7 +363,7 @@ enum KeeperBankAnswers {
         let text = KeeperBankCopy.claimsText(items: split.main.map { (merchant: $0.merchant, amount: $0.amount, date: $0.date) },
                                              received: BankKit.sum(received.map(\.amount), code),
                                              billingDay: env.billingDay, code: code, asOf: when?.lastDay, env.lang)
-            + KeeperBankCopy.othersByNameClause(otherNames(otherRows, env.lang, name: \.merchant), code: code,
+            + KeeperBankCopy.othersByNameClause(otherNames(otherRows, env.lang, name: \.merchant),
                                                 claims: true, env.lang)
         var chips = [KeeperBankCopy.chipWhoOwesMe(env.lang)]
         if let when { chips.insert(periodChip(when.period, env.lang), at: 0) }
@@ -404,7 +404,7 @@ enum KeeperBankAnswers {
         }
         let text = KeeperBankCopy.vaultText(total: total, goals: lines, saved: flow.saved, withdrawn: flow.withdrawn,
                                             billingDay: env.billingDay, code: code, lang)
-            + KeeperBankCopy.othersClause(others, code: code, lang)
+            + KeeperBankCopy.othersClause(others, lang)
         var chips: [String] = []
         if let next = lines.first(where: { !$0.done }) { chips.append(KeeperBankCopy.chipGoalLeft(next.name, lang)) }
         chips.append(KeeperCopy.chipLastPeriod(lang))
@@ -625,7 +625,7 @@ enum KeeperBankAnswers {
         return Array(ids.prefix(20))
     }
 
-    /// 卡上大数下面那行「另有 €40 · 1 张 · 不和英镑相加」与小标题「EUR · 欧元 · 另算 ｜ 1 张欠条 · €40」的数：
+    /// 卡上大数下面那行「另有 €40 · 1 张」与小标题「EUR · 欧元 · 另算 ｜ 1 张欠条 · €40」的数：
     /// 每个别的币种几张欠条（行数）、一共还挂着多少（欠条行的 `amount` 是还剩多少；还款行是那一笔）。合计为 0 的币种不提（同 `otherTotals`）。
     /// `unit`：欠条 = 张 / IOU；收回 / 还出 = 笔 / payment；等打款的报销 = 张 / claim。没有别的币种 = nil。
     static func iouOthers(_ rows: [IOURow], main: String, unit: KeeperAnswerUnit = .ious) -> KeeperAnswerOthers? {

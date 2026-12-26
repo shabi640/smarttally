@@ -66,6 +66,12 @@ struct AboutPage: View {
                               small: L("设备、系统、版本、数据条数 · 不含账目", "device, OS, version, record counts · no amounts", lang),
                               value: copied ? L("已复制", "copied", lang) : L("复制", "copy", lang),
                               onTap: copyDiagnostics)
+                    // 下一版 · 中国内地：App 备案号（只在内地那一区、而且号码填了才有这一行；今天号码是空串，整行不出现）。
+                    // 全 App 唯一新加的视图分支，取字与判断都在纯函数 `AboutCNFiling.icpRow` 里。
+                    if let icp = AboutCNFiling.icpRow(lang: lang) {
+                        STListRow(label: icp.label, small: icp.small, value: icp.value,
+                                  onTap: { openURL(CNMainlandFiling.filingSystemURL) })
+                    }
                 }
                 STNote(Self.footerLine(info: info, lang: lang), center: true)
                     .stMargin(top: 12, bottom: 24)
@@ -73,6 +79,10 @@ struct AboutPage: View {
             STSheetHost(isPresented: $showLicenses) {
                 LicensesSheet(sections: licenses) { showLicenses = false }
             }
+            // Duo 上宿主要铺到条那一列（暗幕连条一起压暗），面板由 `STSheetHost` 自己让开条宽一次（契约 §4）；D4 实测导航栈里的页拿到的是窗口的真安全区
+            // （竖条那一边 84），宿主不横向忽略的话框已经被让掉 84、面板再让 84 就多让一份（D5-NOTES ⑥-5，写法同 `NewShopPage` 的两个宿主）。
+            // 只横向、只 container：手机竖屏横向安全区是 0，这一句不起作用。
+            .ignoresSafeArea(.container, edges: .horizontal)
         }
         .task {
             info = AboutInfo.current

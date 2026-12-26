@@ -42,6 +42,8 @@ e: Close up all seven days runs Monday to Sunday and late closes count; each wee
 p: why
 z: 模型能用、而且上周有只写了金额的小票时，掌柜每周最多出一道「补上没写店名的 N 张」，它只写出这道题的理由。
 e: When the model is available and last week had receipts with only an amount, the Keeper sets at most one "add the place to N receipts" task a week and only writes the reason for it.
+z@cn: App Store 账户在中国内地时，App 不用手机上的 AI 模型，所以掌柜不出「补上没写店名的 N 张」这道题。
+e@cn: With an App Store account in mainland China the app doesn't use the phone's AI model, so the Keeper never sets the "add the place to N receipts" task.
 p: change
 z: 想撕掉一道题：直接撕，不扣章，也不能撤销；现算的三张撕不掉。设置里关掉「周一换告示」，每周一就不出新题，把上一批原样抄到这一周。
 e: To remove a task, tear it off: no stamp is taken away and it can't be undone; the three live posters can't be torn off. Turn off New board every Monday in Settings and no new batch comes on Mondays; the last batch is copied over to the new week.

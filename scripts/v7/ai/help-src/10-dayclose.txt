@@ -24,13 +24,13 @@ t: 收摊（日结单和封） || Closing up (the day close and seals)
 kz: 收摊; 日结单; 封; 怎么收摊; 打烊; 一天结束; 没花钱能收摊吗; 收摊有什么用; 日结; 收摊按钮; 没记账的日子
 ke: close up; closing up; day close; seal; how to close up; end of day; no spend day; close the day
 p: short
-z: 收摊就是给这一天打一张日结单，得一个封。22:00 起街区上会出现「收摊 · 打日结单」的大钮；没花钱的一天也能收，封一样多。
-e: Closing up prints a day close for the day and earns one seal. From 22:00 a big Close up · print day close button appears on the Street. A day with no spending can be closed too, for the same single seal.
+z: 收摊就是给这一天打一张日结单，得一个封。22:00 起街区上会出现「收摊 · 打日结单」的大钮；没花钱的一天也能收。
+e: Closing up prints a day close for the day and earns one seal. From 22:00 a big Close up · print day close button appears on the Street. A day with no spending can be closed too.
 p: why
 z: 日结单把这一天店里的小票按币种合计定下来，账本里那一格会变成纸白色。封只有收摊才有，记账本身不给封。日结单底下的「连续收摊 N 天」从那天往前数，数到第一个没收摊的日子为止；补收的也算，之后补收了中间漏的那天，又会接上。
 e: The day close fixes that day's shop totals per currency, and the day's cell in the Ledger turns paper-white. Seals only come from closing up; logging a receipt earns a stamp, not a seal. The run of days on a day close counts back from that day to the first day without a close; late closes count, and closing a missed day later joins the run up again.
 p: follows
-z: 日结单只算店里的小票，进账、借还和金库不在里面；每个币种各合计，不相加。过去的日子有小票却没收，账本里写「未收摊」；什么都没有也没收，写「没登记」，不扣任何东西。同一天不能收两次，还没到的日子收不了。
+z: 日结单只算店里的小票，进账、借还和金库不在里面；每个币种各合计。过去的日子有小票却没收，账本里写「未收摊」；什么都没有也没收，写「没登记」，不扣任何东西。同一天不能收两次，还没到的日子收不了。
 e: A day close only counts shop receipts; income, IOUs and the vault are left out, and each currency is totalled on its own. A past day with receipts but no close shows as not closed in the Ledger; a past day with nothing at all shows as not logged, and nothing is taken away. A day can't be closed twice, and a day that hasn't come yet can't be closed.
 
 @ day_close.late | query | dayclose | street
@@ -43,8 +43,8 @@ p: short
 z: 忘了收摊，第二天打开街区会有一张「昨天没收摊」的纸条，点上面的钮就能补收；补收也给一个封。
 e: If you forgot to close up, the Street shows a "yesterday not closed" note the next day. Tap its button to close that day late; a late close earns a seal too.
 p: why
-z: 过了 0 点再收前一天，就算补收。补收在回执里会记成「补收摊」，但封和正常收摊一样多，连续收摊的天数也不断。
-e: Closing a day after midnight has passed counts as a late close. History logs it as a late close, but the seal is the same as a normal one and your closing streak carries on.
+z: 过了 0 点再收前一天，就算补收。补收在回执里会记成「补收摊」，连续收摊的天数也不断。
+e: Closing a day after midnight has passed counts as a late close. History logs it as a late close, and your closing streak carries on.
 p: change
 z: 纸条只提醒昨天。这一期里更早漏掉的日子，到账本那一页的日历墙上点那一格，也能补收。也可以跟掌柜说「把 8 号的摊补收了」：掌柜能收的和你手动能收的一样，是今天、昨天和这一期里过去的日子。
 e: The note only covers yesterday. For older days in this period, open the Ledger and tap that day's cell in the calendar wall to close it late. You can also ask the Keeper ("close up the 8th"): it closes the same days you can by hand, which are today, yesterday and past days in this period.
@@ -72,8 +72,8 @@ p: short
 z: 每天 22:00 有一条「该收摊了」的通知；当天已经收过就不发。开关在设置里的「22:00 收摊提醒」，想要它响，要在打开开关时允许通知。
 e: At 22:00 each day there is a "time to close up" notification, unless you've already closed that day. The switch is Settings · 22:00 closing reminder, and you need to allow notifications when you turn it on for it to ring.
 p: follows
-z: 通知上有两个钮：「一会儿」什么都不做，不会再追一条；「收摊 · 打日结单」不用打开 App 就把那条通知那一天收了，过了 0 点才按就算补收。App 一次只往后排 7 天，连续一周不打开它，提醒就断了，打开一次又续上。提醒的标题写今天几张、花了多少；今天还记过别的币种，就接在后面各写各的，不相加。
-e: The notification has two buttons: Later does nothing and won't ping again, and Close up · print day close closes that notification's day without opening the app; tapped after midnight, it counts as a late close. The app schedules only the next 7 days, so a week without opening it ends the reminders until you open it again. Its title shows today's count and total; other currencies used today follow, each on its own and never added together.
+z: 通知上有两个钮：「一会儿」什么都不做，不会再追一条；「收摊 · 打日结单」打开 App，把那条通知那一天收了，摆出日结单；过了 0 点才按就算补收，那天已经收过就再摆一次那张日结单。App 一次只往后排 7 天，连续一周不打开它，提醒就断了，打开一次又续上。提醒的标题写今天几张、花了多少；今天还记过别的币种，就接在后面各写各的。
+e: The notification has two buttons: Later does nothing and won't ping again, and Close up · print day close opens the app, closes that notification's day and shows its day close; tapped after midnight it counts as a late close, and if that day is already closed you see its day close again. The app schedules only the next 7 days, so a week without opening it ends the reminders until you open it again. Its title shows today's count and total; other currencies used today follow, each on its own.
 p: change
 z: 提醒的时间（22:00）不能改，只能开或关。系统设置里把 Smart Tally 的通知关了的话，这个开关旁边会提示「通知没开」，要去系统设置里打开才会响。
 e: The time (22:00) can't be changed, only switched on or off. If notifications for Smart Tally are off in the system settings, the row says so, and you have to turn them on there for it to ring.

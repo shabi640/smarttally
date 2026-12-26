@@ -189,6 +189,87 @@ struct ExportEngineTests {
         #expect(try ExportEngine.makeBackup(context: ctx).counts == before)
     }
 
+    // MARK: - 1.1 拿掉音效开关之后的备份兼容
+
+    /// 1.0（和 1.1 之前）导出的备份，`settings` 里带着 `"soundOn": false`：1.1 照常核过、恢复得进，别的设置照常写回，
+    /// 旧键 `v7.soundOn` 不被碰。（`decodeBackup` 用的 `JSONDecoder` 不拒不认识的键，这条测试把它钉住。）
+    @Test func backupWithTheRetiredSoundOnKeyStillRestores() throws {
+        let (container, ctx) = try E6Test.fixture()
+        _ = container
+        StreetEvents.reset()
+        let suite = StreetSettings.defaults
+        let legacyKey = "v7.soundOn"
+        let savedLegacy = suite.object(forKey: legacyKey)
+        let savedSettings = ExportEngine.BackupSettings.current()
+        defer {
+            StreetEvents.reset()
+            savedSettings.apply()
+            if let savedLegacy { suite.set(savedLegacy, forKey: legacyKey) } else { suite.removeObject(forKey: legacyKey) }
+        }
+
+        // 备份里写的是：提醒关、补记不盖章、结账日 15 号。
+        StreetSettings.closeReminderOn = false
+        StreetSettings.lateEntryStamps = false
+        StreetSettings.billingDay = 15
+        let data = try ExportEngine.backupJSON(context: ctx)
+        let json = String(decoding: data, as: UTF8.self)
+        #expect(json.components(separatedBy: "\"settings\":{").count == 2)
+        #expect(!json.contains("soundOn"))                 // 1.1 自己导出的备份里已经没有这一格
+        let old = Data(json.replacingOccurrences(of: "\"settings\":{", with: "\"settings\":{\"soundOn\":false,").utf8)
+        #expect(String(decoding: old, as: UTF8.self).contains("\"soundOn\":false"))
+
+        // 本机换成相反的，再恢复：旧备份核得过、进得来，别的设置写回，旧键不动。
+        StreetSettings.closeReminderOn = true
+        StreetSettings.lateEntryStamps = true
+        StreetSettings.billingDay = 1
+        suite.set(true, forKey: legacyKey)
+        let previewed = try ExportEngine.decodeBackup(old)
+        #expect(previewed.counts.transactions > 0)
+        let counts = try ExportEngine.restore(from: old, context: ctx)
+        #expect(counts == previewed.counts)
+        #expect(!StreetSettings.closeReminderOn)
+        #expect(!StreetSettings.lateEntryStamps)
+        #expect(StreetSettings.billingDay == 15)
+        #expect(suite.object(forKey: legacyKey) as? Bool == true)
+    }
+
+    /// `BackupSettings` 本身解码：带不认识的旧键 `soundOn` 不报错，认识的格照常读出来。
+    @Test func backupSettingsDecodeIgnoresTheRetiredSoundOnKey() throws {
+        let raw = Data(#"{"soundOn":false,"locationOnReceipts":false,"closeReminderOn":true}"#.utf8)
+        let settings = try ExportEngine.decoder().decode(ExportEngine.BackupSettings.self, from: raw)
+        #expect(settings.locationOnReceipts == false)
+        #expect(settings.closeReminderOn == true)
+        #expect(settings.homeCurrency == nil && settings.billingDay == nil && settings.lateEntryStamps == nil)
+    }
+
+    /// 1.1 导出的备份，1.0 读得进：`format` / `version` 没动，`settings` 里没有 `soundOn`，
+    /// 而 1.0 那份 `BackupSettings` 的 `soundOn` 是可选的 —— 用一个照抄 1.0 的同形结构体解码，成功、`soundOn` 是 nil。
+    @Test func backupExportedNowStillDecodesWithTheShapeOfVersion10() throws {
+        let (container, ctx) = try E6Test.fixture()
+        _ = container
+        StreetEvents.reset()
+        defer { StreetEvents.reset() }
+        let data = try ExportEngine.backupJSON(context: ctx)
+        #expect(ExportEngine.backupFormat == "smart-tally-v7")
+        #expect(ExportEngine.backupVersion == 1)
+
+        let header = try ExportEngine.decoder().decode(Backup10Header.self, from: data)   // 1.0 的 `decoder()` 同样是 `.deferredToDate`
+        #expect(header.format == "smart-tally-v7")
+        #expect(header.version == 1)
+        let settings = try #require(header.settings)
+        #expect(settings.soundOn == nil)
+        #expect(settings.closeReminderOn == StreetSettings.closeReminderOn)
+        #expect(settings.boardWeeklyRefreshOn == StreetSettings.boardWeeklyRefreshOn)
+        #expect(settings.locationOnReceipts == StreetSettings.locationOnReceipts)
+        #expect(settings.lateEntryStamps == StreetSettings.lateEntryStamps)
+        #expect(settings.homeCurrency == StreetSettings.homeCurrency)
+        #expect(settings.billingDay == StreetSettings.billingDay)
+
+        let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let settingsObject = try #require(object["settings"] as? [String: Any])
+        #expect(settingsObject["soundOn"] == nil)
+    }
+
     // MARK: - 鞋盒导出
 
     @Test func shoeboxCSVHasRowsSubtotalsAndTotal() throws {
@@ -217,6 +298,27 @@ struct ExportEngineTests {
         #expect(page.sub == "吃饭 · 和客户吃饭")
         let dishoom = try #require(E6Test.transactions(ctx).first { $0.merchant == "Dishoom" && $0.isTax })
         #expect(ShoeboxReceiptModel(dishoom, index: 1, of: 23, taxYear: 2026, lang: "zh-Hans").sub == "吃饭 · 和客户吃饭")   // 夹具种了报税备注
+    }
+
+    /// 小票页上方那一格金额：千分位、位数跟币种（和同一份 PDF 里的合计同一种写法）；不到一千的英镑一个字符不变。
+    @Test func shoeboxReceiptPageAmountHasThousandsSeparators() throws {
+        let (container, ctx) = try E6Test.fixture()
+        _ = container
+        let nandos = try #require(E6Test.transaction(MockupFixture.IDs.yesterdayNandos, ctx))
+        let model = { (amount: Double, code: String) -> ShoeboxReceiptModel in
+            nandos.amount = amount
+            nandos.currencyCode = code
+            return ShoeboxReceiptModel(nandos, index: 1, of: 1, taxYear: 2026, lang: "en")
+        }
+        #expect(model(24.5, "GBP").amount == "24.50")
+        #expect(model(999.99, "GBP").amount == "999.99")
+        #expect(model(1234.5, "GBP").amount == "1,234.50")
+        #expect(model(3_430_000, "GBP").amount == "3,430,000.00")
+        #expect(model(3_430_000, "KRW").amount == "3,430,000")
+        #expect(model(85_000_000, "VND").amount == "85,000,000")
+        #expect(model(1180, "JPY").amount == "1,180")
+        #expect(model(-1234.5, "GBP").amount == "+1,234.50")
+        #expect(model(3_430_000, "GBP").total.1 == "£3,430,000.00", "合计本来就带千分位，两处同一种")
     }
 
     @Test func shoeboxPDFHasACoverAndOnePagePerReceipt() async throws {
@@ -268,7 +370,8 @@ struct ExportEngineTests {
         #expect(throws: ImportEngine.Failure.notV7Backup) { try ImportEngine.preview(Data("hello".utf8)) }
         #expect(ImportEngine.canRetryPick(.csvNotSupported))
         #expect(!ImportEngine.canRetryPick(.saveFailed))
-        #expect(ImportEngine.message(for: .notV7Backup, lang: "zh-Hans").contains("1.0"))
+        #expect(ImportEngine.message(for: .notV7Backup, lang: "zh-Hans") == "这不是 Smart Tally 的备份。")     // 题 430-A：不再带「1.0 的备份导不进来」
+        #expect(ImportEngine.message(for: .notV7Backup, lang: "en") == "That isn't a Smart Tally backup.")
 
         // 走文件：写进 tmp 再读回来恢复
         let data = try ExportEngine.backupJSON(context: ctx)
@@ -276,6 +379,30 @@ struct ExportEngineTests {
         #expect(url.lastPathComponent.hasPrefix("SmartTally-v7-"))
         let counts = try ImportEngine.importBackup(from: url, context: ctx)
         #expect(counts.transactions == E6Test.transactions(ctx).count)
-        #expect(ImportEngine.successMessage(counts, lang: "en").hasPrefix("Imported \(counts.transactions) receipts"))
+        #expect(ImportEngine.successMessage(counts, lang: "en").hasPrefix("Imported " + StreetDates.plural(counts.transactions, "receipt") + " and "))   // 183-A：千分位 + 单复数
     }
+}
+
+// MARK: - 照抄 1.0 的备份头（只看 `format` / `version` / `exportedAt` / `settings` 这几格）
+
+/// 照抄自 1.0 的 `smart-tally-1.0/finance/V7/Domain/Engines/ExportEngine+Backup.swift` 里 `ExportEngine.BackupSettings`：
+/// 九格全是可选，`soundOn` 还在。（2026-12-05 对着 1.0 的树核过：字段、可选性、`Codable, Equatable` 都一样。）
+private struct Backup10Settings: Codable, Equatable {
+    var homeCurrency: String?
+    var billingDay: Int?
+    var firstOpenAt: Date?
+    var onboardingCompletedAt: Date?
+    var closeReminderOn: Bool?
+    var boardWeeklyRefreshOn: Bool?
+    var soundOn: Bool?
+    var locationOnReceipts: Bool?
+    var lateEntryStamps: Bool?
+}
+
+/// 1.0 的 `ExportEngine.Backup` 顶上和设置有关的四格（同一个文件）；表数组 1.1 没动，这里不抄。
+private struct Backup10Header: Decodable {
+    var format: String
+    var version: Int
+    var exportedAt: Date
+    var settings: Backup10Settings?
 }

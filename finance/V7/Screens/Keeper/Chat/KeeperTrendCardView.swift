@@ -8,7 +8,7 @@
 //  kit.css：
 //    .chartbox { background: --white; border: 3px solid --black; padding: 10px 14px 12px }  .chartbox.att { margin-top: 8px; padding: 9px 12px 10px }
 //    .chartbox .h { flex; space-between; mono 9/1 粗、字距 .18em、#666、大写; margin-bottom: 10px }
-//    .bars12.sm { height: 62px }（柱顶不写数）；柱子的画法照 `STBars12`（荧光黄斜纹 4 / 白 3、2px 黑边；这一期的月份字加粗）
+//    .bars12.sm { height: 62px }（柱顶不写数）；柱子就是 62 高的 `STBars12`（荧光黄斜纹 4 / 白 3、2px 黑边；这一期的月份字加粗；高度整排一把尺：满高 = 62 − 月份块，各根之比 = 钱数之比，不照抄 CSS 的压缩）
 //    .top3 { margin-top: 8px; border-top: 2px dashed #000; padding-top: 5px }
 //    .kv { flex; space-between; baseline; padding: 3px 0; border-bottom: 1px dotted #999; mono 11/1.6 }  .kv b { 700 12/1.6 }  最后一行没有点线
 //    白天：.chartbox { background: #FFFFFF }
@@ -50,7 +50,6 @@ struct KeeperTrendBox: View {
             .foregroundStyle(ST.Color.hex(0x666666))
             .padding(.bottom, 10)
             KeeperTrendBars(items: KeeperTrendCardCopy.bars(data, lang: lang))
-                .frame(height: 62)
             if !data.top.isEmpty {
                 KeeperTrendTop(data: data)
                     .padding(.top, 8)
@@ -64,38 +63,12 @@ struct KeeperTrendBox: View {
     }
 }
 
-/// `.bars12.sm`：12 根柱，列宽照 `STBars12Grid`、一列照 `STBars12Column`（没有柱顶的数）。
+/// `.bars12.sm`：12 根柱（没有柱顶的数），整排一把尺，画法就是 `STBars12`（62 高）。
 struct KeeperTrendBars: View {
     let items: [STBarItem]
 
     var body: some View {
-        let maxV = items.map(\.value).max() ?? 0
-        STBars12Grid(gap: 4) {
-            ForEach(Array(items.enumerated()), id: \.offset) { _, it in
-                STBars12Column(hasVal: false, pct: maxV > 0 ? (it.value / maxV * 100).rounded() / 100 : 0) {
-                    KeeperTrendBar(item: it)
-                    Text(verbatim: it.month)
-                        .stType(.mono(8, bold: it.on, lh: 1))
-                        .foregroundStyle(it.on ? ST.Color.black : ST.Color.hex(0x666666))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .layoutValue(key: STBars12MinKey.self, value: STMeasure.minContent(it.month, .mono(8, bold: it.on, lh: 1)))
-            }
-        }
-    }
-}
-
-struct KeeperTrendBar: View {
-    let item: STBarItem
-
-    var body: some View {
-        if item.part {
-            STBars12Stripes().padding(2).stBorder(2, ST.Color.black)
-        } else if item.on {
-            ST.Color.lime.stBorder(2, ST.Color.black)
-        } else {
-            ST.Color.black
-        }
+        STBars12(items: items, height: 62)
     }
 }
 

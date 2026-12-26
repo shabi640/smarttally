@@ -52,21 +52,19 @@ enum KeeperBankCopy {
         billingDay <= 1 ? L("上月", "Last month", lang) : L("上期", "Last period", lang)
     }
 
-    /// 别的币种另起一句，⛔ 不和主币种相加（契约 §6；与 `KeeperEngine.answer` 那一句同形）。
-    /// 第五轮 R5A（UI-SPEC §3.24「钱庄答案卡上别的币种的欠条」第 5 条）：说主币种的名字「不和英镑相加」/ "kept apart from pounds"，
-    /// 不说代号 GBP（`KeeperAnswerCurrencyCopy.keptApart`，卡上那行小字同一份）。
-    static func othersClause(_ others: [(code: String, total: Double)], code: String, _ lang: String) -> String {
+    /// 别的币种另起一句：「另有 ¥1,840。」/ " Plus ¥1,840."（与 `KeeperEngine.answer` 那一句同形）。⛔ 不和主币种相加（契约 §6）——
+    /// 只是不再把它说出口：文案补充小表文60（题 351 A，所有者 2026-12-05），「另有」本身就是另外的钱。
+    static func othersClause(_ others: [(code: String, total: Double)], _ lang: String) -> String {
         guard !others.isEmpty else { return "" }
         let list = others.map { KeeperMoney.exact($0.total, $0.code) }.joined(separator: " · ")
-        let apart = KeeperAnswerCurrencyCopy.keptApart(code, lang)
-        return L("另有 \(list)，\(apart)。", " Plus \(list), \(apart).", lang)
+        return L("另有 \(list)。", " Plus \(list).", lang)
     }
 
     /// 问「谁 / 哪几张」时别的币种按人点名（W10 跟进：对方评测 cat-0250 等，「另有 €40.00」点不出是谁）：
-    /// 「另有 Lucas €40.00，不和英镑相加。」/ " Plus Lucas €40.00, kept apart from pounds."（R5A：说名字不说代号）；
+    /// 「另有 Lucas €40.00。」/ " Plus Lucas €40.00."（文60：句末不再说不和主币种相加）；
     /// 每个币种一组（币种码升序），组里一人一项、多的在前，一组最多点 4 个（同 `sideText`），多的说「还有 N 位」/ "N more"
-    /// （报销是「还有 N 张」/ "N more"）。⛔ 照旧不和主币种相加、不同币种之间也不相加。问「一共多少」的照旧用 `othersClause`。
-    static func othersByNameClause(_ others: [(code: String, names: [(name: String, total: Double)])], code: String,
+    /// （报销是「还有 N 张」/ "N more"）。⛔ 照旧不和主币种相加、不同币种之间也不相加（只是不说出口）。问「一共多少」的照旧用 `othersClause`。
+    static func othersByNameClause(_ others: [(code: String, names: [(name: String, total: Double)])],
                                    claims: Bool = false, _ lang: String) -> String {
         let groups = others.filter { !$0.names.isEmpty }
         guard !groups.isEmpty else { return "" }
@@ -78,24 +76,22 @@ enum KeeperBankCopy {
             return (shown + more).joined(separator: " · ")
         }
         let list = parts.joined(separator: " · ")
-        let apart = KeeperAnswerCurrencyCopy.keptApart(code, lang)
-        if isZh { return KeeperWords.tidy("另有\(list)，\(apart)。") }
-        return " Plus \(list), \(apart)."
+        if isZh { return KeeperWords.tidy("另有\(list)。") }
+        return " Plus \(list)."
     }
 
-    /// 两边都要时别的币种：「另有别人欠你 ¥5,000、你欠别人 €20.00，不和英镑相加。」（两个方向各说各的，⛔ 不轧差；R5A：说名字不说代号）。
+    /// 两边都要时别的币种：「另有别人欠你 ¥5,000、你欠别人 €20.00。」（两个方向各说各的，⛔ 不轧差；文60：句末不再说不和主币种相加）。
     static func bothOthersClause(owed: [(code: String, total: Double)], owe: [(code: String, total: Double)],
-                                 code: String, _ lang: String) -> String {
+                                 _ lang: String) -> String {
         guard !owed.isEmpty || !owe.isEmpty else { return "" }
         let a = owed.map { KeeperMoney.exact($0.total, $0.code) }.joined(separator: " · ")
         let b = owe.map { KeeperMoney.exact($0.total, $0.code) }.joined(separator: " · ")
-        let apart = KeeperAnswerCurrencyCopy.keptApart(code, lang)
         if zh(lang) {
             let parts = (a.isEmpty ? [] : ["别人欠你 \(a)"]) + (b.isEmpty ? [] : ["你欠别人 \(b)"])
-            return "另有\(parts.joined(separator: "、"))，\(apart)。"
+            return "另有\(parts.joined(separator: "、"))。"
         }
         let parts = (a.isEmpty ? [] : ["owed to you \(a)"]) + (b.isEmpty ? [] : ["you owe \(b)"])
-        return " Plus \(parts.joined(separator: ", ")), \(apart)."
+        return " Plus \(parts.joined(separator: ", "))."
     }
 
     /// 欠条的种类（20 屏的标：AA / 借出 / 借入 / 报销；英文照 §12.1 小写进句子）。

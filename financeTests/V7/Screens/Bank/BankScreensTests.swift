@@ -314,7 +314,7 @@ struct BankScreensTests {
             #expect(r.targets[I.incomeTransferMum.uuidString] == .receipt(I.incomeTransferMum))
             // 掌柜那句：E2 的建议 £1,540，算式按工资（3,200；10 月的利息 £4 不进）⇒ 印「工资」—— 稿图 42 原句；本期电力 £1,200
             let k = try #require(m.keeper)
-            #expect(k.text == "工资到了。这个月电力建议 £1,540：工资 3,200 − 固定账单 1,278 − 存 300 − 留点余地。你设了 £1,200。退款还是算店里的绿色 +，不算进账。")
+            #expect(k.text == "工资到了。这个月电力建议 £1,540：工资 3,200 − 固定账单 1,278 − 存 300 − 留点余地。你设了 £1,200。")
             #expect(k.bold == ["£1,540"])
         }
     }
@@ -323,11 +323,11 @@ struct BankScreensTests {
         var s = BankCopy.SuggestionFacts(currency: "GBP", amount: 1200, income: 3200, fixedBills: 1277.99, autoSave: 300,
                                          incomeIsAllSalary: true, plan: 1200)
         #expect(BankCopy.suggestionLine(s, lang: zh).text
-                == "工资到了。这个月电力建议 £1,200：工资 3,200 − 固定账单 1,278 − 存 300 − 留点余地。你设了 £1,200，正好。退款还是算店里的绿色 +，不算进账。")
+                == "工资到了。这个月电力建议 £1,200：工资 3,200 − 固定账单 1,278 − 存 300 − 留点余地。你设了 £1,200，正好。")
         #expect(BankCopy.suggestionLine(s, lang: "en").text
-                == "Payday. Suggested power for this month: £1,200 = salary 3,200 − fixed bills 1,278 − savings 300 − a little slack. You set £1,200, spot on. Refunds stay as a green + in the shop, not income.")
+                == "Payday. Suggested power for this month: £1,200 = salary 3,200 − fixed bills 1,278 − savings 300 − a little slack. You set £1,200, spot on.")
         s.plan = nil
-        #expect(BankCopy.suggestionLine(s, lang: zh).text.contains("只是建议，不设也一样记。"))
+        #expect(BankCopy.suggestionLine(s, lang: zh).text.contains("不设也一样记。"))
     }
 
     @Test func vaultRowsMatchScreen43() throws {

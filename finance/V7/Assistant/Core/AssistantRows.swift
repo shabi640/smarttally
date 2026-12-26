@@ -138,7 +138,7 @@ enum AssistantBasis: String, Sendable {
     case power
     /// 欠条逐张算剩余（钱庄页口径；W10 起街尾招牌、`get_overview` 的钱庄那一块也是它）。
     case perIOU = "per_iou"
-    /// 外币按手机上缓存的汇率折成主币种的参考数（外币街那句「≈ … 只是参考」；`get_exchange_rate` 用，第四轮 W8 加）：
+    /// 外币按手机上缓存的汇率折成主币种的参考数（外币街那句「≈ …」；`get_exchange_rate` 用，第四轮 W8 加）：
     /// 只是参考，⛔ 不和主币种的数相加。
     case fxApprox = "fx_approx"
 }

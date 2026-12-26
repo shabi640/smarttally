@@ -9,6 +9,7 @@ import { createLogger } from './log.js';
 import { Store } from './store.js';
 import { loadRootCa } from './attest/appAttest.js';
 import { createAnthropicClient } from './keeper/upstream.js';
+import { createQwenClient } from './keeper/upstream-qwen.js';
 import { loadAppStoreRootCa } from './appstore/jws.js';
 import { AppStoreServerApi, loadApiPrivateKey, type FetchLike } from './appstore/serverApi.js';
 import { SubscriptionVerifier } from './appstore/subscription.js';
@@ -113,7 +114,9 @@ function main() {
   }
 
   const store = new Store(cfg.databasePath);
-  const { app, sweep } = createApp({ cfg, store, logger, anthropic: createAnthropicClient(cfg), rootCa, subscriptions, appStoreRootCa });
+  // 千问的客户端只在总开关开着时建（关着时千问的代码一行不进）。
+  const qwen = cfg.qwen.enabled ? createQwenClient(cfg) : undefined;
+  const { app, sweep } = createApp({ cfg, store, logger, anthropic: createAnthropicClient(cfg), qwen, rootCa, subscriptions, appStoreRootCa });
   const sweeper = setInterval(sweep, 60_000); // sweep 内部吞掉异常，不会打崩进程
   sweeper.unref();
 

@@ -2,7 +2,9 @@
 //  ReorderShopsSheet.swift
 //  finance · v7 U5 店 —— `STSheet.reorderShops`（契约「36（也可就地拖）」的弹层版）
 //
-//  29 页里就地拖是主路（稿图 36）；这一层给不在 29 页上、又想排街的地方用（例如掌柜「把吃饭排到前面」之后的确认、设置）。
+//  29 页里就地拖是主路（稿图 36）；这一层给不在 29 页上、又想排街的地方用 —— 现在只有掌柜打开它：`show_page` 的 `sheet_reorder_shops`
+//  （`AssistantPageTargets` 的 `.sheetReorderShops` → `.sheet(.reorderShops)`），同时在会话流里留一条去处条。
+//  界面上没有别的入口：设置里没有，29 页的拖手也不开它（29 页就地拖、松手就存）。（2026-12-05 页面地图核过；旧注释写的「设置也会用」不成立。）
 //  同一张 `ShopReorderList`：按住拖手拖、虚线框是落点；和 29 不一样的是**先在弹层里排好、按「排好」才写**
 //  （`ShopsEngine.reorder`，可撤销）——弹层里的改动都在确认之后落库（UI-SPEC §3.12 弹层的统一样子）。
 //

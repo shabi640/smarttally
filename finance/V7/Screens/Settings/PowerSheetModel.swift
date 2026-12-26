@@ -168,12 +168,12 @@ enum PowerCopy {
 
     static func title(lang: String) -> String { L("本月电力 · 总额度", "Monthly power · total", lang) }
 
-    /// 「现在 £1,200 · 不含房租订阅 · 按店额度不受影响 · 跟掌柜说「这个月电力 1200」是同一件事」
+    /// 「现在 £1,200 · 不含房租订阅 · 跟掌柜说「这个月电力 1200」是同一件事」
     static func sub(current: Double?, example: Double?, currency: String, lang: String) -> String {
         let head = current.map { L("现在 \(U7Money.whole($0, currency))", "Now \(U7Money.whole($0, currency))", lang) }
             ?? L("现在没设 · 只看花了多少", "Not set · just watching", lang)
-        var zhText = "\(head) · 不含房租订阅 · 按店额度不受影响"
-        var enText = "\(head) · excludes rent and subs · shop limits unaffected"
+        var zhText = "\(head) · 不含房租订阅"
+        var enText = "\(head) · excludes rent and subs"
         if let ex = current ?? example {
             // 掌柜那句话里的数照稿不带千分位（「这个月电力 1200」）
             let n = String(Int(ex.rounded()))

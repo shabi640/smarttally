@@ -125,7 +125,8 @@ struct R7AConsentCardTests {
         // 2026-11-18 第八轮，设计 UI-SPEC §3.29 第 8 件，总控准（三件事加的字把英文卡撑出一屏）：值超过一行的四行（发到哪 / 留多久 / AI 会出错 / 先不用）是行名打头接着排（`.run`）；
         // 不会发、联网要订阅仍左右排，会发出去仍上下排，隐私政策仍是链接行。
         #expect(kinds(zh) == [.stacked, .sideBySide, .run, .run, .run, .link, .sideBySide, .run])
-        #expect(zh[0].lines == AssistantConsentCopy.sentLines("zh-Hans"))
+        // 下一版 · 截图记账：美国那张卡的「会发出去」多第 6 小行（`sentLines(.us, _)`）；不带区的 `sentLines(_:)` 仍是五小行（内地那张卡用的）。
+        #expect(zh[0].lines == AssistantConsentCopy.sentLines(.us, "zh-Hans"))
         #expect(zh[3].lines == [AssistantConsentCopy.keptFor("zh-Hans").value])
         #expect(zh[4].lines == [AssistantConsentCopy.canBeWrong("zh-Hans").value])
         #expect(zh[5].lines == ["同意之前请看：", "到了美国怎么保护"])

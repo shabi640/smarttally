@@ -27,6 +27,7 @@ enum MockupScreensU7 {
         MockupScreen(id: "16b-settings-more") { router, context in
             try? MockupFixture.seedPowerPlan(context: context)
             AssistantConsentStore.set(.granted, now: MockupFixture.now)
+            AssistantConsentStore.setCardRev(AssistantConsentStore.latestCardRev)   // 代表在 1.1 里点过新卡的人（下一版 · 截图记账：不然对掌柜说话会先出「再摆」卡）
             SettingsConsentToggle.reset()
             SettingsPage.pendingScrollToBottom = true
             openSettings(router)
@@ -43,6 +44,7 @@ enum MockupScreensU7 {
         MockupScreen(id: "16b-settings-online") { router, context in
             try? MockupFixture.seedPowerPlan(context: context)
             AssistantConsentStore.set(.granted, now: MockupFixture.now)
+            AssistantConsentStore.setCardRev(AssistantConsentStore.latestCardRev)   // 代表在 1.1 里点过新卡的人（下一版 · 截图记账：不然对掌柜说话会先出「再摆」卡）
             SettingsPage.pendingScrollToLedger = true
             openSettings(router)
         },
@@ -85,6 +87,7 @@ enum MockupScreensU7 {
         // F1 自检（稿图没有）：72 联网了的那两句
         MockupScreen(id: "72-about-online") { router, _ in
             AssistantConsentStore.set(.granted, now: MockupFixture.now)
+            AssistantConsentStore.setCardRev(AssistantConsentStore.latestCardRev)   // 代表在 1.1 里点过新卡的人（下一版 · 截图记账：不然对掌柜说话会先出「再摆」卡）
             openSettings(router)
             router.push(.about)
         },

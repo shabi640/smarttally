@@ -71,8 +71,8 @@ struct AIW5bHelpGapsTests {
         #expect(en.contains("shows \(shown) rows") && en.contains("expands in place to \(most)") && en.contains("more than \(most) also gets See all"),
                 "\(en)")
         // 限定商户按名字里包含这几个字找（`SearchQuery.matches` / `LedgerRowMatcher`）：不认错别字。
-        #expect(zh.contains("「星巴克臻选」") && zh.contains("名字打错了就找不到"), "\(zh)")
-        #expect(en.contains("\"Starbucks Reserve\"") && en.contains("a misspelt name finds nothing"), "\(en)")
+        #expect(zh.contains("「街角咖啡二店」") && zh.contains("名字打错了就找不到"), "\(zh)")
+        #expect(en.contains("\"Corner Café Two\"") && en.contains("a misspelt name finds nothing"), "\(en)")
     }
 
     /// 快捷指令交给 App 的进店页 / 草稿等 10 分钟（`DraftHandoffRouter.ttl`）。
@@ -83,7 +83,7 @@ struct AIW5bHelpGapsTests {
         let scanZh = Self.allText("shortcuts.scan", "zh-Hans"), scanEn = Self.allText("shortcuts.scan", "en")
         #expect(scanZh.contains("草稿在 App 里等 \(minutes) 分钟") && scanEn.contains("waits in the app for \(minutes) minutes"), "\(scanZh)\n\(scanEn)")
         // 截到控制中心 / 状态栏：什么都不记，给「打开 App 手动记一笔」（`DraftAudit.nonPaymentCaptureReason` → `SmartLedgerImageIntent`）。
-        #expect(scanZh.contains("截到的可能是控制中心或系统界面") && scanZh.contains("「打开 App 手动记一笔」"), "\(scanZh)")
+        #expect(scanZh.contains("这张截图里没有付款信息") && scanZh.contains("「打开 App 手动记一笔」"), "\(scanZh)")
         #expect(scanEn.contains("Control Centre") && scanEn.contains("saves nothing"), "\(scanEn)")
     }
 

@@ -154,10 +154,9 @@ struct ItemsScreenModel: Equatable {
 
     /// RULES 纸条（22 屏 `pnote` 原句；英文照 i18n-en-2.js，弯引号换直引号）与加粗的那个词。
     static func rules(lang: String = AppLanguage.current) -> (text: String, bold: String) {
-        let n = StreetSlot.allCases.count
         return lang.hasPrefix("zh")
-            ? ("位置就这 \(n) 个，不会越堆越多。天上每个月一件应季的，告示的周题完成一周亮一段，亮满才进目录；其他的靠章、封、满月攒到数。挣到过的都能换着挂。", "天上")
-            : ("Just \(n) spots, so nothing piles up. The sky item changes monthly: finish the weekly task and it lights one segment; fully lit, it joins the catalog. Everything else unlocks with stamps, seals and full months. Anything you've earned can go back up any time.", "sky item")
+            ? ("天上每个月一件应季的，告示的周题完成一周亮一段，亮满才进目录；其他的靠章、封、满月攒到数。挣到过的都能换着挂。", "天上")
+            : ("The sky item changes monthly: finish the weekly task and it lights one segment; fully lit, it joins the catalog. Everything else unlocks with stamps, seals and full months. Anything you've earned can go back up any time.", "sky item")
     }
 
     /// 返回头左边的字：从设置（16）进来的写「设置」（稿里设置的子页都这么写，27 / 29 / 57 / 72），

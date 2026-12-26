@@ -409,7 +409,7 @@ final class KeeperAnswerCardModel: Identifiable {
     /// 钱两个方向都有时黑块里分开印的几栏（第四轮 W12 · RULINGS H4-97 · 稿图 174，`AssistantAnswerSplit`）。有它时黑块不印 `big` / `text` /
     /// `note`，印几栏和它自己那行小字（`big`、`note` 这时由出卡的一方给 nil；`text` 照旧留着给按同一份事实对字的读者）。nil = 照旧。
     let split: KeeperAnswerSplit?
-    /// 别的币种（第五轮 R5A · 稿图 187 / 188，`KeeperAnswerOthers`）：大数下面单起一行「另有 €40 · 1 张 · 不和英镑相加」（分栏的卡写在栏下，
+    /// 别的币种（第五轮 R5A · 稿图 187 / 188，`KeeperAnswerOthers`）：大数下面单起一行「另有 €40 · 1 张」（分栏的卡写在栏下，
     /// 这一行不印）；下面的小票主币种的行在前、每个别的币种前面一道小标题（`KeeperAnswerSections`）。nil = 只有一个币种（照旧）。
     /// ⚠️ `big` 与 `text` 里的张数由出卡的一方只算主币种（187 第 1 条）。
     let others: KeeperAnswerOthers?
@@ -564,10 +564,25 @@ final class KeeperConsentCardModel: Identifiable {
     let heldUtterance: String?
     /// 你的答复；nil = 还没答。
     var decision: AssistantConsent?
+    /// 这张卡写的是哪一区（下一版 · 中国内地）：卡上发到哪、留多久、隐私政策那几处字跟它走，点「好，可以」时把这一区记成同意的那一区
+    /// （`KeeperConversation.answerConsent`）。默认 = 显示用的那一区（`KeeperRegion.current`）；转发服务说的一区与同意对不上而重摆的卡（`landRegionChanged`）显式传服务器说的。
+    let region: KeeperRegion
+    /// 点「好，可以」之后要替他做的那件事（POST-1.0 1.8，`SubscribeConsentGate`）：没点过同意的人在订阅页 / 设置 › 订阅上点了「开始订阅」或兑码、
+    /// 被先送来答同意卡时，卡上记着他原本要做哪一件；点「好，可以」之后订阅页一出来就替他按那颗钮。别处摆的卡一律 nil、行为不变。
+    /// 是 `var`：会话流最后一轮已经摆着一张还没答的卡时，这次被送来的人不另摆第二张，把这次要做的事记到那张旧卡上（`SettingsConsentToggle.showCard`）。
+    var then: StoreAction?
+    /// 这是「再摆」的那张卡（下一版 · 截图记账，题 490 / 491 = A）：点过 1.0 的卡、订着、同意的那一区是美国的人，更新后第一次对掌柜说话时摆的
+    /// （`KeeperConversation.submit` 里 `AssistantConsentStore.repromptDue`）。页眉右边换成「新加了一行 · 设置里能关」（`AssistantConsentCopy.tag(reprompt:_:)`，
+    /// 经 `KeeperConsentCardText.tag`）；其余字和第一次摆的美国卡一样。第一次摆的 / 别处摆的（设置、订阅页前、换区重摆）一律 false。
+    let reprompt: Bool
 
-    init(onDeviceReady: Bool, heldUtterance: String? = nil) {
+    init(onDeviceReady: Bool, heldUtterance: String? = nil, region: KeeperRegion = KeeperRegion.current, then: StoreAction? = nil,
+         reprompt: Bool = false) {
         self.onDeviceReady = onDeviceReady
         self.heldUtterance = heldUtterance
+        self.region = region
+        self.then = then
+        self.reprompt = reprompt
     }
 }
 

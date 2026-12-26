@@ -45,7 +45,7 @@ struct ItemsPage: View {
     var body: some View {
         let rules = ItemsScreenModel.rules()
         STPage(full: true) {
-            STBackHeader(back: ItemsScreenModel.backLabel(path: router.path, channel: router.channel),
+            STBackHeader(back: ItemsScreenModel.backLabel(path: router.path, channel: router.backLabelChannel),
                          title: L("街上的东西", "Street items"), tool: "more",
                          onBack: { router.pop() }, onTool: { showMenu = true })
             STSectionHeader(L("挂着的", "Up now"), right: ItemsScreenModel.slotsRight())
@@ -58,9 +58,10 @@ struct ItemsPage: View {
                                 candidates: model.candidates(for: slot)) { pick($0, in: slot) }
             }
             STPaperNote(small: L("RULES · 规则", "RULES"), text: STStripPart(rules.text, bold: [rules.bold]))
+            let tileNames = model.sections.flatMap { $0.tiles.map(\.name) }
             ForEach(model.sections) { section in
                 STSectionHeader(section.title, right: section.right)
-                STItemTiles(items: section.tiles)
+                STItemTiles(items: section.tiles, judgeNames: tileNames)
             }
         }
         .onAppear(perform: reload)

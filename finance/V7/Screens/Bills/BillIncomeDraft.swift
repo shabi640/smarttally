@@ -47,6 +47,7 @@ struct BillNewField: View {
     @Environment(\.stEnglish) private var en
     @Environment(\.stInSheet) private var inSheet
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.stTight) private var tight
 
     /// 值 / 占位字的字号：新建页中文 15、英文 14；改一条那页中英都是 15。
     static func valueSize(english: Bool, newPage: Bool) -> CGFloat { english && newPage ? 14 : 15 }
@@ -62,11 +63,8 @@ struct BillNewField: View {
                 .stType(.mono(9, lh: 1.3, em: en ? 0.12 : 0.18))
                 .foregroundStyle(ST.Color.ink2)
                 .frame(width: 56, alignment: .leading)
-            Text(verbatim: empty ? placeholder : (v ?? ""))
-                .stType(STType.sans(empty ? .medium : .bold, size, lh: 1.3))
-                .foregroundStyle(empty ? ST.Color.ink3 : ST.Color.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+            value(empty ? placeholder : (v ?? ""), type: STType.sans(empty ? .medium : .bold, size, lh: 1.3),
+                  color: empty ? ST.Color.ink3 : ST.Color.ink)
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 .modifier(BillFieldValueClip(on: !newPage))
             if let tag { STTag(tag, style: .ghost) }
@@ -77,6 +75,42 @@ struct BillNewField: View {
         .frame(maxWidth: .infinity)
         .background(bg)
         .stBorder(2, border)
+    }
+
+    /// 值那一行：`\.stTight` 之外 = 原来那一个（一行、放不下缩到 0.8）；320 上放不下折两行（题 619 A · T5）。
+    @ViewBuilder private func value(_ text: String, type: STType, color: Color) -> some View {
+        if tight {
+            BillFieldValueFold(text: text, type: type)
+                .foregroundStyle(color)
+        } else {
+            Text(verbatim: text)
+                .stType(type)
+                .foregroundStyle(color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+    }
+}
+
+/// 320 上固定账单那一格的值：原字号一行放得下 = 一行；放不下原字号折两行（「 · 」后，没有就在空格处；还宽缩到 0.8）。没处可折 = 一行缩到 0.8（原样）。
+private struct BillFieldValueFold: View {
+    let text: String
+    let type: STType
+
+    var body: some View {
+        if let lines = STButtonWrap.split(text, width: { STMeasure.width($0, type) }) {
+            ViewThatFits(in: .horizontal) {
+                Text(verbatim: text).stType(type).lineLimit(1).fixedSize()
+                Text(verbatim: lines.map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }.joined(separator: "\n"))
+                    .stType(type)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(Text(verbatim: text))
+            }
+        } else {
+            Text(verbatim: text).stType(type).lineLimit(1).minimumScaleFactor(0.8)
+        }
     }
 }
 

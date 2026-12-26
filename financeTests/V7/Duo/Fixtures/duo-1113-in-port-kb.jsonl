@@ -1,0 +1,5 @@
+{"src":"1113/shots/probe-in-port-kb.jsonl","seq":1,"t":0.919,"scene":"0E7DBEB0","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[],"occ":[],"hinge":null}
+{"src":"1113/shots/probe-in-port-kb.jsonl","seq":2,"t":1.009,"scene":"0E7DBEB0","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[[0,455.5,669,40,false]],"occ":[[21,215.667,37,58,false],[525,0,144,82,true]],"hinge":null}
+{"src":"1113/shots/probe-in-port-kb.jsonl","seq":3,"t":1.051,"scene":"0E7DBEB0","size":[669,951],"safe":[82,0,34,0],"bar":null,"div":[[0,455.5,669,40,false]],"occ":[[21,215.667,37,58,false],[525,0,144,82,true]],"hinge":"fullyOpen"}
+{"src":"1113/shots/probe-in-port-kb.jsonl","seq":4,"t":1.566,"scene":"0E7DBEB0","size":[669,951],"safe":[82,0,350,0],"bar":null,"div":[[0,455.5,669,40,false]],"occ":[[21,215.667,37,58,false],[525,0,144,82,true]],"hinge":"fullyOpen"}
+{"src":"1113/shots/probe-in-port-kb.jsonl","seq":5,"t":1.952,"scene":"0E7DBEB0","size":[669,951],"safe":[82,0,350,0],"bar":null,"div":[[0,455.5,669,40,false]],"occ":[[21,215.667,37,58,false],[525,0,144,82,true]],"hinge":"fullyOpen"}

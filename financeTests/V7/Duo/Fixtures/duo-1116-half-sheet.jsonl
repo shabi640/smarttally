@@ -1,0 +1,5 @@
+{"src":"1116/half-sheet.jsonl","seq":1,"t":1.119,"scene":"47266EAD","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[],"occ":[],"hinge":null}
+{"src":"1116/half-sheet.jsonl","seq":2,"t":1.331,"scene":"47266EAD","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[[455.5,0,40,669,true]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":null}
+{"src":"1116/half-sheet.jsonl","seq":3,"t":1.403,"scene":"47266EAD","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[[455.5,0,40,669,true]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":"partiallyOpen"}
+{"src":"1116/half-sheet.jsonl","seq":4,"t":1.882,"scene":"47266EAD","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[[455.5,0,40,669,true]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":"partiallyOpen"}
+{"src":"1116/half-sheet.jsonl","seq":5,"t":2.124,"scene":"47266EAD","size":[951,669],"safe":[0,0,34,84],"bar":"trailing","div":[[455.5,0,40,669,true]],"occ":[[677.333,21,58,37,false],[867,0,84,124,true]],"hinge":"partiallyOpen"}

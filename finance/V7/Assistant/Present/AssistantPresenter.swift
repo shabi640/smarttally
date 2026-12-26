@@ -164,7 +164,7 @@ final class AssistantPresenter {
     /// 钱两个方向都有时（`byDir` 不空，第四轮 W12 · RULINGS H4-97 · 稿图 174）：黑块里分开印几栏（`AssistantAnswerSplit`），
     /// 不印带符号相加的大数、不印口径小字；那一句照旧留在模型里（不上屏），卡底、小票、「看全部」都不变。
     /// 别的币种（第五轮 R5A · 稿图 187 / 188，`AssistantAnswerCurrencies.receiptsCard`）：大数和那一句的张数只算主币种；别的币种不再接在那一句后面，
-    /// 单起一行（稿图 187「另有 €40 · 1 张 · 不和英镑相加」；分栏的卡写在栏下，188「另有 ¥5,000 · 1 笔」）；下面的行主币种在前、别的币种排在后面（截前 20 行之前先排，
+    /// 单起一行（稿图 187「另有 €40 · 1 张」；分栏的卡写在栏下，188「另有 ¥5,000 · 1 笔」）；下面的行主币种在前、别的币种排在后面（截前 20 行之前先排，
     /// 主币种的行先占位）。欠条那两栏的卡（190）小标题换成「IOU · 11 月新挂的」（`AssistantAnswerSplit.iouTitle`；返回里的 `title` 不变）。
     private func answerCard(hits: AssistantReceiptHits, totals: [AssistantMoneyTotal], byDir: [AssistantDirTotal], title: String,
                             filter: AssistantFilter, ctx: AssistantToolContext) -> KeeperAnswerCardModel {
@@ -438,8 +438,12 @@ final class AssistantPresenter {
             if case .trend = route, let card = latestTrendCard() {
                 AssistantPrefill.trend = AssistantPrefill.Trend(share: card.data.share, excludeFixed: card.data.excludeFixed)
             }
-            if let channel { router.go(channel) }
-            router.push(route)
+            if let channel {
+                router.go(channel)
+                router.push(route)
+            } else {
+                router.pushCarried(route)           // 没点名频道 = 会话流里掌柜带去的页：两格时压进掌柜栈、开在 App 格（Duo 契约 §3.2，G1-3）
+            }
         case .channel(let ch):
             router.go(ch)
         case .sheet(let sheet):

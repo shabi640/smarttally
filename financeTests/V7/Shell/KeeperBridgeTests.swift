@@ -65,7 +65,7 @@ struct KeeperBridgeTests {
         let bridge = KeeperBridge(presentsAsAvailable: true)
         #expect(bridge.showsAvailable)
         #expect(!bridge.isAvailable)
-        #expect(bridge.placeholder == KeeperBridge.defaultPlaceholder)   // 同稿图：「跟掌柜说一句：星巴克 32」
+        #expect(bridge.placeholder == KeeperBridge.defaultPlaceholder)   // App 里 2026-12-16 起是「跟掌柜说一句：咖啡 32」，稿图仍是星巴克
         bridge.route(.unavailable, said: "星巴克 32", router: AppRouter())
         #expect(bridge.placeholder == KeeperBridge.outLine)              // 真按下去照实说
     }

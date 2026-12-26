@@ -82,7 +82,7 @@ enum STMoney {
         number(abs(value), fractionDigits: digits)
     }
 
-    /// 「≈ 只是参考」的折算（25 屏「≈ £310」「≈ £2.6」）：≥ 100 取整，否则一位小数、去掉「.0」。
+    /// 「≈」的折算（25 屏「≈ £310」「≈ £2.6」）：≥ 100 取整，否则一位小数、去掉「.0」。
     static func approx(_ value: Double, _ code: String) -> String {
         let a = abs(value)
         if a >= 100 { return "≈ " + whole(value, code) }

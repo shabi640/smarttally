@@ -13,6 +13,7 @@
 //  .rc .t .stamp.s2 { border-color: #6F8A00; color: #3A4A00; background: --lime; rotate(6deg); margin: 0 0 0 -6px }
 //  .rc .bar { margin-top: 10px; height: 8px; background: #E5E3DA }  .bar i { background: #000 }
 //  .rc .meta { flex; space-between; font: 400 10px/1.6 mono; color: #555; margin-top: 4px }
+//  App 里补的一档（下一版 · 小屏 R2-2，设计答复，所有者已点头）：两段 + 12 一行放不下就上下叠、都靠左（`STMetaRow`，见文件末尾）；放得下的行原样（逐点同 `STFlexRow(gap: 0)`）
 //  .rc .mapwrap { margin: 2px 0 8px; border-width: 2px }（顶上的小地图：top）
 //  白天：.rc { box-shadow: inset 0 0 0 2px --black; background: #FFFFFF }（不然和纸底粘在一起）；弹层里同
 //  弹层里：.sheet .rc { margin-top: 12px }（读 `\.stInSheet`；U8 48 实拍对过 12）
@@ -22,6 +23,8 @@
 //  没有自动外边距 ⇒ 第一枚在 TOTAL 与（第二枚 + 金额）之间居中，第二枚紧贴金额（右缘 = 金额左缘）（11 屏「已 结」「守 住」）。
 //  App 里补的点按（稿图没有交互）：行可长按出菜单（`rowMenu`，65 鞋盒「写一句报税备注」）；合计行可点（`onTapTotal`，65 展开 / 收起）。
 //  App 里补的一枚标：页眉左边那串字后面（`headTag`，M3：04 补收的日结单「补收」/ LATE；稿图没画，默认 nil 原样不变）。
+//  下一版 · 小屏（设计 DA §3 M1，所有者已点头；先只在窄屏 = 窗口宽 < 402，小屏这一轮起所有宽都生效，402 上 11 屏章离金额由约 1 改 6）：合计行里只有一枚章的那种，章（连同它歪着的外框）离金额、离左边的字至少 6；
+//  不够先把章里的字距收到 .08em、再把章整体缩到 0.85、再不行章挪到金额上面一行靠右（`STTotalStampRow`，`STStampFit`）。
 //
 
 import SwiftUI
@@ -115,9 +118,9 @@ struct STReceipt<Top: View, Extra: View>: View {
                     .padding(.top, 10)
             }
             ForEach(Array(meta.enumerated()), id: \.offset) { _, m in
-                STFlexRow(gap: 0) {
-                    STRich.plain(m.0).stType(.mono(10, lh: 1.6)).stMinContentWidth(STMeasure.minContent(m.0, .mono(10, lh: 1.6)))
-                    STRich.plain(m.1).stType(.mono(10, lh: 1.6)).stMinContentWidth(STMeasure.minContent(m.1, .mono(10, lh: 1.6)))
+                STMetaRow {
+                    STReceiptMetaSegment(text: m.0).stMinContentWidth(STMeasure.minContent(m.0, STReceiptMetaSegment.style))
+                    STReceiptMetaSegment(text: m.1).stMinContentWidth(STMeasure.minContent(m.1, STReceiptMetaSegment.style))
                 }
                 .foregroundStyle(ST.Color.hex(0x555555))
                 .padding(.top, 4)
@@ -178,29 +181,91 @@ struct STReceipt<Top: View, Extra: View>: View {
     }
 
     /// 合计行（.t）：上 2px 黑虚线，左 TOTAL，右 Anton 24 的金额；章盖在中间（见文件头「合计行两枚章」）。
-    private func totalRow(_ total: (String, String)) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 0) {
-            Text(verbatim: total.0)
-                .stType(.mono(11, bold: true, lh: 1.6, em: en ? 0.06 : 0.1))
-                .fixedSize()
-            Spacer(minLength: 0)
-            if let stamp {
-                STReceiptStamp(text: stamp, size: 13, lime: stampLime).rotationEffect(.degrees(-8))
-                Spacer(minLength: 0)
-                if let stamp2 {
-                    // margin-left: -6px：往左压 6、布局宽少 6 ⇒ 右缘正好贴着金额
-                    STReceiptStamp(text: stamp2, size: 13, s2: true).rotationEffect(.degrees(6)).padding(.leading, -6)
-                }
+    /// 只有一枚章的（所有宽）：章离金额、离左边的字至少 6（`STTotalStampRow`，M1）；其余照旧。
+    /// 放得下的那一步（字距 .3em）和 `plainTotalRow` 逐点一样；402 上 11 屏「HELD / 守住」章原来离金额约 1，现在 6（所有者 501–508 题之外的小屏轮，总控表二）。
+    @ViewBuilder private func totalRow(_ total: (String, String)) -> some View {
+        if let stamp, stamp2 == nil {
+            STTotalStampRow(label: total.0, amount: total.1, stamp: stamp, lime: stampLime, english: en)
+        } else {
+            plainTotalRow(total)
+        }
+    }
+
+    /// 第二枚章（.s2，转 6°）右边离金额要留的空：6 + 歪出去的那一截。
+    static func stamp2Gap(_ text: String) -> CGFloat {
+        let w = STStampFit.width(text: text, size: 13, em: STStampFit.normalEm)
+        return STStampFit.sideGap(width: w, height: STStampFit.height(size: 13), degrees: 6)
+    }
+
+    /// 合计行（两枚章 / 没有章）。放得下 = 原来那一行（一个像素不变）；放不下（位数多，宽一）：章（有的话）挪到上面一行靠右、TOTAL 和金额在下面一行；
+    /// 金额自己比一行宽就一档一档缩（24 → 22 … 16）。永远不撑宽小票。
+    private func plainTotalRow(_ total: (String, String)) -> some View {
+        ViewThatFits(in: .horizontal) {
+            totalLine(total, size: 24, stacked: false)
+            if stamp != nil { totalLine(total, size: 24, stacked: true) }
+            ForEach(Self.shrunkTotalSizes, id: \.self) { (size: CGFloat) in
+                totalLine(total, size: size, stacked: stamp != nil)
             }
-            // .t b 没写 letter-spacing ⇒ 继承 .t 的 .1em —— CSS 里 em 在声明处（11px）算成 1.1px 再往下继承，
-            // 所以 24px 的金额字距是 1.1px，不是 2.4（稿图实测：金额比不带字距宽 ~6.6pt）
-            Text(verbatim: total.1)
-                .stType(.display(24, lh: 1, em: (en ? 0.06 : 0.1) * 11 / 24))
-                .fixedSize()
         }
         .padding(.top, 2 + 7)
         .overlay(alignment: .top) { STDashLine(color: ST.Color.hex(0x000000), width: 2) }
         .padding(.top, 8)
+    }
+
+    static var shrunkTotalSizes: [CGFloat] { [22, 20, 18, 16] }
+
+    private func totalLabel(_ label: String) -> some View {
+        Text(verbatim: label)
+            .stType(.mono(11, bold: true, lh: 1.6, em: en ? 0.06 : 0.1))
+            .fixedSize()
+    }
+
+    private func totalAmount(_ text: String, size: CGFloat) -> some View {
+        // .t b 没写 letter-spacing ⇒ 继承 .t 的 .1em —— CSS 里 em 在声明处（11px）算成 1.1px 再往下继承，
+        // 所以 24px 的金额字距是 1.1px，不是 2.4（稿图实测：金额比不带字距宽 ~6.6pt）
+        Text(verbatim: text)
+            .stType(.display(size, lh: 1, em: (en ? 0.06 : 0.1) * 11 / size))
+            .fixedSize()
+    }
+
+    @ViewBuilder private func totalLine(_ total: (String, String), size: CGFloat, stacked: Bool) -> some View {
+        if stacked, let stamp {
+            // 章转了角、外框上下比布局框多出一截（宽二）：叠开之后章（连歪出去的角）和下面的大数之间留 4，上面离虚线也让出这一截，不碰
+            let over = STReceiptStampStack.verticalOverhang(stamp: stamp, stamp2: stamp2)
+            VStack(alignment: .leading, spacing: over + STReceiptStampStack.gap) {
+                HStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    STReceiptStamp(text: stamp, size: 13, lime: stampLime).rotationEffect(.degrees(-8))
+                    if let stamp2 {
+                        STReceiptStamp(text: stamp2, size: 13, s2: true).rotationEffect(.degrees(6)).padding(.leading, -6)
+                            .padding(.trailing, Self.stamp2Gap(stamp2))
+                    }
+                }
+                .padding(.top, over)
+                HStack(alignment: .firstTextBaseline, spacing: 0) {
+                    totalLabel(total.0)
+                    Spacer(minLength: 0)
+                    totalAmount(total.1, size: size)
+                }
+            }
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                totalLabel(total.0)
+                Spacer(minLength: 0)
+                if let stamp {
+                    STReceiptStamp(text: stamp, size: 13, lime: stampLime).rotationEffect(.degrees(-8))
+                    Spacer(minLength: 0)
+                    if let stamp2 {
+                        // margin-left: -6px：往左压 6、布局宽少 6 ⇒ 右缘正好贴着金额（稿图的样子：歪着的外框右下角压到金额的「£」上，实拍 402 离 ≈ −1）。
+                        // 小屏这一轮（总控表二第 8 项，11 屏 HELD / 守住）：章连同歪出去的那一截离金额至少 6（`STStampFit.sideGap`，同单枚章那一支的 M1）：右边多留这么多空，
+                        // 第一枚章在 TOTAL 与它之间居中，跟着左挪几点
+                        STReceiptStamp(text: stamp2, size: 13, s2: true).rotationEffect(.degrees(6)).padding(.leading, -6)
+                            .padding(.trailing, Self.stamp2Gap(stamp2))
+                    }
+                }
+                totalAmount(total.1, size: size)
+            }
+        }
     }
 }
 
@@ -258,11 +323,11 @@ struct STReceiptHeadRow: View {
         }
     }
 
-    /// 原来那一行（kit.css `.rc .h`：space-between）。
+    /// 原来那一行（kit.css `.rc .h`：space-between）。窄屏上放不下时左段完整、右段另起一行靠右（`STHeadSplit`，DA R1）。
     private var plain: some View {
-        HStack(spacing: 8) {
+        STHeadSplit {
             Text(verbatim: head ?? "").lineLimit(1)
-            Spacer(minLength: 0)
+        } right: {
             Text(verbatim: headR ?? "").lineLimit(1).fixedSize()
         }
     }
@@ -275,11 +340,13 @@ struct STReceiptStamp: View {
     var lime: Bool = false
     /// 第二枚（.s2）：荧光黄底 + #6F8A00 边 + #3A4A00 字
     var s2: Bool = false
+    /// 字距（`.stamp { letter-spacing: .3em }`）；窄屏上放不下时收到 .08em（M1，见 `STStampFit`）。
+    var em: CGFloat = STStampFit.normalEm
 
     var body: some View {
         let c: Color = s2 ? ST.Color.hex(0x6F8A00) : (lime ? ST.Color.hex(0x6F8A00) : ST.Color.orange)
         Text(verbatim: text)
-            .stType(.sans(.black, size, lh: 1, em: 0.3))
+            .stType(.sans(.black, size, lh: 1, em: em))
             .foregroundStyle(s2 ? ST.Color.hex(0x3A4A00) : c)
             .fixedSize()
             .padding(.top, 8)
@@ -304,5 +371,250 @@ struct STMapWrap<Content: View>: View {
             // 小票里：margin 2px 0 8px —— 上面那 2 和小票头的 margin-bottom 6 折叠掉了（稿里 top 总跟在头后面），这里只留下 8
             .padding(.bottom, inReceipt ? 8 : 0)
             .stDefaultMargin(top: inReceipt ? 0 : 10)
+    }
+}
+
+/// 小票底那一行（`.rc .meta`）的一段字（`STMetaRow` 的一个子视图）。
+/// 下一版 · 小屏 R2-2b（设计 DA §3 R2 末条，所有者已点头）：叠成两行后某一段自己还比一行宽，那一段只在「 · 」后折（W1，`STFoldText`：一行放得下 = 原来那个 `Text`；读屏标签 = 原句）。
+/// 所有宽都这么办（`wideJudged: true`：402 及更宽系统折得合规 / 判不准留原视图，一行放得下和裸 `STRich.plain(字).stType(…)` 逐点一样）。
+struct STReceiptMetaSegment: View {
+    var text: String
+
+    /// 小票底那一行的字样（`.rc .meta`：mono 10 / 行高 1.6）。
+    static let style = STType.mono(10, lh: 1.6)
+
+    var body: some View {
+        STFoldText(text, style: Self.style, wideJudged: true, original: STRich.plain(text).stType(Self.style))
+    }
+}
+
+/// 小票底那一行（.rc .meta）的排法：左右两段各是一整块，不在段里面折。
+/// · 左段理想宽 + 12 + 右段理想宽 ≤ 这一行的宽 ⇒ 一行：左段靠左、右段靠右 —— 这条路**直接交给 `STFlexRow(gap: 0)`**（同一个实例的同两个函数），
+///   位置与高度和换排法之前逐点一样（放得下时 STFlexRow 按理想宽排开、多的空隙平分在两段之间）；
+/// · 放不下 ⇒ 上下两行、都靠左、左段在上，两行之间不另加空；某一段自己还比一行长：窄屏上只在「 · 」后折（`STReceiptMetaSegment`，R2-2b），402 及更宽照常在自己的宽里折行；
+/// · 判据只看这一行有多宽，不看机型；只有一段的行（另一段是空串，理想宽 ≈ 0.008，只剩句尾那个隐形的 greedyTail）不受影响，照旧一行。
+/// 量两段理想宽用 `sizeThatFits(.unspecified)`（同 `STFlexRow.widths`）。没给宽（nil）= 照 STFlexRow 报理想宽，不叠。
+/// 两段上的 `stMinContentWidth` 照旧留着：只有一段的行（另一段空串）走 STFlexRow 的收窄那条路时要靠它，不报就不能收窄。
+/// 下一版 · 小屏（图表框两段，`STChartBox` 头那一行，设计 DA §5 51 英 + §4 #12）也用同一个判法：两段之间至少留的空做成参数 `gap`（默认 12 = 小票底那一行的；图表框也是 12），
+/// 判据仍只看这一行有多宽。
+struct STMetaRow: Layout {
+    /// 两段之间至少留的空（设计 R2-2：左 + 12 + 右）。
+    static let minGap: CGFloat = 12
+    /// 理想宽不超过它的一段当作空段（一个真字符的宽 ≥ 5，空串只剩 0.008 的隐形尾巴）。
+    static let emptyWidth: CGFloat = 1
+
+    /// 两段之间至少留的空；默认 `minGap`。
+    var gap: CGFloat = STMetaRow.minGap
+
+    /// 叠不叠：两段都有字，且 左 + gap + 右 > 行宽。刚好等于 = 放得下，不叠。
+    static func stacks(left: CGFloat, right: CGFloat, width: CGFloat, gap: CGFloat = minGap) -> Bool {
+        guard left > emptyWidth, right > emptyWidth else { return false }
+        let need: CGFloat = left + gap + right
+        return need > width
+    }
+
+    /// 放得下那条路里 `STFlexRow` 的 gap：小票底那一行是 0（`.rc .meta` 没写间隔）；黑块底行是 10（`.blk .cap { gap: 10px }`）、电力条底行 0。
+    /// 它只管放得下时的排法（照原来一个像素不变）；叠不叠的判据仍是 `gap`（≥ 12）。
+    var flexGap: CGFloat = 0
+
+    /// 放得下那条路：现状的排法（`.rc .meta` 原来就是 `STFlexRow(gap: 0)`）。
+    private var flex: STFlexRow { STFlexRow(gap: flexGap) }
+
+    /// 叠 ⇒ 每段的提议宽（= 行宽）；不叠 ⇒ nil。
+    private func stackedWidth(_ width: CGFloat?, _ subviews: Subviews) -> CGFloat? {
+        guard let width, subviews.count == 2 else { return nil }
+        let left = subviews[0].sizeThatFits(.unspecified).width
+        let right = subviews[1].sizeThatFits(.unspecified).width
+        return Self.stacks(left: left, right: right, width: width, gap: gap) ? width : nil
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let w = stackedWidth(proposal.width, subviews) else {
+            return flex.sizeThatFits(proposal: proposal, subviews: subviews, cache: &cache)
+        }
+        let p = ProposedViewSize(width: w, height: nil)
+        var h: CGFloat = 0
+        for sv in subviews { h += sv.sizeThatFits(p).height }
+        return CGSize(width: w, height: h)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let w = stackedWidth(bounds.width, subviews) else {
+            flex.placeSubviews(in: bounds, proposal: proposal, subviews: subviews, cache: &cache)
+            return
+        }
+        let p = ProposedViewSize(width: w, height: nil)
+        var y = bounds.minY
+        for sv in subviews {
+            sv.place(at: CGPoint(x: bounds.minX, y: y), anchor: .topLeading, proposal: p)
+            y += sv.sizeThatFits(p).height
+        }
+    }
+}
+
+// MARK: - 下一版 · 小屏：合计行的章不压字（M1）
+
+/// 章（`.rc .stamp`）离旁边的字的规矩（设计 DA §3 M1：章连同它歪着的外框离金额、离旁边的字至少 6），纯函数，单测钉。
+enum STStampFit {
+    /// 章离金额、离左边的字至少留的空（外框算上歪出去的那一截）。
+    static let minGap: CGFloat = 6
+    /// 常态字距（`.stamp { letter-spacing: .3em }`）与放不下时收到的字距。
+    static let normalEm: CGFloat = 0.3
+    static let tightEm: CGFloat = 0.08
+    /// 放不下再缩到的整体比例。
+    static let smallScale: CGFloat = 0.85
+    /// 章的内边距（`STReceiptStamp`：左 13 + 右 11；上下各 8）。
+    static let padX: CGFloat = 13 + 11
+    static let padY: CGFloat = 8 + 8
+
+    /// 章自己（不转）的宽 / 高：字宽（CoreText，含每个字后面的字距）+ 内边距。
+    static func width(text: String, size: CGFloat, em: CGFloat, scale: CGFloat = 1) -> CGFloat {
+        (STMeasure.width(text, .sans(.black, size, lh: 1, em: em)) + padX) * scale
+    }
+    static func height(size: CGFloat, scale: CGFloat = 1) -> CGFloat { (size + padY) * scale }
+
+    /// 章转 `degrees` 度之后，外框左右两边各比不转时多出来的宽。
+    static func overhang(width w: CGFloat, height h: CGFloat, degrees: Double) -> CGFloat {
+        let t = abs(degrees) * .pi / 180
+        return max(0, (w * CGFloat(cos(t)) + h * CGFloat(sin(t)) - w) / 2)
+    }
+
+    /// 章两边各要留的空 = 6 + 歪出去的那一截。
+    static func sideGap(width w: CGFloat, height h: CGFloat, degrees: Double) -> CGFloat {
+        minGap + overhang(width: w, height: h, degrees: degrees)
+    }
+}
+
+/// 把里面的视图按 `scale` 缩小（布局的大小也跟着缩；视图自己用 `.scaleEffect(scale, anchor: .topLeading)` 画）。首 / 末行基线跟着缩。
+struct STScaledBox: Layout {
+    var scale: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let s = subviews.first else { return .zero }
+        let size = s.sizeThatFits(.unspecified)
+        return CGSize(width: size.width * scale, height: size.height * scale)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, anchor: .topLeading, proposal: .unspecified)
+    }
+
+    func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize,
+                           subviews: Subviews, cache: inout ()) -> CGFloat? {
+        guard guide == .firstTextBaseline || guide == .lastTextBaseline, let s = subviews.first else { return nil }
+        return bounds.minY + s.dimensions(in: .unspecified)[guide] * scale
+    }
+}
+
+/// 窄屏上合计行（`.t`）里只有一枚章的那种：左 TOTAL 一类的字、章、右金额（Anton 24）。
+/// 梯子（每一步都量「一行放不放得下」，放得下就停在这一步；章两边各留 6 + 歪出去的那一截）：
+/// ① 原样（字距 .3em，章在两边之间居中）② 章里字距收到 .08em ③ 再把章整体缩到 0.85 ④ 还不行：章挪到金额上面一行靠右（用 ③ 的样子）。
+/// 放得下 ① = 和 `plainTotalRow` 逐点一样（`Spacer(minLength: 0)` 换成 `minLength` 个空，空够大时平分的位置不变）。
+struct STTotalStampRow: View {
+    var label: String
+    var amount: String
+    var stamp: String
+    var lime: Bool
+    var english: Bool
+
+    private static let stampSize: CGFloat = 13
+    private static let angle: Double = -8
+
+    private var labelType: STType { .mono(11, bold: true, lh: 1.6, em: english ? 0.06 : 0.1) }
+    private var amountType: STType { .display(24, lh: 1, em: (english ? 0.06 : 0.1) * 11 / 24) }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            row(em: STStampFit.normalEm, scale: 1)
+            row(em: STStampFit.tightEm, scale: 1)
+            row(em: STStampFit.tightEm, scale: STStampFit.smallScale)
+            stacked(em: STStampFit.tightEm, scale: STStampFit.smallScale)
+        }
+        .padding(.top, 2 + 7)
+        .overlay(alignment: .top) { STDashLine(color: ST.Color.hex(0x000000), width: 2) }
+        .padding(.top, 8)
+    }
+
+    private func labelView() -> some View { Text(verbatim: label).stType(labelType).fixedSize() }
+    private func amountView() -> some View { Text(verbatim: amount).stType(amountType).fixedSize() }
+
+    @ViewBuilder private func stampView(em: CGFloat, scale: CGFloat) -> some View {
+        if scale == 1 {
+            STReceiptStamp(text: stamp, size: Self.stampSize, lime: lime, em: em)
+                .rotationEffect(.degrees(Self.angle))
+        } else {
+            STScaledBox(scale: scale) {
+                STReceiptStamp(text: stamp, size: Self.stampSize, lime: lime, em: em).scaleEffect(scale, anchor: .topLeading)
+            }
+            .rotationEffect(.degrees(Self.angle))
+        }
+    }
+
+    private func row(em: CGFloat, scale: CGFloat) -> some View {
+        let w = STStampFit.width(text: stamp, size: Self.stampSize, em: em, scale: scale)
+        let h = STStampFit.height(size: Self.stampSize, scale: scale)
+        let gap = STStampFit.sideGap(width: w, height: h, degrees: Self.angle)
+        return HStack(alignment: .firstTextBaseline, spacing: 0) {
+            labelView()
+            Spacer(minLength: gap)
+            stampView(em: em, scale: scale)
+            Spacer(minLength: gap)
+            amountView()
+        }
+    }
+
+    /// 叠开后：章在上、TOTAL 和金额在下。章歪出去的角碰不到金额（英镑那套：金额不比章宽）= 宽二之前的排法（章和大数隔 4、上面不另让），一个像素不变（收尾）；
+    /// 金额比章长（位数多），章左下那一角压到数上 ⇒ 照宽二：章上下各让出歪出去的那一截，和大数之间再留 4。
+    private func stacked(em: CGFloat, scale: CGFloat) -> some View {
+        let w = STStampFit.width(text: stamp, size: Self.stampSize, em: em, scale: scale)
+        let h = STStampFit.height(size: Self.stampSize, scale: scale)
+        let roomy = !STReceiptStampStack.keepsPlainSpacing(stampWidth: w, stampHeight: h, amountWidth: STMeasure.width(amount, amountType), degrees: Self.angle)
+        let over = roomy ? STReceiptStampStack.verticalOverhang(stamp: stamp, stamp2: nil) * scale : 0
+        return VStack(alignment: .trailing, spacing: over + STReceiptStampStack.gap) {
+            stampView(em: em, scale: scale).padding(.top, over)
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                labelView()
+                Spacer(minLength: 0)
+                amountView()
+            }
+        }
+    }
+}
+
+/// 合计行两枚 / 一枚章叠到上一行时章和大数之间的空（宽二，纯函数）。
+enum STReceiptStampStack {
+    /// 叠开后章（连歪出去的角）和下面大数之间的空。
+    static let gap: CGFloat = 4
+
+    /// 大数（Anton 24 / 行高 1）数字顶离行盒顶的空：行盒 24 = 上下各裁掉半个行距，基线 = 28.23 − 6.07，大写数字高 20.6 ⇒ 1.5。
+    static let glyphInset: CGFloat = 1.5
+    /// 章的角离大数 / 离虚线至少要有的空（看得见的距离）。
+    static let minClear: CGFloat = 1
+    /// 章上面离虚线的空（`STTotalStampRow` / `plainTotalRow` 的 `padding(.top, 2 + 7)` 减掉虚线的 2）。
+    static let dashClear: CGFloat = 7
+
+    /// 单枚章（转 `degrees` 度、右缘和金额的右缘对齐）叠在金额上面时，宽二之前那种排法（章和大数隔 4、章上面不另让）够不够：
+    /// 章最低那一角在金额左缘上方的下沉量（左端在 −w/2，金额只伸到 w/2 − A）+ 章上缘最高那一角离虚线，两处看得见的距离都 ≥ `minClear` = 够（收尾，纯函数）。
+    static func keepsPlainSpacing(stampWidth w: CGFloat, stampHeight h: CGFloat, amountWidth a: CGFloat, degrees: Double) -> Bool {
+        let t = degrees * .pi / 180
+        let s = CGFloat(sin(t)), c = CGFloat(cos(t))
+        func dip(_ px: CGFloat) -> CGFloat { px * s + h / 2 * (c - 1) }
+        let left = max(-w / 2, w / 2 - a)
+        let below = max(dip(left), dip(w / 2))
+        let above = abs(s) * w / 2 + h / 2 * (c - 1) // 上缘最高的那一角（和下缘最低的那一角一样多）
+        let bottomClear = gap + glyphInset - below
+        let topClear = dashClear - above
+        return bottomClear >= minClear - 0.001 && topClear >= minClear - 0.001
+    }
+
+    /// 一枚（或两枚）章转了角之后，外框上下各比布局框多出来的高（取大的那枚）。
+    static func verticalOverhang(stamp: String, stamp2: String?) -> CGFloat {
+        let h = STStampFit.height(size: 13)
+        func over(_ text: String, _ degrees: Double) -> CGFloat {
+            let w = STStampFit.width(text: text, size: 13, em: STStampFit.normalEm)
+            let t = abs(degrees) * .pi / 180
+            return max(0, (w * CGFloat(sin(t)) + h * CGFloat(cos(t)) - h) / 2)
+        }
+        return max(over(stamp, -8), stamp2.map { over($0, 6) } ?? 0)
     }
 }

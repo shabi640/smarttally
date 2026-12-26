@@ -4,8 +4,8 @@
     "NSCameraUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take a photo of the receipt to keep in Warranties." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍下发票，留在保修柜里。" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take a photo to attach to a receipt or warranty item." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "拍一张照片，附在小票或保修件上。" } }
       }
     },
     "NSMicrophoneUsageDescription" : {
@@ -18,8 +18,8 @@
     "NSPhotoLibraryUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pick a receipt photo to keep in Warranties." } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选一张发票照片，存进保修柜。" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pick a photo to attach to a receipt or warranty item." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选一张照片，附在小票或保修件上。" } }
       }
     },
     "NSSpeechRecognitionUsageDescription" : {

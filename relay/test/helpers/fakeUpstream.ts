@@ -5,17 +5,27 @@ import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 export const FAKE_API_KEY = 'fake-test-key-NOT-A-REAL-KEY-0000';
+/** 假的千问（阿里云百炼）key：与 FAKE_API_KEY 不同，测试靠它认出「请求到的是哪一个假上游」。 */
+export const FAKE_QWEN_KEY = 'fake-qwen-key-NOT-A-REAL-KEY-1111';
 
 export interface Recorded {
   path: string;
   headers: IncomingHttpHeaders;
   body: Record<string, any>;
+  /** 请求体的原始文本（逐字节对拍用：解析后的 body 看不出键序与空白）。 */
+  raw: string;
 }
 
 export type Script =
   | { kind: 'message'; message: Record<string, any> }
   | { kind: 'http_error'; status: number; body: unknown; headers?: Record<string, string> }
   | { kind: 'stream_error'; error: { type: string; message: string } }
+  /** 第一个事件就是 error 事件（连 message_start 都没有）；`body` 是 error 事件 data 的原文，两种错误体形状都可以写。 */
+  | { kind: 'first_event_error'; body: unknown }
+  /** message_start 之后才来 error 事件；`body` 同上。 */
+  | { kind: 'late_error'; body: unknown }
+  /** 逐个照写的事件（自己造「千问形状」的流：没有签名的 thinking、缓存字段只在 message_delta 里、认不得的块…）。 */
+  | { kind: 'events'; events: Record<string, any>[] }
   | { kind: 'hang' };
 
 export interface FakeUpstream {
@@ -103,7 +113,10 @@ export function toEvents(message: Record<string, any>): Record<string, any>[] {
   return events;
 }
 
-export async function startFakeUpstream(): Promise<FakeUpstream> {
+export async function startFakeUpstream(opts: { apiKey?: string; authMode?: 'both' | 'bearer' | 'x-api-key' } = {}): Promise<FakeUpstream> {
+  const apiKey = opts.apiKey ?? FAKE_API_KEY;
+  /** 认哪种认证头：默认两种都认；`bearer` 只认 Authorization: Bearer；`x-api-key` 只认 x-api-key（探针测两种写法用）。 */
+  const authMode = opts.authMode ?? 'both';
   const calls: Recorded[] = [];
   const queue: Script[] = [];
   let counter: (body: Record<string, any>) => number | Record<string, unknown> = (b) => Math.ceil(JSON.stringify(b).length / 4);
@@ -115,11 +128,13 @@ export async function startFakeUpstream(): Promise<FakeUpstream> {
       const raw = Buffer.concat(chunks).toString('utf8');
       const body = raw ? JSON.parse(raw) : {};
       const path = (req.url ?? '').split('?')[0]!;
-      calls.push({ path, headers: req.headers, body });
+      calls.push({ path, headers: req.headers, body, raw });
 
       const auth = req.headers['authorization'] ?? '';
       const xkey = req.headers['x-api-key'] ?? '';
-      if (auth !== `Bearer ${FAKE_API_KEY}` && xkey !== FAKE_API_KEY) {
+      const bearerOk = auth === `Bearer ${apiKey}`;
+      const xKeyOk = xkey === apiKey;
+      if (!(authMode === 'bearer' ? bearerOk : authMode === 'x-api-key' ? xKeyOk : bearerOk || xKeyOk)) {
         res.writeHead(401, { 'content-type': 'application/json' });
         res.end(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'bad key' } }));
         return;
@@ -152,6 +167,22 @@ export async function startFakeUpstream(): Promise<FakeUpstream> {
       }
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
       const write = (ev: Record<string, any>) => res.write(`event: ${ev.type}\ndata: ${JSON.stringify(ev)}\n\n`);
+      if (script.kind === 'first_event_error') {
+        res.write(`event: error\ndata: ${JSON.stringify(script.body)}\n\n`);
+        res.end();
+        return;
+      }
+      if (script.kind === 'late_error') {
+        write(toEvents(textMessage(''))[0]!);
+        res.write(`event: error\ndata: ${JSON.stringify(script.body)}\n\n`);
+        res.end();
+        return;
+      }
+      if (script.kind === 'events') {
+        for (const ev of script.events) write(ev);
+        res.end();
+        return;
+      }
       if (script.kind === 'stream_error') {
         write(toEvents(textMessage(''))[0]!);
         res.write(`event: error\ndata: ${JSON.stringify({ type: 'error', error: script.error })}\n\n`);

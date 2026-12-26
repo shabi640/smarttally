@@ -27,7 +27,7 @@ enum MockupFixture {
     /// 稿图那一刻：2026-11-24（周二）09:41，本地时区（`StreetClock.calendar.timeZone`）。
     static var now: Date { V7LaunchOptions.mockupNow }
     /// 主币种。
-    static let currency = "GBP"
+    static var currency: String { MockupLongSum.currencyCode }   // 调试口子 `-STLongSum`（MockupLongSum.swift）：Release 恒 "GBP"
     /// SINCE 08.01（01 屏牌子「SINCE 08.01 · 116 天」）。
     static var firstOpenAt: Date { date(2026, 8, 1, 10, 0) }
     /// 种数据用的语言：`-v7Lang` 优先，否则跟 App。
@@ -93,6 +93,21 @@ enum MockupFixture {
         }
     }
 
+    // MARK: - 调试口子（题 342 / 550：长街名的版式）
+
+    /// 启动参数 `-STDebugStreetCurrency <三字母码>`（只在 DEBUG 构建 + 夹具模式下认；Release 恒 nil）：把夹具里那条日元街（25 屏）换成指定币种，
+    /// 拍币种胶囊那一排和 A29-8 牌子上的长街名（STN / BAM / VEF / MGA、SGD / CAD / AUD）。不存盘、只换币种码，金额照旧。
+    static var debugStreetCurrency: String? {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard V7LaunchOptions.isMockupFixture, let i = args.lastIndex(of: "-STDebugStreetCurrency"), args.indices.contains(i + 1) else { return nil }
+        let code = args[i + 1].trimmingCharacters(in: .whitespaces).uppercased()
+        return code.count == 3 && code.allSatisfy({ $0.isLetter }) ? code : nil
+        #else
+        return nil
+        #endif
+    }
+
     // MARK: - 入口
 
     /// 契约入口：按 `defaultLang` 种。
@@ -104,7 +119,9 @@ enum MockupFixture {
     static func seed(into context: ModelContext, lang: String) throws {
         try clearAll(context)
         let builder = MockupBuilder(context: context, zh: lang.hasPrefix("zh"))
+        MockupLongSum.reset()
         builder.build()
+        try MockupLongSum.scaleAll(context)
         try context.save()
     }
 
@@ -114,7 +131,6 @@ enum MockupFixture {
         StreetSettings.homeCurrency = currency
         StreetSettings.closeReminderOn = true
         StreetSettings.boardWeeklyRefreshOn = true
-        StreetSettings.soundOn = true
         StreetSettings.locationOnReceipts = true
         StreetSettings.lateEntryStamps = true
         StreetSettings.firstOpenAt = firstOpenAt
@@ -134,6 +150,7 @@ enum MockupFixture {
         for plan in existing where plan.periodKey == key { context.delete(plan) }
         context.insert(PowerPlan(id: IDs.powerPlanNov, periodKey: key, currencyCode: currency,
                                  amount: 1200, setAt: date(2026, 11, 1, 8, 30), setBy: PowerPlan.setByMe))
+        try MockupLongSum.scaleAll(context)
         try context.save()
     }
 
@@ -176,6 +193,7 @@ enum MockupFixture {
                                   payload: try? JSONEncoder().encode(undo),
                                   entityIDs: [tx.id], awardIDs: [stamp.id, noteStamp.id], undoable: true)
         context.insert(record)
+        try MockupLongSum.scaleAll(context)
         try context.save()
     }
 
@@ -194,6 +212,7 @@ enum MockupFixture {
         StreetSettings.billingDay = 20
         let builder = MockupBuilder(context: context, zh: defaultLang.hasPrefix("zh"))
         try builder.replaceStatementsWithBillingDay20()
+        try MockupLongSum.scaleAll(context)
         try context.save()
     }
 

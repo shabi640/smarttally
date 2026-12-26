@@ -97,6 +97,9 @@ struct RulesPage: View {
     @State private var opened = false
     private let initialRuleID: UUID?
 
+    /// 页面还能不能往下滑（底钮底托要不要画上沿渐隐，`STDock(fades:)`）。
+    @State private var scrollsDown = false
+
     init(editing ruleID: UUID? = nil) { self.initialRuleID = ruleID }
 
     var body: some View {
@@ -113,7 +116,7 @@ struct RulesPage: View {
         let hidden = collapse ? Array(groups.dropFirst(RulesModel.expandedGroups)) : []
         ZStack(alignment: .bottom) {
             STPage(full: true) {
-                STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.channel, lang: lang),
+                STBackHeader(back: KeeperFormat.backLabel(path: router.path, channel: router.backLabelChannel, lang: lang),
                              title: L("掌柜的规则", "Keeper's rules", lang), tool: "plus",
                              onBack: { router.pop() }, onTool: { editing = .new })
                 STBlackBlock(k: h.k, big: h.big, side: h.side, capL: STStripPart(h.capL), capR: STStripPart(h.capR)) {
@@ -133,10 +136,11 @@ struct RulesPage: View {
                 if searching && groups.isEmpty {
                     STNote(L("没有这个商家的规则。按 ＋ 加一条。", "No rule for that place. Tap + to add one.", lang))
                 }
-                // 底下留出 dock 的高（.dock：钮 54 + 离底 30）
-                Color.clear.frame(height: 54 + 30 + 16)
+                // 底下留出 dock 的高（.dock：钮 54 + 离底 30，Duo 24，读 `stPane.dockBottom`）
+                STDockTail()
             }
-            STDock {
+            .stScrollsDown($scrollsDown)
+            STDock(fades: scrollsDown) {
                 STButton(L("加一条 · 商家 → 店", "Add a rule · place → shop", lang), icon: "plus", style: .lime, expand: true) {
                     editing = .new
                 }
@@ -148,6 +152,10 @@ struct RulesPage: View {
                         .id(target)
                 }
             }
+            // Duo 上宿主要铺到条那一列（暗幕连条一起压暗），面板由 `STSheetHost` 自己让开条宽一次（契约 §4）；D4 实测导航栈里的页拿到的是窗口的真安全区
+            // （竖条那一边 84），宿主不横向忽略的话框已经被让掉 84、面板再让 84 就多让一份（D5-NOTES ⑥-5，写法同 `NewShopPage` 的两个宿主）。
+            // 只横向、只 container：手机竖屏横向安全区是 0，这一句不起作用。
+            .ignoresSafeArea(.container, edges: .horizontal)
         }
         .onChange(of: editing) { _, now in if let now { lastEditing = now } }
         .onKeeperDataChange { dataVersion &+= 1 }

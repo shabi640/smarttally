@@ -9,10 +9,10 @@
 //  · 不带任何奖励；不先问「喜不喜欢」；不挂在任何按钮上。关于页的「给个好评」是另一回事：它直接打开商店的写评价页（`AboutInfo.reviewURL`）。
 //
 //  为什么挂在「日结单覆盖层消失」这一个点上：
-//  收摊有五条路会写 `DayClose`（街区大钮 / 纸条 `StreetActions.closeDay`、账本格子 `LedgerHome`、22:00 通知后台收 `EngineWiring`、
-//  小组件 `AppRouter.closeTodayFromWidget`、掌柜聊天 `KeeperEngine`）。除了通知后台那条，其余都会 `router.show(.dayClosed(dayKey:))` 打出日结单，
-//  用户点「好」/「看看街区」/ 地图把它关掉（`router.hideOverlay()`）。挂在这一刻，五条路的计数自然都算上，不用去改任何一条收摊路径；
-//  第 7 天要是从通知后台收的（没有日结单），就等下一次日结单关掉时再请。
+//  收摊有五条路会写 `DayClose`（街区大钮 / 纸条 `StreetActions.closeDay`、账本格子 `LedgerHome`、22:00 通知上的「☾ 收摊 · 打日结单」钮
+//  `AppRouter.closeDayFromNotification`、小组件 `AppRouter.closeTodayFromWidget`、掌柜聊天 `KeeperEngine`）。五条都会 `router.show(.dayClosed(dayKey:))`
+//  （或壳设 `overlay = .dayClosed`）打出日结单，用户点「好」/「看看街区」/ 地图把它关掉（`router.hideOverlay()`）。
+//  挂在这一刻，五条路的计数自然都算上，不用去改任何一条收摊路径。
 //  覆盖层的淡出动画是 0.22 秒（`StreetShell.overlayLayer`），所以等 1 秒再请：动画早走完，用户眼前是平静的街。
 //
 //  ⛔ 「请过」的记号 `askedAtKey`（Date）**不要**加进 `StreetSettings.Key.all`：`resetAll()` 会清 `all` 里的键，清了就可能再请一次。

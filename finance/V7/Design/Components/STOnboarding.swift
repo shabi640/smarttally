@@ -49,12 +49,24 @@ struct STObLead: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        STRich.plain(text)
-            .stType(.sans(.medium, 14, lh: 1.65))
+        STObLeadText(text: text)
             .foregroundStyle(ST.Color.ink2)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .stDefaultMargin(top: 12)
+    }
+}
+
+/// 导语那一段字（500 14 / 1.65）：402 及更宽 = 原来的 `STRich.plain`；窄屏一行放不下时末行不留孤字（W2：一个汉字 / ≤ 6 个字母的词 / 一个金额，把前面那个词，中文前面两个字，带下去；
+/// 设计 DA §3 第一类，compact-switch I A3：53 中「…不用建分类，先记就」/「行。」⇒「…不用建分类，先」/「记就行。」）。
+/// `STFoldText`：折得合规（SE 上「记就行。」）还是原来那个 `Text`；读屏标签 = 原句；`hyphen: .whenSplit`（英文句里有连字符的词，系统没在连字符处断就留原视图）。
+struct STObLeadText: View {
+    let text: String
+
+    private static let style = STType.sans(.medium, 14, lh: 1.65)
+
+    var body: some View {
+        STFoldText(text, style: Self.style, avoidOrphan: true, hyphen: .whenSplit, wideJudged: true, original: STRich.plain(text).stType(Self.style))
     }
 }
 
@@ -80,8 +92,7 @@ struct STObStep: View {
                     .stType(.sans(.black, 15, lh: 1.3))
                     .foregroundStyle(ST.Color.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                STRich.plain(sub)
-                    .stType(.mono(10, lh: 1.5, em: 0.04))
+                STObStepSub(text: sub)
                     .foregroundStyle(ST.Color.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 2)
@@ -92,6 +103,20 @@ struct STObStep: View {
         .frame(maxWidth: .infinity)
         .background(ST.Color.panel)
         .stBorder(3, scheme == .light ? ST.Color.black : ST.Color.line)
+    }
+}
+
+/// 一步里的小字（mono 10 / 1.5、字距 .04em）：402 及更宽 = 原来的 `STRich.plain`；窄屏一行放不下时，带「 · 」的只在「 · 」处折、「·」留在上一行行尾（W1），
+/// 一段自己比一行宽就在段里折，末行不留孤字（W2，D/answers.md 1a「段尾孤字」）：53 英「Tap a sign, or tell the Keeper "Coffee 32" · +1 stamp」
+/// 在 SE（251）和 393（269）上系统自己折都不合规（都把「"Coffee 32"」拆在两行），接管后都是「Tap a sign, or tell the Keeper」/「"Coffee 32" · +1 stamp」。
+/// `judgeDots: true`：系统自己折得合规的（393 上第 2 步「…no-spend day ·」/「+1 seal」）还是原来那个 `Text`，一个像素不挪；读屏标签 = 原句。
+struct STObStepSub: View {
+    let text: String
+
+    private static let style = STType.mono(10, lh: 1.5, em: 0.04)
+
+    var body: some View {
+        STFoldText(text, style: Self.style, avoidOrphan: true, hyphen: .whenSplit, judgeDots: true, wideJudged: true, original: STRich.plain(text).stType(Self.style))
     }
 }
 

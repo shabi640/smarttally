@@ -122,7 +122,6 @@ struct AssistantToolGetSettings: AssistantTool {
         .compact([("home_cur", .string(E2Ledger.homeCurrency)),
                   ("billing_day", .number(Double(StreetSettings.billingDay))),
                   ("close_reminder", .bool(StreetSettings.closeReminderOn)),
-                  ("sound", .bool(StreetSettings.soundOn)),
                   ("location_on_receipts", .bool(StreetSettings.locationOnReceipts)),
                   ("late_entry_stamps", .bool(StreetSettings.lateEntryStamps)),
                   ("board_weekly", .bool(StreetSettings.boardWeeklyRefreshOn)),

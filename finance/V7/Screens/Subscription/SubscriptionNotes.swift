@@ -135,6 +135,8 @@ struct SubscriptionReminderCopy: Equatable {
     var noteBold: [String]
     /// 纸条右边那颗钮（「看订阅」→ 设置 › 订阅）。
     var noteButton: String
+    /// 纸条正文里不许拆开的日子（窄屏折行用，W3：英文「1 Dec」「30 Nov」两截不拆开；中文正文写「12.01」「11.30」是一整块，本来就不会拆，这里是空）。
+    var noteBlocks: [String] = []
     /// 通知的标题与正文（整句里的日子写成「12 月 1 日」/ "1 Dec"）。
     var title: String
     var body: String
@@ -142,6 +144,9 @@ struct SubscriptionReminderCopy: Equatable {
     /// 通知上的两颗钮，一样大（稿图 109）。「管理订阅」→ `SubscriptionNav.openFromNotification`；「知道了」只收起通知。
     static func manageAction(lang: String) -> String { L("管理订阅", "Manage", lang) }
     static func okAction(lang: String) -> String { L("知道了", "Got it", lang) }
+
+    /// 正文里真出现的那几个日子（按出现顺序；没出现的 = 这一种语言不这么写，去掉）。
+    private static func blocks(in text: String, _ days: [String]) -> [String] { days.filter { text.contains($0) } }
 
     /// `now` 只用来数「还剩几天」（纸条挂着的三天里 3 → 2 → 1）；通知在提醒的那一刻发，恒为 3（`SubscriptionReminder.leadDays`）。
     static func make(_ r: SubscriptionReminder, now: Date, lang: String, calendar: Calendar = StreetClock.calendar) -> SubscriptionReminderCopy {
@@ -165,7 +170,7 @@ struct SubscriptionReminderCopy: Equatable {
                 ?? L("\(dayLong)起开始扣款", "Charges start \(dayLong)", lang)
             return SubscriptionReminderCopy(
                 noteSmall: L("SUBSCRIPTION · 掌柜联网 · 首月免费还剩 \(left) 天", "KEEPER ONLINE · FREE MONTH · \(left) DAYS LEFT", lang),
-                noteText: text, noteBold: [head, cancel], noteButton: button,
+                noteText: text, noteBold: [head, cancel], noteButton: button, noteBlocks: blocks(in: text, [dayLong, lastLong]),
                 title: L("掌柜联网 · 首月免费还剩 \(lead) 天", "Keeper online: \(lead) days of your free month left", lang),
                 body: L("\(bodyHead)，自动续。什么都不做就接着联网；不想续，最晚 \(lastLong)取消，一分钱不扣。",
                         "\(bodyHead), renewing automatically. Do nothing to stay online; to stop, cancel by \(lastLong) and pay nothing.", lang))
@@ -175,10 +180,10 @@ struct SubscriptionReminderCopy: Equatable {
             let cancel = L("最晚 \(SubFormat.md(last)) 取消", "cancel by \(lastLong)", lang)
             let bodyHead = price.map { L("\(dayLong)起回到每月 \($0)", "From \(dayLong) it's back to \($0) a month", lang) }
                 ?? L("\(dayLong)起回到原价", "Back to full price from \(dayLong)", lang)
+            let noteText = L("\(head)，自动续。不想续，\(cancel)。", "\(head), auto-renewing. To stop, \(cancel).", lang)
             return SubscriptionReminderCopy(
                 noteSmall: L("SUBSCRIPTION · 优惠价还剩 \(left) 天", "OFFER PRICE · \(left) DAYS LEFT", lang),
-                noteText: L("\(head)，自动续。不想续，\(cancel)。", "\(head), auto-renewing. To stop, \(cancel).", lang),
-                noteBold: [head, cancel], noteButton: button,
+                noteText: noteText, noteBold: [head, cancel], noteButton: button, noteBlocks: blocks(in: noteText, [dayLong, lastLong]),
                 title: L("优惠价还剩 \(lead) 天", "\(lead) days of your offer price left", lang),
                 body: L("\(bodyHead)，自动续。不想续，最晚 \(lastLong)取消。",
                         "\(bodyHead), renewing automatically. To stop, cancel by \(lastLong).", lang))
@@ -190,7 +195,7 @@ struct SubscriptionReminderCopy: Equatable {
                          "\(head). After that the Keeper goes offline and on-device; logging and the ledger work as usual, and nothing more is charged. To stay online, tap \"Keep subscription\" before then.", lang)
             return SubscriptionReminderCopy(
                 noteSmall: L("SUBSCRIPTION · 订阅还剩 \(left) 天", "SUBSCRIPTION · \(left) DAYS LEFT", lang),
-                noteText: text, noteBold: [head], noteButton: button,
+                noteText: text, noteBold: [head], noteButton: button, noteBlocks: blocks(in: text, [dayLong]),
                 title: L("订阅还剩 \(lead) 天", "\(lead) days of your subscription left", lang),
                 body: L("\(dayLong)到期，之后掌柜不再联网，改用手机自带的；记账照常，不再扣钱。",
                         "Ends \(dayLong). After that the Keeper goes offline and on-device; logging works as usual.", lang))

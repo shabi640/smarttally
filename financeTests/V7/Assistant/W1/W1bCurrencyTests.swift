@@ -179,7 +179,7 @@ struct W1bCurrencyTests {
         let r = await reply(w, "火锅 200 元", .full)
         let d = try #require(r.outcome.draft)
         #expect(d.currencyCode == "CNY")
-        #expect(r.outcome.keeperLine?.contains("记在人民币街，不和英镑相加。") == true, "\(r.outcome.shape)")
+        #expect(r.outcome.keeperLine?.contains("记在人民币街。") == true, "\(r.outcome.shape)")
         // 草稿卡上的大号金额与钮（`KeeperDraftCardCopy` 用 `STMoney`）：人民币和日元印的是同一个「¥」，只差小数位。
         #expect(STMoney.exact(200, "CNY") == "¥200.00")
         #expect(STMoney.exact(200, "JPY") == "¥200")

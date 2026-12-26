@@ -2,7 +2,7 @@
 //  AssistantReadToolsFX.swift
 //  finance · v7 AI 接口批第四轮 · 单元 W8：get_exchange_rate（规格之外新增的只读工具；定义在 `scripts/v7/ai/tool-extras.json`）
 //
-//  外币街（25 屏）印着「这条街 5 天 · ¥58,900 · 23 张」「≈ £310 只是参考」和每行小字里的「≈ £2.6」，工具原来一个都不给 ——
+//  外币街（25 屏）印着「这条街 5 天 · ¥58,900 · 23 张」「≈ £310」和每行小字里的「≈ £2.6」，工具原来一个都不给 ——
 //  模型只能回「应用不换算」，或者自己乘（审查清单 B3）。
 //  ⭐ 每个数的出处都是界面上那一处的同一个函数：
 //  · 汇率表 = `ExchangeRateService().readCache()`：外币街 `StreetHome.loadRate` 第一步读的就是这张缓存，换算用同一个 `rate(from:to:)`

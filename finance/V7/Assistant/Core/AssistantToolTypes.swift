@@ -272,10 +272,12 @@ final class AssistantServices {
     let presenter: AssistantPresenter
     let previews: AssistantPreviewStore
     let handles: AssistantHandleStore
-    let help: AssistantHelpIndex
+    /// 注入了帮助索引（单测）就用注入的；没注入就每次取 `AssistantHelpIndex.current`：非内地是随 App 打包的那一份，内地那一路是套过覆盖的那一份。
+    private let injectedHelp: AssistantHelpIndex?
+    var help: AssistantHelpIndex { injectedHelp ?? .current }
     let eval: AssistantEvalState
 
-    /// 没给的那几件各建一份新的（帮助索引默认用随 App 打包的那一份）。
+    /// 没给的那几件各建一份新的（帮助索引默认用 `AssistantHelpIndex.current`，每次取时才看是哪一区）。
     /// ⚠️ 参数是可选型而不是带默认值：Swift 5 语言模式下默认参数不在主 actor 上求值，直接写 `= AssistantPresenter()` 编不过。
     init(presenter: AssistantPresenter? = nil, previews: AssistantPreviewStore? = nil, handles: AssistantHandleStore? = nil,
          help: AssistantHelpIndex? = nil, eval: AssistantEvalState? = nil) {
@@ -285,7 +287,7 @@ final class AssistantServices {
         self.presenter = presenter
         self.previews = previews
         self.handles = handles ?? AssistantHandleStore()
-        self.help = help ?? .bundled
+        self.injectedHelp = help
         self.eval = eval
         presenter.eval = eval
         previews.eval = eval

@@ -61,7 +61,7 @@ final class S3OwedShareUITests: XCTestCase {
         XCTAssertTrue(waitText("LOGGED · 钱还没出去", 10), "别人付的应打两段的小票，底下不印 PAID")
         XCTAssertTrue(waitText("一共 £90，小王付的", 3), "第一段小字应交代一共多少、谁付的")
         XCTAssertTrue(waitText("我欠小王 · 还没还", 3), "第二段应是欠条那一行")
-        XCTAssertTrue(waitText("两行是同一笔 £24，不相加", 3))
+        XCTAssertTrue(waitText("两行是同一笔 £24", 3))
         shot("A-04-两段小票")
 
         // 点欠条那一行 → 那张欠条的弹层（96）。
@@ -147,6 +147,7 @@ final class S3OwedShareUITests: XCTestCase {
         app.launchArguments = ["-v7Fixture", "mockup", "-v7Screen", screen, "-v7Lang", "zh", "-v7Theme", "dark",
                                "-v7Now", Self.pinnedNow]
         app.launch()
+        app.waitForWindowToFillScreen()   // 等系统启动放大动画落完再往下走（UITestSettle.swift）
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "App 30 秒没到前台")
         pause(3)
     }

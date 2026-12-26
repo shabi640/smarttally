@@ -39,6 +39,9 @@ enum UndoOp: Codable {
     case restoreTemplate(TemplateSnapshot); case deleteTemplate(id: UUID); case patchTemplate(before: TemplateSnapshot)
     case restoreVaultGoal(VaultGoalSnapshot); case deleteVaultGoal(id: UUID); case patchVaultGoal(before: VaultGoalSnapshot)
     case restoreWarranty(WarrantySnapshot); case deleteWarranty(id: UUID); case patchWarranty(before: WarrantySnapshot)
+    /// 小票后加照片时顺手补给保修件的那一格（1.1，`ReceiptWriter.editPhoto`）：只在保修件这一格**现在还是 `after`**（当时写进去的那张）时才退回 `before`；
+    /// 之后被别处换过 / 去掉了就不动它（不拿整份快照写回去，免得带走保修件之后的别的改动）。旧版本记下的载荷里没有这一种，照样解得开。
+    case patchWarrantyPhoto(id: UUID, after: String?, before: String?)
     case restoreItemState(ItemStateSnapshot)
     case setBillingDay(Int)
     /// 改名 / 合并的逆向：把 MonthStatement.linesJSON 里的店名从 from 改回 to（E2 提出，E5 实现）
@@ -230,9 +233,13 @@ struct RuleSnapshot: Codable, Hashable {
         isUserDefined = m.isUserDefined; createdAt = m.createdAt; hitCount = m.hitCount
     }
 
-    func apply(to m: CategoryRule) {
+    /// 把快照写回规则。`keepingHitCount: true` = 不动现在的「用过几次」（撤销「改规则 / 合并店 / 关店改指向」时用：
+    /// 快照之后规则又被记账用过几次，那些是真发生过的事，不该跟着改动一起倒回去）；
+    /// 默认（false）= 连用过几次一起写回 —— 只给「规则已经没了、重建」那一支（`insert(into:)`：规则被删期间它不存在，没有新用过）。
+    func apply(to m: CategoryRule, keepingHitCount: Bool = false) {
         m.id = id; m.merchantKeyword = merchantKeyword; m.category = category
-        m.isUserDefined = isUserDefined; m.createdAt = createdAt; m.hitCount = hitCount
+        m.isUserDefined = isUserDefined; m.createdAt = createdAt
+        if !keepingHitCount { m.hitCount = hitCount }
     }
 
     @discardableResult

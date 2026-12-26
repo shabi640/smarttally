@@ -222,7 +222,8 @@ struct SaveDraftIntent: AppIntent {
             draft: s.draft,
             rule: DraftEditStore.shared.ruleIntent(for: session),
             isAutoRecord: !s.isEdited,
-            categoryIsExplicit: s.touched.contains(.category)
+            categoryIsExplicit: s.touched.contains(.category),
+            source: ReceiptSource.ocr    // 这张卡只从截图记账来（`SmartLedgerImageIntent` 开的会话）
         )
         DraftEditStore.shared.markSaved(session, summary: SavedSummary(outcome.transaction))
         LedgerDiagnostics.finish("已保存（卡片上按的保存，改过 \(s.touched.count) 处）")

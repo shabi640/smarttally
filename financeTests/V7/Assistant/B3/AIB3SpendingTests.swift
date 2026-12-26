@@ -202,9 +202,9 @@ struct AIB3SpendingTests {
         let card = try #require(w.presenter.answers.first?.card)
         #expect(card.big?.hasPrefix("£") == true)
         // 总控 11-11：问合计的卡大数旁边只印「N 张 · …」（稿图 15），别的币种那一句挪到口径小字后面（原来断言它在卡上那句里）。
-        // 第五轮 R5A（稿图 187，UI-SPEC §3.24）：别的币种不再接在口径小字后面，在大数下面单起一行「另有 ¥… · N 张 · 不和英镑相加」。
+        // 第五轮 R5A（稿图 187，UI-SPEC §3.24）：别的币种不再接在口径小字后面，在大数下面单起一行「另有 ¥… · N 张」（文59：不再说不和英镑相加）。
         #expect(card.note == KeeperCopy.spendNote("zh-Hans"))
-        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans")?.hasSuffix("不和英镑相加") == true)
+        #expect(KeeperAnswerCurrencyCopy.alsoLine(card.others, "zh-Hans")?.hasSuffix(" 张") == true)
         #expect(card.text.text.contains("相加") == false)
 
         let yen = try #require(await w.call(.getSpending, ["period": "last_period", "currency": "JPY"]).b3Value)
